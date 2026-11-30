@@ -35,7 +35,7 @@ def bundled_install(name, args):
 
 
 def validate(name, args):
-    if name not in {'installed', 'index', 'cached-index', 'refresh-community', 'preview', 'artwork', 'detail', 'source', 'check', 'changes', *MUTATIONS} or not isinstance(args, dict):
+    if name not in {'installed', 'index', 'cached-index', 'ratings', 'vote', 'refresh-community', 'preview', 'artwork', 'detail', 'source', 'check', 'changes', *MUTATIONS} or not isinstance(args, dict):
         raise ValueError('invalid-request')
     from eitr_store_kinds import registry
     kinds = registry()
@@ -43,6 +43,15 @@ def validate(name, args):
         raise ValueError('invalid-kind')
     if args.get('channel', 'official') not in {'official', 'community', 'installed', 'git'}:
         raise ValueError('invalid-channel')
+    if name in {'ratings', 'vote'}:
+        from eitr_store_ratings import valid_item
+        if name == 'ratings':
+            if args.get('after', '') != '' and not valid_item(args['after']):
+                raise ValueError('invalid-ratings-cursor')
+        elif (not valid_item(args.get('item')) or args['item'].split('/')[0] != args['kind']
+              or type(args.get('stars')) is not int or not 0 <= args['stars'] <= 5):
+            raise ValueError('invalid-vote')
+        return
     if name == 'refresh-community':
         if args['kind'] != 'themes':
             raise ValueError('invalid-community-refresh')
@@ -165,6 +174,9 @@ class CatalogDomain:
         validate(name, args)
         if name == 'cached-index':
             return cached_discover(args['channel'])
+        if name == 'ratings':
+            from eitr_store_ratings import snapshot
+            return snapshot(after=args.get('after', ''))
         mutation = name in MUTATIONS
         deadline = time.monotonic() + (300 if mutation else 60)
         if mutation and not self.action_lock.acquire(blocking=False):
@@ -186,6 +198,8 @@ class CatalogDomain:
                 return worker.exchange(name, args, cancelled, deadline)
             except (TimeoutError, OSError, ValueError) as error:
                 worker.close()
+                if name == 'vote':
+                    return {'error': tr('Vote could not be confirmed. Try again.')}
                 if mutation:
                     return {'error': tr('Outcome unknown; refresh Installed before trying again')}
                 return {'error': tr('Repository unavailable; retry') if isinstance(error, TimeoutError) else tr('Catalog backend unavailable')}
@@ -206,7 +220,21 @@ def worker(name, args):
     if name == 'refresh-community':
         from eitr_store_content import refresh_community_snapshot
         return refresh_community_snapshot()
-    return cached_discover(args['channel']) if name == 'cached-index' else dispatch(name, args)
+    if name == 'vote':
+        from eitr_store_ratings import installed_channel, vote
+        kind, channel, item_id = args['item'].split('/', 2)
+        installed = dispatch('installed', {'kind': kind})['items']
+        if not any(row['id'] == item_id and installed_channel(kind, row) == channel for row in installed):
+            return {'error': tr('Install this Store item before rating it.')}
+        return vote(args['item'], args['stars'])
+    if name == 'cached-index':
+        return cached_discover(args['channel'])
+    result = dispatch(name, args)
+    if name == 'installed':
+        from eitr_store_ratings import installed_channel
+        for item in result['items']:
+            item['ratingChannel'] = installed_channel(args['kind'], item)
+    return result
 
 
 def response(name, args):

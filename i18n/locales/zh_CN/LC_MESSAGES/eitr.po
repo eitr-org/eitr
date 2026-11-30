@@ -166,6 +166,9 @@ msgstr "需要做出选择"
 msgid "A theme named {name} already exists."
 msgstr "名为 {name} 的主题已存在。"
 
+msgid "A vote is already being saved."
+msgstr "已有投票正在保存。"
+
 msgid "A web app named {name} already exists. Remove it first from Install > Web Apps."
 msgstr "名为 {name} 的 Web 应用已存在。请先在“安装 > Web 应用”中将其移除。"
 
@@ -1171,6 +1174,9 @@ msgstr "无法记录正在运行的软件包；更新将继续，但不会提示
 msgid "Could not refresh or activate menu search; existing menus remain available."
 msgstr "无法刷新或激活菜单搜索；现有菜单仍然可用。"
 
+msgid "Could not save local voting data."
+msgstr "无法保存本地投票数据。"
+
 msgid "Could not understand when: {when}"
 msgstr "无法识别时间：{when}"
 
@@ -2050,6 +2056,9 @@ msgstr "请先安装 root 所有的 Eitr 网络辅助程序；详见 distro/NETW
 msgid "Install them and enable snapshot entries with: bash distro/bootloader/setup.sh"
 msgstr "安装它们并通过以下命令启用快照条目：bash distro/bootloader/setup.sh"
 
+msgid "Install this Store item before rating it."
+msgstr "请先安装此商店项目，再进行评分。"
+
 msgid "Install this plugin?"
 msgstr "安装此插件？"
 
@@ -2271,6 +2280,9 @@ msgstr "无效的用户名"
 
 msgid "Invalid username {username}"
 msgstr "无效的用户名 {username}"
+
+msgid "Invalid vote."
+msgstr "投票无效。"
 
 msgid "Invalid wallpaper: {error}"
 msgstr "无效的壁纸：{error}"
@@ -5112,6 +5124,9 @@ msgstr "虚拟网络"
 
 msgid "Volumes"
 msgstr "卷"
+
+msgid "Vote could not be confirmed. Try again."
+msgstr "无法确认投票，请重试。"
 
 msgid "WARN logs"
 msgstr "WARN 日志"

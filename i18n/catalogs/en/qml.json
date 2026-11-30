@@ -1212,5 +1212,11 @@
   "Creation date": "Creation date",
   "Starts on first use": "Starts on first use",
   "Collapse icons": "Collapse icons",
-  "Show a button to hide or reveal status icons in Full, Centered, Tabs and Islands.": "Show a button to hide or reveal status icons in Full, Centered, Tabs and Islands."
+  "Show a button to hide or reveal status icons in Full, Centered, Tabs and Islands.": "Show a button to hide or reveal status icons in Full, Centered, Tabs and Islands.",
+  "Not enough ratings": "Not enough ratings",
+  "Rate %1 out of 5 stars": "Rate %1 out of 5 stars",
+  "Remove rating": "Remove rating",
+  "Saving rating…": "Saving rating…",
+  "View details for %1": "View details for %1",
+  "★ %1 (%2)": "★ %1 (%2)"
 }

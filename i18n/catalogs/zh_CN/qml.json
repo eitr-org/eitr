@@ -1212,5 +1212,11 @@
   "Name Z–A": "名称 Z–A",
   "Starts on first use": "首次使用时开始",
   "Collapse icons": "折叠图标",
-  "Show a button to hide or reveal status icons in Full, Centered, Tabs and Islands.": "在完整、居中、标签页和岛屿布局中显示用于隐藏或展开状态图标的按钮。"
+  "Show a button to hide or reveal status icons in Full, Centered, Tabs and Islands.": "在完整、居中、标签页和岛屿布局中显示用于隐藏或展开状态图标的按钮。",
+  "Not enough ratings": "评分数量不足",
+  "Rate %1 out of 5 stars": "评 %1 星（满分 5 星）",
+  "Remove rating": "移除评分",
+  "Saving rating…": "正在保存评分…",
+  "View details for %1": "查看 %1 的详情",
+  "★ %1 (%2)": "★ %1 (%2)"
 }

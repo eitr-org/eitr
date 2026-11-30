@@ -1888,5 +1888,10 @@
   "This ISO has a missing or mismatched system image. Use a complete Eitr ISO.": "A imagem do sistema está ausente ou não corresponde a esta ISO. Use uma ISO completa do Eitr.",
   "This ISO is missing required installer tools": "Faltam ferramentas necessárias para a instalação nesta ISO",
   "The installer could not create the package keyring": "O instalador não conseguiu criar o chaveiro de pacotes",
-  "The system image already contains a package keyring": "A imagem do sistema já contém um chaveiro de pacotes"
+  "The system image already contains a package keyring": "A imagem do sistema já contém um chaveiro de pacotes",
+  "A vote is already being saved.": "Uma avaliação já está sendo salva.",
+  "Could not save local voting data.": "Não foi possível salvar os dados locais da avaliação.",
+  "Install this Store item before rating it.": "Instale este item da Loja antes de avaliá-lo.",
+  "Invalid vote.": "Voto inválido.",
+  "Vote could not be confirmed. Try again.": "Não foi possível confirmar o voto. Tente novamente."
 }

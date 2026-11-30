@@ -166,6 +166,9 @@ msgstr "Eine Auswahl ist erforderlich"
 msgid "A theme named {name} already exists."
 msgstr "Ein Design namens {name} existiert bereits."
 
+msgid "A vote is already being saved."
+msgstr "Eine Bewertung wird bereits gespeichert."
+
 msgid "A web app named {name} already exists. Remove it first from Install > Web Apps."
 msgstr "Eine Web-App namens {name} existiert bereits. Entfernen Sie sie zuerst unter Installieren > Web-Apps."
 
@@ -1171,6 +1174,9 @@ msgstr "Die aktuellen Pakete konnten nicht erfasst werden; die Aktualisierung l�
 msgid "Could not refresh or activate menu search; existing menus remain available."
 msgstr "Menüsuche konnte nicht aktualisiert oder aktiviert werden; vorhandene Menüs bleiben verfügbar."
 
+msgid "Could not save local voting data."
+msgstr "Lokale Bewertungsdaten konnten nicht gespeichert werden."
+
 msgid "Could not understand when: {when}"
 msgstr "Zeitpunkt nicht verstanden: {when}"
 
@@ -2050,6 +2056,9 @@ msgstr "Installiere zuerst das Root gehörende Eitr-Netzwerkhilfsprogramm; siehe
 msgid "Install them and enable snapshot entries with: bash distro/bootloader/setup.sh"
 msgstr "Installieren Sie sie und aktivieren Sie Snapshot-Einträge mit: bash distro/bootloader/setup.sh"
 
+msgid "Install this Store item before rating it."
+msgstr "Installiere diesen Store-Artikel, bevor du ihn bewertest."
+
 msgid "Install this plugin?"
 msgstr "Dieses Plugin installieren?"
 
@@ -2271,6 +2280,9 @@ msgstr "Ungültiger Benutzername"
 
 msgid "Invalid username {username}"
 msgstr "Ungültiger Benutzername {username}"
+
+msgid "Invalid vote."
+msgstr "Ungültige Bewertung."
 
 msgid "Invalid wallpaper: {error}"
 msgstr "Ungültiges Hintergrundbild: {error}"
@@ -5112,6 +5124,9 @@ msgstr "Virtuelle Netzwerke"
 
 msgid "Volumes"
 msgstr "Volumes"
+
+msgid "Vote could not be confirmed. Try again."
+msgstr "Die Bewertung konnte nicht bestätigt werden. Versuche es erneut."
 
 msgid "WARN logs"
 msgstr "WARN-Protokolle"

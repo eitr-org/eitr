@@ -53,6 +53,16 @@ Rectangle {
         Flow { width: parent.width; spacing: 6
             StorePill { catalog: tile.catalog; visible: tile.itemKind !== catalog.kind; text: Eitr.I18n.tr(tile.itemDefinition.label) }
             StorePill { catalog: tile.catalog; text: catalog.badge(tile.item) }
+            StorePill { catalog: tile.catalog; visible: text !== ""; text: catalog.ratings.summary(tile.item) }
+            StoreActionButton {
+                catalog: tile.catalog
+                visible: !catalog.getMore && tile.local && catalog.ratings.key(tile.item) !== ""
+                objectName: "details-" + tile.item.id
+                width: 28; height: 22; icon: true; iconSize: 16; text: "󰋽"
+                available: !catalog.busy
+                Accessible.name: Eitr.I18n.tr("View details for %1").arg(tile.item.name)
+                onClicked: catalog.openDetail(tile.item)
+            }
             StorePill { catalog: tile.catalog; visible: tile.itemKind === "lockscreens" && !!tile.item.current; text: Eitr.I18n.tr("Current"); current: true }
             StorePill { catalog: tile.catalog; visible: tile.itemKind === "plugins" && tile.item.builtin === true && !catalog.getMore; text: Eitr.I18n.tr("Official") }
             StorePill { catalog: tile.catalog; visible: tile.local && catalog.getMore; text: Eitr.I18n.tr("Installed") }

@@ -166,6 +166,9 @@ msgstr "É necessário fazer uma seleção"
 msgid "A theme named {name} already exists."
 msgstr "Já existe um tema chamado {name}."
 
+msgid "A vote is already being saved."
+msgstr "Uma avaliação já está sendo salva."
+
 msgid "A web app named {name} already exists. Remove it first from Install > Web Apps."
 msgstr "Já existe um aplicativo web chamado {name}. Remova-o primeiro em Instalar > Aplicativos web."
 
@@ -1171,6 +1174,9 @@ msgstr "Não foi possível registrar os pacotes atuais; a atualização continua
 msgid "Could not refresh or activate menu search; existing menus remain available."
 msgstr "Não foi possível atualizar ou ativar a busca dos menus; os menus existentes continuam disponíveis."
 
+msgid "Could not save local voting data."
+msgstr "Não foi possível salvar os dados locais da avaliação."
+
 msgid "Could not understand when: {when}"
 msgstr "Não entendi quando: {when}"
 
@@ -2050,6 +2056,9 @@ msgstr "Instale primeiro o auxiliar de rede do Eitr pertencente ao root; veja di
 msgid "Install them and enable snapshot entries with: bash distro/bootloader/setup.sh"
 msgstr "Instale-os e ative as entradas de snapshots com: bash distro/bootloader/setup.sh"
 
+msgid "Install this Store item before rating it."
+msgstr "Instale este item da Loja antes de avaliá-lo."
+
 msgid "Install this plugin?"
 msgstr "Instalar este plugin?"
 
@@ -2271,6 +2280,9 @@ msgstr "Nome de usuário inválido"
 
 msgid "Invalid username {username}"
 msgstr "Nome de usuário {username} inválido"
+
+msgid "Invalid vote."
+msgstr "Voto inválido."
 
 msgid "Invalid wallpaper: {error}"
 msgstr "Papel de parede inválido: {error}"
@@ -5112,6 +5124,9 @@ msgstr "Redes virtuais"
 
 msgid "Volumes"
 msgstr "Volumes"
+
+msgid "Vote could not be confirmed. Try again."
+msgstr "Não foi possível confirmar o voto. Tente novamente."
 
 msgid "WARN logs"
 msgstr "Logs de WARN"

@@ -2175,6 +2175,9 @@
       "quickshell/desktop-bar/panels/SystemMonitorMenu.qml",
       "quickshell/desktop-bar/settings/SettingsWifiPage.qml"
     ],
+    "Not enough ratings": [
+      "quickshell/desktop-bar/store/StoreRatingStars.qml"
+    ],
     "Not installed": [
       "quickshell/desktop-bar/settings/SettingsStreamingPage.qml"
     ],
@@ -2656,6 +2659,9 @@
     "Radios were blocked elsewhere; enable them individually in WiFi/Bluetooth.": [
       "quickshell/desktop-bar/services/NetworkService.qml"
     ],
+    "Rate %1 out of 5 stars": [
+      "quickshell/desktop-bar/store/StoreRatingStars.qml"
+    ],
     "Re-enable": [
       "quickshell/desktop-bar/plugins/PluginManagement.qml"
     ],
@@ -2765,6 +2771,9 @@
     ],
     "Remove picture?": [
       "quickshell/desktop-bar/settings/SettingsUserPage.qml"
+    ],
+    "Remove rating": [
+      "quickshell/desktop-bar/store/StoreRatingStars.qml"
     ],
     "Remove rule": [
       "quickshell/desktop-bar/settings/SettingsWindowRulesPage.qml"
@@ -2985,6 +2994,9 @@
     ],
     "Saved as {name}": [
       "quickshell/desktop-bar/capture/BeautifyContent.qml"
+    ],
+    "Saving rating…": [
+      "quickshell/desktop-bar/store/StoreRatingStars.qml"
     ],
     "Scale": [
       "quickshell/desktop-bar/panels/DisplaySettingsEditor.qml",
@@ -3802,6 +3814,9 @@
     "Video player": [
       "quickshell/desktop-bar/settings/SettingsCatalog.js"
     ],
+    "View details for %1": [
+      "quickshell/desktop-bar/store/StoreCatalogCard.qml"
+    ],
     "View error details": [
       "quickshell/desktop-bar/plugins/PluginDetails.qml"
     ],
@@ -4176,6 +4191,9 @@
     ],
     "•  now": [
       "quickshell/lockscreen/imports/LockscreenComponents/MaterialYouDesign.qml"
+    ],
+    "★ %1 (%2)": [
+      "quickshell/desktop-bar/store/StoreRatings.qml"
     ],
     "󰂚  No notifications": [
       "quickshell/desktop-bar/notifications/NotificationList.qml"
@@ -7752,6 +7770,9 @@
     "A theme named {name} already exists.": [
       "distro/lib/eitr_own_themes.py"
     ],
+    "A vote is already being saved.": [
+      "distro/lib/eitr_store_ratings.py"
+    ],
     "A web app named {name} already exists. Remove it first from Install > Web Apps.": [
       "walker/scripts/actions/install/webapps.py"
     ],
@@ -8776,6 +8797,9 @@
     "Could not refresh or activate menu search; existing menus remain available.": [
       "walker/scripts/menus/search-index.py"
     ],
+    "Could not save local voting data.": [
+      "distro/lib/eitr_store_ratings.py"
+    ],
     "Could not understand when: {when}": [
       "walker/scripts/actions/tools/voice-command.py"
     ],
@@ -9666,6 +9690,9 @@
     "Install them and enable snapshot entries with: bash distro/bootloader/setup.sh": [
       "distro/system/eitr-system.py"
     ],
+    "Install this Store item before rating it.": [
+      "quickshell/desktop-bar/scripts/catalog-domain.py"
+    ],
     "Install this plugin?": [
       "walker/scripts/actions/install/plugins.py"
     ],
@@ -9899,6 +9926,9 @@
     ],
     "Invalid username {username}": [
       "distro/archinstall/eitr-guided-install"
+    ],
+    "Invalid vote.": [
+      "distro/lib/eitr_store_ratings.py"
     ],
     "Invalid wallpaper: {error}": [
       "distro/lib/eitr_profile.py"
@@ -12809,6 +12839,10 @@
     "Volumes": [
       "walker/scripts/menus/cloud/navigation.py",
       "walker/scripts/menus/cloud/providers.py"
+    ],
+    "Vote could not be confirmed. Try again.": [
+      "distro/lib/eitr_store_ratings.py",
+      "quickshell/desktop-bar/scripts/catalog-domain.py"
     ],
     "WARN logs": [
       "walker/scripts/menus/cloud/navigation.py"

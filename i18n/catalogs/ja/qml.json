@@ -1212,5 +1212,11 @@
   "Name Z–A": "名前 Z–A",
   "Starts on first use": "初回使用時に開始",
   "Collapse icons": "アイコンを折りたたむ",
-  "Show a button to hide or reveal status icons in Full, Centered, Tabs and Islands.": "フル、センター、タブ、アイランドでステータスアイコンの表示を切り替えるボタンを表示します。"
+  "Show a button to hide or reveal status icons in Full, Centered, Tabs and Islands.": "フル、センター、タブ、アイランドでステータスアイコンの表示を切り替えるボタンを表示します。",
+  "Not enough ratings": "評価の件数が不足しています",
+  "Rate %1 out of 5 stars": "5 段階で %1 と評価する",
+  "Remove rating": "評価を削除",
+  "Saving rating…": "評価を保存中…",
+  "View details for %1": "%1 の詳細を表示",
+  "★ %1 (%2)": "★ %1 (%2)"
 }

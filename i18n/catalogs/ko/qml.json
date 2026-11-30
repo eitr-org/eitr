@@ -1212,5 +1212,11 @@
   "Name Z–A": "이름 Z–A",
   "Starts on first use": "처음 사용할 때 시작",
   "Collapse icons": "아이콘 접기",
-  "Show a button to hide or reveal status icons in Full, Centered, Tabs and Islands.": "Full, Centered, Tabs, Islands에서 상태 아이콘을 숨기거나 표시하는 버튼을 표시합니다."
+  "Show a button to hide or reveal status icons in Full, Centered, Tabs and Islands.": "Full, Centered, Tabs, Islands에서 상태 아이콘을 숨기거나 표시하는 버튼을 표시합니다.",
+  "Not enough ratings": "평가 수가 부족합니다",
+  "Rate %1 out of 5 stars": "별 5개 중 %1개로 평가",
+  "Remove rating": "평점 제거",
+  "Saving rating…": "평점 저장 중…",
+  "View details for %1": "%1 상세 정보 보기",
+  "★ %1 (%2)": "★ %1 (%2)"
 }

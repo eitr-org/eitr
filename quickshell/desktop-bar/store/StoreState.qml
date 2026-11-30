@@ -10,6 +10,7 @@ import "../StoreKinds.js" as StoreKinds
 import "StoreSearch.js" as StoreSearch
 import "StoreUpdates.js" as StoreUpdates
 Item {
+    property var ratings
     property var scroll
     property var detailScroll
     property var addressInput
@@ -273,7 +274,6 @@ Item {
     function activate(item, local) {
         if (item.storeKind && item.storeKind !== kind) kind = item.storeKind;
         if (busy) return;
-        if (kind === "lockscreens" && getMore) return;
         if (getMore) openDetail(item);
         else if (local && capabilities.useOnClick && !item.current) act("apply", {id: item.id});
         else if (local && kind === "plugins") managing = item;
@@ -452,8 +452,8 @@ Item {
     onToneChanged: { shown = pageSize; catalog.scroll.contentY = 0; }
     onQueryChanged: { shown = pageSize; cursor = -1; catalog.scroll.contentY = 0; ensureVisible(); }
     onOpenedChanged: {
-        if (opened) { opening++; updateCheck = {pending: 0, date: null, error: ""}; updateCache = ({}); load(); if (live) checkUpdates(); forceActiveFocus(); }
-        else { resetTransient(); discardReview(); mediaIndex = -1; generation++; DesktopData.releaseOwner(catalog); DesktopData.releaseOwner(updateOwner); busy = false; }
+        if (opened) { opening++; updateCheck = {pending: 0, date: null, error: ""}; updateCache = ({}); load(); ratings?.open(); if (live) checkUpdates(); forceActiveFocus(); }
+        else { ratings?.close(); resetTransient(); discardReview(); mediaIndex = -1; generation++; DesktopData.releaseOwner(catalog); DesktopData.releaseOwner(updateOwner); busy = false; }
     }
     Component.onDestruction: { DesktopData.releaseOwner(catalog); DesktopData.releaseOwner(updateOwner); }
 }

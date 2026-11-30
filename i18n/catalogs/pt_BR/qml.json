@@ -1212,5 +1212,11 @@
   "Name Z–A": "Nome Z–A",
   "Starts on first use": "Começa no primeiro uso",
   "Collapse icons": "Recolher ícones",
-  "Show a button to hide or reveal status icons in Full, Centered, Tabs and Islands.": "Mostra um botão para ocultar ou exibir os ícones de status nos layouts Completa, Centralizada, Abas e Ilhas."
+  "Show a button to hide or reveal status icons in Full, Centered, Tabs and Islands.": "Mostra um botão para ocultar ou exibir os ícones de status nos layouts Completa, Centralizada, Abas e Ilhas.",
+  "Not enough ratings": "Avaliações insuficientes",
+  "Rate %1 out of 5 stars": "Avaliar com %1 de 5 estrelas",
+  "Remove rating": "Remover avaliação",
+  "Saving rating…": "Salvando avaliação…",
+  "View details for %1": "Ver detalhes de %1",
+  "★ %1 (%2)": "★ %1 (%2)"
 }

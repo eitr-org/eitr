@@ -1888,5 +1888,10 @@
   "This ISO has a missing or mismatched system image. Use a complete Eitr ISO.": "この ISO のシステムイメージが見つからないか、一致しません。完全な Eitr ISO を使用してください。",
   "This ISO is missing required installer tools": "この ISO に必要なインストールツールがありません",
   "The installer could not create the package keyring": "インストーラーはパッケージのキーリングを作成できませんでした",
-  "The system image already contains a package keyring": "システムイメージにはすでにパッケージのキーリングが含まれています"
+  "The system image already contains a package keyring": "システムイメージにはすでにパッケージのキーリングが含まれています",
+  "A vote is already being saved.": "すでに投票を保存しています。",
+  "Could not save local voting data.": "投票データを端末に保存できませんでした。",
+  "Install this Store item before rating it.": "評価するにはこのストアアイテムをインストールしてください。",
+  "Invalid vote.": "無効な投票です。",
+  "Vote could not be confirmed. Try again.": "投票を確認できませんでした。もう一度お試しください。"
 }

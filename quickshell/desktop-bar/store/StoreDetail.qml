@@ -91,6 +91,7 @@ Rectangle {
                     width: parent.width; spacing: 16; visible: catalog.wallpaperIndex < 0
                 StoreLabel { catalog: detailSheet.catalog; width: parent.width; text: catalog.detailItem.name || ""; font.family: SiteStyle.carved; font.pixelSize: 24; font.letterSpacing: 1 }
                 StoreLabel { catalog: detailSheet.catalog; width: parent.width; text: catalog.detailItem.description || ""; color: catalog.muted }
+                StoreRatingStars { catalog: detailSheet.catalog; item: catalog.detail || ({}); width: parent.width }
                 Flow {
                     width: parent.width; spacing: 8
                     Repeater {
@@ -123,8 +124,8 @@ Rectangle {
                 StoreLabel { catalog: detailSheet.catalog; visible: catalog.capabilities.useOnClick; width: parent.width; text: catalog.sizeText(catalog.detailItem.size || 0); color: catalog.muted }
                 StoreLabel { catalog: detailSheet.catalog; width: parent.width; text: (catalog.detailItem.repository || (catalog.detailItem.source || {}).url || (catalog.detailItem.kind === "builtin" ? "eitr-org/eitr" : catalog.detailItem.kind === "official" ? "eitr-org/eitr-themes" : "")) + " / " + (catalog.detailItem.folder || catalog.detailItem.repositoryPath || (catalog.detailItem.source || {}).folder || (catalog.kind === "plugins" ? "." : "themes/" + (catalog.detailItem.id || ""))); color: catalog.muted; font.pixelSize: 11; wrapMode: Text.WrapAnywhere }
                 Rectangle { width: parent.width; height: 1; color: catalog.line }
-                StoreLabel { catalog: detailSheet.catalog; visible: catalog.capabilities.useOnClick; text: Eitr.I18n.tr("Wallpapers"); font.family: SiteStyle.carved; font.pixelSize: 18 }
-                StoreLabel { catalog: detailSheet.catalog; visible: catalog.capabilities.useOnClick && catalog.wallpapers.length === 0; text: Eitr.I18n.tr("No wallpapers"); color: catalog.muted }
+                StoreLabel { catalog: detailSheet.catalog; visible: catalog.capabilities.useOnClick && catalog.kind !== "lockscreens"; text: Eitr.I18n.tr("Wallpapers"); font.family: SiteStyle.carved; font.pixelSize: 18 }
+                StoreLabel { catalog: detailSheet.catalog; visible: catalog.capabilities.useOnClick && catalog.kind !== "lockscreens" && catalog.wallpapers.length === 0; text: Eitr.I18n.tr("No wallpapers"); color: catalog.muted }
                 Flow {
                     width: parent.width; spacing: 10
                     Repeater {
@@ -157,7 +158,7 @@ Rectangle {
                     loading: catalog.busy && catalog.actingId === catalog.detailItem.id
                     visible: !catalog.detailItem.current && (catalog.capabilities.useOnClick || !catalog.isInstalled(catalog.detailItem) || (!catalog.checkingUpdates && (catalog.updates[catalog.detailItem.id] || 0) > 0))
                     text: catalog.isInstalled(catalog.detailItem) ? ((catalog.kind === "plugins") ? Eitr.I18n.tr("Update") : Eitr.I18n.tr("Apply")) : Eitr.I18n.tr("Install")
-                    onClicked: { if (catalog.kind === "plugins") catalog.reviewDetail(); else if (catalog.isInstalled(catalog.detailItem)) catalog.act("apply", {id: catalog.detailItem.id}, () => catalog.closeDetail()); else catalog.reviewDetail(); }
+                    onClicked: { if (catalog.kind === "plugins") catalog.reviewDetail(); else if (catalog.isInstalled(catalog.detailItem)) catalog.act("apply", {id: catalog.detailItem.id}, () => catalog.closeDetail()); else if (catalog.capabilities.needsAdministrator) catalog.act("install", {ids: [catalog.detailItem.id]}); else catalog.reviewDetail(); }
                 }
         StoreActionButton { catalog: detailSheet.catalog; objectName: "detail-close"; anchors.right: parent.right; anchors.top: parent.top; anchors.margins: 10; width: 32; icon: true; text: "󰅖"; Accessible.name: Eitr.I18n.tr("Close"); onClicked: catalog.closeDetail() }
     }

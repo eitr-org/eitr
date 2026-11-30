@@ -1212,5 +1212,11 @@
   "Name Z–A": "Nom Z–A",
   "Starts on first use": "Commence à la première utilisation",
   "Collapse icons": "Replier les icônes",
-  "Show a button to hide or reveal status icons in Full, Centered, Tabs and Islands.": "Affiche un bouton pour masquer ou afficher les icônes d’état en modes Complet, Centré, Onglets et Îlots."
+  "Show a button to hide or reveal status icons in Full, Centered, Tabs and Islands.": "Affiche un bouton pour masquer ou afficher les icônes d’état en modes Complet, Centré, Onglets et Îlots.",
+  "Not enough ratings": "Pas assez de notes",
+  "Rate %1 out of 5 stars": "Attribuer %1 étoiles sur 5",
+  "Remove rating": "Supprimer la note",
+  "Saving rating…": "Enregistrement de la note…",
+  "View details for %1": "Voir les détails de %1",
+  "★ %1 (%2)": "★ %1 (%2)"
 }

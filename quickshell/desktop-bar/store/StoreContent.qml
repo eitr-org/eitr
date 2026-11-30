@@ -4,6 +4,8 @@ import "../PanelStyle.js" as PanelStyle
 
 StoreState {
     id: catalog
+    ratings: ratingsController
+    StoreRatings { id: ratingsController; store: catalog }
     Keys.forwardTo: [keyboard]
     StoreKeyboard { id: keyboard; catalog: catalog }
     scroll: grid.scroll

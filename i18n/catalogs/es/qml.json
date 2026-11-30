@@ -1212,5 +1212,11 @@
   "Name Z–A": "Nombre Z–A",
   "Starts on first use": "Empieza con el primer uso",
   "Collapse icons": "Contraer iconos",
-  "Show a button to hide or reveal status icons in Full, Centered, Tabs and Islands.": "Muestra un botón para ocultar o mostrar los iconos de estado en Completa, Centrada, Pestañas e Islas."
+  "Show a button to hide or reveal status icons in Full, Centered, Tabs and Islands.": "Muestra un botón para ocultar o mostrar los iconos de estado en Completa, Centrada, Pestañas e Islas.",
+  "Not enough ratings": "No hay suficientes valoraciones",
+  "Rate %1 out of 5 stars": "Valorar con %1 de 5 estrellas",
+  "Remove rating": "Eliminar valoración",
+  "Saving rating…": "Guardando valoración…",
+  "View details for %1": "Ver detalles de %1",
+  "★ %1 (%2)": "★ %1 (%2)"
 }

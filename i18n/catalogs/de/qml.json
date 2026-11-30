@@ -1212,5 +1212,11 @@
   "Name Z–A": "Name Z–A",
   "Starts on first use": "Beginnt bei der ersten Nutzung",
   "Collapse icons": "Symbole einklappen",
-  "Show a button to hide or reveal status icons in Full, Centered, Tabs and Islands.": "Eine Schaltfläche blendet Statussymbole in Vollständig, Zentriert, Laschen und Inseln ein oder aus."
+  "Show a button to hide or reveal status icons in Full, Centered, Tabs and Islands.": "Eine Schaltfläche blendet Statussymbole in Vollständig, Zentriert, Laschen und Inseln ein oder aus.",
+  "Not enough ratings": "Zu wenige Bewertungen",
+  "Rate %1 out of 5 stars": "%1 von 5 Sternen vergeben",
+  "Remove rating": "Bewertung entfernen",
+  "Saving rating…": "Bewertung wird gespeichert …",
+  "View details for %1": "Details zu %1 anzeigen",
+  "★ %1 (%2)": "★ %1 (%2)"
 }

@@ -40,6 +40,12 @@ Dépôt de thèmes: `eitr-org/eitr-themes`.
 
 Choisissez un autre fond avant de supprimer un pack utilisé par une sélection enregistrée.
 
+### Notes dans la boutique
+
+Ouvrez les détails d’un article pour voir sa note. Dans Installés, utilisez le bouton de détails de la carte. La moyenne apparaît à partir de trois votes. Pour noter un article installé ou modifier votre vote, choisissez une à cinq étoiles. Pour retirer votre vote, choisissez Supprimer la note. La moyenne publique est mise à jour périodiquement.
+
+Le vote envoie l’article, le nombre d’étoiles et un identifiant aléatoire créé lors du premier vote. Le serveur conserve la note et un hachage avec clé de cet identifiant. L’adresse IP brute n’est pas conservée. Un hachage avec clé distinct, calculé à partir de l’IP et du jour UTC, sert à appliquer les limites quotidiennes. Ces compteurs expirent après deux jours UTC. Votre ordinateur conserve l’identifiant et vos notes localement. Pour réinitialiser l’identifiant, supprimez `$XDG_STATE_HOME/eitr/store-voter-id` (généralement `~/.local/state/eitr/store-voter-id`). Retirez au préalable les votes que vous souhaitez supprimer. Les votes précédents restent comptabilisés.
+
 ## Choisir thème et fond d’écran
 
 Choisissez thème et fond dans Paramètres > Apparence > Thème et fond d’écran. Pour les menus Sombre/Clair de Walker, utilisez **Walker > Paramètres > Bureau > Apparence > Thème** ou **SUPER + Ctrl + Shift + N**. Un double clic droit sur le bureau vide ouvre le carrousel. Le Soleil filtre les thèmes clairs, la Lune les sombres ; recliquez le filtre actif pour tout afficher.

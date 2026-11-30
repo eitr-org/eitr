@@ -1888,5 +1888,10 @@
   "This ISO has a missing or mismatched system image. Use a complete Eitr ISO.": "L’image système de cette ISO manque ou ne correspond pas. Utilisez une ISO Eitr complète.",
   "This ISO is missing required installer tools": "Il manque des outils d’installation requis dans cette ISO",
   "The installer could not create the package keyring": "Le programme d’installation n’a pas pu créer le trousseau des paquets",
-  "The system image already contains a package keyring": "L’image système contient déjà un trousseau des paquets"
+  "The system image already contains a package keyring": "L’image système contient déjà un trousseau des paquets",
+  "A vote is already being saved.": "Un vote est déjà en cours d’enregistrement.",
+  "Could not save local voting data.": "Impossible d’enregistrer les données de vote locales.",
+  "Install this Store item before rating it.": "Installez cet article de la boutique avant de le noter.",
+  "Invalid vote.": "Vote non valide.",
+  "Vote could not be confirmed. Try again.": "Impossible de confirmer le vote. Réessayez."
 }

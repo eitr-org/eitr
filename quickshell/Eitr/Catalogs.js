@@ -1249,7 +1249,13 @@ var qml = {
     "Creation date": "Creation date",
     "Starts on first use": "Starts on first use",
     "Collapse icons": "Collapse icons",
-    "Show a button to hide or reveal status icons in Full, Centered, Tabs and Islands.": "Show a button to hide or reveal status icons in Full, Centered, Tabs and Islands."
+    "Show a button to hide or reveal status icons in Full, Centered, Tabs and Islands.": "Show a button to hide or reveal status icons in Full, Centered, Tabs and Islands.",
+    "Not enough ratings": "Not enough ratings",
+    "Rate %1 out of 5 stars": "Rate %1 out of 5 stars",
+    "Remove rating": "Remove rating",
+    "Saving rating…": "Saving rating…",
+    "View details for %1": "View details for %1",
+    "★ %1 (%2)": "★ %1 (%2)"
   },
   "pt_BR": {
     "Eitr and Eitr Light are built in. Switch themes before removing your current Store theme.": "Eitr e Eitr Light vêm integrados. Troque de tema antes de remover o tema atual da loja.",
@@ -2465,7 +2471,13 @@ var qml = {
     "Name Z–A": "Nome Z–A",
     "Starts on first use": "Começa no primeiro uso",
     "Collapse icons": "Recolher ícones",
-    "Show a button to hide or reveal status icons in Full, Centered, Tabs and Islands.": "Mostra um botão para ocultar ou exibir os ícones de status nos layouts Completa, Centralizada, Abas e Ilhas."
+    "Show a button to hide or reveal status icons in Full, Centered, Tabs and Islands.": "Mostra um botão para ocultar ou exibir os ícones de status nos layouts Completa, Centralizada, Abas e Ilhas.",
+    "Not enough ratings": "Avaliações insuficientes",
+    "Rate %1 out of 5 stars": "Avaliar com %1 de 5 estrelas",
+    "Remove rating": "Remover avaliação",
+    "Saving rating…": "Salvando avaliação…",
+    "View details for %1": "Ver detalhes de %1",
+    "★ %1 (%2)": "★ %1 (%2)"
   },
   "es": {
     "Eitr and Eitr Light are built in. Switch themes before removing your current Store theme.": "Eitr y Eitr Light vienen incluidos. Cambia de tema antes de eliminar el tema actual de la tienda.",
@@ -3681,7 +3693,13 @@ var qml = {
     "Name Z–A": "Nombre Z–A",
     "Starts on first use": "Empieza con el primer uso",
     "Collapse icons": "Contraer iconos",
-    "Show a button to hide or reveal status icons in Full, Centered, Tabs and Islands.": "Muestra un botón para ocultar o mostrar los iconos de estado en Completa, Centrada, Pestañas e Islas."
+    "Show a button to hide or reveal status icons in Full, Centered, Tabs and Islands.": "Muestra un botón para ocultar o mostrar los iconos de estado en Completa, Centrada, Pestañas e Islas.",
+    "Not enough ratings": "No hay suficientes valoraciones",
+    "Rate %1 out of 5 stars": "Valorar con %1 de 5 estrellas",
+    "Remove rating": "Eliminar valoración",
+    "Saving rating…": "Guardando valoración…",
+    "View details for %1": "Ver detalles de %1",
+    "★ %1 (%2)": "★ %1 (%2)"
   },
   "de": {
     "Eitr and Eitr Light are built in. Switch themes before removing your current Store theme.": "Eitr und Eitr Light sind vorinstalliert. Wechsle das Theme, bevor du dein aktuelles Store-Theme entfernst.",
@@ -4897,7 +4915,13 @@ var qml = {
     "Name Z–A": "Name Z–A",
     "Starts on first use": "Beginnt bei der ersten Nutzung",
     "Collapse icons": "Symbole einklappen",
-    "Show a button to hide or reveal status icons in Full, Centered, Tabs and Islands.": "Eine Schaltfläche blendet Statussymbole in Vollständig, Zentriert, Laschen und Inseln ein oder aus."
+    "Show a button to hide or reveal status icons in Full, Centered, Tabs and Islands.": "Eine Schaltfläche blendet Statussymbole in Vollständig, Zentriert, Laschen und Inseln ein oder aus.",
+    "Not enough ratings": "Zu wenige Bewertungen",
+    "Rate %1 out of 5 stars": "%1 von 5 Sternen vergeben",
+    "Remove rating": "Bewertung entfernen",
+    "Saving rating…": "Bewertung wird gespeichert …",
+    "View details for %1": "Details zu %1 anzeigen",
+    "★ %1 (%2)": "★ %1 (%2)"
   },
   "fr": {
     "Eitr and Eitr Light are built in. Switch themes before removing your current Store theme.": "Eitr et Eitr Light sont intégrés. Changez de thème avant de supprimer le thème actuel de la boutique.",
@@ -6113,7 +6137,13 @@ var qml = {
     "Name Z–A": "Nom Z–A",
     "Starts on first use": "Commence à la première utilisation",
     "Collapse icons": "Replier les icônes",
-    "Show a button to hide or reveal status icons in Full, Centered, Tabs and Islands.": "Affiche un bouton pour masquer ou afficher les icônes d’état en modes Complet, Centré, Onglets et Îlots."
+    "Show a button to hide or reveal status icons in Full, Centered, Tabs and Islands.": "Affiche un bouton pour masquer ou afficher les icônes d’état en modes Complet, Centré, Onglets et Îlots.",
+    "Not enough ratings": "Pas assez de notes",
+    "Rate %1 out of 5 stars": "Attribuer %1 étoiles sur 5",
+    "Remove rating": "Supprimer la note",
+    "Saving rating…": "Enregistrement de la note…",
+    "View details for %1": "Voir les détails de %1",
+    "★ %1 (%2)": "★ %1 (%2)"
   },
   "ja": {
     "Eitr and Eitr Light are built in. Switch themes before removing your current Store theme.": "Eitr と Eitr Light は組み込みです。現在のストアテーマを削除するには、先に別のテーマに切り替えてください。",
@@ -7329,7 +7359,13 @@ var qml = {
     "Name Z–A": "名前 Z–A",
     "Starts on first use": "初回使用時に開始",
     "Collapse icons": "アイコンを折りたたむ",
-    "Show a button to hide or reveal status icons in Full, Centered, Tabs and Islands.": "フル、センター、タブ、アイランドでステータスアイコンの表示を切り替えるボタンを表示します。"
+    "Show a button to hide or reveal status icons in Full, Centered, Tabs and Islands.": "フル、センター、タブ、アイランドでステータスアイコンの表示を切り替えるボタンを表示します。",
+    "Not enough ratings": "評価の件数が不足しています",
+    "Rate %1 out of 5 stars": "5 段階で %1 と評価する",
+    "Remove rating": "評価を削除",
+    "Saving rating…": "評価を保存中…",
+    "View details for %1": "%1 の詳細を表示",
+    "★ %1 (%2)": "★ %1 (%2)"
   },
   "zh_CN": {
     "Eitr and Eitr Light are built in. Switch themes before removing your current Store theme.": "Eitr 和 Eitr Light 为内置主题。移除当前商店主题前，请先切换到其他主题。",
@@ -8545,7 +8581,13 @@ var qml = {
     "Name Z–A": "名称 Z–A",
     "Starts on first use": "首次使用时开始",
     "Collapse icons": "折叠图标",
-    "Show a button to hide or reveal status icons in Full, Centered, Tabs and Islands.": "在完整、居中、标签页和岛屿布局中显示用于隐藏或展开状态图标的按钮。"
+    "Show a button to hide or reveal status icons in Full, Centered, Tabs and Islands.": "在完整、居中、标签页和岛屿布局中显示用于隐藏或展开状态图标的按钮。",
+    "Not enough ratings": "评分数量不足",
+    "Rate %1 out of 5 stars": "评 %1 星（满分 5 星）",
+    "Remove rating": "移除评分",
+    "Saving rating…": "正在保存评分…",
+    "View details for %1": "查看 %1 的详情",
+    "★ %1 (%2)": "★ %1 (%2)"
   },
   "ko": {
     "Eitr and Eitr Light are built in. Switch themes before removing your current Store theme.": "Eitr와 Eitr Light는 기본 제공됩니다. 현재 스토어 테마를 제거하려면 먼저 다른 테마로 바꾸세요.",
@@ -9761,6 +9803,12 @@ var qml = {
     "Name Z–A": "이름 Z–A",
     "Starts on first use": "처음 사용할 때 시작",
     "Collapse icons": "아이콘 접기",
-    "Show a button to hide or reveal status icons in Full, Centered, Tabs and Islands.": "Full, Centered, Tabs, Islands에서 상태 아이콘을 숨기거나 표시하는 버튼을 표시합니다."
+    "Show a button to hide or reveal status icons in Full, Centered, Tabs and Islands.": "Full, Centered, Tabs, Islands에서 상태 아이콘을 숨기거나 표시하는 버튼을 표시합니다.",
+    "Not enough ratings": "평가 수가 부족합니다",
+    "Rate %1 out of 5 stars": "별 5개 중 %1개로 평가",
+    "Remove rating": "평점 제거",
+    "Saving rating…": "평점 저장 중…",
+    "View details for %1": "%1 상세 정보 보기",
+    "★ %1 (%2)": "★ %1 (%2)"
   }
 };

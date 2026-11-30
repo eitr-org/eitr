@@ -1888,5 +1888,10 @@
   "This ISO has a missing or mismatched system image. Use a complete Eitr ISO.": "이 ISO에 시스템 이미지가 없거나 일치하지 않습니다. 완전한 Eitr ISO를 사용하세요.",
   "This ISO is missing required installer tools": "이 ISO에 필수 설치 도구가 없습니다",
   "The installer could not create the package keyring": "설치 프로그램이 패키지 키링을 만들지 못했습니다",
-  "The system image already contains a package keyring": "시스템 이미지에 이미 패키지 키링이 들어 있습니다"
+  "The system image already contains a package keyring": "시스템 이미지에 이미 패키지 키링이 들어 있습니다",
+  "A vote is already being saved.": "이미 투표를 저장하고 있습니다.",
+  "Could not save local voting data.": "로컬 투표 데이터를 저장할 수 없습니다.",
+  "Install this Store item before rating it.": "평가하기 전에 이 스토어 항목을 설치하세요.",
+  "Invalid vote.": "유효하지 않은 투표입니다.",
+  "Vote could not be confirmed. Try again.": "투표를 확인할 수 없습니다. 다시 시도하세요."
 }

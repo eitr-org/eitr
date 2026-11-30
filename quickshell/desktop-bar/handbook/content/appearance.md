@@ -36,6 +36,22 @@ Choose another wallpaper before removing a pack used by a saved wallpaper select
 
 Theme repository: `eitr-org/eitr-themes`.
 
+### Store ratings
+
+Open a Store item’s details to see its rating. In Installed, use the details
+button on the card. The average appears once at least three votes are recorded.
+For an installed Store item, choose one to five stars to add or change your
+rating, or choose Remove rating. The public average updates periodically.
+
+Voting sends the item, star value and a random voter ID created on the first
+vote. The server stores a keyed hash of that ID and the rating. It does not
+store raw IP addresses. A separate keyed hash of the IP address and UTC day
+enforces daily limits, and those counters expire after two UTC days. This
+computer keeps the ID and your own ratings locally. To reset the local voting
+identity, delete `$XDG_STATE_HOME/eitr/store-voter-id` (normally
+`~/.local/state/eitr/store-voter-id`). Remove any votes you want withdrawn
+before resetting. Resetting the ID leaves your previous votes in the totals.
+
 ## Choose a theme and wallpaper
 
 Choose your theme and wallpaper in Settings > Appearance > Theme & Wallpaper. For Walker’s Dark/Light theme menus, use **Walker > Settings > Desktop > Appearance > Theme** or **SUPER + Ctrl + Shift + N**. Double-right-click empty desktop space to open the theme carousel. The Sun filters light themes, the Moon dark themes; click the active filter again for all themes. The + opens the separate catalog with the same filter. Ctrl+Tab cycles filters, typing searches, arrows/Tab move and Enter applies. Backspace edits the search, even down to empty; Escape clears it before closing.

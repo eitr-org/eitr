@@ -38,6 +38,12 @@ Theme-Repository: `eitr-org/eitr-themes`.
 
 Wähle ein anderes Hintergrundbild, bevor du ein Paket einer gespeicherten Auswahl entfernst.
 
+### Bewertungen im Store
+
+Öffne die Details eines Artikels, um seine Bewertung zu sehen. Unter Installiert findest du die Detailschaltfläche auf der Karte. Der Durchschnitt erscheint ab drei Stimmen. Wähle bei einem installierten Artikel ein bis fünf Sterne, um deine Bewertung abzugeben oder zu ändern, oder wähle Bewertung entfernen. Der öffentliche Durchschnitt wird regelmäßig aktualisiert.
+
+Beim Bewerten werden Artikel, Sternezahl und eine beim ersten Votum zufällig erzeugte Kennung übertragen. Der Server speichert die Bewertung und einen schlüsselbasierten Hash dieser Kennung. Die IP-Adresse selbst wird nicht gespeichert. Die Tagesgrenzen verwenden einen separaten schlüsselbasierten Hash aus IP-Adresse und UTC-Tag. Diese Zähler verfallen nach zwei UTC-Tagen. Dein Rechner speichert die Kennung und deine Bewertungen lokal. Lösche zum Zurücksetzen der Kennung `$XDG_STATE_HOME/eitr/store-voter-id` (normalerweise `~/.local/state/eitr/store-voter-id`). Entferne zuvor alle Bewertungen, die du zurückziehen möchtest. Frühere Bewertungen zählen weiterhin.
+
 ## Design und Hintergrundbild wählen
 
 Wähle Design und Hintergrundbild unter Einstellungen > Erscheinungsbild > Design und Hintergrundbild. Walkers Dunkel/Hell-Menüs öffnest du mit **Walker > Einstellungen > Desktop > Erscheinungsbild > Design** oder **SUPER + Ctrl + Shift + N**. Ein rechter Doppelklick auf freie Desktopfläche öffnet das Designkarussell. Sonne filtert helle, Mond dunkle Designs; erneutes Anklicken zeigt alle. Das + öffnet den separaten Katalog mit demselben Filter. Ctrl+Tab wechselt Filter, Tippen sucht, Pfeile/Tab bewegen und Enter wendet an. Backspace bearbeitet die Suche, auch bis sie leer ist; Escape leert sie vor dem Schließen.

@@ -90,6 +90,17 @@ class CatalogDomainTests(unittest.TestCase):
                 DOMAIN.validate('changes', {'kind': 'plugins', 'id': item_id})
         self.assertNotIn('changes', DOMAIN.MUTATIONS)
 
+    def test_rating_requires_the_installed_catalogue_identity(self):
+        request = {'kind': 'lockscreens', 'item': 'lockscreens/official/clockwork/tape', 'stars': 4}
+        with (patch('eitr_store_backends.dispatch', return_value={'items': []}) as installed,
+              patch('eitr_store_ratings.vote', return_value={}) as send):
+            self.assertIn('error', DOMAIN.worker('vote', request))
+            send.assert_not_called()
+            installed.return_value = {'items': [{'id': 'clockwork/tape', 'kind': 'official'}]}
+            self.assertEqual(DOMAIN.worker('vote', request), {})
+            send.assert_called_once_with(request['item'], 4)
+            self.assertIn('error', DOMAIN.response('vote', dict(request, stars=True)))
+
     def test_results_and_errors_are_preserved(self):
         domain = DOMAIN.CatalogDomain()
         for result in ({'items': []}, {'updates': {}}, {'error': 'offline'},

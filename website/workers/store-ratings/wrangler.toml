@@ -1,0 +1,26 @@
+name = "eitr-store-ratings"
+main = "index.js"
+compatibility_date = "2026-10-01"
+workers_dev = false
+preview_urls = false
+routes = [{ pattern = "download.eitr.info/store/vote", zone_name = "eitr.info" }]
+
+[triggers]
+crons = ["*/10 * * * *"]
+
+[[d1_databases]]
+binding = "DB"
+database_name = "eitr-ratings"
+database_id = "TO-BE-CREATED"
+
+[[r2_buckets]]
+binding = "DOWNLOADS"
+bucket_name = "eitr-downloads"
+
+[[ratelimits]]
+name = "VOTE_LIMIT"
+namespace_id = "826051"
+simple = { limit = 5, period = 60 }
+
+[observability]
+enabled = false

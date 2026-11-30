@@ -166,6 +166,9 @@ msgstr "선택 항목이 필요합니다"
 msgid "A theme named {name} already exists."
 msgstr "이름이 {name}인 테마가 이미 존재합니다."
 
+msgid "A vote is already being saved."
+msgstr "이미 투표를 저장하고 있습니다."
+
 msgid "A web app named {name} already exists. Remove it first from Install > Web Apps."
 msgstr "이름이 {name}인 웹 앱이 이미 존재합니다. 설치 > 웹 앱에서 먼저 제거하세요."
 
@@ -1171,6 +1174,9 @@ msgstr "실행 중인 패키지를 기록할 수 없습니다. 재부팅 안내 
 msgid "Could not refresh or activate menu search; existing menus remain available."
 msgstr "메뉴 검색을 새로고침하거나 활성화할 수 없습니다. 기존 메뉴는 계속 사용할 수 있습니다."
 
+msgid "Could not save local voting data."
+msgstr "로컬 투표 데이터를 저장할 수 없습니다."
+
 msgid "Could not understand when: {when}"
 msgstr "시간을 이해할 수 없음: {when}"
 
@@ -2050,6 +2056,9 @@ msgstr "먼저 root 소유의 Eitr 네트워크 도우미를 설치하세요(dis
 msgid "Install them and enable snapshot entries with: bash distro/bootloader/setup.sh"
 msgstr "다음 명령어로 설치하고 스냅샷 항목을 활성화하세요: bash distro/bootloader/setup.sh"
 
+msgid "Install this Store item before rating it."
+msgstr "평가하기 전에 이 스토어 항목을 설치하세요."
+
 msgid "Install this plugin?"
 msgstr "이 플러그인을 설치하시겠습니까?"
 
@@ -2271,6 +2280,9 @@ msgstr "유효하지 않은 사용자 이름"
 
 msgid "Invalid username {username}"
 msgstr "유효하지 않은 사용자 이름 {username}"
+
+msgid "Invalid vote."
+msgstr "유효하지 않은 투표입니다."
 
 msgid "Invalid wallpaper: {error}"
 msgstr "유효하지 않은 배경화면: {error}"
@@ -5112,6 +5124,9 @@ msgstr "가상 네트워크"
 
 msgid "Volumes"
 msgstr "볼륨"
+
+msgid "Vote could not be confirmed. Try again."
+msgstr "투표를 확인할 수 없습니다. 다시 시도하세요."
 
 msgid "WARN logs"
 msgstr "WARN 로그"

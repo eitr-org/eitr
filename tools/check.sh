@@ -149,6 +149,7 @@ stage_node_tests() {
   local test_files status=0
   collect test_files ':(glob)**/tests/test_*.js'
   node --test website/workers/download-counter/tests/*.test.js || status=1
+  node --test website/workers/store-ratings/tests/*.test.js || status=1
   if ((${#test_files[@]} == 0)); then return "$status"; fi
   for file in "${test_files[@]}"; do
     printf -- '--- %s\n' "$file"

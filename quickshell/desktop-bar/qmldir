@@ -294,6 +294,8 @@ StoreGrid 1.0 store/StoreGrid.qml
 StoreLabel 1.0 store/StoreLabel.qml
 StorePill 1.0 store/StorePill.qml
 StorePreview 1.0 store/StorePreview.qml
+StoreRatings 1.0 store/StoreRatings.qml
+StoreRatingStars 1.0 store/StoreRatingStars.qml
 StoreRemove 1.0 store/StoreRemove.qml
 StoreReview 1.0 store/StoreReview.qml
 StoreSelection 1.0 store/StoreSelection.qml

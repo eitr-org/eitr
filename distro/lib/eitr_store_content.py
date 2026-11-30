@@ -146,12 +146,13 @@ def installed_badges(rows, kind):
         return rows
     for row in rows:
         source = row.get('source') or row
-        url = source.get('url', '')
+        url = source.get('url', source.get('repository', ''))
         candidate = next((candidate for candidate in index.get(kind, []) if
                           candidate['id'] == row['id'] and normalized_url(candidate['repository']) == normalized_url(url)
-                          and candidate['folder'] == source.get('folder', source.get('path'))), None)
+                          and candidate['folder'] == source.get('folder', source.get('path', source.get('repositoryPath')))), None)
         if row['kind'] not in {'builtin', 'official', 'own'} and candidate is not None:
             row['kind'] = 'official' if candidate.get('official') else 'community'
+            row['ratingChannel'] = 'community'
     return rows
 
 

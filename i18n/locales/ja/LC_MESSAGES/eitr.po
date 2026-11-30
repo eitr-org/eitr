@@ -166,6 +166,9 @@ msgstr "選択が必要です"
 msgid "A theme named {name} already exists."
 msgstr "{name} という名前のテーマは既に存在します。"
 
+msgid "A vote is already being saved."
+msgstr "すでに投票を保存しています。"
+
 msgid "A web app named {name} already exists. Remove it first from Install > Web Apps."
 msgstr "{name} という名前のウェブアプリは既に存在します。先に「インストール」>「ウェブアプリ」から削除してください。"
 
@@ -1171,6 +1174,9 @@ msgstr "実行中のパッケージを記録できませんでした。アップ
 msgid "Could not refresh or activate menu search; existing menus remain available."
 msgstr "メニュー検索を更新または有効化できませんでした。既存のメニューは引き続き利用可能です。"
 
+msgid "Could not save local voting data."
+msgstr "投票データを端末に保存できませんでした。"
+
 msgid "Could not understand when: {when}"
 msgstr "指定された日時を解釈できませんでした: {when}"
 
@@ -2050,6 +2056,9 @@ msgstr "先に root 所有の Eitr ネットワークヘルパーをインスト
 msgid "Install them and enable snapshot entries with: bash distro/bootloader/setup.sh"
 msgstr "これらをインストールし、bash distro/bootloader/setup.sh でスナップショットエントリを有効にしてください"
 
+msgid "Install this Store item before rating it."
+msgstr "評価するにはこのストアアイテムをインストールしてください。"
+
 msgid "Install this plugin?"
 msgstr "このプラグインをインストールしますか？"
 
@@ -2271,6 +2280,9 @@ msgstr "無効なユーザー名"
 
 msgid "Invalid username {username}"
 msgstr "無効なユーザー名 {username}"
+
+msgid "Invalid vote."
+msgstr "無効な投票です。"
 
 msgid "Invalid wallpaper: {error}"
 msgstr "無効な壁紙: {error}"
@@ -5112,6 +5124,9 @@ msgstr "仮想ネットワーク"
 
 msgid "Volumes"
 msgstr "ボリューム"
+
+msgid "Vote could not be confirmed. Try again."
+msgstr "投票を確認できませんでした。もう一度お試しください。"
 
 msgid "WARN logs"
 msgstr "WARNログ"

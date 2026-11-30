@@ -166,6 +166,9 @@ msgstr "A selection is required"
 msgid "A theme named {name} already exists."
 msgstr "A theme named {name} already exists."
 
+msgid "A vote is already being saved."
+msgstr "A vote is already being saved."
+
 msgid "A web app named {name} already exists. Remove it first from Install > Web Apps."
 msgstr "A web app named {name} already exists. Remove it first from Install > Web Apps."
 
@@ -1171,6 +1174,9 @@ msgstr "Could not record running packages; the update continues without a restar
 msgid "Could not refresh or activate menu search; existing menus remain available."
 msgstr "Could not refresh or activate menu search; existing menus remain available."
 
+msgid "Could not save local voting data."
+msgstr "Could not save local voting data."
+
 msgid "Could not understand when: {when}"
 msgstr "Could not understand when: {when}"
 
@@ -2050,6 +2056,9 @@ msgstr "Install the root-owned Eitr network helper first; see distro/NETWORKING.
 msgid "Install them and enable snapshot entries with: bash distro/bootloader/setup.sh"
 msgstr "Install them and enable snapshot entries with: bash distro/bootloader/setup.sh"
 
+msgid "Install this Store item before rating it."
+msgstr "Install this Store item before rating it."
+
 msgid "Install this plugin?"
 msgstr "Install this plugin?"
 
@@ -2271,6 +2280,9 @@ msgstr "Invalid username"
 
 msgid "Invalid username {username}"
 msgstr "Invalid username {username}"
+
+msgid "Invalid vote."
+msgstr "Invalid vote."
 
 msgid "Invalid wallpaper: {error}"
 msgstr "Invalid wallpaper: {error}"
@@ -5112,6 +5124,9 @@ msgstr "Virtual networks"
 
 msgid "Volumes"
 msgstr "Volumes"
+
+msgid "Vote could not be confirmed. Try again."
+msgstr "Vote could not be confirmed. Try again."
 
 msgid "WARN logs"
 msgstr "WARN logs"

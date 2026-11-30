@@ -38,6 +38,12 @@ Repositório de temas: `eitr-org/eitr-themes`.
 
 Escolha outro papel de parede antes de remover um pacote usado por uma seleção salva.
 
+### Avaliações na Loja
+
+Abra os detalhes de um item para ver sua avaliação. Em Instalados, use o botão de detalhes do cartão. A média aparece a partir de três votos. Se o item estiver instalado, escolha de uma a cinco estrelas para adicionar ou alterar seu voto, ou selecione Remover avaliação. A média pública é atualizada periodicamente.
+
+O voto envia o item, o número de estrelas e um identificador aleatório criado no primeiro voto. O servidor guarda a avaliação e um hash com chave desse identificador. O endereço IP em si não é armazenado. Um hash separado, calculado com chave a partir do IP e do dia UTC, controla os limites diários. Esses contadores expiram após dois dias UTC. O computador guarda o identificador e suas avaliações localmente. Para redefinir o identificador, exclua `$XDG_STATE_HOME/eitr/store-voter-id` (normalmente `~/.local/state/eitr/store-voter-id`). Remova os votos que deseja retirar antes de redefinir. Os votos anteriores continuam na média.
+
 ## Escolher tema e papel de parede
 
 Escolha tema e papel de parede em Configurações > Aparência > Tema e papel de parede. Para os menus Escuro/Claro do Walker, use **Walker > Configurações > Área de trabalho > Aparência > Tema** ou **SUPER + Ctrl + Shift + N**. Um clique duplo direito no desktop vazio abre o carrossel. O Sol filtra temas claros e a Lua escuros; clique de novo no filtro ativo para mostrar todos.

@@ -1888,5 +1888,10 @@
   "This ISO has a missing or mismatched system image. Use a complete Eitr ISO.": "This ISO has a missing or mismatched system image. Use a complete Eitr ISO.",
   "This ISO is missing required installer tools": "This ISO is missing required installer tools",
   "The installer could not create the package keyring": "The installer could not create the package keyring",
-  "The system image already contains a package keyring": "The system image already contains a package keyring"
+  "The system image already contains a package keyring": "The system image already contains a package keyring",
+  "A vote is already being saved.": "A vote is already being saved.",
+  "Could not save local voting data.": "Could not save local voting data.",
+  "Install this Store item before rating it.": "Install this Store item before rating it.",
+  "Invalid vote.": "Invalid vote.",
+  "Vote could not be confirmed. Try again.": "Vote could not be confirmed. Try again."
 }

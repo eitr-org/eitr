@@ -38,6 +38,12 @@ Repositorio de temas: `eitr-org/eitr-themes`.
 
 Elige otro fondo antes de eliminar un paquete usado por una selección guardada.
 
+### Valoraciones de la tienda
+
+Abre los detalles de un artículo para ver su valoración. En Instalados, usa el botón de detalles de la tarjeta. La media aparece a partir de tres votos. Para añadir o cambiar tu voto en un artículo instalado, elige de una a cinco estrellas. Para retirarlo, elige Eliminar valoración. La media pública se actualiza periódicamente.
+
+Al votar se envían el artículo, el número de estrellas y un identificador aleatorio creado con el primer voto. El servidor guarda la valoración y un hash con clave de ese identificador. No guarda la dirección IP sin transformar. Los límites diarios usan un hash con clave separado de la IP y el día UTC. Esos contadores caducan después de dos días UTC. El equipo guarda el identificador y tus valoraciones localmente. Para restablecer el identificador, elimina `$XDG_STATE_HOME/eitr/store-voter-id` (normalmente `~/.local/state/eitr/store-voter-id`). Retira antes los votos que quieras eliminar. Los votos anteriores siguen contando.
+
 ## Elegir tema y fondo
 
 Elige tema y fondo en Configuración > Apariencia > Tema y fondo de pantalla. Para los menús Oscuro/Claro de Walker, usa **Walker > Configuración > Escritorio > Apariencia > Tema** o **SUPER + Ctrl + Shift + N**. Un doble clic derecho en el escritorio vacío abre el carrusel. El Sol filtra temas claros y la Luna oscuros; pulsa otra vez el filtro activo para ver todos.
