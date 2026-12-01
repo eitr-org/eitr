@@ -11,7 +11,7 @@ crons = ["*/10 * * * *"]
 [[d1_databases]]
 binding = "DB"
 database_name = "eitr-ratings"
-database_id = "TO-BE-CREATED"
+database_id = "276e6663-56e4-448b-9ca6-7896c90f0640"
 
 [[r2_buckets]]
 binding = "DOWNLOADS"
