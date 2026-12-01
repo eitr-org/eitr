@@ -1,8 +1,10 @@
 # Sécurité et verrouillage
 
-**SUPER + M** verrouille immédiatement l’écran. Cliquez sur l’icône Verrouillage automatique à gauche de la barre (après Utilisation IA) pour activer ou désactiver le verrouillage après inactivité ; son infobulle indique l’état. Activé, l’écran se verrouille après 15 minutes d’inactivité, s’éteint après 30 et l’ordinateur se met en veille après 60. Le Centre de contrôle propose le même réglage et un bouton Verrouiller.
+**SUPER + M** verrouille immédiatement l’écran. L’icône de verrouillage automatique à gauche de la barre (après Utilisation IA) et l’interrupteur du Centre de contrôle activent ou désactivent ensemble les étapes automatiques en cas d’inactivité. Le Centre de contrôle propose aussi un bouton pour verrouiller l’écran.
 
-Vingt secondes avant le verrouillage, les écrans compatibles réduisent leur luminosité à environ 30 % du niveau précédent (jamais à zéro). Toute activité rétablit exactement le niveau précédent, même après le verrouillage ; désactiver le verrouillage automatique le rétablit aussi. Les moniteurs externes sans contrôle de luminosité DDC sont ignorés.
+Dans **Paramètres > Bureau > Écran de verrouillage > Délais d’inactivité**, vous pouvez régler le délai de chaque étape ou la désactiver individuellement. Les délais commencent à la dernière activité. Chaque étape activée doit avoir un délai plus long que l’étape activée précédente. Cliquez sur **Appliquer** pour enregistrer. Si le verrouillage automatique est désactivé, les délais enregistrés prendront effet à sa réactivation.
+
+Par défaut, la luminosité des écrans compatibles baisse après 14 minutes, la session se verrouille après 15 minutes, l’écran s’éteint après 30 minutes et l’ordinateur se met en veille après une heure. La luminosité descend à environ 30 % du niveau précédent. La reprise de l’activité ou la désactivation du verrouillage automatique rétablit le niveau précédent. Les écrans externes sans contrôle de luminosité DDC sont ignorés. Lorsque le verrouillage automatique est actif, la session se verrouille avant la mise en veille même si l’étape de verrouillage temporisé est désactivée.
 
 ## Mot de passe et authentification alternative
 

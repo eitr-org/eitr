@@ -809,5 +809,7 @@
   "Input Methods": "Input Methods",
   "Collapse icons": "Collapse icons",
   "Keep all available status icons visible.": "Keep all available status icons visible.",
-  "Show a button to hide or reveal status icons in Full, Centered, Tabs and Islands.": "Show a button to hide or reveal status icons in Full, Centered, Tabs and Islands."
+  "Show a button to hide or reveal status icons in Full, Centered, Tabs and Islands.": "Show a button to hide or reveal status icons in Full, Centered, Tabs and Islands.",
+  "Choose when the display dims, locks, turns off or the computer sleeps": "Choose when the display dims, locks, turns off or the computer sleeps",
+  "Idle timings": "Idle timings"
 }

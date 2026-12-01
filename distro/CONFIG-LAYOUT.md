@@ -198,14 +198,20 @@ keyboard preferences still come from user config; machine settings load last.
 Override: `hypr/local.lua` for rules, bindings, devices and environment. Replacing
 the tiny `hyprland.lua` loader itself is an advanced override that `eitr-config
 status` reports; it receives no shipped defaults unless it loads them.
-Hypridle, Hyprpaper and Hyprlock start through a packaged launcher that passes an
-existing user config if present, otherwise the shipped baseline, via `-c`
-(`hypridle --help`, `hyprpaper --help` and `hyprlock --help` all accept it). Keep
-idle timings and fallback behavior. The launcher renders the shipped Hyprpaper config in the user cache and projects saved per-display wallpapers before starting Hyprpaper. Its default image and monitor include use the same XDG cache root as wallpaper selection. The shipped idle config dims supported displays
-at 880 seconds and restores their saved brightness on activity; lock, display-off
-and suspend remain at 900, 1800 and 3600 seconds. Adopted homes receive this
-through the package. A deliberate `hypr/hypridle.conf` override must include the
-dim/restore listener itself; it continues to take precedence.
+Hypridle, Hyprpaper and Hyprlock start through packaged launchers with a
+configuration passed via `-c`. Hyprpaper and Hyprlock use an existing user config
+if present, with the shipped baseline as fallback. The Hyprpaper launcher
+renders the shipped config in the user cache and projects saved per-display
+wallpapers before startup. Its default image and monitor include use the same
+XDG cache root as wallpaper selection.
+
+Settings > Desktop > Lockscreen saves idle timings in `eitr/idle-settings.json`
+under the user config root. The hypridle launcher refreshes `eitr/hypridle.conf`
+from those timings and the package template. With no generated file or
+preference, it uses the shipped config, which defaults to dim, lock, display off
+and suspend at 880, 900, 1800 and 3600 seconds of inactivity. A deliberate
+`eitr/overrides/hypr/hypridle.conf` supplies the fallback for users without a
+Settings-managed configuration.
 
 ### Elephant menus and cloud tools
 

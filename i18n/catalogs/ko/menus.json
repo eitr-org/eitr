@@ -809,5 +809,7 @@
   "Input Methods": "입력기",
   "Collapse icons": "아이콘 접기",
   "Show a button to hide or reveal status icons in Full, Centered, Tabs and Islands.": "Full, Centered, Tabs, Islands에서 상태 아이콘을 숨기거나 표시하는 버튼을 표시합니다.",
-  "Keep all available status icons visible.": "사용 가능한 모든 상태 아이콘을 표시합니다."
+  "Keep all available status icons visible.": "사용 가능한 모든 상태 아이콘을 표시합니다.",
+  "Choose when the display dims, locks, turns off or the computer sleeps": "화면을 어둡게 하거나 잠그거나 끄는 시간과 절전 모드로 전환하는 시간 설정",
+  "Idle timings": "유휴 시간 설정"
 }

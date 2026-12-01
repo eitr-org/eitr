@@ -225,6 +225,7 @@ SettingsAppearancePage settings/SettingsAppearancePage.qml
 SettingsBarPage settings/SettingsBarPage.qml
 SettingsBarIconsPage settings/SettingsBarIconsPage.qml
 SettingsWindowsPage settings/SettingsWindowsPage.qml
+SettingsIdleCard settings/SettingsIdleCard.qml
 SettingsLockscreenPage settings/SettingsLockscreenPage.qml
 SettingsNotificationsPage settings/SettingsNotificationsPage.qml
 SettingsFocusPage settings/SettingsFocusPage.qml

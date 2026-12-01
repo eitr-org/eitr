@@ -18,6 +18,11 @@ function GetEntries()
         Subtext = "A design with your own picture, color and greeting",
         Icon = "󰐕",
         Actions = {open = "kitty --class eitr-menu-terminal -e python3 " .. quote(presenter) .. " python3 " .. quote(own) .. " lockscreen create"},
+    }, {
+        Text = "Idle timings",
+        Subtext = "Choose when the display dims, locks, turns off or the computer sleeps",
+        Icon = "󰔛",
+        Actions = {open = "eitr-shell desktop-bar ipc call -- settings show lockscreen#lockscreen-idle-timings"},
     }}
     local current = "hyprlock"
     local state = io.open(os.getenv("HOME") .. "/.config/lockscreen/selected", "r")

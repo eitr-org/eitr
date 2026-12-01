@@ -53,11 +53,50 @@
     "1 change": [
       "quickshell/desktop-bar/store/StoreUpdateRow.qml"
     ],
+    "1 hour": [
+      "tools/choice-lists.json"
+    ],
+    "1 minute": [
+      "tools/choice-lists.json"
+    ],
     "1 placed": [
       "quickshell/desktop-bar/plugins/PluginManagement.qml"
     ],
     "1 update": [
       "quickshell/desktop-bar/store/StoreUpdatesFooter.qml"
+    ],
+    "10 minutes": [
+      "tools/choice-lists.json"
+    ],
+    "14 minutes": [
+      "tools/choice-lists.json"
+    ],
+    "15 minutes": [
+      "tools/choice-lists.json"
+    ],
+    "2 hours": [
+      "tools/choice-lists.json"
+    ],
+    "2 minutes": [
+      "tools/choice-lists.json"
+    ],
+    "20 minutes": [
+      "tools/choice-lists.json"
+    ],
+    "3 hours": [
+      "tools/choice-lists.json"
+    ],
+    "3 minutes": [
+      "tools/choice-lists.json"
+    ],
+    "30 minutes": [
+      "tools/choice-lists.json"
+    ],
+    "45 minutes": [
+      "tools/choice-lists.json"
+    ],
+    "5 minutes": [
+      "tools/choice-lists.json"
     ],
     "5m Timer": [
       "quickshell/desktop-bar/components/FocusTimerControls.qml"
@@ -279,6 +318,7 @@
     ],
     "Apply": [
       "quickshell/desktop-bar/settings/SettingsAppearancePage.qml",
+      "quickshell/desktop-bar/settings/SettingsIdleCard.qml",
       "quickshell/desktop-bar/settings/SettingsKeybindsPage.qml",
       "quickshell/desktop-bar/store/StoreDetail.qml"
     ],
@@ -914,6 +954,9 @@
       "quickshell/desktop-bar/plugins/PluginComponent.qml",
       "quickshell/desktop-bar/services/NetworkService.qml"
     ],
+    "Could not load or apply idle timings.": [
+      "quickshell/desktop-bar/settings/SettingsIdleCard.qml"
+    ],
     "Could not read window information.": [
       "quickshell/desktop-bar/panels/ControlCenterWindowInfo.qml"
     ],
@@ -1085,8 +1128,8 @@
     "Dictating": [
       "quickshell/desktop-bar/bar/CaptureIndicator.qml"
     ],
-    "Dim and lock automatically while idle.": [
-      "quickshell/desktop-bar/settings/SettingsLockscreenPage.qml"
+    "Dim display": [
+      "quickshell/desktop-bar/settings/SettingsIdleCard.qml"
     ],
     "Direction": [
       "quickshell/desktop-bar/settings/SettingsCatalog.js",
@@ -1461,6 +1504,9 @@
     "GitHub Copilot CLI": [
       "quickshell/desktop-bar/settings/SettingsCatalog.js"
     ],
+    "Give each enabled step a longer delay than the step before it.": [
+      "quickshell/desktop-bar/settings/SettingsIdleCard.qml"
+    ],
     "Go live": [
       "quickshell/desktop-bar/drop/DropObsPage.qml"
     ],
@@ -1542,6 +1588,10 @@
     ],
     "Idle Lock: On": [
       "quickshell/desktop-bar/shell.qml"
+    ],
+    "Idle timings": [
+      "quickshell/desktop-bar/settings/SettingsCatalog.js",
+      "quickshell/desktop-bar/settings/SettingsIdleCard.qml"
     ],
     "Ignore the touchpad while typing": [
       "quickshell/desktop-bar/components/SettingsPointerCard.qml",
@@ -1804,6 +1854,9 @@
     ],
     "Lock keyboard, mouse and touchpad for cleaning. Hold Esc for 3 seconds to exit.": [
       "quickshell/desktop-bar/settings/SettingsCheckPage.qml"
+    ],
+    "Lock session": [
+      "quickshell/desktop-bar/settings/SettingsIdleCard.qml"
     ],
     "Lock the screen automatically when you're away.": [
       "quickshell/desktop-bar/panels/ControlCenterConnectivity.qml"
@@ -2937,6 +2990,9 @@
     "Run Network Test": [
       "quickshell/desktop-bar/panels/ControlCenterSpeedTest.qml"
     ],
+    "Run the enabled idle steps automatically.": [
+      "quickshell/desktop-bar/settings/SettingsLockscreenPage.qml"
+    ],
     "Rune groups": [
       "quickshell/desktop-bar/figures/SettingsWindowFigure.qml"
     ],
@@ -3405,7 +3461,8 @@
       "quickshell/desktop-bar/services/NetworkService.qml"
     ],
     "Suspend": [
-      "quickshell/desktop-bar/panels/ControlCenterPower.qml"
+      "quickshell/desktop-bar/panels/ControlCenterPower.qml",
+      "quickshell/desktop-bar/settings/SettingsIdleCard.qml"
     ],
     "Swap": [
       "quickshell/desktop-bar/settings/SettingsKeybindsPage.qml"
@@ -3578,6 +3635,9 @@
     "Time for a break": [
       "quickshell/desktop-bar/services/FocusTimer.qml"
     ],
+    "Time since last activity": [
+      "quickshell/desktop-bar/settings/SettingsIdleCard.qml"
+    ],
     "Timer": [
       "quickshell/desktop-bar/components/FocusTimerControls.qml",
       "quickshell/desktop-bar/services/ClockTimers.qml"
@@ -3638,6 +3698,9 @@
     ],
     "Turn left": [
       "quickshell/desktop-bar/plugins/PluginWidgetControls.qml"
+    ],
+    "Turn off display": [
+      "quickshell/desktop-bar/settings/SettingsIdleCard.qml"
     ],
     "Turn on": [
       "quickshell/desktop-bar/media/MediaPage.qml"
@@ -4566,6 +4629,9 @@
     "Choose the round picture shown on the lockscreen and login screen": [
       "elephant/menu-rows/users.json"
     ],
+    "Choose when the display dims, locks, turns off or the computer sleeps": [
+      "elephant/menus/lockscreen.lua"
+    ],
     "Choose workspace count": [
       "elephant/menus/workspace-always-show.lua",
       "elephant/menus/workspace-count.lua"
@@ -5198,6 +5264,9 @@
     ],
     "Idle Lock": [
       "elephant/menu-rows/toggle.json"
+    ],
+    "Idle timings": [
+      "elephant/menus/lockscreen.lua"
     ],
     "Import Existing Setup": [
       "elephant/menus/git-accounts.lua"

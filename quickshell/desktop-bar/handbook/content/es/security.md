@@ -1,8 +1,10 @@
 # Seguridad y bloqueo
 
-**SUPER + M** bloquea la pantalla inmediatamente. Haz clic en el icono de Bloqueo automático a la izquierda de la barra (tras Uso de IA) para activar o desactivar el bloqueo por inactividad; su descripción muestra el estado. Activado, la pantalla se bloquea tras 15 minutos de inactividad, se apaga a los 30 y el equipo se suspende a los 60. El Centro de control ofrece el mismo ajuste y un botón Bloquear.
+**SUPER + M** bloquea la pantalla inmediatamente. El icono de bloqueo automático a la izquierda de la barra (tras Uso de IA) y el interruptor del Centro de control activan o desactivan juntos los pasos automáticos de inactividad. El Centro de control también tiene un botón para bloquear la pantalla.
 
-Veinte segundos antes del bloqueo, las pantallas compatibles atenúan su brillo a aproximadamente el 30 % del nivel anterior (nunca a cero). La actividad restaura el nivel anterior exacto, incluso después del bloqueo; desactivar el bloqueo automático también lo restaura. Se omiten los monitores externos sin control de brillo DDC.
+En **Configuración > Escritorio > Pantalla de bloqueo > Tiempos de inactividad** puedes ajustar el tiempo de cada paso o desactivarlo por separado. El tiempo se cuenta desde la última actividad. Cada paso activo debe tener un tiempo mayor que el paso activo anterior. Haz clic en **Aplicar** para guardar. Si el bloqueo automático está desactivado, los tiempos guardados se aplicarán al volver a activarlo.
+
+De forma predeterminada, las pantallas compatibles se atenúan a los 14 minutos, la sesión se bloquea a los 15 minutos, la pantalla se apaga a los 30 minutos y el equipo se suspende tras una hora. La atenuación reduce el brillo a aproximadamente el 30 % del nivel anterior. La actividad o desactivar el bloqueo automático restaura ese nivel. Se omiten los monitores externos sin control de brillo DDC. Con el bloqueo automático activo, la sesión se bloquea antes de la suspensión aunque el paso de bloqueo por tiempo esté desactivado.
 
 ## Contraseña y autenticación alternativa
 

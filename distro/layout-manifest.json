@@ -544,6 +544,8 @@
     {"pattern": "eitr/focus.json", "class": "P", "runtime": false},
     {"pattern": "eitr/focus-sessions.json", "class": "P", "runtime": false},
     {"pattern": "eitr/crash-help.json", "class": "P", "runtime": false},
+    {"pattern": "eitr/idle-settings.json", "class": "P", "runtime": false},
+    {"pattern": "eitr/hypridle.conf", "class": "G", "runtime": false},
     {"pattern": "eitr/power.json", "class": "P", "runtime": false},
     {"pattern": "eitr/ai.json", "class": "P", "runtime": false},
     {"pattern": "eitr/audio-names.json", "class": "P", "runtime": false},

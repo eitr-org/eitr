@@ -6,6 +6,21 @@ var alarmSounds = [
     {"id": "message-new-instant", "label": "Message chime"},
     {"id": "dialog-warning", "label": "Warning chime"}
 ];
+var idleDurations = [
+    {"id": "after-1-minute", "label": "1 minute", "value": "60"},
+    {"id": "after-2-minutes", "label": "2 minutes", "value": "120"},
+    {"id": "after-3-minutes", "label": "3 minutes", "value": "180"},
+    {"id": "after-5-minutes", "label": "5 minutes", "value": "300"},
+    {"id": "after-10-minutes", "label": "10 minutes", "value": "600"},
+    {"id": "after-14-minutes", "label": "14 minutes", "value": "840"},
+    {"id": "after-15-minutes", "label": "15 minutes", "value": "900"},
+    {"id": "after-20-minutes", "label": "20 minutes", "value": "1200"},
+    {"id": "after-30-minutes", "label": "30 minutes", "value": "1800"},
+    {"id": "after-45-minutes", "label": "45 minutes", "value": "2700"},
+    {"id": "after-1-hour", "label": "1 hour", "value": "3600"},
+    {"id": "after-2-hours", "label": "2 hours", "value": "7200"},
+    {"id": "after-3-hours", "label": "3 hours", "value": "10800"}
+];
 var lockscreenDesigns = [
     {"id": "clockwork/neo-orbital", "label": "Clockwork Neo Orbital", "builtin": false},
     {"id": "clockwork/tape", "label": "Clockwork Tape", "builtin": false},

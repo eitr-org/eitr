@@ -126,8 +126,17 @@ def main(argv=None, executable=None):
                 return start_once(component, command, environment)
     elif executable in {'eitr-hypridle', 'eitr-hyprpaper', 'eitr-hyprlock'}:
         tool = executable.removeprefix('eitr-')
-        preference = config(f'hypr/{tool}.conf')
-        selected = preference if preference.is_file() else code(f'hypr/{tool}.conf', root)
+        if tool == 'hypridle':
+            # A broken idle preference must never leave the session without its idle lock.
+            try:
+                from eitr_idle import launch_config
+                selected = launch_config(root)
+            except Exception as error:
+                print(f'eitr-hypridle: using the shipped timings ({error})', file=sys.stderr)
+                selected = code('hypr/hypridle.conf', root)
+        else:
+            preference = config(f'hypr/{tool}.conf')
+            selected = preference if preference.is_file() else code(f'hypr/{tool}.conf', root)
         if tool == 'hyprpaper':
             helper = code('walker/scripts/actions/wallpaper/transition.py', root)
             try:

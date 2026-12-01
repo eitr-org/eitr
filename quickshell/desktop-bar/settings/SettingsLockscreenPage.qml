@@ -34,7 +34,7 @@ Column {
         ToggleRow {
             SettingsTarget { objectName: "setting-lockscreen-idle-lock" }
             text: Eitr.I18n.tr("Idle Lock")
-            description: Eitr.I18n.tr("Dim and lock automatically while idle.")
+            description: Eitr.I18n.tr("Run the enabled idle steps automatically.")
             foreground: view.foreground
             accent: view.accent
             checked: view.idleEnabled
@@ -45,4 +45,5 @@ Column {
             }
         }
     }
+    SettingsIdleCard { context: view }
 }

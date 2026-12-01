@@ -1,8 +1,10 @@
 # Sicherheit und Sperren
 
-**SUPER + M** sperrt den Bildschirm sofort. Ein Klick auf das Symbol der automatischen Sperre links in der Leiste (nach KI-Nutzung) schaltet die Sperre bei Inaktivität ein oder aus; der Tooltip zeigt den Zustand. Ist sie an, sperrt der Bildschirm nach 15 Minuten Inaktivität, schaltet sich nach 30 ab, und der Computer geht nach 60 in Bereitschaft. Das Kontrollzentrum bietet denselben Schalter und eine Sperren-Schaltfläche.
+**SUPER + M** sperrt den Bildschirm sofort. Das Symbol für die automatische Sperre links in der Leiste (nach KI-Nutzung) und der Schalter im Kontrollzentrum schalten alle automatischen Leerlaufschritte gemeinsam ein oder aus. Das Kontrollzentrum bietet auch eine Schaltfläche zum Sperren.
 
-Zwanzig Sekunden vor dem Sperren werden unterstützte Bildschirme auf etwa 30 % ihrer bisherigen Helligkeit gedimmt (nie auf null). Aktivität stellt den exakten vorherigen Wert wieder her, auch nach dem Sperren; ebenso das Ausschalten der automatischen Sperre. Externe Monitore ohne DDC-Helligkeitssteuerung werden übersprungen.
+Unter **Einstellungen > Desktop > Sperrbildschirm > Leerlaufzeiten** kannst du für jeden Schritt eine Wartezeit einstellen oder ihn einzeln ausschalten. Die Zeit läuft ab der letzten Aktivität. Jeder aktive Schritt muss eine längere Wartezeit haben als der vorherige aktive Schritt. Klicke zum Speichern auf **Anwenden**. Ist die automatische Sperre aus, gelten die gespeicherten Zeiten beim nächsten Einschalten.
+
+Standardmäßig werden unterstützte Bildschirme nach 14 Minuten gedimmt, die Sitzung nach 15 Minuten gesperrt und der Bildschirm nach 30 Minuten ausgeschaltet. Nach einer Stunde geht der Rechner in Bereitschaft. Beim Dimmen sinkt die Helligkeit auf etwa 30 % des vorherigen Werts. Aktivität oder das Ausschalten der automatischen Sperre stellt den vorherigen Wert wieder her. Externe Monitore ohne DDC-Helligkeitssteuerung werden übersprungen. Ist die automatische Sperre aktiv, wird die Sitzung auch bei deaktiviertem zeitgesteuertem Sperrschritt vor dem Ruhezustand gesperrt.
 
 ## Passwort und alternative Authentifizierung
 

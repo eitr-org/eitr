@@ -809,5 +809,7 @@
   "Input Methods": "输入法",
   "Collapse icons": "折叠图标",
   "Show a button to hide or reveal status icons in Full, Centered, Tabs and Islands.": "在完整、居中、标签页和岛屿布局中显示用于隐藏或展开状态图标的按钮。",
-  "Keep all available status icons visible.": "始终显示所有可用的状态图标。"
+  "Keep all available status icons visible.": "始终显示所有可用的状态图标。",
+  "Choose when the display dims, locks, turns off or the computer sleeps": "设置何时调暗、锁定或关闭屏幕，以及何时让电脑进入睡眠",
+  "Idle timings": "空闲计时"
 }

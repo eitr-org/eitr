@@ -809,5 +809,7 @@
   "Input Methods": "Méthodes de saisie",
   "Collapse icons": "Replier les icônes",
   "Show a button to hide or reveal status icons in Full, Centered, Tabs and Islands.": "Affiche un bouton pour masquer ou afficher les icônes d’état en modes Complet, Centré, Onglets et Îlots.",
-  "Keep all available status icons visible.": "Garde toutes les icônes d’état disponibles visibles."
+  "Keep all available status icons visible.": "Garde toutes les icônes d’état disponibles visibles.",
+  "Choose when the display dims, locks, turns off or the computer sleeps": "Choisir quand réduire la luminosité, verrouiller ou éteindre l’écran, ou mettre l’ordinateur en veille",
+  "Idle timings": "Délais d’inactivité"
 }

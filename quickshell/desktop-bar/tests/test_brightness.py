@@ -120,9 +120,9 @@ class IdleBrightnessTests(unittest.TestCase):
         config = (root / 'hypr/hypridle.conf').read_text()
         listeners = dict((int(timeout), body) for timeout, body in re.findall(
             r'listener\s*\{\s*timeout\s*=\s*(\d+)([^}]+)\}', config))
-        self.assertEqual(set(listeners), {880, 900, 1800, 3600})
-        self.assertIn('brightness.py dim', listeners[880])
-        self.assertIn('on-resume = eitr-run quickshell/desktop-bar/scripts/brightness.py restore', listeners[880])
+        self.assertEqual(set(listeners), {840, 900, 1800, 3600})
+        self.assertIn('brightness.py dim', listeners[840])
+        self.assertIn('on-resume = eitr-run quickshell/desktop-bar/scripts/brightness.py restore', listeners[840])
         self.assertIn('on-timeout = loginctl lock-session', listeners[900])
         self.assertIn('on-timeout = hyprctl dispatch dpms off', listeners[1800])
         self.assertIn('on-resume = hyprctl dispatch dpms on', listeners[1800])
@@ -130,32 +130,44 @@ class IdleBrightnessTests(unittest.TestCase):
         self.assertIn('walker/scripts/actions/toggle/idle-lock.sh',
                       (root / 'quickshell/desktop-bar/shell.qml').read_text())
 
-    def test_toggle_stops_and_restores_or_starts_shared_daemon(self):
+    def test_restart_is_conditional_and_toggle_shares_launch_path(self):
         import os
         import subprocess
-        root = Path(__file__).resolve().parents[3]
+        toggle = Path(__file__).resolve().parents[3] / 'walker/scripts/actions/toggle/idle-lock.sh'
         with tempfile.TemporaryDirectory() as directory:
             folder = Path(directory)
-            for name in ('pgrep', 'pkill', 'eitr-run', 'uwsm'):
-                script = folder / name
-                script.write_text('#!/bin/bash\n'
-                                  'printf "%s %s\\n" "${0##*/}" "$*" >> "$TEST_LOG"\n'
-                                  'if [[ "${0##*/}" == pgrep ]]; then exit "$TEST_RUNNING"; fi\n')
-                script.chmod(0o755)
+            state = folder / 'running'
             log = folder / 'calls'
-            environment = {**os.environ, 'PATH': f'{folder}:/usr/bin:/bin',
-                           'TEST_LOG': str(log), 'TEST_RUNNING': '0'}
-            toggle = root / 'walker/scripts/actions/toggle/idle-lock.sh'
-            subprocess.run(['bash', str(toggle)], env=environment, check=True)
-            self.assertEqual(log.read_text().splitlines(), [
-                'pgrep -x hypridle', 'pkill -x hypridle',
-                'eitr-run quickshell/desktop-bar/scripts/brightness.py restore'])
-            log.unlink()
-            environment['TEST_RUNNING'] = '1'
-            subprocess.run(['bash', '-c', 'source "$1"; wait', 'test', str(toggle)],
-                           env=environment, check=True)
-            self.assertEqual(log.read_text().splitlines(),
-                             ['pgrep -x hypridle', 'uwsm app -- eitr-hypridle'])
+            script = '''#!/bin/bash
+case "${0##*/}" in
+  pgrep) test -f "$MOCK_STATE";;
+  pkill) rm "$MOCK_STATE"; echo stop >> "$MOCK_LOG";;
+  eitr-run) echo restore >> "$MOCK_LOG";;
+  uwsm) echo "start $*" >> "$MOCK_LOG"; touch "$MOCK_STATE";;
+  eitr-shell) echo "ipc ${*: -1}" >> "$MOCK_LOG";;
+esac
+'''
+            for command in ('pgrep', 'pkill', 'eitr-run', 'uwsm', 'eitr-shell'):
+                stub = folder / command
+                stub.write_text(script)
+                stub.chmod(0o755)
+            env = dict(os.environ, PATH=str(folder) + ':/usr/bin:/bin', XDG_RUNTIME_DIR=directory,
+                       MOCK_STATE=str(state), MOCK_LOG=str(log))
+            for running, arguments, expected in (
+                (False, ['restart-if-running'], []),
+                (True, ['restart-if-running'], ['stop', 'restore', 'start app -- eitr-hypridle', 'ipc true']),
+                (True, [], ['stop', 'restore', 'ipc false']),
+                (False, [], ['start app -- eitr-hypridle', 'ipc true']),
+            ):
+                with self.subTest(running=running, arguments=arguments):
+                    log.write_text('')
+                    state.unlink(missing_ok=True)
+                    if running:
+                        state.touch()
+                    subprocess.run(['bash', '-c', 'source "$0" && wait', str(toggle), *arguments],
+                                   env=env, check=True, timeout=5,
+                                   capture_output=True)
+                    self.assertCountEqual(log.read_text().splitlines(), expected)
 
     def test_resume_waits_for_slow_dim(self):
         import os

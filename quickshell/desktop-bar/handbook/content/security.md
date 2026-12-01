@@ -1,12 +1,10 @@
 # Security and locking
 
-**SUPER + M** locks now. Click the Idle Lock icon on the left of the bar (after
-AI Usage) to turn automatic idle locking on or off; its tooltip shows which.
-When on, the screen locks after 15 minutes idle, turns off after 30 and the
-computer sleeps after 60. The Control Center has the same Idle Lock toggle and
-a Lock button.
+**SUPER + M** locks now. The Idle Lock icon on the left of the bar (after AI Usage) and the toggle in Control Center enable or disable the automatic idle steps together. Control Center also has a Lock button.
 
-Twenty seconds before locking, supported displays dim to about 30% of their previous brightness (never zero). Activity restores the exact previous level, even after locking; turning Idle Lock off also restores it. External monitors without DDC brightness control are skipped.
+Open **Settings > Desktop > Lockscreen > Idle timings** to set a delay for each step or turn it off individually. Delays count from your last activity. Each enabled step must have a longer delay than the previous enabled step. Click **Apply** to save. If Idle Lock is off, the saved timings take effect the next time you turn it on.
+
+By default, supported displays dim after 14 minutes, the session locks after 15 minutes, the display turns off after 30 minutes and the computer suspends after 1 hour. Dimming reduces brightness to about 30% of its previous level. Activity or switching Idle Lock off restores the previous brightness. External monitors without DDC brightness control are skipped. When Idle Lock is active, the session still locks before suspend even if the timed lock step is off.
 
 ## Password and alternative authentication
 

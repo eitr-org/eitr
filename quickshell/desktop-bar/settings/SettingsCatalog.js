@@ -46,6 +46,7 @@ var settings = [
     {"id": "windows-fullscreen-one-column", "label": "Fullscreen when one column", "page": "windows", "tab": "", "keywords": "scrolling fullscreen single column"},
     {"id": "windows-window-gaps", "label": "Window gaps", "page": "windows", "tab": "", "keywords": "window gaps"},
     {"id": "windows-corners", "label": "Corners", "page": "windows", "tab": "", "keywords": "corners"},
+    {"id": "lockscreen-idle-timings", "label": "Idle timings", "page": "lockscreen", "tab": "", "keywords": "power dim lock display sleep suspend"},
     {"id": "lockscreen-idle-lock", "label": "Idle Lock", "page": "lockscreen", "tab": "", "keywords": "idle lock"},
     {"id": "lockscreen-design", "label": "Design", "page": "lockscreen", "tab": "", "keywords": "design"},
     {"id": "notifications-do-not-disturb", "label": "Do Not Disturb", "page": "notifications", "tab": "", "keywords": "do not disturb dnd alerts"},
