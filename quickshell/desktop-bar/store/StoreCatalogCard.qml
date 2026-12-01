@@ -21,7 +21,7 @@ Rectangle {
     readonly property int updateCount: catalog.checkingUpdates ? 0 : (catalog.updateCache[itemKind] || {})[item.id] || 0
     readonly property bool picked: catalog.getMore && !local && itemKind === catalog.kind && catalog.selected.includes(item.id)
     readonly property bool focused: rowIndex >= 0 && catalog.cursor === rowIndex
-    readonly property bool actionable: catalog.getMore || !(local && item.current)
+    readonly property bool actionable: catalog.getMore || !(local && item.current) || catalog.ratings.key(item) !== ""
     readonly property real viewportY: parent.parent.y + parent.y + y - catalog.scroll.contentY
     readonly property bool inViewport: viewportY + height > 0 && viewportY < catalog.scroll.height
     implicitHeight: details.y + details.height + 12
@@ -56,7 +56,7 @@ Rectangle {
             StorePill { catalog: tile.catalog; visible: text !== ""; text: catalog.ratings.summary(tile.item) }
             StoreActionButton {
                 catalog: tile.catalog
-                visible: !catalog.getMore && tile.local && catalog.ratings.key(tile.item) !== ""
+                visible: !catalog.getMore && tile.local && !tile.capabilities.useOnClick && catalog.ratings.key(tile.item) !== ""
                 objectName: "details-" + tile.item.id
                 width: 28; height: 22; icon: true; iconSize: 16; text: "󰋽"
                 available: !catalog.busy

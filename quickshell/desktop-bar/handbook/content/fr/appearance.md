@@ -27,7 +27,7 @@ Choisissez Découvrir ou Installé dans la barre latérale, puis Thèmes, Plugin
 
 Découvrir et Installé chargent d’abord la catégorie sélectionnée. Commencez à saisir du texte pour rechercher dans toutes les catégories. Si l’aperçu d’une carte ne s’est pas chargé, revenez sur la carte pour réessayer.
 
-Cliquez sur un thème, verrouillage ou fond installé pour l’utiliser. Les cartes Découvrir ouvrent détails, images et sources. Sélectionnez les thèmes ou packs d’images puis examinez et confirmez avant toute installation. La suppression demande confirmation ; le thème et le verrouillage actuels sont protégés.
+Cliquez sur une carte de la boutique, dans Découvrir ou Installés, pour ouvrir détails, images, sources et note ; les articles installés s’appliquent depuis ce volet avec Appliquer. Vos propres images et les fonds des thèmes s’utilisent d’un clic. Sélectionnez les thèmes ou packs d’images puis examinez et confirmez avant toute installation. La suppression demande confirmation ; le thème et le verrouillage actuels sont protégés.
 
 Les plugins ont tous les droits de votre compte. Chaque installation et mise à jour présente source, commit fixé, auteur, fichiers, commandes, paquets et avertissements. Examinez le code et éventuellement l’avis de l’IA. Les commits communautaires sont fixés dans l’index. L’examen expire après 15 minutes ou à la fermeture. Installé > Ajouter accepte les adresses Git HTTPS ou SSH des thèmes et plugins. Les cartes installées ouvrent réglages, activation, mises à jour et suppression ; les paquets inutilisés du plugin peuvent être retirés.
 
@@ -42,7 +42,7 @@ Choisissez un autre fond avant de supprimer un pack utilisé par une sélection 
 
 ### Notes dans la boutique
 
-Ouvrez les détails d’un article pour voir sa note. Dans Installés, utilisez le bouton de détails de la carte. La moyenne apparaît à partir de trois votes. Pour noter un article installé ou modifier votre vote, choisissez une à cinq étoiles. Pour retirer votre vote, choisissez Supprimer la note. La moyenne publique est mise à jour périodiquement.
+Ouvrez les détails d’un article pour voir sa note. Pour les plugins installés, utilisez le bouton de détails de la carte. La moyenne apparaît à partir de trois votes. Pour noter un article installé ou modifier votre vote, choisissez une à cinq étoiles. Pour retirer votre vote, choisissez Supprimer la note. La moyenne publique est mise à jour périodiquement.
 
 Le vote envoie l’article, le nombre d’étoiles et un identifiant aléatoire créé lors du premier vote. Le serveur conserve la note et un hachage avec clé de cet identifiant. L’adresse IP brute n’est pas conservée. Un hachage avec clé distinct, calculé à partir de l’IP et du jour UTC, sert à appliquer les limites quotidiennes. Ces compteurs expirent après deux jours UTC. Votre ordinateur conserve l’identifiant et vos notes localement. Pour réinitialiser l’identifiant, supprimez `$XDG_STATE_HOME/eitr/store-voter-id` (généralement `~/.local/state/eitr/store-voter-id`). Retirez au préalable les votes que vous souhaitez supprimer. Les votes précédents restent comptabilisés.
 

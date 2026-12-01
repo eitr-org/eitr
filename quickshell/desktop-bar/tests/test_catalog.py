@@ -189,6 +189,7 @@ import "." as Bar
 ShellRoot {
  id: root
  property var applied: []
+ function find(item, name) { if (item.objectName === name) return item; for (const child of item.children || []) { const found = find(child, name); if (found) return found; } return null; }
  FloatingWindow {
   visible: true; implicitWidth: 1100; implicitHeight: 800
   Bar.CatalogContent {
@@ -207,9 +208,17 @@ ShellRoot {
      stage++; return;
     }
     if (stage === 3) {
-     // Choosing an installed design uses it; the current one stays as it is.
+     // Choosing an installed design opens its details, current one included; Apply there uses it.
+     const find = root.find;
      panel.activate(ROWS.find(row => row.id === "nothing"), true);
+     if (!panel.detail || panel.detail.id !== "nothing" || root.applied.length) throw new Error("Current design details " + JSON.stringify(root.applied));
+     if (find(panel, "detail-install").visible) throw new Error("Current design offers Apply");
+     panel.closeDetail();
      panel.activate(ROWS.find(row => row.id === "clockwork/tape"), true);
+     if (!panel.detail || panel.detail.id !== "clockwork/tape" || root.applied.length) throw new Error("Installed design details " + JSON.stringify(root.applied));
+     const apply = find(panel, "detail-install");
+     if (!apply.visible || apply.text !== "Apply") throw new Error("Installed design offers " + apply.text);
+     apply.clicked();
      if (JSON.stringify(root.applied) !== JSON.stringify(["clockwork/tape"])) throw new Error("Apply " + JSON.stringify(root.applied));
      console.log("LOCKSCREENS_RENDER_OK"); Qt.quit(); return;
     }
@@ -540,6 +549,10 @@ ShellRoot {
       if (!builtinRemove || !officialRemove || builtinRemove.visible || !officialRemove.visible) throw new Error("Only non built-in themes have a remove button");
       let applies = 0;
       panel.transport = function(name, args, callback) { if (name === "apply") applies++; callback("", {items:[]}); };
+      panel.activate({id:"nord", name:"Nord", kind:"official"}, true);
+      if (applies !== 0 || !panel.detail || panel.detail.id !== "nord") throw new Error("Installed Store theme opens details");
+      panel.closeDetail();
+      // Items that are not from the Store (own pictures) still apply on click.
       panel.activate({id:"afterglow", name:"Afterglow"}, true);
       if (applies !== 1 || panel.detail) throw new Error("Installed still applies");
       panel.kind = "plugins";

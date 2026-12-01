@@ -25,7 +25,7 @@ Wähle Entdecken oder Installiert in der Seitenleiste und danach Designs, Plugin
 
 „Entdecken“ und „Installiert“ laden zuerst die ausgewählte Kategorie. Sobald du tippst, werden alle Kategorien durchsucht. Wenn eine Kartenvorschau nicht geladen werden konnte, rufe die Karte erneut auf.
 
-Ein Klick verwendet installierte Themes, Sperrbildschirme und Bilder. Entdecken-Karten öffnen Details und Quellen. Themes und Bildpakete werden erst nach Prüfung und Bestätigung installiert. Entfernen erfordert eine Bestätigung; aktuelle Themes und Sperrbildschirme bleiben geschützt.
+Ein Klick auf eine Store-Karte, unter Entdecken oder Installiert, öffnet Details, Quellen, Bilder und die Bewertung; installierte Artikel wendest du dort mit Anwenden an. Eigene Bilder und Theme-Hintergründe werden per Klick verwendet. Themes und Bildpakete werden erst nach Prüfung und Bestätigung installiert. Entfernen erfordert eine Bestätigung; aktuelle Themes und Sperrbildschirme bleiben geschützt.
 
 Plugins besitzen die vollen Rechte deines Kontos. Vor Installation und Updates zeigt die Prüfung Quelle, festen Commit, Autor, Dateien, Befehle, Pakete und Warnungen. Prüfe den Code und optional die KI-Hinweise. Community-Commits sind im Index festgelegt. Prüfungen verfallen nach 15 Minuten und beim Schließen. Installiert > Hinzufügen akzeptiert HTTPS- und SSH-Git-Adressen für Themes und Plugins. Plugin-Karten öffnen Einstellungen, Aktivierung, Updates und Entfernen; ungenutzte Plugin-Pakete können optional entfernt werden.
 
@@ -40,7 +40,7 @@ Wähle ein anderes Hintergrundbild, bevor du ein Paket einer gespeicherten Auswa
 
 ### Bewertungen im Store
 
-Öffne die Details eines Artikels, um seine Bewertung zu sehen. Unter Installiert findest du die Detailschaltfläche auf der Karte. Der Durchschnitt erscheint ab drei Stimmen. Wähle bei einem installierten Artikel ein bis fünf Sterne, um deine Bewertung abzugeben oder zu ändern, oder wähle Bewertung entfernen. Der öffentliche Durchschnitt wird regelmäßig aktualisiert.
+Öffne die Details eines Artikels, um seine Bewertung zu sehen. Bei installierten Plugins findest du die Detailschaltfläche auf der Karte. Der Durchschnitt erscheint ab drei Stimmen. Wähle bei einem installierten Artikel ein bis fünf Sterne, um deine Bewertung abzugeben oder zu ändern, oder wähle Bewertung entfernen. Der öffentliche Durchschnitt wird regelmäßig aktualisiert.
 
 Beim Bewerten werden Artikel, Sternezahl und eine beim ersten Votum zufällig erzeugte Kennung übertragen. Der Server speichert die Bewertung und einen schlüsselbasierten Hash dieser Kennung. Die IP-Adresse selbst wird nicht gespeichert. Die Tagesgrenzen verwenden einen separaten schlüsselbasierten Hash aus IP-Adresse und UTC-Tag. Diese Zähler verfallen nach zwei UTC-Tagen. Dein Rechner speichert die Kennung und deine Bewertungen lokal. Lösche zum Zurücksetzen der Kennung `$XDG_STATE_HOME/eitr/store-voter-id` (normalerweise `~/.local/state/eitr/store-voter-id`). Entferne zuvor alle Bewertungen, die du zurückziehen möchtest. Frühere Bewertungen zählen weiterhin.
 

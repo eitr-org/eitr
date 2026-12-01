@@ -25,7 +25,7 @@ Escolha Descobrir ou Instalados na barra lateral e depois Temas, Plugins, Telas 
 
 Descobrir e Instalados carregam primeiro a categoria selecionada. Comece a digitar para buscar em todas as categorias. Se a prévia de um cartão não carregar, volte ao cartão para tentar novamente.
 
-Clique em um tema, bloqueio ou papel de parede instalado para usá-lo. Cartões em Descobrir abrem detalhes, imagens e fontes. Selecione temas ou pacotes de imagens e revise antes de confirmar a instalação. Remover sempre pede confirmação; o tema e o bloqueio atuais ficam protegidos.
+Clique em um cartão da Loja, em Descobrir ou Instalados, para ver detalhes, imagens, fontes e a avaliação; itens instalados são aplicados ali, com Aplicar. Suas próprias imagens e os papéis de parede dos temas são usados com um clique. Selecione temas ou pacotes de imagens e revise antes de confirmar a instalação. Remover sempre pede confirmação; o tema e o bloqueio atuais ficam protegidos.
 
 Plugins têm todas as permissões da sua conta. Cada instalação e atualização mostra fonte, commit fixado, autor, arquivos, comandos, pacotes e avisos. Revise o código e, se quiser, a orientação da IA. Commits da comunidade são fixados no índice. Revisões expiram após 15 minutos e ao fechar. Instalado > Adicionar aceita endereços Git HTTPS ou SSH de temas e plugins. Os cartões instalados abrem configurações, ativação, atualização e remoção; pacotes instalados pelo plugin sem uso podem ser removidos.
 
@@ -40,7 +40,7 @@ Escolha outro papel de parede antes de remover um pacote usado por uma seleção
 
 ### Avaliações na Loja
 
-Abra os detalhes de um item para ver sua avaliação. Em Instalados, use o botão de detalhes do cartão. A média aparece a partir de três votos. Se o item estiver instalado, escolha de uma a cinco estrelas para adicionar ou alterar seu voto, ou selecione Remover avaliação. A média pública é atualizada periodicamente.
+Abra os detalhes de um item para ver sua avaliação. Em plugins instalados, use o botão de detalhes do cartão. A média aparece a partir de três votos. Se o item estiver instalado, escolha de uma a cinco estrelas para adicionar ou alterar seu voto, ou selecione Remover avaliação. A média pública é atualizada periodicamente.
 
 O voto envia o item, o número de estrelas e um identificador aleatório criado no primeiro voto. O servidor guarda a avaliação e um hash com chave desse identificador. O endereço IP em si não é armazenado. Um hash separado, calculado com chave a partir do IP e do dia UTC, controla os limites diários. Esses contadores expiram após dois dias UTC. O computador guarda o identificador e suas avaliações localmente. Para redefinir o identificador, exclua `$XDG_STATE_HOME/eitr/store-voter-id` (normalmente `~/.local/state/eitr/store-voter-id`). Remova os votos que deseja retirar antes de redefinir. Os votos anteriores continuam na média.
 

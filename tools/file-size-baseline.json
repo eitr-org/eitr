@@ -62,7 +62,7 @@
       "reason": "Barely over the limit; OBS launch, status, recording actions and the CLI after the capture options moved out."
     },
     "quickshell/desktop-bar/store/StoreState.qml": {
-      "lines": 459,
+      "lines": 462,
       "reason": "The Store window owns lazy catalog loading, active listings, and review state for each opening."
     },
     "quickshell/lockscreen/imports/LockscreenComponents/MaterialYouDesign.qml": {

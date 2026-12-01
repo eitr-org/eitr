@@ -25,7 +25,7 @@ Elige Descubrir o Instalados en la barra lateral y después Temas, Plugins, Pant
 
 Descubrir e Instalado cargan primero la categoría seleccionada. Empieza a escribir para buscar en todas las categorías. Si no se pudo cargar la vista previa de una tarjeta, vuelve a visitarla para reintentar.
 
-Pulsa un tema, bloqueo o fondo instalado para usarlo. Las tarjetas de Descubrir muestran detalles, imágenes y fuentes. Selecciona temas o paquetes de fondos y revisa antes de confirmar la instalación. Eliminar siempre pide confirmación; no se pueden eliminar el tema ni el bloqueo actuales.
+Pulsa una tarjeta de la tienda, en Descubrir o Instalados, para ver detalles, imágenes, fuentes y su valoración; los artículos instalados se aplican desde ahí con Aplicar. Tus propias imágenes y los fondos de los temas se usan al pulsarlos. Selecciona temas o paquetes de fondos y revisa antes de confirmar la instalación. Eliminar siempre pide confirmación; no se pueden eliminar el tema ni el bloqueo actuales.
 
 Los plugins tienen todos los permisos de tu cuenta. Cada instalación y actualización muestra fuente, commit fijado, autor, archivos, comandos, paquetes y advertencias. Revisa el código y, si quieres, el consejo de IA. Los commits comunitarios están fijados en el índice. La revisión caduca a los 15 minutos y al cerrar. Instalado > Añadir acepta direcciones Git HTTPS o SSH de temas y plugins. Las tarjetas instaladas abren ajustes, activación, actualización y eliminación; se pueden retirar paquetes del plugin que ya no se usan.
 
@@ -40,7 +40,7 @@ Elige otro fondo antes de eliminar un paquete usado por una selección guardada.
 
 ### Valoraciones de la tienda
 
-Abre los detalles de un artículo para ver su valoración. En Instalados, usa el botón de detalles de la tarjeta. La media aparece a partir de tres votos. Para añadir o cambiar tu voto en un artículo instalado, elige de una a cinco estrellas. Para retirarlo, elige Eliminar valoración. La media pública se actualiza periódicamente.
+Abre los detalles de un artículo para ver su valoración. En los plugins instalados, usa el botón de detalles de la tarjeta. La media aparece a partir de tres votos. Para añadir o cambiar tu voto en un artículo instalado, elige de una a cinco estrellas. Para retirarlo, elige Eliminar valoración. La media pública se actualiza periódicamente.
 
 Al votar se envían el artículo, el número de estrellas y un identificador aleatorio creado con el primer voto. El servidor guarda la valoración y un hash con clave de ese identificador. No guarda la dirección IP sin transformar. Los límites diarios usan un hash con clave separado de la IP y el día UTC. Esos contadores caducan después de dos días UTC. El equipo guarda el identificador y tus valoraciones localmente. Para restablecer el identificador, elimina `$XDG_STATE_HOME/eitr/store-voter-id` (normalmente `~/.local/state/eitr/store-voter-id`). Retira antes los votos que quieras eliminar. Los votos anteriores siguen contando.
 

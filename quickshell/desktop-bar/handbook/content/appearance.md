@@ -24,7 +24,7 @@ Choose Discover or Installed in the sidebar, then Themes, Plugins, Lockscreens o
 
 Discover and Installed load the selected kind first. Start typing to search across kinds. If a card preview could not load, revisit the card to retry.
 
-Click an installed theme, lockscreen or wallpaper to use it. Click a Discover card for details, provenance and artwork. Select themes or wallpaper packs and choose Review & install; nothing installs before confirmation. Remote artwork loads on demand. Installed cards show update badges; removal always asks for confirmation. Eitr and Eitr Light are locked. Switch away from the current theme or lockscreen before removing it.
+Click a Store card, in Discover or Installed, for details, provenance, artwork and its rating; installed items have Apply there. Your own pictures and theme wallpapers are used on click. Select themes or wallpaper packs and choose Review & install; nothing installs before confirmation. Remote artwork loads on demand. Installed cards show update badges; removal always asks for confirmation. Eitr and Eitr Light are locked. Switch away from the current theme or lockscreen before removing it.
 
 Plugins run with your account’s full permissions. Installing or updating always shows the source, pinned commit, author, files, commands, required packages and warnings. Review code and any optional AI advice before confirming. Community plugin commits are pinned by the index. Reviews expire after 15 minutes and are discarded on close. Installed > Add accepts HTTPS or SSH Git addresses for themes and plugins; multiple plugins are reviewed one after another. Installed plugin cards open management, including settings, enable/disable, updates and removal. Unused plugin-installed packages can be removed when offered.
 
@@ -38,7 +38,7 @@ Theme repository: `eitr-org/eitr-themes`.
 
 ### Store ratings
 
-Open a Store item’s details to see its rating. In Installed, use the details
+Open a Store item’s details to see its rating. For installed plugins, use the details
 button on the card. The average appears once at least three votes are recorded.
 For an installed Store item, choose one to five stars to add or change your
 rating, or choose Remove rating. The public average updates periodically.

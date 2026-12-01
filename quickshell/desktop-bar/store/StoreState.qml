@@ -275,6 +275,9 @@ Item {
         if (item.storeKind && item.storeKind !== kind) kind = item.storeKind;
         if (busy) return;
         if (getMore) openDetail(item);
+        // Installed Store items open the same details as Discover, with Apply and the rating;
+        // pictures that are not Store items (own or theme wallpapers) are used on click.
+        else if (local && capabilities.useOnClick && ratings.key(item) !== "") openDetail(item);
         else if (local && capabilities.useOnClick && !item.current) act("apply", {id: item.id});
         else if (local && kind === "plugins") managing = item;
         else if (!local) toggle(item);
