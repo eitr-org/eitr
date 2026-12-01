@@ -1237,6 +1237,12 @@
   "Idle timings": "アイドル時間",
   "Lock session": "セッションをロックする",
   "Run the enabled idle steps automatically.": "有効なアイドル時の手順を自動で実行します。",
-  "Time since last activity": "最後の操作からの時間",
+  "Each delay counts from your last activity. Changes save automatically.": "各待ち時間は最後の操作から数えます。変更は自動的に保存されます。",
+  "Edit %1": "%1 を編集",
+  "Preview %1": "%1 をプレビュー",
+  "Lowers the screen brightness.": "画面の明るさを下げます。",
+  "Shows the lockscreen.": "ロック画面を表示します。",
+  "Blanks the screens.": "画面を消します。",
+  "Puts the computer to sleep.": "コンピューターをスリープします。",
   "Turn off display": "画面をオフにする"
 }

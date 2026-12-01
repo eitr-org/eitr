@@ -809,7 +809,5 @@
   "Input Methods": "Métodos de entrada",
   "Collapse icons": "Recolher ícones",
   "Show a button to hide or reveal status icons in Full, Centered, Tabs and Islands.": "Mostra um botão para ocultar ou exibir os ícones de status nos layouts Completa, Centralizada, Abas e Ilhas.",
-  "Keep all available status icons visible.": "Mantém visíveis todos os ícones de status disponíveis.",
-  "Choose when the display dims, locks, turns off or the computer sleeps": "Escolher quando reduzir o brilho, bloquear ou desligar a tela ou suspender o computador",
-  "Idle timings": "Tempos de inatividade"
+  "Keep all available status icons visible.": "Mantém visíveis todos os ícones de status disponíveis."
 }

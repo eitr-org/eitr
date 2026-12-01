@@ -1,5 +1,6 @@
 import ".."
 import QtQuick
+import Quickshell
 import Eitr as Eitr
 
 Column {
@@ -24,6 +25,11 @@ Column {
                 compact: false
                 choices: styleModel.lockscreens
                 current: styleModel.lockscreen
+                previewable: true
+                // Shows the design full screen without locking; Escape closes it.
+                onPreviewRequested: value => {
+                    if (view.live) Quickshell.execDetached(["bash", Eitr.Paths.code("quickshell/lockscreen/scripts/launch.sh"), "preview", value]);
+                }
                 onChosen: value => {
                     if (view.live) {
                         styleModel.run(styleModel.lockscreenWriteRef, ["python3", styleModel.lockscreenScript, "select", value]);
@@ -33,11 +39,15 @@ Column {
         }
         ToggleRow {
             SettingsTarget { objectName: "setting-lockscreen-idle-lock" }
+            SettingsTarget { objectName: "setting-lockscreen-idle-timings" }
             text: Eitr.I18n.tr("Idle Lock")
             description: Eitr.I18n.tr("Run the enabled idle steps automatically.")
             foreground: view.foreground
             accent: view.accent
             checked: view.idleEnabled
+            editable: true
+            tooltipBackground: view.background
+            onEditRequested: idleTimings.open()
             onToggled: checked => {
                 if (view.live) {
                     view.idleToggleRequested();
@@ -45,5 +55,5 @@ Column {
             }
         }
     }
-    SettingsIdleCard { context: view }
+    SettingsIdleSheet { id: idleTimings; context: view }
 }

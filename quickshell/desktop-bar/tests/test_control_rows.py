@@ -39,7 +39,7 @@ class ControlRowTests(unittest.TestCase):
 # Transient forms and searches already explain their input in labels/placeholders.
 # Counts make an additional bare control fail even in an excepted file.
 BARE_EXCEPTIONS = {
-    ('SettingsIdleCard.qml', 'PanelSwitch'): (1, 'Each switch shares the adjacent outlined delay field’s action label'),
+    ('SettingsIdleSheet.qml', 'PanelSwitch'): (1, 'Each switch shares the adjacent outlined delay field’s action label'),
     ('SettingsWindowRulesPage.qml', 'PanelTextField'): (4, 'Rule form: other app class, exact title, width and height'),
     ('SettingsWindowRulesPage.qml', 'ChoiceSegmented'): (1, 'Pixel or percent unit beside the width and height fields'),
     ('FamilySidebar.qml', 'TextField'): (1, 'Settings search'),

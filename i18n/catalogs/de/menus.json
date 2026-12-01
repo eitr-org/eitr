@@ -809,7 +809,5 @@
   "Input Methods": "Eingabemethoden",
   "Collapse icons": "Symbole einklappen",
   "Show a button to hide or reveal status icons in Full, Centered, Tabs and Islands.": "Eine Schaltfläche blendet Statussymbole in Vollständig, Zentriert, Laschen und Inseln ein oder aus.",
-  "Keep all available status icons visible.": "Alle verfügbaren Statussymbole sichtbar lassen.",
-  "Choose when the display dims, locks, turns off or the computer sleeps": "Festlegen, wann der Bildschirm gedimmt, gesperrt oder ausgeschaltet wird oder der Rechner in Bereitschaft geht",
-  "Idle timings": "Leerlaufzeiten"
+  "Keep all available status icons visible.": "Alle verfügbaren Statussymbole sichtbar lassen."
 }

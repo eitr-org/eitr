@@ -318,7 +318,6 @@
     ],
     "Apply": [
       "quickshell/desktop-bar/settings/SettingsAppearancePage.qml",
-      "quickshell/desktop-bar/settings/SettingsIdleCard.qml",
       "quickshell/desktop-bar/settings/SettingsKeybindsPage.qml",
       "quickshell/desktop-bar/store/StoreDetail.qml"
     ],
@@ -465,6 +464,9 @@
     ],
     "Beside the workspaces.": [
       "quickshell/desktop-bar/settings/SettingsBarIconsPage.qml"
+    ],
+    "Blanks the screens.": [
+      "quickshell/desktop-bar/settings/SettingsIdleSheet.qml"
     ],
     "Blocked": [
       "quickshell/desktop-bar/plugins/PluginDetails.qml"
@@ -955,7 +957,7 @@
       "quickshell/desktop-bar/services/NetworkService.qml"
     ],
     "Could not load or apply idle timings.": [
-      "quickshell/desktop-bar/settings/SettingsIdleCard.qml"
+      "quickshell/desktop-bar/settings/SettingsIdleSheet.qml"
     ],
     "Could not read window information.": [
       "quickshell/desktop-bar/panels/ControlCenterWindowInfo.qml"
@@ -1129,7 +1131,7 @@
       "quickshell/desktop-bar/bar/CaptureIndicator.qml"
     ],
     "Dim display": [
-      "quickshell/desktop-bar/settings/SettingsIdleCard.qml"
+      "quickshell/desktop-bar/settings/SettingsIdleSheet.qml"
     ],
     "Direction": [
       "quickshell/desktop-bar/settings/SettingsCatalog.js",
@@ -1208,7 +1210,8 @@
     ],
     "Done": [
       "quickshell/desktop-bar/plugins/PluginWidget.qml",
-      "quickshell/desktop-bar/plugins/PluginWidgetControls.qml"
+      "quickshell/desktop-bar/plugins/PluginWidgetControls.qml",
+      "quickshell/desktop-bar/settings/SettingsIdleSheet.qml"
     ],
     "Done editing widgets": [
       "quickshell/desktop-bar/plugins/PluginManager.qml"
@@ -1262,10 +1265,17 @@
     "ENTERPRISE WI-FI": [
       "quickshell/desktop-bar/panels/WifiMenu.qml"
     ],
+    "Each delay counts from your last activity. Changes save automatically.": [
+      "quickshell/desktop-bar/settings/SettingsIdleSheet.qml"
+    ],
     "Edit": [
       "quickshell/desktop-bar/clock/AlarmsPage.qml",
+      "quickshell/desktop-bar/components/ToggleRow.qml",
       "quickshell/desktop-bar/settings/SettingsKeybindsPage.qml",
       "quickshell/desktop-bar/settings/SettingsWindowRulesPage.qml"
+    ],
+    "Edit %1": [
+      "quickshell/desktop-bar/components/ToggleRow.qml"
     ],
     "Edit keyboard shortcuts and restore defaults.": [
       "quickshell/desktop-bar/settings/SettingsIndex.js"
@@ -1505,7 +1515,7 @@
       "quickshell/desktop-bar/settings/SettingsCatalog.js"
     ],
     "Give each enabled step a longer delay than the step before it.": [
-      "quickshell/desktop-bar/settings/SettingsIdleCard.qml"
+      "quickshell/desktop-bar/settings/SettingsIdleSheet.qml"
     ],
     "Go live": [
       "quickshell/desktop-bar/drop/DropObsPage.qml"
@@ -1591,7 +1601,7 @@
     ],
     "Idle timings": [
       "quickshell/desktop-bar/settings/SettingsCatalog.js",
-      "quickshell/desktop-bar/settings/SettingsIdleCard.qml"
+      "quickshell/desktop-bar/settings/SettingsIdleSheet.qml"
     ],
     "Ignore the touchpad while typing": [
       "quickshell/desktop-bar/components/SettingsPointerCard.qml",
@@ -1856,7 +1866,7 @@
       "quickshell/desktop-bar/settings/SettingsCheckPage.qml"
     ],
     "Lock session": [
-      "quickshell/desktop-bar/settings/SettingsIdleCard.qml"
+      "quickshell/desktop-bar/settings/SettingsIdleSheet.qml"
     ],
     "Lock the screen automatically when you're away.": [
       "quickshell/desktop-bar/panels/ControlCenterConnectivity.qml"
@@ -1891,6 +1901,9 @@
     "Low battery warning": [
       "quickshell/desktop-bar/components/BatteryWarningSection.qml",
       "quickshell/desktop-bar/settings/SettingsCatalog.js"
+    ],
+    "Lowers the screen brightness.": [
+      "quickshell/desktop-bar/settings/SettingsIdleSheet.qml"
     ],
     "Lyrics are unavailable right now": [
       "quickshell/desktop-bar/media/MediaPage.qml"
@@ -2649,7 +2662,11 @@
       "quickshell/desktop-bar/settings/SettingsKeybindsPage.qml"
     ],
     "Preview": [
+      "quickshell/desktop-bar/components/PictureChoices.qml",
       "quickshell/desktop-bar/plugins/PluginDetails.qml"
+    ],
+    "Preview %1": [
+      "quickshell/desktop-bar/components/PictureChoices.qml"
     ],
     "Previous": [
       "quickshell/desktop-bar/bar/BarVerticalCenter.qml",
@@ -2679,6 +2696,9 @@
     ],
     "Puts back %1 replaced files and removes %2 added ones": [
       "quickshell/desktop-bar/settings/SettingsBackupPage.qml"
+    ],
+    "Puts the computer to sleep.": [
+      "quickshell/desktop-bar/settings/SettingsIdleSheet.qml"
     ],
     "QR Code": [
       "quickshell/desktop-bar/panels/ControlCenterTools.qml"
@@ -3290,6 +3310,9 @@
     "Shows the desktop in HDR. Games can use HDR even when this is off.": [
       "quickshell/desktop-bar/panels/DisplaySettingsEditor.qml"
     ],
+    "Shows the lockscreen.": [
+      "quickshell/desktop-bar/settings/SettingsIdleSheet.qml"
+    ],
     "Shrink, grow or fill the screen width.": [
       "quickshell/desktop-bar/plugins/PluginWidgetControls.qml"
     ],
@@ -3462,7 +3485,7 @@
     ],
     "Suspend": [
       "quickshell/desktop-bar/panels/ControlCenterPower.qml",
-      "quickshell/desktop-bar/settings/SettingsIdleCard.qml"
+      "quickshell/desktop-bar/settings/SettingsIdleSheet.qml"
     ],
     "Swap": [
       "quickshell/desktop-bar/settings/SettingsKeybindsPage.qml"
@@ -3635,9 +3658,6 @@
     "Time for a break": [
       "quickshell/desktop-bar/services/FocusTimer.qml"
     ],
-    "Time since last activity": [
-      "quickshell/desktop-bar/settings/SettingsIdleCard.qml"
-    ],
     "Timer": [
       "quickshell/desktop-bar/components/FocusTimerControls.qml",
       "quickshell/desktop-bar/services/ClockTimers.qml"
@@ -3700,7 +3720,7 @@
       "quickshell/desktop-bar/plugins/PluginWidgetControls.qml"
     ],
     "Turn off display": [
-      "quickshell/desktop-bar/settings/SettingsIdleCard.qml"
+      "quickshell/desktop-bar/settings/SettingsIdleSheet.qml"
     ],
     "Turn on": [
       "quickshell/desktop-bar/media/MediaPage.qml"
@@ -4629,9 +4649,6 @@
     "Choose the round picture shown on the lockscreen and login screen": [
       "elephant/menu-rows/users.json"
     ],
-    "Choose when the display dims, locks, turns off or the computer sleeps": [
-      "elephant/menus/lockscreen.lua"
-    ],
     "Choose workspace count": [
       "elephant/menus/workspace-always-show.lua",
       "elephant/menus/workspace-count.lua"
@@ -5264,9 +5281,6 @@
     ],
     "Idle Lock": [
       "elephant/menu-rows/toggle.json"
-    ],
-    "Idle timings": [
-      "elephant/menus/lockscreen.lua"
     ],
     "Import Existing Setup": [
       "elephant/menus/git-accounts.lua"

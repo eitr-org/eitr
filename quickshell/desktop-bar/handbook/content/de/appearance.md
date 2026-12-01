@@ -88,7 +88,7 @@ Wähle eine installierte Schrift unter Einstellungen > Erscheinungsbild > Schrif
 
 ## Einen Sperrbildschirm wählen
 
-**Einstellungen > Sperrbildschirm** bestimmt Sperr- und Anmeldebildschirm. Bestehende Einstellungen bleiben bei Designwechseln erhalten.
+**Einstellungen > Sperrbildschirm** bestimmt Sperr- und Anmeldebildschirm. Bestehende Einstellungen bleiben bei Designwechseln erhalten. Die Augen-Schaltfläche auf einer Karte zeigt das Design im Vollbild, ohne es auszuwählen; Escape schließt die Vorschau.
 
 Verfügbar sind Clockwork Neo Orbital, Clockwork Tape, Eitr, Girl Coffee, Girl Pillow, Material Dark, Material Light, Nothing und Theme Wallpaper. Danach folgen deine eigenen Sperrbildschirme; Vorschauen sperren die Sitzung nicht. Ein nicht mehr ausgeliefertes Design wird durch Clockwork Tape ersetzt. Neue Installationen beginnen mit Eitr.
 

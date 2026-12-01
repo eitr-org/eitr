@@ -1273,9 +1273,15 @@ var qml = {
     "Idle timings": "Idle timings",
     "Lock session": "Lock session",
     "Run the enabled idle steps automatically.": "Run the enabled idle steps automatically.",
-    "Time since last activity": "Time since last activity",
     "Turn off display": "Turn off display",
-    "14 minutes": "14 minutes"
+    "14 minutes": "14 minutes",
+    "Each delay counts from your last activity. Changes save automatically.": "Each delay counts from your last activity. Changes save automatically.",
+    "Edit %1": "Edit %1",
+    "Blanks the screens.": "Blanks the screens.",
+    "Lowers the screen brightness.": "Lowers the screen brightness.",
+    "Puts the computer to sleep.": "Puts the computer to sleep.",
+    "Shows the lockscreen.": "Shows the lockscreen.",
+    "Preview %1": "Preview %1"
   },
   "pt_BR": {
     "Eitr and Eitr Light are built in. Switch themes before removing your current Store theme.": "Eitr e Eitr Light vêm integrados. Troque de tema antes de remover o tema atual da loja.",
@@ -2516,7 +2522,13 @@ var qml = {
     "Idle timings": "Tempos de inatividade",
     "Lock session": "Bloquear a sessão",
     "Run the enabled idle steps automatically.": "Executar automaticamente as etapas de inatividade ativadas.",
-    "Time since last activity": "Tempo desde a última atividade",
+    "Each delay counts from your last activity. Changes save automatically.": "Cada atraso conta a partir da sua última atividade. As alterações são salvas automaticamente.",
+    "Edit %1": "Editar %1",
+    "Preview %1": "Pré-visualizar %1",
+    "Lowers the screen brightness.": "Reduz o brilho da tela.",
+    "Shows the lockscreen.": "Mostra a tela de bloqueio.",
+    "Blanks the screens.": "Desliga as telas.",
+    "Puts the computer to sleep.": "Coloca o computador em suspensão.",
     "Turn off display": "Desligar a tela"
   },
   "es": {
@@ -3758,7 +3770,13 @@ var qml = {
     "Idle timings": "Tiempos de inactividad",
     "Lock session": "Bloquear la sesión",
     "Run the enabled idle steps automatically.": "Ejecutar automáticamente los pasos de inactividad activos.",
-    "Time since last activity": "Tiempo desde la última actividad",
+    "Each delay counts from your last activity. Changes save automatically.": "Cada retraso cuenta desde tu última actividad. Los cambios se guardan automáticamente.",
+    "Edit %1": "Editar %1",
+    "Preview %1": "Vista previa de %1",
+    "Lowers the screen brightness.": "Reduce el brillo de la pantalla.",
+    "Shows the lockscreen.": "Muestra la pantalla de bloqueo.",
+    "Blanks the screens.": "Apaga las pantallas.",
+    "Puts the computer to sleep.": "Suspende el equipo.",
     "Turn off display": "Apagar la pantalla"
   },
   "de": {
@@ -5000,7 +5018,13 @@ var qml = {
     "Idle timings": "Leerlaufzeiten",
     "Lock session": "Sitzung sperren",
     "Run the enabled idle steps automatically.": "Aktive Leerlaufschritte automatisch ausführen.",
-    "Time since last activity": "Zeit seit der letzten Aktivität",
+    "Each delay counts from your last activity. Changes save automatically.": "Jede Verzögerung zählt ab deiner letzten Aktivität. Änderungen werden automatisch gespeichert.",
+    "Edit %1": "%1 bearbeiten",
+    "Preview %1": "Vorschau von %1",
+    "Lowers the screen brightness.": "Senkt die Bildschirmhelligkeit.",
+    "Shows the lockscreen.": "Zeigt den Sperrbildschirm.",
+    "Blanks the screens.": "Schaltet die Bildschirme aus.",
+    "Puts the computer to sleep.": "Versetzt den Computer in den Ruhezustand.",
     "Turn off display": "Bildschirm ausschalten"
   },
   "fr": {
@@ -6242,7 +6266,13 @@ var qml = {
     "Idle timings": "Délais d’inactivité",
     "Lock session": "Verrouiller la session",
     "Run the enabled idle steps automatically.": "Exécuter automatiquement les étapes d’inactivité activées.",
-    "Time since last activity": "Temps écoulé depuis la dernière activité",
+    "Each delay counts from your last activity. Changes save automatically.": "Chaque délai compte à partir de votre dernière activité. Les modifications sont enregistrées automatiquement.",
+    "Edit %1": "Modifier %1",
+    "Preview %1": "Aperçu de %1",
+    "Lowers the screen brightness.": "Baisse la luminosité de l’écran.",
+    "Shows the lockscreen.": "Affiche l’écran de verrouillage.",
+    "Blanks the screens.": "Éteint les écrans.",
+    "Puts the computer to sleep.": "Met l’ordinateur en veille.",
     "Turn off display": "Éteindre l’écran"
   },
   "ja": {
@@ -7484,7 +7514,13 @@ var qml = {
     "Idle timings": "アイドル時間",
     "Lock session": "セッションをロックする",
     "Run the enabled idle steps automatically.": "有効なアイドル時の手順を自動で実行します。",
-    "Time since last activity": "最後の操作からの時間",
+    "Each delay counts from your last activity. Changes save automatically.": "各待ち時間は最後の操作から数えます。変更は自動的に保存されます。",
+    "Edit %1": "%1 を編集",
+    "Preview %1": "%1 をプレビュー",
+    "Lowers the screen brightness.": "画面の明るさを下げます。",
+    "Shows the lockscreen.": "ロック画面を表示します。",
+    "Blanks the screens.": "画面を消します。",
+    "Puts the computer to sleep.": "コンピューターをスリープします。",
     "Turn off display": "画面をオフにする"
   },
   "zh_CN": {
@@ -8726,7 +8762,13 @@ var qml = {
     "Idle timings": "空闲计时",
     "Lock session": "锁定会话",
     "Run the enabled idle steps automatically.": "自动执行已启用的空闲步骤。",
-    "Time since last activity": "距上次操作的时间",
+    "Each delay counts from your last activity. Changes save automatically.": "每项延迟从你最后一次操作开始计算。更改会自动保存。",
+    "Edit %1": "编辑 %1",
+    "Preview %1": "预览 %1",
+    "Lowers the screen brightness.": "降低屏幕亮度。",
+    "Shows the lockscreen.": "显示锁屏。",
+    "Blanks the screens.": "关闭屏幕。",
+    "Puts the computer to sleep.": "让电脑进入睡眠。",
     "Turn off display": "关闭屏幕"
   },
   "ko": {
@@ -9968,7 +10010,13 @@ var qml = {
     "Idle timings": "유휴 시간 설정",
     "Lock session": "세션 잠그기",
     "Run the enabled idle steps automatically.": "활성화된 유휴 단계를 자동으로 실행합니다.",
-    "Time since last activity": "마지막 활동 이후 시간",
+    "Each delay counts from your last activity. Changes save automatically.": "각 지연 시간은 마지막 활동부터 계산됩니다. 변경 사항은 자동으로 저장됩니다.",
+    "Edit %1": "%1 편집",
+    "Preview %1": "%1 미리 보기",
+    "Lowers the screen brightness.": "화면 밝기를 낮춥니다.",
+    "Shows the lockscreen.": "잠금 화면을 표시합니다.",
+    "Blanks the screens.": "화면을 끕니다.",
+    "Puts the computer to sleep.": "컴퓨터를 절전 모드로 전환합니다.",
     "Turn off display": "화면 끄기"
   }
 };

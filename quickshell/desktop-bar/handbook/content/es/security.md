@@ -2,7 +2,7 @@
 
 **SUPER + M** bloquea la pantalla inmediatamente. El icono de bloqueo automático a la izquierda de la barra (tras Uso de IA) y el interruptor del Centro de control activan o desactivan juntos los pasos automáticos de inactividad. El Centro de control también tiene un botón para bloquear la pantalla.
 
-En **Configuración > Escritorio > Pantalla de bloqueo > Tiempos de inactividad** puedes ajustar el tiempo de cada paso o desactivarlo por separado. El tiempo se cuenta desde la última actividad. Cada paso activo debe tener un tiempo mayor que el paso activo anterior. Haz clic en **Aplicar** para guardar. Si el bloqueo automático está desactivado, los tiempos guardados se aplicarán al volver a activarlo.
+En **Configuración > Escritorio > Pantalla de bloqueo**, el botón de edición junto al bloqueo automático abre **Tiempos de inactividad**, donde puedes ajustar el tiempo de cada paso o desactivarlo por separado. El tiempo se cuenta desde la última actividad. Cada paso activo debe tener un tiempo mayor que el paso activo anterior. Los cambios se guardan automáticamente mientras los pasos estén en orden. Si el bloqueo automático está desactivado, los tiempos guardados se aplicarán al volver a activarlo.
 
 De forma predeterminada, las pantallas compatibles se atenúan a los 14 minutos, la sesión se bloquea a los 15 minutos, la pantalla se apaga a los 30 minutos y el equipo se suspende tras una hora. La atenuación reduce el brillo a aproximadamente el 30 % del nivel anterior. La actividad o desactivar el bloqueo automático restaura ese nivel. Se omiten los monitores externos sin control de brillo DDC. Con el bloqueo automático activo, la sesión se bloquea antes de la suspensión aunque el paso de bloqueo por tiempo esté desactivado.
 

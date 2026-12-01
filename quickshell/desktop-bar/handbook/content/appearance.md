@@ -135,7 +135,8 @@ Open Settings > Appearance > Fonts & Cursor. Cursor family chooses Bibata Modern
 ## Choose a lockscreen
 
 **Settings > Lockscreen** sets the design of both the lockscreen and the login
-screen. Existing preferences survive theme changes.
+screen. Existing preferences survive theme changes. The eye button on a design's
+card previews it full screen without choosing it; Escape closes the preview.
 
 Available designs are Clockwork Neo Orbital, Clockwork Tape, Eitr, Girl Coffee,
 Girl Pillow, Material Dark, Material Light, Nothing and Theme Wallpaper, followed

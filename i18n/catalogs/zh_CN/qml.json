@@ -1237,6 +1237,12 @@
   "Idle timings": "空闲计时",
   "Lock session": "锁定会话",
   "Run the enabled idle steps automatically.": "自动执行已启用的空闲步骤。",
-  "Time since last activity": "距上次操作的时间",
+  "Each delay counts from your last activity. Changes save automatically.": "每项延迟从你最后一次操作开始计算。更改会自动保存。",
+  "Edit %1": "编辑 %1",
+  "Preview %1": "预览 %1",
+  "Lowers the screen brightness.": "降低屏幕亮度。",
+  "Shows the lockscreen.": "显示锁屏。",
+  "Blanks the screens.": "关闭屏幕。",
+  "Puts the computer to sleep.": "让电脑进入睡眠。",
   "Turn off display": "关闭屏幕"
 }

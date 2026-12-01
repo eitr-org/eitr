@@ -1236,7 +1236,13 @@
   "Idle timings": "Idle timings",
   "Lock session": "Lock session",
   "Run the enabled idle steps automatically.": "Run the enabled idle steps automatically.",
-  "Time since last activity": "Time since last activity",
   "Turn off display": "Turn off display",
-  "14 minutes": "14 minutes"
+  "14 minutes": "14 minutes",
+  "Each delay counts from your last activity. Changes save automatically.": "Each delay counts from your last activity. Changes save automatically.",
+  "Edit %1": "Edit %1",
+  "Blanks the screens.": "Blanks the screens.",
+  "Lowers the screen brightness.": "Lowers the screen brightness.",
+  "Puts the computer to sleep.": "Puts the computer to sleep.",
+  "Shows the lockscreen.": "Shows the lockscreen.",
+  "Preview %1": "Preview %1"
 }

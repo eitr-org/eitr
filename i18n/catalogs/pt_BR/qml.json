@@ -1237,6 +1237,12 @@
   "Idle timings": "Tempos de inatividade",
   "Lock session": "Bloquear a sessão",
   "Run the enabled idle steps automatically.": "Executar automaticamente as etapas de inatividade ativadas.",
-  "Time since last activity": "Tempo desde a última atividade",
+  "Each delay counts from your last activity. Changes save automatically.": "Cada atraso conta a partir da sua última atividade. As alterações são salvas automaticamente.",
+  "Edit %1": "Editar %1",
+  "Preview %1": "Pré-visualizar %1",
+  "Lowers the screen brightness.": "Reduz o brilho da tela.",
+  "Shows the lockscreen.": "Mostra a tela de bloqueio.",
+  "Blanks the screens.": "Desliga as telas.",
+  "Puts the computer to sleep.": "Coloca o computador em suspensão.",
   "Turn off display": "Desligar a tela"
 }

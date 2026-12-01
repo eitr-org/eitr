@@ -94,7 +94,7 @@ Ouvrez Paramètres > Apparence > Polices et curseur. Famille du pointeur choisit
 
 ## Choisir un écran de verrouillage
 
-**Paramètres > Écran de verrouillage** définit le verrouillage et l’écran de connexion. Les changements de thème conservent vos préférences.
+**Paramètres > Écran de verrouillage** définit le verrouillage et l’écran de connexion. Les changements de thème conservent vos préférences. Le bouton en forme d’œil d’une carte affiche le modèle en plein écran sans le choisir ; Échap ferme l’aperçu.
 
 Les modèles disponibles sont Clockwork Neo Orbital, Clockwork Tape, Eitr, Girl Coffee, Girl Pillow, Material Dark, Material Light, Nothing et Theme Wallpaper. Vos propres écrans de verrouillage suivent ; les aperçus ne verrouillent pas la session. Un modèle retiré est remplacé par Clockwork Tape. Les nouvelles installations commencent avec Eitr.
 

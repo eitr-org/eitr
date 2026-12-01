@@ -34,6 +34,8 @@ Item {
     readonly property bool labelRaised: expanded || currentIndex >= 0
     // Room above the field for the raised label, so stacked fields never touch.
     readonly property real labelRoom: outlined ? 8 : 0
+    // Middle of the field itself, for controls set beside it (the label and helper text excluded).
+    readonly property real fieldCenter: labelRoom + button.height / 2
     // Shown when no choice matches current.
     property string placeholder: Eitr.I18n.tr("Unavailable")
     // An optional per-row action (for example Rename), shown on the hovered or highlighted row.

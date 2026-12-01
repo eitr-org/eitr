@@ -2,7 +2,7 @@
 
 **SUPER + M** bloqueia a tela imediatamente. O ícone de bloqueio automático à esquerda da barra (depois de Uso de IA) e o controle na Central de controle ativam ou desativam juntas as etapas automáticas de inatividade. A Central de controle também tem um botão para bloquear a tela.
 
-Em **Configurações > Área de trabalho > Tela de bloqueio > Tempos de inatividade**, ajuste o tempo de cada etapa ou desative-a individualmente. O tempo é contado desde a última atividade. Cada etapa ativa precisa de um tempo maior que o da etapa ativa anterior. Clique em **Aplicar** para salvar. Se o bloqueio automático estiver desligado, os tempos salvos entram em vigor na próxima vez que ele for ligado.
+Em **Configurações > Área de trabalho > Tela de bloqueio**, o botão de edição ao lado do bloqueio automático abre **Tempos de inatividade**, onde você ajusta o tempo de cada etapa ou desative-a individualmente. O tempo é contado desde a última atividade. Cada etapa ativa precisa de um tempo maior que o da etapa ativa anterior. As alterações são salvas automaticamente enquanto as etapas estiverem em ordem. Se o bloqueio automático estiver desligado, os tempos salvos entram em vigor na próxima vez que ele for ligado.
 
 Por padrão, telas compatíveis escurecem após 14 minutos, a sessão é bloqueada após 15 minutos, a tela desliga após 30 minutos e o computador suspende após uma hora. O brilho cai para cerca de 30% do nível anterior. Retomar a atividade ou desligar o bloqueio automático restaura o brilho anterior. Monitores externos sem controle de brilho DDC são ignorados. Com o bloqueio automático ligado, a sessão é bloqueada antes de suspender mesmo com a etapa de bloqueio por tempo desativada.
 

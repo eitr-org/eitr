@@ -809,7 +809,5 @@
   "Input Methods": "入力メソッド",
   "Collapse icons": "アイコンを折りたたむ",
   "Show a button to hide or reveal status icons in Full, Centered, Tabs and Islands.": "フル、センター、タブ、アイランドでステータスアイコンの表示を切り替えるボタンを表示します。",
-  "Keep all available status icons visible.": "利用可能なステータスアイコンをすべて表示します。",
-  "Choose when the display dims, locks, turns off or the computer sleeps": "画面を暗くする、ロックする、消灯する、またはサスペンドするまでの時間を設定",
-  "Idle timings": "アイドル時間"
+  "Keep all available status icons visible.": "利用可能なステータスアイコンをすべて表示します。"
 }

@@ -89,7 +89,7 @@ Eitr 和 Eitr Light 为内置主题，离线时亦可使用。可从“发现”
 
 ## 选择锁屏
 
-**设置 > 锁屏**用于设置锁定屏幕和登录屏幕的设计。现有首选项在主题更改后依然有效。
+**设置 > 锁屏**用于设置锁定屏幕和登录屏幕的设计。现有首选项在主题更改后依然有效。点击卡片上的眼睛按钮可全屏预览该设计而不选中它；按 Esc 关闭预览。
 
 可用的设计包括 Clockwork Neo Orbital、Clockwork Tape、Eitr、Girl Coffee、Girl Pillow、Material Dark、Material Light、Nothing 和 Theme Wallpaper，随后是您自创的任何锁屏；预览不会锁定会话。如果选中的设计不再随附，则会自动切换到 Clockwork Tape。全新安装以 Eitr 开始。
 

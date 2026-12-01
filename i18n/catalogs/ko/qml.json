@@ -1237,6 +1237,12 @@
   "Idle timings": "유휴 시간 설정",
   "Lock session": "세션 잠그기",
   "Run the enabled idle steps automatically.": "활성화된 유휴 단계를 자동으로 실행합니다.",
-  "Time since last activity": "마지막 활동 이후 시간",
+  "Each delay counts from your last activity. Changes save automatically.": "각 지연 시간은 마지막 활동부터 계산됩니다. 변경 사항은 자동으로 저장됩니다.",
+  "Edit %1": "%1 편집",
+  "Preview %1": "%1 미리 보기",
+  "Lowers the screen brightness.": "화면 밝기를 낮춥니다.",
+  "Shows the lockscreen.": "잠금 화면을 표시합니다.",
+  "Blanks the screens.": "화면을 끕니다.",
+  "Puts the computer to sleep.": "컴퓨터를 절전 모드로 전환합니다.",
   "Turn off display": "화면 끄기"
 }

@@ -8,7 +8,7 @@ from layout_render import BAR, capture_path, render, render_environment
 
 
 class IdleSettingsRenderTests(unittest.TestCase):
-    def test_idle_card_renders_and_rejects_out_of_order_steps(self):
+    def test_idle_sheet_opens_from_the_row_and_rejects_out_of_order_steps(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             dark = capture_path('IDLE', root, 'idle-settings-dark.png')
@@ -24,31 +24,44 @@ ShellRoot {{
     Window {{
         id: window
         visible: true
-        width: 540
-        height: 462
+        width: 560
+        height: 520
         Rectangle {{ anchors.fill: parent; color: SettingsPalette.background }}
-        SettingsIdleCard {{
-            id: card
-            x: 18; y: 18; width: parent.width - 36
-            context: ({{active: true, live: true, page: "lockscreen"}})
+        ToggleRow {{
+            id: idleRow
+            x: 18; y: 12; width: parent.width - 36
+            text: "Idle Lock"; description: "Run the enabled idle steps automatically."
+            foreground: SettingsPalette.foreground; accent: SettingsPalette.accent
+            checked: true; editable: true
+            onEditRequested: sheet.open()
+        }}
+        SettingsIdleSheet {{
+            id: sheet
+            // Not live: the test must never save or restart the real hypridle.
+            context: ({{active: true, live: false, page: "lockscreen"}})
         }}
         Timer {{
-            interval: 350; repeat: true; running: true
+            interval: 350; running: true
             onTriggered: {{
-                if (!card.loaded) return;
-                stop();
-                if (!card.ordered || card.dirty || card.draft.dim.minutes * 60 !== 840
-                        || card.y + card.height > window.height) Qt.exit(1);
-                else window.contentItem.grabToImage(function(darkImage) {{
+                sheet.draft = {{dim: {{enabled: true, minutes: 14}}, lock: {{enabled: true, minutes: 15}}, screenOff: {{enabled: true, minutes: 30}}, suspend: {{enabled: true, minutes: 60}}}};
+                idleRow.editRequested();
+                darkCapture.start();
+            }}
+        }}
+        Timer {{
+            id: darkCapture
+            interval: 400
+            onTriggered: {{
+                if (!sheet.opened || !sheet.loaded || !sheet.ordered) {{ Qt.exit(1); return; }}
+                window.contentItem.grabToImage(function(darkImage) {{
                     if (!darkImage.saveToFile({json.dumps(str(dark))})) {{ Qt.exit(2); return; }}
                     SettingsPalette.themeBackground = "#f4f2ed";
                     SettingsPalette.themeForeground = "#242422";
                     SettingsPalette.themeAccent = "#775122";
-                    card.edit("lock", {{minutes: 10}});
-                    if (card.ordered || !card.dirty) {{ Qt.exit(3); return; }}
-                    card.edit("dim", {{enabled: false}});
-                    if (!card.ordered) {{ Qt.exit(4); return; }}
-                    card.edit("lock", {{minutes: 15}});
+                    sheet.edit("lock", {{minutes: 10}});
+                    if (sheet.ordered) {{ Qt.exit(3); return; }}
+                    sheet.edit("dim", {{enabled: false}});
+                    if (!sheet.ordered) {{ Qt.exit(4); return; }}
                     lightCapture.start();
                 }});
             }}

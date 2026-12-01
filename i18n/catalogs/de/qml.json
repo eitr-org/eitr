@@ -1237,6 +1237,12 @@
   "Idle timings": "Leerlaufzeiten",
   "Lock session": "Sitzung sperren",
   "Run the enabled idle steps automatically.": "Aktive Leerlaufschritte automatisch ausführen.",
-  "Time since last activity": "Zeit seit der letzten Aktivität",
+  "Each delay counts from your last activity. Changes save automatically.": "Jede Verzögerung zählt ab deiner letzten Aktivität. Änderungen werden automatisch gespeichert.",
+  "Edit %1": "%1 bearbeiten",
+  "Preview %1": "Vorschau von %1",
+  "Lowers the screen brightness.": "Senkt die Bildschirmhelligkeit.",
+  "Shows the lockscreen.": "Zeigt den Sperrbildschirm.",
+  "Blanks the screens.": "Schaltet die Bildschirme aus.",
+  "Puts the computer to sleep.": "Versetzt den Computer in den Ruhezustand.",
   "Turn off display": "Bildschirm ausschalten"
 }

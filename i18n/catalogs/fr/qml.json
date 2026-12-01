@@ -1237,6 +1237,12 @@
   "Idle timings": "Délais d’inactivité",
   "Lock session": "Verrouiller la session",
   "Run the enabled idle steps automatically.": "Exécuter automatiquement les étapes d’inactivité activées.",
-  "Time since last activity": "Temps écoulé depuis la dernière activité",
+  "Each delay counts from your last activity. Changes save automatically.": "Chaque délai compte à partir de votre dernière activité. Les modifications sont enregistrées automatiquement.",
+  "Edit %1": "Modifier %1",
+  "Preview %1": "Aperçu de %1",
+  "Lowers the screen brightness.": "Baisse la luminosité de l’écran.",
+  "Shows the lockscreen.": "Affiche l’écran de verrouillage.",
+  "Blanks the screens.": "Éteint les écrans.",
+  "Puts the computer to sleep.": "Met l’ordinateur en veille.",
   "Turn off display": "Éteindre l’écran"
 }

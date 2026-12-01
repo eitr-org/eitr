@@ -92,7 +92,7 @@ Abra Configurações > Aparência > Fontes e cursor. Família do ponteiro escolh
 
 ## Escolher uma tela de bloqueio
 
-**Configurações > Tela de bloqueio** define o desenho da tela de bloqueio e da tela de login. As preferências existentes são mantidas nas trocas de tema.
+**Configurações > Tela de bloqueio** define o desenho da tela de bloqueio e da tela de login. As preferências existentes são mantidas nas trocas de tema. O botão de olho de um cartão mostra o desenho em tela cheia sem escolhê-lo; Esc fecha a prévia.
 
 Os desenhos disponíveis são Clockwork Neo Orbital, Clockwork Tape, Eitr, Girl Coffee, Girl Pillow, Material Dark, Material Light, Nothing e Theme Wallpaper. Depois vêm as suas próprias telas de bloqueio; prévias não bloqueiam a sessão. Uma escolha removida da distribuição passa para Clockwork Tape. Novas instalações começam com Eitr.
 

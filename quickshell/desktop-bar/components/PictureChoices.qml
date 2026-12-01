@@ -31,6 +31,9 @@ Flow {
     readonly property bool aboutPictures: kind === "about-logo"
     readonly property bool smallCards: compact && !barPictures
     signal chosen(string value)
+    // A small eye button on each card asks to preview that choice without choosing it.
+    property bool previewable: false
+    signal previewRequested(string value)
     width: parent ? parent.width : 600
     spacing: 8
     Repeater {
@@ -94,6 +97,26 @@ Flow {
                 elide: Text.ElideRight
             }
             MouseArea { id: pointer; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: { card.forceActiveFocus(); control.chosen(card.value); } }
+            Rectangle {
+                // Keeps the eye readable over light and dark pictures.
+                visible: control.previewable
+                anchors.fill: previewButton
+                radius: DesktopStyle.radius(6)
+                color: Qt.alpha(control.background, 0.75)
+            }
+            PanelButton {
+                id: previewButton
+                objectName: "preview-" + card.value
+                visible: control.previewable
+                anchors.right: parent.right; anchors.top: parent.top; anchors.margins: 12
+                width: 24; height: 24; icon: true; iconSize: 13
+                foreground: control.foreground
+                text: "\uf06e"
+                Accessible.name: Eitr.I18n.tr("Preview %1").arg(label.text)
+                onClicked: control.previewRequested(card.value)
+                HoverHandler { id: previewHover }
+                BarTooltip { target: previewButton; hovered: previewHover.hovered; text: Eitr.I18n.tr("Preview"); foreground: control.foreground; background: control.raised }
+            }
         }
     }
 }

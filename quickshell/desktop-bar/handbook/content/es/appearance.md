@@ -92,7 +92,7 @@ Abre Configuración > Apariencia > Fuentes y cursor. Familia del puntero elige B
 
 ## Elegir una pantalla de bloqueo
 
-**Configuración > Pantalla de bloqueo** define el diseño del bloqueo y del inicio de sesión. Los cambios de tema conservan tus preferencias.
+**Configuración > Pantalla de bloqueo** define el diseño del bloqueo y del inicio de sesión. Los cambios de tema conservan tus preferencias. El botón del ojo de una tarjeta muestra el diseño a pantalla completa sin elegirlo; Escape cierra la vista previa.
 
 Los diseños disponibles son Clockwork Neo Orbital, Clockwork Tape, Eitr, Girl Coffee, Girl Pillow, Material Dark, Material Light, Nothing y Theme Wallpaper. Después aparecen tus propias pantallas de bloqueo; las vistas previas no bloquean la sesión. Elegir un diseño retirado pasa a Clockwork Tape. Las instalaciones nuevas empiezan con Eitr.
 

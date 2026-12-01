@@ -90,7 +90,7 @@ Hyprpaper가 선택된 배경화면을 표시할 수 없는 경우 바는 울트
 
 ## 잠금 화면 선택
 
-**설정 > 잠금 화면**은 잠금 화면과 로그인 화면 모두의 디자인을 설정합니다. 기존 기본 설정은 테마 변경 후에도 유지됩니다.
+**설정 > 잠금 화면**은 잠금 화면과 로그인 화면 모두의 디자인을 설정합니다. 기존 기본 설정은 테마 변경 후에도 유지됩니다. 카드의 눈 모양 버튼을 누르면 선택하지 않고 디자인을 전체 화면으로 미리 볼 수 있으며, Esc로 미리 보기를 닫습니다.
 
 사용 가능한 디자인은 Clockwork Neo Orbital, Clockwork Tape, Eitr, Girl Coffee, Girl Pillow, Material Dark, Material Light, Nothing 및 Theme Wallpaper이며, 그 뒤에 사용자가 직접 추가한 잠금 화면이 이어집니다. 미리보기는 세션을 잠그지 않습니다. 더 이상 제공되지 않는 디자인을 선택하면 Clockwork Tape로 변경됩니다. 새로운 설치는 Eitr로 시작합니다.
 
