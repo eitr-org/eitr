@@ -74,7 +74,10 @@ return function(paths, quote)
         local local_rows = rows_on(monitor_name(monitor))
         if #local_rows == 0 then return hl.dispatch(hl.dsp.focus({workspace = offset > 0 and "e+1" or "e-1"})) end
         local existing = {}
-        for _, workspace in ipairs(hl.get_workspaces()) do existing[workspace.id] = true end
+        -- Special workspaces (scratchpads) have no id; skip them.
+        for _, workspace in ipairs(hl.get_workspaces()) do
+            if workspace.id then existing[workspace.id] = true end
+        end
         local open = {}
         for _, row in ipairs(local_rows) do
             if existing[row.id] then table.insert(open, row) end

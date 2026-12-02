@@ -206,7 +206,7 @@ hl = {on = function(name, callback) events[name] = callback end,
       dispatch = function(value) table.insert(dispatched, value) end,
       get_active_monitor = function() return active_monitor end,
       get_active_window = function() return {monitor = {name = "B"}} end,
-      get_workspaces = function() return {{id = 1}, {id = 3}} end,
+      get_workspaces = function() return {{id = 1}, {name = "special:magic"}, {id = 3}} end,
       dsp = {focus = function(spec) return "focus " .. tostring(spec.monitor or spec.workspace) end,
              window = {move = function(spec) return "move " .. tostring(spec.workspace) end}}}
 local action = dofile(root .. "/hypr/workspaces.lua")({config = config, code = function(relative) return root .. "/" .. relative end},
