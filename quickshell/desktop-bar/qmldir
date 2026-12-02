@@ -254,6 +254,7 @@ ConnectionRow components/ConnectionRow.qml
 BluetoothDiscovery components/BluetoothDiscovery.qml
 SettingsSummaryEntry components/SettingsSummaryEntry.qml
 CatalogEmptyState components/CatalogEmptyState.qml
+PanelTextArea components/PanelTextArea.qml
 PanelTextField components/PanelTextField.qml
 SpinningGlyph components/SpinningGlyph.qml
 BluetoothConnector components/BluetoothConnector.qml

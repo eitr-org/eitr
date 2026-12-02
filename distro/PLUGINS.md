@@ -210,7 +210,10 @@ and no larger than 64 KiB. Symlinks are refused anywhere in the repository.
 `api.controls` holds Eitr's own themed controls as components: `dropdown`
 (ChoiceDropdown: `floatingLabel` and `helperText`, which every dropdown sets, `choices`
 of `{value, label}`, `current`, `available`, signal `chosen(value)`), `button` (PanelButton: `text`, or `icon: true` with a glyph as
-`text`; signal `clicked()`), `textField` (PanelTextField) and `toggle` (PanelSwitch:
+`text`; signal `clicked()`), `textField` (PanelTextField), `textArea` (PanelTextArea: `text`,
+`placeholderText`, `maximumLines`, default 5, `minimumHeight`; it grows with the text up
+to that many lines and then scrolls; Enter emits `submitted()`, Shift+Enter adds a line;
+older desktops lack it, so fall back to `textField`) and `toggle` (PanelSwitch:
 `checked`, signal `toggled()`). They already follow the theme, corners and
 fonts. Use them instead of drawing look-alike controls, so plugins match the desktop:
 

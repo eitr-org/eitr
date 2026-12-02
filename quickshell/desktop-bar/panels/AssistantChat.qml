@@ -150,28 +150,14 @@ FocusScope {
         RowLayout {
             Layout.fillWidth: true
             // Starts as tall as Send and grows with the text up to five lines, then scrolls.
-            ScrollView {
+            PanelTextArea {
+                id: input
                 Layout.fillWidth: true; Layout.alignment: Qt.AlignBottom
-                Layout.preferredHeight: Math.min(input.lineHeight * 5 + input.topPadding + input.bottomPadding,
-                                                 Math.max(sendButton.height, input.implicitHeight))
-                TextArea {
-                    id: input
-                    readonly property real lineHeight: Math.ceil(fontMetrics.height)
-                    FontMetrics { id: fontMetrics; font: input.font }
-                    topPadding: Math.max(0, Math.floor((sendButton.height - lineHeight) / 2)); bottomPadding: topPadding
-                    leftPadding: 10; rightPadding: 10
-                    readOnly: chat.requestPending
-                    placeholderText: Eitr.I18n.tr("Ask anything…")
-                    color: chat.foreground; placeholderTextColor: Qt.alpha(chat.foreground, PanelStyle.secondaryTextOpacity)
-                    wrapMode: TextEdit.Wrap; selectByMouse: true
-                    font.family: DesktopFonts.family; font.pixelSize: PanelStyle.bodySize
-                    background: Rectangle { color: Qt.alpha(chat.foreground, 0.06); radius: DesktopStyle.radius(PanelStyle.controlRadius) }
-                    Keys.onPressed: function(event) {
-                        if ((event.key === Qt.Key_Return || event.key === Qt.Key_Enter) && !(event.modifiers & Qt.ShiftModifier)) {
-                            event.accepted = true; chat.send();
-                        }
-                    }
-                }
+                minimumHeight: sendButton.height
+                foreground: chat.foreground
+                readOnly: chat.requestPending
+                placeholderText: Eitr.I18n.tr("Ask anything…")
+                onSubmitted: chat.send()
             }
             PanelButton { id: sendButton; Layout.alignment: Qt.AlignBottom; foreground: chat.foreground; text: Eitr.I18n.tr("Send"); available: !chat.requestPending && input.text.trim() !== ""; onClicked: chat.send() }
         }
