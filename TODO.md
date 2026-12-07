@@ -28,8 +28,6 @@ item says what decides the next step. Remove an item when it ships;
 - **Voice reminders, two-way sync.** Read-only Google/Outlook/iCal subscriptions are
   done (Tools > Reminders > Calendar Sources). Creating or editing provider events needs account
   sign-in (OAuth, with Google's app verification).
-- **Clock alarm effect.** Replace the theme-colored pulse in `clock/AlarmEffect.qml`
-  once the owner records the intended effect. Keep the Reduce motion behavior.
 - **Eitr Store, next.** `eitr-org/eitr-store` is public with the schema 2 index and its
   validation workflow; fan content is allowed (`distro/STORE.md`, Community content). Listed:
   the owner's fan themes (`erickbatistaprado/eitr-theme-*`, from 2026-11-23). A
