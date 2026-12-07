@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 set -euo pipefail
-if quickshell list --all 2>/dev/null | grep -q 'Config path: .*/emoji-picker/shell.qml'; then
+if grep -q 'Config path: .*/emoji-picker/shell.qml' < <(quickshell list --all 2>/dev/null); then
     eitr-shell emoji-picker kill
 else
     eitr-shell emoji-picker --daemonize

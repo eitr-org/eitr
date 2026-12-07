@@ -22,7 +22,7 @@ HELPER="$(dirname "${BASH_SOURCE[0]}")/vscode-theme.py"
 if [[ -n "$EXTENSION_ID" && "${EITR_NO_SESSION:-}" != 1 ]] && command -v code >/dev/null 2>&1; then
   if [[ -n "$LOCAL_VSIX" && -f "$CURRENT_DIR/$LOCAL_VSIX" ]]; then
     code --install-extension "$CURRENT_DIR/$LOCAL_VSIX" --force
-  elif ! code --list-extensions | grep -qx "$EXTENSION_ID"; then
+  elif ! grep -qx "$EXTENSION_ID" < <(code --list-extensions); then
     code --install-extension "$EXTENSION_ID"
   fi
 fi
