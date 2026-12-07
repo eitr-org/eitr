@@ -198,7 +198,7 @@ Each update starts with a summary: old and new commit, commit subjects, changed 
 
 Press `d` to read the full diff in a pager (`delta` when it is installed, otherwise `less -R`), Enter to update, or Esc to keep the current version. When the history was rewritten, so the approved commit is not part of the new one, Eitr does not update automatically and says why; remove the plugin and add it again if you still trust it.
 
-Non-interactive updates skip plugins. Plugins > Installed Plugins > the plugin offers Update and Remove; removal asks for confirmation and removes its files, rows and service. The same flows are available through `eitr plugin list`, `eitr plugin add URL`, `eitr plugin update [ID]` and `eitr plugin remove ID`.
+Non-interactive updates skip plugins. Plugins > Installed Plugins > the plugin offers Update and Remove; removal asks for confirmation and removes its files, rows and service. When the plugin saved data in `~/.local/share/eitr/plugin-data/<id>/` (such as downloaded models), removal shows its size and asks whether to delete it too; Esc, or leaving the Store's switch off, keeps it for a later reinstall. The same flows are available through `eitr plugin list`, `eitr plugin add URL`, `eitr plugin update [ID]` and `eitr plugin remove ID`.
 
 Eitr ships a plugin blocklist inside the signed `eitr-desktop` package, so pacman’s package signature protects it. Each entry names a repository, a commit or a plugin id, with a reason. Adding or updating a blocked plugin is refused. An installed plugin that becomes blocked stops: its rows leave Plugins > Installed Plugins, it cannot be launched, its service is stopped and disabled, and one notification names it and the reason, with a Remove button.
 

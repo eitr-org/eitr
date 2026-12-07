@@ -10,7 +10,7 @@
       "reason": "One restore and undo engine with target validation and durable journals."
     },
     "distro/lib/eitr_plugin_install.py": {
-      "lines": 1098,
+      "lines": 1104,
       "reason": "One approved plugin transaction, including package provenance and shared ownership transfer."
     },
     "distro/lib/eitr_profile.py": {
@@ -62,7 +62,7 @@
       "reason": "Barely over the limit; OBS launch, status, recording actions and the CLI after the capture options moved out."
     },
     "quickshell/desktop-bar/store/StoreState.qml": {
-      "lines": 462,
+      "lines": 463,
       "reason": "The Store window owns lazy catalog loading, active listings, and review state for each opening."
     },
     "quickshell/lockscreen/imports/LockscreenComponents/MaterialYouDesign.qml": {

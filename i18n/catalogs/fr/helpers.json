@@ -1893,5 +1893,6 @@
   "Could not save local voting data.": "Impossible d’enregistrer les données de vote locales.",
   "Install this Store item before rating it.": "Installez cet article de la boutique avant de le noter.",
   "Invalid vote.": "Vote non valide.",
-  "Vote could not be confirmed. Try again.": "Impossible de confirmer le vote. Réessayez."
+  "Vote could not be confirmed. Try again.": "Impossible de confirmer le vote. Réessayez.",
+  "Also delete its saved data ({size}), such as downloaded models?": "Effacer aussi ses données enregistrées ({size}), comme les modèles téléchargés ?"
 }

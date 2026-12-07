@@ -1245,5 +1245,6 @@
   "Blanks the screens.": "画面を消します。",
   "Puts the computer to sleep.": "コンピューターをスリープします。",
   "Turn off display": "画面をオフにする",
-  "Bluetooth microphones switch on when an app records, so the level shows only then.": "Bluetoothマイクはアプリが録音するときにオンになるため、レベルはそのときだけ表示されます。"
+  "Bluetooth microphones switch on when an app records, so the level shows only then.": "Bluetoothマイクはアプリが録音するときにオンになるため、レベルはそのときだけ表示されます。",
+  "Also delete its saved data ({size}), such as downloaded models?": "保存されたデータ（{size}、ダウンロードしたモデルなど）も削除しますか？"
 }

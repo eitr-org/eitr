@@ -1245,5 +1245,6 @@
   "Blanks the screens.": "화면을 끕니다.",
   "Puts the computer to sleep.": "컴퓨터를 절전 모드로 전환합니다.",
   "Turn off display": "화면 끄기",
-  "Bluetooth microphones switch on when an app records, so the level shows only then.": "블루투스 마이크는 앱이 녹음할 때 켜지므로 그때만 입력 레벨이 표시됩니다."
+  "Bluetooth microphones switch on when an app records, so the level shows only then.": "블루투스 마이크는 앱이 녹음할 때 켜지므로 그때만 입력 레벨이 표시됩니다.",
+  "Also delete its saved data ({size}), such as downloaded models?": "저장된 데이터({size}, 다운로드한 모델 등)도 삭제할까요?"
 }

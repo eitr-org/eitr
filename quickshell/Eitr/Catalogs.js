@@ -1282,7 +1282,8 @@ var qml = {
     "Puts the computer to sleep.": "Puts the computer to sleep.",
     "Shows the lockscreen.": "Shows the lockscreen.",
     "Preview %1": "Preview %1",
-    "Bluetooth microphones switch on when an app records, so the level shows only then.": "Bluetooth microphones switch on when an app records, so the level shows only then."
+    "Bluetooth microphones switch on when an app records, so the level shows only then.": "Bluetooth microphones switch on when an app records, so the level shows only then.",
+    "Also delete its saved data ({size}), such as downloaded models?": "Also delete its saved data ({size}), such as downloaded models?"
   },
   "pt_BR": {
     "Eitr and Eitr Light are built in. Switch themes before removing your current Store theme.": "Eitr e Eitr Light vêm integrados. Troque de tema antes de remover o tema atual da loja.",
@@ -2531,7 +2532,8 @@ var qml = {
     "Blanks the screens.": "Desliga as telas.",
     "Puts the computer to sleep.": "Coloca o computador em suspensão.",
     "Turn off display": "Desligar a tela",
-    "Bluetooth microphones switch on when an app records, so the level shows only then.": "Microfones Bluetooth ligam quando um app grava, então o nível só aparece nessa hora."
+    "Bluetooth microphones switch on when an app records, so the level shows only then.": "Microfones Bluetooth ligam quando um app grava, então o nível só aparece nessa hora.",
+    "Also delete its saved data ({size}), such as downloaded models?": "Apagar também os dados salvos ({size}), como modelos baixados?"
   },
   "es": {
     "Eitr and Eitr Light are built in. Switch themes before removing your current Store theme.": "Eitr y Eitr Light vienen incluidos. Cambia de tema antes de eliminar el tema actual de la tienda.",
@@ -3780,7 +3782,8 @@ var qml = {
     "Blanks the screens.": "Apaga las pantallas.",
     "Puts the computer to sleep.": "Suspende el equipo.",
     "Turn off display": "Apagar la pantalla",
-    "Bluetooth microphones switch on when an app records, so the level shows only then.": "Los micrófonos Bluetooth se activan cuando una app graba, así que el nivel solo aparece entonces."
+    "Bluetooth microphones switch on when an app records, so the level shows only then.": "Los micrófonos Bluetooth se activan cuando una app graba, así que el nivel solo aparece entonces.",
+    "Also delete its saved data ({size}), such as downloaded models?": "¿Borrar también sus datos guardados ({size}), como los modelos descargados?"
   },
   "de": {
     "Eitr and Eitr Light are built in. Switch themes before removing your current Store theme.": "Eitr und Eitr Light sind vorinstalliert. Wechsle das Theme, bevor du dein aktuelles Store-Theme entfernst.",
@@ -5029,7 +5032,8 @@ var qml = {
     "Blanks the screens.": "Schaltet die Bildschirme aus.",
     "Puts the computer to sleep.": "Versetzt den Computer in den Ruhezustand.",
     "Turn off display": "Bildschirm ausschalten",
-    "Bluetooth microphones switch on when an app records, so the level shows only then.": "Bluetooth-Mikrofone schalten sich erst ein, wenn eine App aufnimmt; erst dann zeigt sich der Pegel."
+    "Bluetooth microphones switch on when an app records, so the level shows only then.": "Bluetooth-Mikrofone schalten sich erst ein, wenn eine App aufnimmt; erst dann zeigt sich der Pegel.",
+    "Also delete its saved data ({size}), such as downloaded models?": "Auch die gespeicherten Daten ({size}) löschen, etwa heruntergeladene Modelle?"
   },
   "fr": {
     "Eitr and Eitr Light are built in. Switch themes before removing your current Store theme.": "Eitr et Eitr Light sont intégrés. Changez de thème avant de supprimer le thème actuel de la boutique.",
@@ -6278,7 +6282,8 @@ var qml = {
     "Blanks the screens.": "Éteint les écrans.",
     "Puts the computer to sleep.": "Met l’ordinateur en veille.",
     "Turn off display": "Éteindre l’écran",
-    "Bluetooth microphones switch on when an app records, so the level shows only then.": "Les micros Bluetooth s’activent quand une app enregistre : le niveau ne s’affiche qu’à ce moment."
+    "Bluetooth microphones switch on when an app records, so the level shows only then.": "Les micros Bluetooth s’activent quand une app enregistre : le niveau ne s’affiche qu’à ce moment.",
+    "Also delete its saved data ({size}), such as downloaded models?": "Effacer aussi ses données enregistrées ({size}), comme les modèles téléchargés ?"
   },
   "ja": {
     "Eitr and Eitr Light are built in. Switch themes before removing your current Store theme.": "Eitr と Eitr Light は組み込みです。現在のストアテーマを削除するには、先に別のテーマに切り替えてください。",
@@ -7527,7 +7532,8 @@ var qml = {
     "Blanks the screens.": "画面を消します。",
     "Puts the computer to sleep.": "コンピューターをスリープします。",
     "Turn off display": "画面をオフにする",
-    "Bluetooth microphones switch on when an app records, so the level shows only then.": "Bluetoothマイクはアプリが録音するときにオンになるため、レベルはそのときだけ表示されます。"
+    "Bluetooth microphones switch on when an app records, so the level shows only then.": "Bluetoothマイクはアプリが録音するときにオンになるため、レベルはそのときだけ表示されます。",
+    "Also delete its saved data ({size}), such as downloaded models?": "保存されたデータ（{size}、ダウンロードしたモデルなど）も削除しますか？"
   },
   "zh_CN": {
     "Eitr and Eitr Light are built in. Switch themes before removing your current Store theme.": "Eitr 和 Eitr Light 为内置主题。移除当前商店主题前，请先切换到其他主题。",
@@ -8776,7 +8782,8 @@ var qml = {
     "Blanks the screens.": "关闭屏幕。",
     "Puts the computer to sleep.": "让电脑进入睡眠。",
     "Turn off display": "关闭屏幕",
-    "Bluetooth microphones switch on when an app records, so the level shows only then.": "蓝牙麦克风在应用录音时才会开启，因此只有那时才会显示输入电平。"
+    "Bluetooth microphones switch on when an app records, so the level shows only then.": "蓝牙麦克风在应用录音时才会开启，因此只有那时才会显示输入电平。",
+    "Also delete its saved data ({size}), such as downloaded models?": "同时删除其保存的数据（{size}，例如下载的模型）？"
   },
   "ko": {
     "Eitr and Eitr Light are built in. Switch themes before removing your current Store theme.": "Eitr와 Eitr Light는 기본 제공됩니다. 현재 스토어 테마를 제거하려면 먼저 다른 테마로 바꾸세요.",
@@ -10025,6 +10032,7 @@ var qml = {
     "Blanks the screens.": "화면을 끕니다.",
     "Puts the computer to sleep.": "컴퓨터를 절전 모드로 전환합니다.",
     "Turn off display": "화면 끄기",
-    "Bluetooth microphones switch on when an app records, so the level shows only then.": "블루투스 마이크는 앱이 녹음할 때 켜지므로 그때만 입력 레벨이 표시됩니다."
+    "Bluetooth microphones switch on when an app records, so the level shows only then.": "블루투스 마이크는 앱이 녹음할 때 켜지므로 그때만 입력 레벨이 표시됩니다.",
+    "Also delete its saved data ({size}), such as downloaded models?": "저장된 데이터({size}, 다운로드한 모델 등)도 삭제할까요?"
   }
 };

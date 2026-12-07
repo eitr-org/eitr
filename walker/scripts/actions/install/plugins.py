@@ -19,6 +19,7 @@ for parent in Path(__file__).resolve().parents:
         break
 
 import eitr_policy
+import eitr_plugin_data
 import eitr_plugin_packages
 import eitr_plugin_review
 import eitr_plugins
@@ -429,7 +430,8 @@ def remove(manager, plugin_id):
     if blocked:
         print(tr('This plugin is blocked: {reason}', reason=blocked[1]))
     return manager.remove(plugin_id, lambda record: confirm(tr('Remove plugin {id} and its service?', id=record['id'])),
-                          lambda packages: confirm(tr('Remove unused plugin-installed packages: {packages}?', packages=', '.join(packages))))
+                          lambda packages: confirm(tr('Remove unused plugin-installed packages: {packages}?', packages=', '.join(packages))),
+                          lambda size: confirm(tr('Also delete its saved data ({size}), such as downloaded models?', size=eitr_plugin_data.size_text(size))))
 
 
 def visual_rows(manager, plugin_id, monitors):

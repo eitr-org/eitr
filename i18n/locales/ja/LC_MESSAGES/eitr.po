@@ -355,6 +355,9 @@ msgstr "このディスク上のすべてのパーティションとファイル
 msgid "All themes"
 msgstr "すべてのテーマ"
 
+msgid "Also delete its saved data ({size}), such as downloaded models?"
+msgstr "保存されたデータ（{size}、ダウンロードしたモデルなど）も削除しますか？"
+
 msgid "An app class is required"
 msgstr "アプリのクラスが必要です"
 

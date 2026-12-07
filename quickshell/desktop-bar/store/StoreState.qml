@@ -15,6 +15,7 @@ Item {
     property var detailScroll
     property var addressInput
     property var removePackagesChoice
+    property var removeDataChoice
     property var searchField
     property var sidebar
     id: catalog
@@ -288,7 +289,7 @@ Item {
     function imageFor(item) { return item.previewUrl || ((item.storeKind || kind) === "plugins" && isInstalled(item) ? item.preview || item.icon : "") || previews[previewKey(item)] || previews[item.id] || ""; }
     readonly property var chosen: more.filter(item => (reviewIds || selected).includes(item.id)).map(item => reviewIds && detail && detail.id === item.id ? Object.assign({}, item, detail) : item)
     readonly property real totalSize: chosen.some(item => !item.size) ? 0 : chosen.reduce((total, item) => total + item.size, 0)
-    function sizeText(bytes) { if (!bytes) return Eitr.I18n.tr("Size unavailable"); return bytes < 1048576 ? Math.ceil(bytes / 1024) + " KiB" : (bytes / 1048576).toFixed(1) + " MiB"; }
+    function sizeText(bytes) { if (!bytes) return Eitr.I18n.tr("Size unavailable"); return bytes < 1048576 ? Math.ceil(bytes / 1024) + " KiB" : bytes < 1073741824 ? (bytes / 1048576).toFixed(1) + " MiB" : (bytes / 1073741824).toFixed(1) + " GiB"; }
     function badge(item) {
         return ({builtin: getMore ? Eitr.I18n.tr("Official") : Eitr.I18n.tr("Built in"), official: Eitr.I18n.tr("Official"), community: Eitr.I18n.tr("Community"), "third-party": Eitr.I18n.tr("Third-party"), own: Eitr.I18n.tr("Yours")})[item.kind] || Eitr.I18n.tr("Official");
     }
@@ -444,7 +445,7 @@ Item {
             function next(index) { if (index < groups.length) act("install", groups[index], () => next(index + 1)); }
             next(0);
         }
-        else if (removing) act("remove", {id: removing.id, removePackages: catalog.removePackagesChoice.checked ? removing.removablePackages || [] : []});
+        else if (removing) act("remove", {id: removing.id, removePackages: catalog.removePackagesChoice.checked ? removing.removablePackages || [] : [], removeData: catalog.removeDataChoice.checked && (removing.dataSize || 0) > 0});
     }
     onTabChanged: {
         if (tab === "updates") return;

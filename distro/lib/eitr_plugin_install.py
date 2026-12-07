@@ -15,6 +15,7 @@ import secrets
 import time
 from urllib.parse import urlsplit
 
+import eitr_plugin_data
 import eitr_plugin_packages
 import eitr_policy
 from eitr_i18n import mark, tr
@@ -977,7 +978,7 @@ class PluginInstall:
             except (OSError, ValueError):
                 continue
 
-    def remove(self, plugin_id, approve, remove_packages=None):
+    def remove(self, plugin_id, approve, remove_packages=None, remove_data=None):
         identifier(plugin_id)
         with self.lock():
             records = self.records()
@@ -988,6 +989,8 @@ class PluginInstall:
             candidates = eitr_plugin_packages.removable(record.get('packages', []), retained)
             if not approve(record):
                 return False
+            stored = eitr_plugin_data.size(plugin_id)
+            delete_data = bool(stored and remove_data and remove_data(stored))
             if candidates and remove_packages:
                 selected = remove_packages(candidates)
                 selected = candidates if selected is True else selected if isinstance(selected, list) else []
@@ -1002,6 +1005,8 @@ class PluginInstall:
                 self.service(plugin_id)
             if target.exists() and not record.get('path') and not record.get('bundled'):
                 shutil.rmtree(target)
+            if delete_data:
+                eitr_plugin_data.delete(plugin_id)
             for other_id, other in records.items():
                 if other_id != plugin_id:
                     shared = set(record.get('packages', [])) & set((self.spec(other_id) or {}).get('packages', []))
@@ -1085,6 +1090,7 @@ class PluginInstall:
                              removablePackages=eitr_plugin_packages.removable(eitr_plugin_packages.owned(plugin_id, record.get('packages', [])),
                                  {name for other_id in self.records() if other_id != plugin_id
                                   for name in (self.spec(other_id) or {}).get('packages', [])}),
+                             dataSize=eitr_plugin_data.size(plugin_id),
                              name=printable(spec['name']) if spec else plugin_id,
                              author=printable(spec['author']) if spec else '?', blocked=blocked.get(plugin_id, ('',))[0],
                              repository=printable(record['url']), repositoryPath=record.get('path', ''),

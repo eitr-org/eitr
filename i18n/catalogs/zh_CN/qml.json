@@ -1245,5 +1245,6 @@
   "Blanks the screens.": "关闭屏幕。",
   "Puts the computer to sleep.": "让电脑进入睡眠。",
   "Turn off display": "关闭屏幕",
-  "Bluetooth microphones switch on when an app records, so the level shows only then.": "蓝牙麦克风在应用录音时才会开启，因此只有那时才会显示输入电平。"
+  "Bluetooth microphones switch on when an app records, so the level shows only then.": "蓝牙麦克风在应用录音时才会开启，因此只有那时才会显示输入电平。",
+  "Also delete its saved data ({size}), such as downloaded models?": "同时删除其保存的数据（{size}，例如下载的模型）？"
 }

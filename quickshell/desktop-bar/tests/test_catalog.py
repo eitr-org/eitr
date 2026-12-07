@@ -573,7 +573,7 @@ ShellRoot {
       panel.sidebarFocus = false; panel.cursor = 0;
       keys.keyClick(Qt.Key_Down);
       if (panel.cursor !== Math.min(panel.columns, panel.locals.length - 1)) throw new Error("plugin grid Down");
-      panel.removing = Object.assign({}, panel.installed[0], {removablePackages:["wireguard-tools", "openvpn"]});
+      panel.removing = Object.assign({}, panel.installed[0], {removablePackages:["wireguard-tools", "openvpn"], dataSize:6871947674});
      } else if (sample.phase === 11) {
       panel.cancelSheet(); panel.tab = "discover"; panel.sourceFilter = "official"; panel.installed = [];
       panel.availableItems = [{id:"gallery",name:"Gallery plugin",kind:"official",author:"Example author",version:"1.2",description:"A plugin with pictures and video",repository:"https://example.invalid/plugins",folder:"plugins/gallery",preview:"preview.png",previewUrl:"PREVIEW",components:{rows:[{title:"Open notes",run:"notes.sh"}],ui:{widgets:[{title:"Desktop notes",qml:"Notes.qml"}]}},media:[{type:"image",path:"picture.png",caption:"Desktop picture"},{type:"video",path:"clip.webm",caption:"A short demonstration"}]}];

@@ -279,6 +279,9 @@
     "Already up to date.": [
       "quickshell/desktop-bar/store/StoreState.qml"
     ],
+    "Also delete its saved data ({size}), such as downloaded models?": [
+      "quickshell/desktop-bar/store/StoreRemove.qml"
+    ],
     "Always float": [
       "quickshell/desktop-bar/settings/SettingsWindowRulesPage.qml"
     ],
@@ -8048,6 +8051,9 @@
     ],
     "All themes": [
       "walker/scripts/actions/style/own.py"
+    ],
+    "Also delete its saved data ({size}), such as downloaded models?": [
+      "walker/scripts/actions/install/plugins.py"
     ],
     "An app class is required": [
       "distro/lib/eitr_window_rules.py"

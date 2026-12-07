@@ -1893,5 +1893,6 @@
   "Could not save local voting data.": "投票データを端末に保存できませんでした。",
   "Install this Store item before rating it.": "評価するにはこのストアアイテムをインストールしてください。",
   "Invalid vote.": "無効な投票です。",
-  "Vote could not be confirmed. Try again.": "投票を確認できませんでした。もう一度お試しください。"
+  "Vote could not be confirmed. Try again.": "投票を確認できませんでした。もう一度お試しください。",
+  "Also delete its saved data ({size}), such as downloaded models?": "保存されたデータ（{size}、ダウンロードしたモデルなど）も削除しますか？"
 }

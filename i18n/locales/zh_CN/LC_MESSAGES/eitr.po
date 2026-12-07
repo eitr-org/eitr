@@ -355,6 +355,9 @@ msgstr "此磁盘上的所有分区和文件都将被擦除。"
 msgid "All themes"
 msgstr "所有主题"
 
+msgid "Also delete its saved data ({size}), such as downloaded models?"
+msgstr "同时删除其保存的数据（{size}，例如下载的模型）？"
+
 msgid "An app class is required"
 msgstr "必须填写应用类名"
 

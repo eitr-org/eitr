@@ -151,7 +151,7 @@ Chaque mise à jour commence par un résumé : ancien et nouveau commit, sujets 
 
 Appuyez sur `d` pour lire le diff complet dans un pager (`delta` s’il est installé, sinon `less -R`), Entrée pour mettre à jour, ou Échap pour garder la version actuelle. Si l’historique a été réécrit et que le commit approuvé ne fait plus partie du nouveau, Eitr ne met pas à jour automatiquement et explique pourquoi ; supprimez le plugin et ajoutez-le de nouveau si vous lui faites toujours confiance.
 
-Les mises à jour non interactives ignorent les plugins. Plugins > Plugins installés > le plugin propose Mise à jour et Supprimer ; la suppression demande confirmation et retire fichiers, entrées et service. Les mêmes parcours existent avec `eitr plugin list`, `eitr plugin add URL`, `eitr plugin update [ID]` et `eitr plugin remove ID`.
+Les mises à jour non interactives ignorent les plugins. Plugins > Plugins installés > le plugin propose Mise à jour et Supprimer ; la suppression demande confirmation et retire fichiers, entrées et service. Si le plugin a enregistré des données dans `~/.local/share/eitr/plugin-data/<id>/` (comme des modèles téléchargés), la suppression affiche leur taille et demande s’il faut aussi les effacer ; Échap, ou l’interrupteur du Store laissé désactivé, les conserve pour une réinstallation ultérieure. Les mêmes parcours existent avec `eitr plugin list`, `eitr plugin add URL`, `eitr plugin update [ID]` et `eitr plugin remove ID`.
 
 Eitr fournit une liste de blocage des plugins dans le paquet signé `eitr-desktop`, si bien que la signature du paquet par pacman la protège. Chaque entrée désigne un dépôt, un commit ou un identifiant de plugin, avec un motif. L’ajout ou la mise à jour d’un plugin bloqué est refusé.
 

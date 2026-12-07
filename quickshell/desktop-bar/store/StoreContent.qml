@@ -13,6 +13,7 @@ StoreState {
     videoPlayer: detailSheet.videoPlayer
     addressInput: review.addressInput
     removePackagesChoice: removeSheet.removePackagesChoice
+    removeDataChoice: removeSheet.removeDataChoice
     sidebar: navigationSidebar
     searchField: grid.searchField
     Rectangle { anchors.fill: parent; color: catalog.background; z: -1 }

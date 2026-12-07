@@ -355,6 +355,9 @@ msgstr "All partitions and files on this disk will be erased."
 msgid "All themes"
 msgstr "All themes"
 
+msgid "Also delete its saved data ({size}), such as downloaded models?"
+msgstr "Also delete its saved data ({size}), such as downloaded models?"
+
 msgid "An app class is required"
 msgstr "An app class is required"
 

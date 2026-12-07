@@ -355,6 +355,9 @@ msgstr "Alle Partitionen und Dateien auf diesem Laufwerk werden gelöscht."
 msgid "All themes"
 msgstr "Alle Themen"
 
+msgid "Also delete its saved data ({size}), such as downloaded models?"
+msgstr "Auch die gespeicherten Daten ({size}) löschen, etwa heruntergeladene Modelle?"
+
 msgid "An app class is required"
 msgstr "Eine Anwendungsklasse ist erforderlich"
 

@@ -1245,5 +1245,6 @@
   "Blanks the screens.": "Apaga las pantallas.",
   "Puts the computer to sleep.": "Suspende el equipo.",
   "Turn off display": "Apagar la pantalla",
-  "Bluetooth microphones switch on when an app records, so the level shows only then.": "Los micrófonos Bluetooth se activan cuando una app graba, así que el nivel solo aparece entonces."
+  "Bluetooth microphones switch on when an app records, so the level shows only then.": "Los micrófonos Bluetooth se activan cuando una app graba, así que el nivel solo aparece entonces.",
+  "Also delete its saved data ({size}), such as downloaded models?": "¿Borrar también sus datos guardados ({size}), como los modelos descargados?"
 }

@@ -694,3 +694,10 @@ no other plugin declares it, and nothing outside the list requires or optionally
 (`pacman -Rs` alone ignores optional use). Explicitly installed packages are kept. Shared
 ownership moves to another declaring plugin on removal. Cleanup rechecks the whole list as
 root and removes exactly that list; declining cleanup keeps the system packages.
+
+A plugin keeps anything it saves under `$XDG_DATA_HOME/eitr/plugin-data/<id>/`
+(widget instance data lives there too). Removal shows that folder's size and asks
+whether to delete it as well, in the terminal flow and as an unticked switch in
+the Store; declining keeps it for a later reinstall. A symlinked data folder is
+never counted or deleted, and nothing inside it is followed. Data a plugin writes
+anywhere else stays behind on removal.

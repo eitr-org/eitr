@@ -1245,5 +1245,6 @@
   "Puts the computer to sleep.": "Puts the computer to sleep.",
   "Shows the lockscreen.": "Shows the lockscreen.",
   "Preview %1": "Preview %1",
-  "Bluetooth microphones switch on when an app records, so the level shows only then.": "Bluetooth microphones switch on when an app records, so the level shows only then."
+  "Bluetooth microphones switch on when an app records, so the level shows only then.": "Bluetooth microphones switch on when an app records, so the level shows only then.",
+  "Also delete its saved data ({size}), such as downloaded models?": "Also delete its saved data ({size}), such as downloaded models?"
 }

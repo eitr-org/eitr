@@ -355,6 +355,9 @@ msgstr "Todas as partições e arquivos deste disco serão apagados."
 msgid "All themes"
 msgstr "Todos os temas"
 
+msgid "Also delete its saved data ({size}), such as downloaded models?"
+msgstr "Apagar também os dados salvos ({size}), como modelos baixados?"
+
 msgid "An app class is required"
 msgstr "É necessária uma classe de aplicativo"
 

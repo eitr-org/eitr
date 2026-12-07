@@ -135,7 +135,8 @@ def plugins(name, args):
         return {'updates': counts, 'incomplete': bool(failures)}
     if name == 'remove':
         return {'result': backend.remove(args['id'], lambda record: True,
-                                           lambda packages: [name for name in packages if name in args.get('removePackages', [])])}
+                                           lambda packages: [name for name in packages if name in args.get('removePackages', [])],
+                                           lambda size: args.get('removeData') is True)}
     if name == 'discard':
         backend.discard_reviews()
         return {}

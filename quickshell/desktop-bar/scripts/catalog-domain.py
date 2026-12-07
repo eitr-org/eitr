@@ -83,6 +83,8 @@ def validate(name, args):
             not isinstance(theme_id, str) or not re.fullmatch(r'[a-z0-9]+(?:-[a-z0-9]+)*', theme_id) or len(theme_id) > 64 for theme_id in ids):
         raise ValueError('invalid-id')
 
+    if 'removeData' in args and not isinstance(args['removeData'], bool):
+        raise ValueError('invalid-remove-data')
     if 'removePackages' in args:
         from eitr_plugin_packages import names
         names(args['removePackages'], limit=4096)
