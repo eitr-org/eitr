@@ -1244,5 +1244,6 @@
   "Shows the lockscreen.": "ロック画面を表示します。",
   "Blanks the screens.": "画面を消します。",
   "Puts the computer to sleep.": "コンピューターをスリープします。",
-  "Turn off display": "画面をオフにする"
+  "Turn off display": "画面をオフにする",
+  "Bluetooth microphones switch on when an app records, so the level shows only then.": "Bluetoothマイクはアプリが録音するときにオンになるため、レベルはそのときだけ表示されます。"
 }

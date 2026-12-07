@@ -79,7 +79,7 @@ ControlCard {
         foreground: card.foreground
         controlWidth: Math.min(360, width * 0.5)
         MicrophoneMeter {
-            width: parent.width; peak: inputPeak.peak
+            width: parent.width; peak: inputPeak.peak; node: card.currentNode
             muted: !card.currentNode || !card.currentNode.audio || card.currentNode.audio.muted
             foreground: card.foreground; accent: card.accent
         }

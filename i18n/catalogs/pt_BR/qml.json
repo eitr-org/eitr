@@ -1244,5 +1244,6 @@
   "Shows the lockscreen.": "Mostra a tela de bloqueio.",
   "Blanks the screens.": "Desliga as telas.",
   "Puts the computer to sleep.": "Coloca o computador em suspensão.",
-  "Turn off display": "Desligar a tela"
+  "Turn off display": "Desligar a tela",
+  "Bluetooth microphones switch on when an app records, so the level shows only then.": "Microfones Bluetooth ligam quando um app grava, então o nível só aparece nessa hora."
 }

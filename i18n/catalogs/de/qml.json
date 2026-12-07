@@ -1244,5 +1244,6 @@
   "Shows the lockscreen.": "Zeigt den Sperrbildschirm.",
   "Blanks the screens.": "Schaltet die Bildschirme aus.",
   "Puts the computer to sleep.": "Versetzt den Computer in den Ruhezustand.",
-  "Turn off display": "Bildschirm ausschalten"
+  "Turn off display": "Bildschirm ausschalten",
+  "Bluetooth microphones switch on when an app records, so the level shows only then.": "Bluetooth-Mikrofone schalten sich erst ein, wenn eine App aufnimmt; erst dann zeigt sich der Pegel."
 }

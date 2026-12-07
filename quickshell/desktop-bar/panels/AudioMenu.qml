@@ -78,6 +78,7 @@ ThemedPopup {
             visible: section.microphone
             width: parent.width
             peak: inputPeak.peak
+            node: section.currentNode
             muted: !section.currentNode || !section.currentNode.audio || section.currentNode.audio.muted
             foreground: section.foreground
             accent: section.accent

@@ -486,6 +486,9 @@
       "quickshell/desktop-bar/panels/BluetoothMenu.qml",
       "quickshell/desktop-bar/settings/SettingsBluetoothPage.qml"
     ],
+    "Bluetooth microphones switch on when an app records, so the level shows only then.": [
+      "quickshell/desktop-bar/components/MicrophoneMeter.qml"
+    ],
     "Blur": [
       "quickshell/desktop-bar/settings/SettingsAppearancePage.qml",
       "quickshell/desktop-bar/settings/SettingsCatalog.js",
