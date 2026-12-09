@@ -101,3 +101,10 @@ else
 		hl.workspace_rule({ workspace = tostring(i), monitor = "DP-3" })
 	end
 end
+
+------------------------------------------------------------------------------
+-- Keyboard: Right Alt stays Alt in every layout, so Alt+Shift switches layouts
+-- with either Alt (this keyboard has no Left Alt). US International then has no
+-- AltGr; its dead keys still type accents (' then a = á, ' then c = ç).
+------------------------------------------------------------------------------
+hl.config({ input = { kb_options = "grp:alt_shift_toggle,lv3:ralt_alt" } })
