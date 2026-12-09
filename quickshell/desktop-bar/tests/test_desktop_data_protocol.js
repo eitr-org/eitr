@@ -33,3 +33,22 @@ for (const [name, args] of [['queryWindow', ['info', {}]], ['querySpeed', ['disk
     assert.deepStrictEqual(replied, {ok: true}, `${name} reply was dropped`);
 }
 console.log('every query topic receives its reply');
+
+// The client accepts exactly the state topics the broker publishes, so a new topic
+// cannot reach the broker and be dropped here (the keyboard layouts once were).
+{
+    const { stateTopics } = require('../DesktopDataProtocol.js');
+    const { execFileSync } = require('child_process');
+    const path = require('path');
+    const scripts = path.join(__dirname, '..', 'scripts');
+    const brokerTopics = JSON.parse(execFileSync('python3', ['-c',
+        'import json, sys; sys.path.insert(0, sys.argv[1]); import bar_data_topics; print(json.dumps(sorted(bar_data_topics.TOPICS)))',
+        scripts]).toString());
+    assert.deepStrictEqual([...stateTopics].sort(), brokerTopics);
+    const keyboard = createClient(() => {}, () => {});
+    keyboard.receive(JSON.stringify({v: 1, op: 'hello', epoch: 'k'}));
+    keyboard.observe('keyboard.layouts', 'menu');
+    keyboard.receive(JSON.stringify({v: 1, op: 'state', epoch: 'k', topic: 'keyboard.layouts', seq: 1, status: 'ready', data: {layouts: [{index: 0, label: 'English (US)', code: 'US'}], active: 0}, ageMs: 0}));
+    assert.strictEqual(keyboard.states['keyboard.layouts'].data.active, 0);
+    console.log('state topics match the broker');
+}

@@ -1,3 +1,7 @@
+// Every state topic the broker publishes (scripts/bar_data_topics.py TOPICS); frames for
+// any other topic are dropped. tests/test_desktop_data_protocol.js keeps the two in step.
+var stateTopics = ["keyboard.layouts", "account.picture", "updates.status", "weather.default", "ai.usage", "remote.availability", "remote.status", "hardware.details", "display.topology", "display.settings", "display.brightness", "display.nightlight", "power.battery", "power.profile", "power.radios", "network.summary", "network.details", "network.latency", "throughput.network", "wallpaper.tone", "capture.summary", "capture.details", "capture.options"];
+
 function createClient(send, changed) {
     const queries = {};
     const tokens = {};
@@ -176,7 +180,7 @@ function createClient(send, changed) {
             }
             if (callback) callback(frame.error || "", frame.message || "");
         } else if (online && frame.epoch === epoch && frame.op === "state") {
-            if (!["account.picture", "updates.status", "weather.default", "ai.usage", "remote.availability", "remote.status", "hardware.details", "display.topology", "display.settings", "display.brightness", "display.nightlight", "power.battery", "power.profile", "power.radios", "network.summary", "network.details", "network.latency", "throughput.network", "wallpaper.tone", "capture.summary", "capture.details", "capture.options"].includes(frame.topic)
+            if (!stateTopics.includes(frame.topic)
                 || !Number.isInteger(frame.seq) || frame.seq < 0
                 || !["loading", "ready", "unavailable", "stale", "error"].includes(frame.status)
                 || !frame.data || typeof frame.data !== "object") return;
@@ -239,4 +243,4 @@ function createClient(send, changed) {
 function restartDelay(failures, random) {
     return Math.round(Math.min(30000, 500 * Math.pow(2, failures - 1) * (0.8 + random * 0.4)));
 }
-if (typeof module !== "undefined") module.exports = {createClient, restartDelay};
+if (typeof module !== "undefined") module.exports = {createClient, restartDelay, stateTopics};
