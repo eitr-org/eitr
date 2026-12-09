@@ -46,7 +46,8 @@ class ClipboardTests(unittest.TestCase):
                 patch.object(clipboard.subprocess, "run") as command, patch.object(clipboard.time, "sleep"):
             clipboard.paste("2")
             self.assertEqual(command.call_args_list[0].kwargs["input"], b"\x89PNG\x00")
-            self.assertEqual(command.call_args_list[1].args[0][0], "wtype")
+            self.assertEqual(command.call_args_list[1].args[0][:2], ["hyprctl", "dispatch"])
+            self.assertIn('key = "Insert"', command.call_args_list[1].args[0][2])
 
     def test_delete_only_selected_id_and_refreshes_previews(self):
         with patch.object(clipboard.subprocess, "run") as command, patch.object(clipboard, "entries") as refresh:

@@ -48,7 +48,8 @@ def paste(identifier):
     payload = subprocess.check_output(["cliphist", "decode"], input=identifier.encode(), timeout=5)
     subprocess.run(["wl-copy"], input=payload, check=True, timeout=5)
     time.sleep(0.2)
-    subprocess.run(["wtype", "-M", "ctrl", "v", "-m", "ctrl"], check=True)
+    # Shift+Insert pastes in terminals too, where Ctrl+V does not.
+    subprocess.run(["hyprctl", "dispatch", 'hl.dsp.send_shortcut({ mods = "SHIFT", key = "Insert" })'], check=True, timeout=5)
 
 
 def delete(identifier):

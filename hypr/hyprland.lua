@@ -328,9 +328,11 @@ bind_key(
 	mainMod .. " + CTRL + P",
 	hl.dsp.exec_cmd(appLaunch .. [[kitty --class fifs-terminal -e python3 "/usr/share/eitr/walker/scripts/actions/task-terminal.py" zsh -c 'source ~/.zshrc; fifs; exit 0']])
 )
-bind_key(mainMod .. " + C", hl.dsp.exec_cmd("sleep 0.08; wtype -M ctrl c -m ctrl"))
-bind_key(mainMod .. " + X", hl.dsp.exec_cmd("sleep 0.08; wtype -M ctrl x -m ctrl"))
-bind_key(mainMod .. " + V", hl.dsp.exec_cmd("sleep 0.08; wtype -M ctrl v -m ctrl"))
+-- Universal copy/cut/paste go straight to the focused window, so a still-held SUPER never
+-- reaches it. Ctrl+Insert and Shift+Insert copy and paste in terminals as well as in apps.
+bind_key(mainMod .. " + C", hl.dsp.send_shortcut({ mods = "CTRL", key = "Insert" }))
+bind_key(mainMod .. " + X", hl.dsp.send_shortcut({ mods = "CTRL", key = "X" }))
+bind_key(mainMod .. " + V", hl.dsp.send_shortcut({ mods = "SHIFT", key = "Insert" }))
 bind_key(
 	mainMod .. " + CTRL + V",
 	hl.dsp.exec_cmd(

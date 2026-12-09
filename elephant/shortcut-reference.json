@@ -61,17 +61,17 @@
   {
     "key": "SUPER + C",
     "description": "Copy",
-    "command": "wtype -M ctrl c -m ctrl"
+    "command": "hyprctl dispatch 'hl.dsp.send_shortcut({ mods = \"CTRL\", key = \"Insert\" })'"
   },
   {
     "key": "SUPER + X",
     "description": "Cut",
-    "command": "wtype -M ctrl x -m ctrl"
+    "command": "hyprctl dispatch 'hl.dsp.send_shortcut({ mods = \"CTRL\", key = \"X\" })'"
   },
   {
     "key": "SUPER + V",
     "description": "Paste",
-    "command": "wtype -M ctrl v -m ctrl"
+    "command": "hyprctl dispatch 'hl.dsp.send_shortcut({ mods = \"SHIFT\", key = \"Insert\" })'"
   },
   {
     "description": "Paste clipboard history",

@@ -3672,17 +3672,17 @@
     },
     {
       "key": "SUPER + C",
-      "command": "wtype -M ctrl c -m ctrl",
+      "command": "hyprctl dispatch 'hl.dsp.send_shortcut({ mods = \"CTRL\", key = \"Insert\" })'",
       "line": "  SUPER + C                 Copy"
     },
     {
       "key": "SUPER + X",
-      "command": "wtype -M ctrl x -m ctrl",
+      "command": "hyprctl dispatch 'hl.dsp.send_shortcut({ mods = \"CTRL\", key = \"X\" })'",
       "line": "  SUPER + X                 Cut"
     },
     {
       "key": "SUPER + V",
-      "command": "wtype -M ctrl v -m ctrl",
+      "command": "hyprctl dispatch 'hl.dsp.send_shortcut({ mods = \"SHIFT\", key = \"Insert\" })'",
       "line": "  SUPER + V                 Paste"
     },
     {
