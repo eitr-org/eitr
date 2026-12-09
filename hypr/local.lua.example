@@ -103,8 +103,12 @@ else
 end
 
 ------------------------------------------------------------------------------
--- Keyboard: Right Alt stays Alt in every layout, so Alt+Shift switches layouts
--- with either Alt (this keyboard has no Left Alt). US International then has no
--- AltGr; its dead keys still type accents (' then a = á, ' then c = ç).
+-- Keyboard: Right Alt+Shift switches layouts in both directions on a keyboard
+-- without Left Alt, and Right Alt stays AltGr (Right Alt+, = ç in US International).
+-- In US, Alt+Shift (grp:alt_shift_toggle) already switches; in International Right
+-- Alt is AltGr (MOD5), which XKB's toggle ignores, so these binds cover that case.
 ------------------------------------------------------------------------------
-hl.config({ input = { kb_options = "grp:alt_shift_toggle,lv3:ralt_alt" } })
+local next_layout = hl.dsp.exec_cmd("hyprctl switchxkblayout all next")
+hl.bind("SHIFT + ISO_Level3_Shift", next_layout)
+hl.bind("MOD5 + Shift_L", next_layout)
+hl.bind("MOD5 + Shift_R", next_layout)
