@@ -69,7 +69,7 @@
     ],
     "icon": "󰈊",
     "actions": {
-      "open": "sh -c 'sleep 0.2 && hyprpicker -a'"
+      "open": "/usr/share/eitr/walker/scripts/actions/capture/color-picker.sh"
     }
   },
   {

@@ -69,7 +69,7 @@
     "subtext": "SUPER + =",
     "icon": "󰈊",
     "actions": {
-      "open": "hyprpicker -a"
+      "open": "/usr/share/eitr/walker/scripts/actions/capture/color-picker.sh"
     }
   },
   {

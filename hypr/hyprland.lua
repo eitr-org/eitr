@@ -433,7 +433,7 @@ bind_key(mainMod .. " + I", hl.dsp.exec_cmd("eitr-shell desktop-bar ipc call -- 
 bind_key(mainMod .. " + N", hl.dsp.exec_cmd("eitr-shell desktop-bar ipc call -- notifications toggle"))
 bind_key(mainMod .. " + ALT + N", hl.dsp.exec_cmd("eitr-shell desktop-bar ipc call -- notifications act"))
 bind_key(mainMod .. " + ALT + SHIFT + N", hl.dsp.exec_cmd("eitr-shell desktop-bar ipc call -- notifications dismissNewest"))
-bind_key(mainMod .. " + equal", hl.dsp.exec_cmd("hyprpicker -a"))
+bind_key(mainMod .. " + equal", hl.dsp.exec_cmd(actionsDir .. "/capture/color-picker.sh"))
 bind_key(mainMod .. " + m", hl.dsp.exec_cmd(hyprScriptsDir .. "/manual-lock.sh"))
 bind_key(mainMod .. " + SEMICOLON", hl.dsp.exec_cmd(actionsDir .. "/emoji-picker.sh"))
 

@@ -2206,7 +2206,7 @@
         "subtext": "SUPER + =",
         "icon": "󰈊",
         "actions": {
-          "open": "hyprpicker -a"
+          "open": "/usr/share/eitr/walker/scripts/actions/capture/color-picker.sh"
         }
       },
       {
@@ -3166,7 +3166,7 @@
         ],
         "icon": "󰈊",
         "actions": {
-          "open": "sh -c 'sleep 0.2 && hyprpicker -a'"
+          "open": "/usr/share/eitr/walker/scripts/actions/capture/color-picker.sh"
         }
       },
       {
@@ -4057,7 +4057,7 @@
     },
     {
       "key": "SUPER + =",
-      "command": "hyprpicker -a",
+      "command": "\"$ACTIONS_DIR/capture/color-picker.sh\"",
       "line": "  SUPER + =                 Color picker"
     },
     {
