@@ -1,5 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
+# shellcheck source=walker/scripts/actions/capture/freeze-screen.sh
+source "${BASH_SOURCE[0]%/*}/freeze-screen.sh"
 mode="${1:-selection}"
 action="${2:-edit}"
 case "$mode" in selection|window|full) ;; *) exit 2 ;; esac
@@ -14,7 +16,7 @@ cleanup() {
     rm -f "$temp"
 }
 trap cleanup EXIT
-sleep 0.2
+wait_for_menu_close
 if [[ "$mode" == full ]]; then
     monitor="$(hyprctl monitors -j | jq -r '.[] | select(.focused) | .name')"
     [[ -n "$monitor" ]] || exit 1

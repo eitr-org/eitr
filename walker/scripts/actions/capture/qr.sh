@@ -1,9 +1,11 @@
 #!/usr/bin/env bash
 
 set -euo pipefail
+# shellcheck source=walker/scripts/actions/capture/freeze-screen.sh
+source "${BASH_SOURCE[0]%/*}/freeze-screen.sh"
 
 missing=()
-for cmd in grim slurp hyprpicker wl-copy zbarimg; do
+for cmd in grim slurp hyprpicker hyprctl jq wl-copy zbarimg; do
   command -v "$cmd" >/dev/null 2>&1 || missing+=("$cmd")
 done
 
@@ -17,9 +19,7 @@ cleanup_freeze() {
 }
 trap cleanup_freeze EXIT
 
-hyprpicker -r -z >/dev/null 2>&1 &
-freeze_pid=$!
-sleep 0.1
+freeze_screen
 
 selection="$(slurp 2>/dev/null || true)"
 [[ -n "$selection" ]] || exit 0
