@@ -6,7 +6,7 @@
 
 ## 선택적 툴체인
 
-설치 > 개발 언어 및 JavaScript 도구에서 원하는 도구를 설치할 수 있습니다. EITR의 바, 런처 또는 테마를 실행하는 데 Java, Flutter 및 데이터베이스 클라이언트는 필수가 아닙니다. 설치 > 데이터베이스에서는 선택적 데이터베이스 도구를 제공합니다. 설치 > 개발자 앱에서는 Bruno, Cursor, GitHub Desktop, Insomnia, JetBrains Toolbox, Meld, Postman, VS Code 및 Zed를 제공하며, 설치 > 생산성에서는 1Password, Bitwarden, Discord, LibreOffice, Obsidian, Slack 및 Thunderbird를 제공합니다. AUR 항목은 사용자의 머신에서 직접 다운로드되고 빌드됩니다. 일부 라이선스는 EITR에서의 번들 제공을 허용하지 않습니다.
+설치 > 개발 언어 및 JavaScript 도구에서 원하는 도구를 설치할 수 있습니다. EITR의 바, 런처 또는 테마를 실행하는 데 Java, Flutter 및 데이터베이스 클라이언트는 필수가 아닙니다. 설치 > 데이터베이스에서는 선택적 데이터베이스 도구를 제공합니다. 설치 > 개발자 앱에서는 Bruno, Cursor, GitHub Desktop, Insomnia, JetBrains Toolbox, Meld, Postman, VS Code 및 Zed를 제공하며, 설치 > 생산성에서는 1Password, Bitwarden, Discord, LibreOffice, Notesnook, Obsidian, Slack 및 Thunderbird를 제공합니다. AUR 항목은 사용자의 머신에서 직접 다운로드되고 빌드됩니다. 일부 라이선스는 EITR에서의 번들 제공을 허용하지 않습니다.
 
 개발 언어에서는 선택적 Arch 패키지로 **mise (다중 런타임)**도 제공합니다. `~/.zshrc`에 `eval "$(mise activate zsh)"`를 추가하여 수동으로 활성화하세요. 동일한 런타임에 대해 nvm/uv와 충돌할 수 있습니다. 언어별 기존 관리자는 변경되지 않고 그대로 유지됩니다.
 

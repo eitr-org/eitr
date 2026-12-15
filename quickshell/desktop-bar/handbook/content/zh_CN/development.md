@@ -6,7 +6,7 @@
 
 ## 可选工具链
 
-“安装 > 开发语言”和“JavaScript 工具”用于安装您选择的工具。仅运行 EITR 的桌面栏、启动器或主题并不需要 Java、Flutter 和数据库客户端。“安装 > 数据库”提供可选的数据库工具。“安装 > 开发者应用”提供 Bruno、Cursor、GitHub Desktop、Insomnia、JetBrains Toolbox、Meld、Postman、VS Code 和 Zed；“安装 > 办公效率”提供 1Password、Bitwarden、Discord、LibreOffice、Obsidian、Slack 和 Thunderbird。AUR 条目在您的机器上下载并构建；某些许可证不允许 EITR 直接分发它们。
+“安装 > 开发语言”和“JavaScript 工具”用于安装您选择的工具。仅运行 EITR 的桌面栏、启动器或主题并不需要 Java、Flutter 和数据库客户端。“安装 > 数据库”提供可选的数据库工具。“安装 > 开发者应用”提供 Bruno、Cursor、GitHub Desktop、Insomnia、JetBrains Toolbox、Meld、Postman、VS Code 和 Zed；“安装 > 办公效率”提供 1Password、Bitwarden、Discord、LibreOffice、Notesnook、Obsidian、Slack 和 Thunderbird。AUR 条目在您的机器上下载并构建；某些许可证不允许 EITR 直接分发它们。
 
 “开发语言”还提供 **mise (多运行时管理器)** 作为可选 Arch 软件包。在 `~/.zshrc` 中添加 `eval "$(mise activate zsh)"` 以手动启用它；针对同一运行时它可能与 nvm/uv 产生冲突。现有的按语言管理器保持不变。
 

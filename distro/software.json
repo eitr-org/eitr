@@ -54,6 +54,7 @@
     "bitwarden": {"label": "Bitwarden", "source": "pacman", "packages": ["bitwarden"]},
     "discord": {"label": "Discord", "source": "pacman", "packages": ["discord"]},
     "libreoffice": {"label": "LibreOffice", "source": "pacman", "packages": ["libreoffice-fresh"]},
+    "notesnook": {"label": "Notesnook", "source": "aur", "packages": ["notesnook-bin"]},
     "notion": {"label": "Notion", "source": "webapp", "packages": [], "url": "https://www.notion.so/"},
     "obsidian": {"label": "Obsidian", "source": "pacman", "packages": ["obsidian"]},
     "slack": {"label": "Slack", "source": "aur", "packages": ["slack-desktop"]},

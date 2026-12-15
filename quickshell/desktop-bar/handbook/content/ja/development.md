@@ -6,7 +6,7 @@ Main > Developmentには**AI**、**Cloud**、**Git Accounts**、**Monitoring**�
 
 ## オプションのツールチェーン
 
-Install > Development LanguagesおよびJavaScript Toolsから、選択したツールをインストールできます。EITRのバー、ランチャー、テーマを実行するためだけにJava、Flutter、データベースクライアントが必要になることはありません。Install > Databasesにはオプションのデータベースツールが用意されています。Install > Developer AppsにはBruno、Cursor、GitHub Desktop、Insomnia、JetBrains Toolbox、Meld、Postman、VS Code、Zedがあります。Install > Productivityには1Password、Bitwarden、Discord、LibreOffice、Obsidian、Slack、Thunderbirdがあります。AURエントリはマシン上でダウンロードおよびビルドされます。ライセンスによってはEITRでの直接配布が許可されていないものもあります。
+Install > Development LanguagesおよびJavaScript Toolsから、選択したツールをインストールできます。EITRのバー、ランチャー、テーマを実行するためだけにJava、Flutter、データベースクライアントが必要になることはありません。Install > Databasesにはオプションのデータベースツールが用意されています。Install > Developer AppsにはBruno、Cursor、GitHub Desktop、Insomnia、JetBrains Toolbox、Meld、Postman、VS Code、Zedがあります。Install > Productivityには1Password、Bitwarden、Discord、LibreOffice、Notesnook、Obsidian、Slack、Thunderbirdがあります。AURエントリはマシン上でダウンロードおよびビルドされます。ライセンスによってはEITRでの直接配布が許可されていないものもあります。
 
 Languagesには、オプションのArchパッケージとして**mise (many runtimes)**も用意されています。`~/.zshrc`内で`eval "$(mise activate zsh)"`を実行して手動で有効化してください。同じランタイムに対してnvm/uvと競合する可能性があります。既存の言語ごとのマネージャーはそのまま変更されません。
 
