@@ -18,7 +18,11 @@ Rectangle {
     objectName: catalog.kind === "plugins" ? "plugin-detail" : "theme-detail"
     anchors.fill: parent; visible: catalog.detail !== null
     color: Qt.alpha(catalog.background, 0.90); radius: 0
-    MouseArea { anchors.fill: parent; onClicked: catalog.closeDetail() }
+    MouseArea {
+        anchors.fill: parent
+        onClicked: catalog.closeDetail()
+        onWheel: wheel => { wheel.accepted = true; }
+    }
     Rectangle {
         anchors.centerIn: parent; width: parent.width - (catalog.compact ? 32 : 100); height: parent.height - 40
         color: catalog.surface; radius: DesktopStyle.radius(12); border.width: 1; border.color: catalog.line

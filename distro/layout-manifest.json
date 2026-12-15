@@ -79,6 +79,7 @@
     {"pattern": "quickshell/desktop-bar/tests/test_store_search.js", "class": "C", "runtime": false},
     {"pattern": "tools/tests/test_store.py", "class": "C", "runtime": false},
     {"pattern": "quickshell/desktop-bar/tests/test_store_render.py", "class": "C", "runtime": false},
+    {"pattern": "quickshell/desktop-bar/tests/test_store_interaction.py", "class": "C", "runtime": false},
     {"pattern": "distro/STORE.md", "class": "C", "runtime": false},
     {"pattern": "distro/tests/test_plugin_clock_slot.py", "class": "C", "runtime": false},
     {"pattern": "quickshell/desktop-bar/tests/test_clock_slot_render.py", "class": "C", "runtime": false},

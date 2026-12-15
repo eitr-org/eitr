@@ -21,7 +21,11 @@ Rectangle {
     visible: installed !== null
     z: 3
     color: Qt.alpha(background, 0.82)
-    MouseArea { anchors.fill: parent; onClicked: sheet.closed() }
+    MouseArea {
+        anchors.fill: parent
+        onClicked: sheet.closed()
+        onWheel: wheel => { wheel.accepted = true; }
+    }
     Rectangle {
         anchors.centerIn: parent
         width: Math.min(560, parent.width - 48)
@@ -47,6 +51,7 @@ Rectangle {
             }
         }
         Flickable {
+            objectName: "installed-plugin-scroll"
             x: 24; y: header.y + header.height + 16
             width: parent.width - 48; height: parent.height - y - 24
             contentHeight: details.height; clip: true

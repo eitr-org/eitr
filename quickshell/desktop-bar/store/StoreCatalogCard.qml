@@ -43,7 +43,15 @@ Rectangle {
     }
     onInViewportChanged: if (inViewport && !local) catalog.preview(item)
     Component.onCompleted: if (inViewport && !local) catalog.preview(item)
-    StorePreview { catalog: tile.catalog; id: art; x: 2; y: 2; width: parent.width - 4; height: width * 9 / 16; source: catalog.imageFor(tile.item); plugin: tile.itemKind === "plugins"; iconOnly: plugin && !tile.item.preview && !(tile.item.previewUrl && !tile.item.icon) }
+    StorePreview {
+        id: art
+        catalog: tile.catalog
+        x: 2; y: 2; width: parent.width - 4; height: width * 9 / 16
+        source: catalog.imageFor(tile.item)
+        plugin: tile.itemKind === "plugins"
+        // Bundled listings supply the icon itself as previewUrl until installed.
+        iconOnly: plugin && !tile.item.preview && (tile.item.builtin || !!tile.item.icon || !tile.item.previewUrl)
+    }
     Column {
         id: details
         z: 1

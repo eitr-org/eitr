@@ -139,9 +139,6 @@ Shipped features that still need hardware or a setup the VMs cannot give.
 
 # 5. Maintenance
 
-- **Small visual issues seen in VM tests (2026-11-23).** The lock screen's "Locked session ·
-  Switch user" text overlaps its footer line; a built-in plugin that is not installed fills its
-  Store card with the icon; the plugin details sheet lets the mouse wheel scroll the grid behind it.
 - **Bar disappearing.** It ended twice without a trace (2026-11-10 and 11). The bar now
   leaves a record when it ends unexpectedly (`~/.local/state/eitr/shell-exits/`): read the
   newest one if it happens again.

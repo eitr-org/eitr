@@ -32,6 +32,8 @@ Rectangle {
     width: Screen.width; height: Screen.height
     color: "#050810"
     readonly property real s: height / 768
+    // The lock host's session row fits between the password feedback and power actions.
+    readonly property real sessionControlsBottomMargin: 76 * s
     // A lockscreen of the user's own may set its accent and a greeting.
     readonly property color accent: /^#[0-9A-Fa-f]{6}$/.test(String(config.accent || "")) ? config.accent : "#6090b8"
     readonly property string greeting: String(config.greeting || "")
