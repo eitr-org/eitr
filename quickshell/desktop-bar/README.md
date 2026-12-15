@@ -1259,7 +1259,7 @@ Eitr Store has its own application window in the same family. The registry in
 Updates across kinds for selection and inspection. Discover
 merges source lists and shows Official/Community badges with a provenance filter;
 the search field stays in the selected section and kind. The filter menu groups Source, theme Appearance and plugin capabilities. Ctrl+1–4 switches kinds.
-`store show [kind] [tab]`, `store toggle`, SUPER+F2 and the desktop launcher open it.
+`store show [kind] [tab]`, `store toggle`, SUPER+Alt+S and the desktop launcher open it.
 The `catalog` target remains an IPC alias, as do `panels show catalog` and
 `host.showCatalog()`. Appearance's **More themes** opens Themes / Discover.
 Plugin permission review and lockscreen administrator authentication remain in

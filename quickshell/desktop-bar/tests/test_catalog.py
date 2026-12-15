@@ -246,7 +246,8 @@ ShellRoot {
             copy_runtime(folder)
             preference = folder / 'eitr/store.json'
             preference.parent.mkdir()
-            preference.write_text(json.dumps(dict(version=1, kind='wallpapers', section='installed')))
+            boot = Path('/proc/sys/kernel/random/boot_id').read_text().strip()
+            preference.write_text(json.dumps(dict(version=1, kind='wallpapers', section='installed', boot=boot)))
             (folder / 'services/DesktopData.qml').write_text('pragma Singleton\nimport QtQuick\nQtObject { function releaseOwner(owner) {} }\n')
             fixture = r'''//@ pragma AppId eitr-catalog
 import QtQuick
@@ -302,10 +303,37 @@ ShellRoot {
             code, output = render(folder / 'fixture.qml', render_environment(folder), 10)
             self.assertEqual(code, 0, output)
             self.assertIn('CATALOG_WINDOW_OK', output)
-            self.assertEqual(json.loads(preference.read_text()), dict(version=1, kind='plugins', section='installed'))
+            self.assertEqual(json.loads(preference.read_text()), dict(version=1, kind='plugins', section='installed', boot=boot))
             self.assertNotIn('Error:', output)
             self.assertNotIn('Unable to assign', output)
             self.assertFalse((folder / 'eitr/catalog-window.json').exists())
+
+    def test_view_saved_in_an_earlier_boot_opens_at_discover_themes(self):
+        with tempfile.TemporaryDirectory() as directory:
+            folder = Path(directory)
+            copy_runtime(folder)
+            preference = folder / 'eitr/store.json'
+            preference.parent.mkdir()
+            preference.write_text(json.dumps(dict(version=1, kind='plugins', section='installed', boot='an-earlier-boot')))
+            (folder / 'services/DesktopData.qml').write_text('pragma Singleton\nimport QtQuick\nQtObject { function releaseOwner(owner) {} }\n')
+            (folder / 'fixture.qml').write_text(r'''//@ pragma AppId eitr-catalog
+import QtQuick
+import Quickshell
+import "." as Bar
+ShellRoot {
+ Bar.Catalog { id: catalog; foreground: "#cdd6f4"; background: "#181824"; accent: "#759456" }
+ Timer {
+  interval: 300; running: true
+  onTriggered: {
+   if (catalog.kind !== "themes" || catalog.tab !== "discover") throw new Error("restored a view from an earlier boot: " + catalog.kind + "/" + catalog.tab);
+   console.log("STORE_NEW_BOOT_OK"); Qt.quit();
+  }
+ }
+}
+''')
+            code, output = render(folder / 'fixture.qml', render_environment(folder), 10)
+            self.assertEqual(code, 0, output)
+            self.assertIn('STORE_NEW_BOOT_OK', output)
 
     def test_empty_community_index_shows_the_welcome_card(self):
         with tempfile.TemporaryDirectory() as directory:

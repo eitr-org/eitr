@@ -31,6 +31,13 @@ FamilyWindow {
         window.kind = "themes"; window.tab = "discover"; window.tone = tone;
         showWindow();
     }
+    // The view is remembered across bar reloads within one boot; a new boot opens at Discover / Themes.
+    FileView {
+        id: bootId
+        path: "/proc/sys/kernel/random/boot_id"
+        blockLoading: true; printErrors: false
+        readonly property string value: text().trim()
+    }
     FileView {
         id: viewState
         path: Eitr.Paths.config("eitr/store.json")
@@ -39,12 +46,13 @@ FamilyWindow {
             if (window.explicitView) return;
             try {
                 const saved = Eitr.Paths.settings(text());
+                if (!bootId.value || saved.boot !== bootId.value) return;
                 if (StoreKinds.kinds.some(entry => entry.id === saved.kind)) window.kind = saved.kind;
                 if (["discover", "installed", "updates"].includes(saved.section)) window.tab = saved.section;
             } catch (error) { console.warn("Invalid Store view state"); }
         }
     }
-    onOpenedChanged: if (opened) ensureContent(); else viewState.setText(JSON.stringify({version: 1, kind: window.kind, section: window.tab}) + "\n")
+    onOpenedChanged: if (opened) ensureContent(); else viewState.setText(JSON.stringify({version: 1, kind: window.kind, section: window.tab, boot: bootId.value}) + "\n")
     Loader {
         id: contentLoader
         anchors.fill: parent

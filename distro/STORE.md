@@ -22,7 +22,8 @@ A grid with no listing yet shows Loading… and displays its empty message
 after a successful listing yields no matches. Searches stay within the
 selected section and kind.
 Ctrl+1–4 switches kinds there. Closing saves the section and kind to the
-machine-local `eitr/store.json` preference. The filter menu uses dropdowns for
+machine-local `eitr/store.json` preference, tagged with the boot it was saved in: it
+survives bar reloads, and a new boot opens at Discover / Themes. The filter menu uses dropdowns for
 Sort, Source and theme Appearance. The Adds checklist can combine several plugin
 capabilities. A dot marks active filters. Sort defaults to Name A–Z and also
 offers Name Z–A and Creation date.
