@@ -12,7 +12,7 @@ Panel footer links close the panel and open the matching Settings page. The Cont
 
 Choose Settings colours in Settings > Appearance > Theme & Wallpaper: Theme colours follows your desktop, while Eitr website uses the website palette. This affects Settings, the Handbook and Eitr Store, not the desktop theme. Walker > Settings > Desktop > Appearance > Settings Colours opens this choice.
 
-The separate Eitr Store catalog opens with SUPER + F2 or More themes in Appearance.
+The separate Eitr Store catalog opens with SUPER + Alt + S or More themes in Appearance.
 
 ## Choose a page
 

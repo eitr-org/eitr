@@ -12,7 +12,7 @@ Les liens en bas des panneaux ferment le panneau et ouvrent la page correspondan
 
 Choisissez Couleurs des paramètres dans Paramètres > Apparence > Thème et fond d’écran : Couleurs du thème suit le bureau, Site web Eitr utilise la palette du site. Cela concerne Paramètres, le Manuel et Eitr Store, pas le thème du bureau. Walker > Paramètres > Bureau > Apparence > Couleurs des paramètres ouvre ce choix.
 
-Le catalogue séparé Eitr Store s’ouvre avec SUPER + F2 ou Plus de thèmes dans Apparence.
+Le catalogue séparé Eitr Store s’ouvre avec SUPER + Alt + S ou Plus de thèmes dans Apparence.
 
 ## Choisir une page
 

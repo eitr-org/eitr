@@ -12,7 +12,7 @@ Los enlaces al pie de los paneles cierran el panel y abren la página correspond
 
 Elige Colores de Ajustes en Configuración > Apariencia > Tema y fondo de pantalla: Colores del tema sigue el escritorio; Sitio web de Eitr usa la paleta del sitio. Afecta a Configuración, el Manual y Eitr Store, no al tema del escritorio. Walker > Configuración > Escritorio > Apariencia > Colores de Configuración abre esta opción.
 
-El catálogo separado Eitr Store se abre con SUPER + F2 o Más temas en Apariencia.
+El catálogo separado Eitr Store se abre con SUPER + Alt + S o Más temas en Apariencia.
 
 ## Elegir una página
 

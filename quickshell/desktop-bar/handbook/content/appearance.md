@@ -1,7 +1,7 @@
 # Themes, wallpapers and style
 
 Settings (**SUPER + ,**) includes Appearance controls; **More themes** opens
-the separate Eitr Store catalog window (**SUPER + F2**).
+the separate Eitr Store catalog window (**SUPER + Alt + S**).
 
 On a top or bottom Drop bar, theme and wallpaper carousels unfold from the time pill into a compact strip, with filters in the header, a row of previews and the selected name underneath. With auto-hide, the pill appears first and retracts after closing. Other layouts, side bars and displays without the bar use the desktop overlay.
 
@@ -16,7 +16,7 @@ Only while Scrolling is selected: **SUPER + ALT + arrows** focuses windows; **SU
 
 ## Eitr Store
 
-Open Eitr Store from the app launcher, SUPER + F2, Walker’s Desktop menu or More themes in Settings. It is a separate movable, resizable window in the Settings palette, with the EITR / STORE header. The close button, Escape and the normal close shortcut dismiss it. Closing clears temporary selections and reviews.
+Open Eitr Store from the app launcher, SUPER + Alt + S, Walker’s Desktop menu or More themes in Settings. It is a separate movable, resizable window in the Settings palette, with the EITR / STORE header. The close button, Escape and the normal close shortcut dismiss it. Closing clears temporary selections and reviews.
 
 You can browse Discover and Installed while update checks run.
 

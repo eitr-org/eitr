@@ -12,7 +12,7 @@ Links no rodapé dos painéis fecham o painel e abrem a página correspondente d
 
 Escolha Cores das configurações em Configurações > Aparência > Tema e papel de parede: Cores do tema acompanha o desktop; Site do Eitr usa a paleta do site. Isso afeta Configurações, o Manual e Eitr Store, não o tema da área de trabalho. Walker > Configurações > Área de trabalho > Aparência > Cores das configurações abre essa escolha.
 
-O catálogo separado Eitr Store abre com SUPER + F2 ou Mais temas em Aparência.
+O catálogo separado Eitr Store abre com SUPER + Alt + S ou Mais temas em Aparência.
 
 ## Escolher uma página
 

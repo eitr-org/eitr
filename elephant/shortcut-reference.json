@@ -42,7 +42,7 @@
     "command": "bash \"$EITR_CODE_ROOT/quickshell/desktop-bar/scripts/handbook.sh\" toggle"
   },
   {
-    "key": "SUPER + F2",
+    "key": "SUPER + Alt + S",
     "description": "Toggle Eitr Store",
     "command": "eitr-shell desktop-bar ipc call -- store toggle"
   },

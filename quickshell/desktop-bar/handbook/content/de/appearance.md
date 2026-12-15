@@ -1,6 +1,6 @@
 # Designs, Hintergrundbilder und Darstellung
 
-Einstellungen (**SUPER + ,**) enthält Darstellungsoptionen; **Weitere Themes** öffnet den separaten Eitr Store (**SUPER + F2**).
+Einstellungen (**SUPER + ,**) enthält Darstellungsoptionen; **Weitere Themes** öffnet den separaten Eitr Store (**SUPER + Alt + S**).
 
 Bei einer oberen oder unteren Leiste im Layout Tropfen öffnen sich die Karussells für Designs und Hintergrundbilder als kompakter Streifen aus der Uhrpille, mit Filtern im Kopf, einer Vorschauzeile und dem ausgewählten Namen darunter. Beim automatischen Ausblenden erscheint zuerst die Pille und zieht sich nach dem Schließen zurück. Andere Layouts, seitliche Leisten und Bildschirme ohne Leiste verwenden die Desktop-Einblendung.
 
@@ -19,7 +19,7 @@ Eitr und Eitr Light sind vorinstalliert. Wechsle das Theme, bevor du dein aktuel
 
 Während der Update-Prüfung kannst du Entdecken und Installiert weiter durchsuchen.
 
-Öffne Eitr Store im App-Starter, mit SUPER + F2, im Desktop-Menü von Walker oder über Weitere Themes in den Einstellungen. Das eigene verschiebbare Fenster nutzt die Einstellungspalette und den Kopf EITR / STORE. Schließen und Escape verwerfen vorübergehende Auswahlen und Prüfungen.
+Öffne Eitr Store im App-Starter, mit SUPER + Alt + S, im Desktop-Menü von Walker oder über Weitere Themes in den Einstellungen. Das eigene verschiebbare Fenster nutzt die Einstellungspalette und den Kopf EITR / STORE. Schließen und Escape verwerfen vorübergehende Auswahlen und Prüfungen.
 
 Wähle Entdecken oder Installiert in der Seitenleiste und danach Designs, Plugins, Sperrbildschirme oder Hintergrundbilder als Registerkarte. Strg+1–4 wechselt die Kategorie. Der letzte Bereich und die Kategorie werden auf diesem PC gespeichert. In der Seitenleiste zeigt Aktualisierungen den Stand der Prüfung. Eitr Store prüft alle unterstützten Kategorien, bevor das Ergebnis angezeigt wird, und meldet Fehler. Öffne eine Zeile mit dem Pfeil, um Änderungen und neue Berechtigungen zu sehen. Mit Auswahl aktualisieren werden die markierten Einträge aktualisiert. Jedes Plugin-Update muss einzeln geprüft werden. Der Filter gruppiert Sortieren (Name A–Z (Standard) / Name Z–A / Erstellungsdatum), Quelle (Alle / Offiziell / Community) und Kategorieoptionen: Darstellung für Designs und Fügt hinzu für Plugins. Alle gewählten Funktionen müssen vorhanden sein: Leistenelement, Widget, Kontrollzentrum-Kachel, Panel, Walker-Einträge, Hintergrunddienst oder Paketinstallation. Unbekannte Metadaten zählen nicht als Treffer. Ein Punkt markiert aktive Filter. Escape oder Löschen leert die Suche. Auf/Ab wählt den Bereich; Rechts oder Tab öffnet das Raster; Links in der ersten Spalte kehrt zurück. Strg+F fokussiert die Suche. Sortieren, Quelle und Darstellung sind Dropdowns. Fügt hinzu ist eine Checkliste. Nach Erstellungsdatum stehen die neuesten Einträge zuerst. Einträge ohne Datum folgen alphabetisch.
 

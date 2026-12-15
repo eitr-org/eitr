@@ -3659,9 +3659,9 @@
       "line": "  SUPER + F1                Toggle EITR handbook"
     },
     {
-      "key": "SUPER + F2",
+      "key": "SUPER + Alt + S",
       "command": "eitr-shell desktop-bar ipc call -- store toggle",
-      "line": "  SUPER + F2                Toggle Eitr Store"
+      "line": "  SUPER + Alt + S           Toggle Eitr Store"
     },
     {
       "key": "SUPER + ,",
