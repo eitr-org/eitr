@@ -257,13 +257,13 @@ class LocalAssistantTests(unittest.TestCase):
     def add_model(self, missing_blob=False):
         folder = local.models()
         digests = ['sha256:' + character * 64 for character in 'abc']
-        manifest = folder / local.MANIFEST
+        manifest = folder / local.model_manifest(local.selected_model())
         manifest.parent.mkdir(parents=True)
         manifest.write_text(json.dumps({'schemaVersion': 2, 'config': {'digest': digests[0]},
                                         'layers': [{'digest': digest} for digest in digests[1:]]}))
         (folder / 'blobs').mkdir()
         for digest in digests[:-1] if missing_blob else digests:
-            (folder / 'blobs' / digest.replace(':', '-')).write_bytes(b'x')
+            (folder / 'blobs' / digest.replace(':', '-')).write_bytes(b'{}')
 
     def add_unit(self):
         local.unit_path().parent.mkdir(parents=True, exist_ok=True)
@@ -280,7 +280,7 @@ class LocalAssistantTests(unittest.TestCase):
             shutil.rmtree(local.models())
             self.add_model()
             self.assertTrue(local.installed())
-            (local.models() / local.MANIFEST).write_text('{broken')
+            (local.models() / local.model_manifest(local.DEFAULT_MODEL)).write_text('{broken')
             self.assertFalse(local.installed())
             shutil.rmtree(local.models())
             self.add_model()

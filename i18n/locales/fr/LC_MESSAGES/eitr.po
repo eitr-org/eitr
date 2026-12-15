@@ -2212,6 +2212,9 @@ msgstr "Nom d’hôte {hostname} invalide"
 msgid "Invalid key"
 msgstr "Touche invalide"
 
+msgid "Invalid local Ollama model name."
+msgstr "Nom de modèle Ollama local non valide."
+
 msgid "Invalid modifiers"
 msgstr "Modificateurs invalides"
 
@@ -2301,9 +2304,6 @@ msgstr "Champ invalide : {field}"
 
 msgid "Invalidations"
 msgstr "Invalidations"
-
-msgid "It downloads Ollama (Arch package ollama, about 15 MB) and a language model ({model}, about 2.5 GB) once."
-msgstr "Télécharge une seule fois Ollama (paquet Arch ollama, environ 15 Mo) et un modèle de langage ({model}, environ 2,5 Go)."
 
 msgid "It is noticeably less reliable than the cloud assistants, especially with unusual phrasing."
 msgstr "Il est nettement moins fiable que les assistants cloud, surtout avec des formulations inhabituelles."
@@ -3877,6 +3877,9 @@ msgstr "Les réglages ont changé ; l’entrée n’a pas pu être retirée sans
 msgid "Settings could not be updated safely."
 msgstr "Les réglages n’ont pas pu être mis à jour sans risque."
 
+msgid "Setup downloads Ollama (Arch package ollama, about 15 MB) and the model {model} if needed."
+msgstr "Si nécessaire, le programme télécharge Ollama (paquet Arch ollama, environ 15 Mo) et le modèle {model}."
+
 msgid "Setup steps"
 msgstr "Étapes de configuration"
 
@@ -4422,6 +4425,9 @@ msgstr "L’installateur n’a pas pu définir le fuseau horaire sélectionné"
 
 msgid "The layout your picture, color and greeting go into."
 msgstr "La mise en page qui accueille votre image, couleur et message."
+
+msgid "The local Ollama model is unavailable."
+msgstr "Le modèle Ollama local est indisponible."
 
 msgid "The lockscreen could not be changed."
 msgstr "Impossible de modifier l’écran de verrouillage."
@@ -5589,6 +5595,9 @@ msgstr "{location} : clés inconnues : {packages}"
 
 msgid "{menu} > {text} opens a submenu, not a command"
 msgstr "{menu} > {text} ouvre un sous-menu, pas une commande"
+
+msgid "{model}, about {size}"
+msgstr "{model}, environ {size}"
 
 msgid "{names} now stop charging at {limit}%. The limit is restored at boot and after resume."
 msgstr "{names} arrêtent désormais la charge à {limit} %. La limite est rétablie au démarrage et en sortie de veille."

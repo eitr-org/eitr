@@ -1,4 +1,9 @@
 {
+  "ollama_models": [
+    {"id": "qwen3-1-7b", "model": "qwen3:1.7b", "size": "1.4 GB"},
+    {"id": "qwen3-4b", "model": "qwen3:4b", "size": "2.5 GB"},
+    {"id": "qwen3-8b", "model": "qwen3:8b", "size": "5.2 GB"}
+  ],
   "idle_durations": [
     {"id": "after-1-minute", "label": "1 minute", "value": "60"},
     {"id": "after-2-minutes", "label": "2 minutes", "value": "120"},

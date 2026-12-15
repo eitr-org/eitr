@@ -589,6 +589,7 @@
     {"pattern": "distro/ASSISTANTS.md", "class": "D", "runtime": false},
     {"pattern": "distro/lib/eitr_collaboration.py", "class": "C", "runtime": true},
     {"pattern": "distro/lib/eitr_local_assistant.py", "class": "C", "runtime": true},
+    {"pattern": "walker/tests/test_local_model.py", "class": "C", "runtime": false},
     {"pattern": "distro/lib/eitr_terminal.py", "class": "C", "runtime": true},
     {"pattern": "distro/lib/eitr_wizard.py", "class": "C", "runtime": true},
     {"pattern": "distro/lib/eitr_own_pictures.py", "class": "C", "runtime": true},

@@ -14,6 +14,7 @@ ROOT = Path(__file__).resolve().parents[1]
 CATALOG = ROOT / 'tools/choice-lists.json'
 # Ordered groups: their order is the menu and double-click cycle order.
 ORDERED = {
+    'ollama_models': {'id', 'model', 'size'},
     'workspace_modes': {'id', 'label', 'description'},
     'window_layouts': {'id', 'label', 'description'},
     'scrolling_directions': {'id', 'label', 'description'},
@@ -100,7 +101,7 @@ def lua_value(value, indent='    '):
 
 def modules(catalog):
     """Whole generated files for the ordered groups, keyed by repository path."""
-    groups = {'alarmSounds': 'alarm_sounds', 'idleDurations': 'idle_durations', 'lockscreenDesigns': 'lockscreen_designs', 'workspaceModes': 'workspace_modes', 'aboutLogos': 'about_logos', 'windowLayouts': 'window_layouts', 'scrollingDirections': 'scrolling_directions', 'scrollingWidths': 'scrolling_widths', 'scrollingFocusFit': 'scrolling_focus_fit', 'workspaceStyles': 'workspace_styles', 'windowGaps': 'window_gaps', 'barLayouts': 'bar_layouts', 'barAppearances': 'bar_appearances', 'updateChannels': 'update_channels'}
+    groups = {'ollamaModels': 'ollama_models', 'alarmSounds': 'alarm_sounds', 'idleDurations': 'idle_durations', 'lockscreenDesigns': 'lockscreen_designs', 'workspaceModes': 'workspace_modes', 'aboutLogos': 'about_logos', 'windowLayouts': 'window_layouts', 'scrollingDirections': 'scrolling_directions', 'scrollingWidths': 'scrolling_widths', 'scrollingFocusFit': 'scrolling_focus_fit', 'workspaceStyles': 'workspace_styles', 'windowGaps': 'window_gaps', 'barLayouts': 'bar_layouts', 'barAppearances': 'bar_appearances', 'updateChannels': 'update_channels'}
     javascript = ['.pragma library', f'// {GENERATED_NOTICE}', '']
     for name, group in groups.items():
         # ASCII escapes keep editors from dropping the icon glyphs.

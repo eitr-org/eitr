@@ -736,7 +736,6 @@
   "Invalid workspace": "Bureau invalide",
   "Invalid {field}": "Champ invalide : {field}",
   "Invalidations": "Invalidations",
-  "It downloads Ollama (Arch package ollama, about 15 MB) and a language model ({model}, about 2.5 GB) once.": "Télécharge une seule fois Ollama (paquet Arch ollama, environ 15 Mo) et un modèle de langage ({model}, environ 2,5 Go).",
   "It is noticeably less reliable than the cloud assistants, especially with unusual phrasing.": "Il est nettement moins fiable que les assistants cloud, surtout avec des formulations inhabituelles.",
   "It runs only on this PC: your requests never leave it, and no account is needed.": "Il fonctionne uniquement sur ce PC : vos demandes n’en sortent jamais, et aucun compte n’est nécessaire.",
   "It shows at the next boot and follows your theme from then on. Your boot entries were not changed.": "Il apparaîtra au prochain démarrage et suivra ensuite votre thème. Vos entrées de démarrage n’ont pas été modifiées.",
@@ -1894,5 +1893,9 @@
   "Install this Store item before rating it.": "Installez cet article de la boutique avant de le noter.",
   "Invalid vote.": "Vote non valide.",
   "Vote could not be confirmed. Try again.": "Impossible de confirmer le vote. Réessayez.",
-  "Also delete its saved data ({size}), such as downloaded models?": "Effacer aussi ses données enregistrées ({size}), comme les modèles téléchargés ?"
+  "Also delete its saved data ({size}), such as downloaded models?": "Effacer aussi ses données enregistrées ({size}), comme les modèles téléchargés ?",
+  "Invalid local Ollama model name.": "Nom de modèle Ollama local non valide.",
+  "The local Ollama model is unavailable.": "Le modèle Ollama local est indisponible.",
+  "{model}, about {size}": "{model}, environ {size}",
+  "Setup downloads Ollama (Arch package ollama, about 15 MB) and the model {model} if needed.": "Si nécessaire, le programme télécharge Ollama (paquet Arch ollama, environ 15 Mo) et le modèle {model}."
 }

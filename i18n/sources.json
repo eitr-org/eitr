@@ -9950,6 +9950,9 @@
     "Invalid key": [
       "distro/lib/eitr_keybinds.py"
     ],
+    "Invalid local Ollama model name.": [
+      "distro/lib/eitr_local_assistant.py"
+    ],
     "Invalid modifiers": [
       "distro/lib/eitr_keybinds.py"
     ],
@@ -10045,9 +10048,6 @@
     ],
     "Invalidations": [
       "walker/scripts/menus/cloud/navigation.py"
-    ],
-    "It downloads Ollama (Arch package ollama, about 15 MB) and a language model ({model}, about 2.5 GB) once.": [
-      "distro/lib/eitr_local_assistant.py"
     ],
     "It is noticeably less reliable than the cloud assistants, especially with unusual phrasing.": [
       "distro/lib/eitr_local_assistant.py"
@@ -11665,6 +11665,9 @@
     "Settings could not be updated safely.": [
       "distro/lib/eitr_collaboration.py"
     ],
+    "Setup downloads Ollama (Arch package ollama, about 15 MB) and the model {model} if needed.": [
+      "distro/lib/eitr_local_assistant.py"
+    ],
     "Setup steps": [
       "distro/lib/eitr_wizard.py"
     ],
@@ -12219,6 +12222,9 @@
     ],
     "The layout your picture, color and greeting go into.": [
       "walker/scripts/actions/style/own.py"
+    ],
+    "The local Ollama model is unavailable.": [
+      "distro/lib/eitr_local_assistant.py"
     ],
     "The lockscreen could not be changed.": [
       "distro/lib/eitr_lockscreen_packages.py"
@@ -13409,6 +13415,9 @@
     ],
     "{menu} > {text} opens a submenu, not a command": [
       "quickshell/desktop-bar/scripts/menu-action.py"
+    ],
+    "{model}, about {size}": [
+      "distro/lib/eitr_local_assistant.py"
     ],
     "{names} now stop charging at {limit}%. The limit is restored at boot and after resume.": [
       "distro/system/eitr-system.py"

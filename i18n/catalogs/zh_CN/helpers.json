@@ -736,7 +736,6 @@
   "Invalid workspace": "工作区无效",
   "Invalid {field}": "{field} 无效",
   "Invalidations": "失效清除",
-  "It downloads Ollama (Arch package ollama, about 15 MB) and a language model ({model}, about 2.5 GB) once.": "它会下载一次 Ollama（Arch 软件包 ollama，约 15 MB）和一个语言模型（{model}，约 2.5 GB）。",
   "It is noticeably less reliable than the cloud assistants, especially with unusual phrasing.": "它的可靠性明显低于云端助手，尤其是在遇到不寻常的措辞时。",
   "It runs only on this PC: your requests never leave it, and no account is needed.": "它仅在此电脑上运行：您的请求绝不会离开本机，且无需任何账户。",
   "It shows at the next boot and follows your theme from then on. Your boot entries were not changed.": "它将在下次启动时显示，并从此沿用您的主题。您的引导条目未被更改。",
@@ -1894,5 +1893,9 @@
   "Install this Store item before rating it.": "请先安装此商店项目，再进行评分。",
   "Invalid vote.": "投票无效。",
   "Vote could not be confirmed. Try again.": "无法确认投票，请重试。",
-  "Also delete its saved data ({size}), such as downloaded models?": "同时删除其保存的数据（{size}，例如下载的模型）？"
+  "Also delete its saved data ({size}), such as downloaded models?": "同时删除其保存的数据（{size}，例如下载的模型）？",
+  "Invalid local Ollama model name.": "本地 Ollama 模型名称无效。",
+  "The local Ollama model is unavailable.": "本地 Ollama 模型不可用。",
+  "{model}, about {size}": "{model}（约 {size}）",
+  "Setup downloads Ollama (Arch package ollama, about 15 MB) and the model {model} if needed.": "如有需要，安装程序会下载 Ollama（Arch 软件包 ollama，约 15 MB）和模型 {model}。"
 }

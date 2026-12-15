@@ -2212,6 +2212,9 @@ msgstr "Nombre de equipo {hostname} no válido"
 msgid "Invalid key"
 msgstr "Tecla no válida"
 
+msgid "Invalid local Ollama model name."
+msgstr "Nombre de modelo local de Ollama no válido."
+
 msgid "Invalid modifiers"
 msgstr "Modificadores no válidos"
 
@@ -2301,9 +2304,6 @@ msgstr "{field} no válido"
 
 msgid "Invalidations"
 msgstr "Invalidaciones"
-
-msgid "It downloads Ollama (Arch package ollama, about 15 MB) and a language model ({model}, about 2.5 GB) once."
-msgstr "Descarga una sola vez Ollama (paquete de Arch ollama, unos 15 MB) y un modelo de lenguaje ({model}, unos 2,5 GB)."
 
 msgid "It is noticeably less reliable than the cloud assistants, especially with unusual phrasing."
 msgstr "Es notablemente menos fiable que los asistentes en la nube, sobre todo con frases poco habituales."
@@ -3877,6 +3877,9 @@ msgstr "Los ajustes cambiaron; no se pudo eliminar la entrada de forma segura."
 msgid "Settings could not be updated safely."
 msgstr "No se pudieron actualizar los ajustes de forma segura."
 
+msgid "Setup downloads Ollama (Arch package ollama, about 15 MB) and the model {model} if needed."
+msgstr "Si es necesario, se descargarán Ollama (paquete de Arch ollama, unos 15 MB) y el modelo {model}."
+
 msgid "Setup steps"
 msgstr "Pasos de configuración"
 
@@ -4422,6 +4425,9 @@ msgstr "El instalador no pudo establecer la zona horaria seleccionada"
 
 msgid "The layout your picture, color and greeting go into."
 msgstr "El diseño donde van tu imagen, color y saludo."
+
+msgid "The local Ollama model is unavailable."
+msgstr "El modelo local de Ollama no está disponible."
 
 msgid "The lockscreen could not be changed."
 msgstr "No se pudo cambiar la pantalla de bloqueo."
@@ -5589,6 +5595,9 @@ msgstr "{location}: claves desconocidas: {packages}"
 
 msgid "{menu} > {text} opens a submenu, not a command"
 msgstr "{menu} > {text} abre un submenú, no un comando"
+
+msgid "{model}, about {size}"
+msgstr "{model}, unos {size}"
 
 msgid "{names} now stop charging at {limit}%. The limit is restored at boot and after resume."
 msgstr "{names} ahora dejan de cargar al {limit}%. El límite se restaura al arrancar y al reanudar."

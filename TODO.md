@@ -47,9 +47,6 @@ item says what decides the next step. Remove an item when it ships;
   use, snapshots and what the Windows apps item can reuse. Needs KVM (refuse clearly when
   virtualization is off in firmware), about 64 GB of disk, an Install entry through
   `eitr_wizard` and a VM test.
-- **Ollama plugin, next.** Optional in `eitr-org/eitr-plugins` since 2026-11-23 (not installed
-  by default). Its panel cannot change the local model yet: the core fixes `qwen3:4b`.
-
 - **Faster installation.** The guided install
   takes 138.5 s in the 4-vCPU release VM (0.7.6): 52 s base system, 78 s desktop (817 packages),
   8 s for the rest. Packages are already offline, so the time is package extraction and pacman

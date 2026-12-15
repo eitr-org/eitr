@@ -2212,6 +2212,9 @@ msgstr "無効なホスト名 {hostname}"
 msgid "Invalid key"
 msgstr "キーが無効です"
 
+msgid "Invalid local Ollama model name."
+msgstr "ローカルの Ollama モデル名が無効です。"
+
 msgid "Invalid modifiers"
 msgstr "修飾キーが無効です"
 
@@ -2301,9 +2304,6 @@ msgstr "{field} が無効です"
 
 msgid "Invalidations"
 msgstr "無効化"
-
-msgid "It downloads Ollama (Arch package ollama, about 15 MB) and a language model ({model}, about 2.5 GB) once."
-msgstr "Ollama（Archパッケージ ollama、約15MB）と言語モデル（{model}、約2.5GB）を一度だけダウンロードします。"
 
 msgid "It is noticeably less reliable than the cloud assistants, especially with unusual phrasing."
 msgstr "特に珍しい言い回しにおいて、クラウドのアシスタントよりも信頼性が明らかに劣ります。"
@@ -3877,6 +3877,9 @@ msgstr "設定が変更されました。エントリを安全に削除できま
 msgid "Settings could not be updated safely."
 msgstr "設定を安全に更新できませんでした。"
 
+msgid "Setup downloads Ollama (Arch package ollama, about 15 MB) and the model {model} if needed."
+msgstr "必要に応じて Ollama（Arch パッケージ ollama、約 15 MB）とモデル {model} をダウンロードします。"
+
 msgid "Setup steps"
 msgstr "セットアップ手順"
 
@@ -4422,6 +4425,9 @@ msgstr "選択したタイムゾーンを設定できませんでした"
 
 msgid "The layout your picture, color and greeting go into."
 msgstr "画像、色、挨拶メッセージを配置するレイアウト。"
+
+msgid "The local Ollama model is unavailable."
+msgstr "ローカルの Ollama モデルを利用できません。"
 
 msgid "The lockscreen could not be changed."
 msgstr "ロック画面を変更できませんでした。"
@@ -5589,6 +5595,9 @@ msgstr "{location}: 不明なキーです: {packages}"
 
 msgid "{menu} > {text} opens a submenu, not a command"
 msgstr "{menu} > {text} はコマンドではなくサブメニューを開きます"
+
+msgid "{model}, about {size}"
+msgstr "{model}（約 {size}）"
 
 msgid "{names} now stop charging at {limit}%. The limit is restored at boot and after resume."
 msgstr "{names} の充電上限が {limit}% に設定されました。この上限は起動時およびレジューム後に復元されます。"

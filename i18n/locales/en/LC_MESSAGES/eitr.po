@@ -2212,6 +2212,9 @@ msgstr "Invalid hostname {hostname}"
 msgid "Invalid key"
 msgstr "Invalid key"
 
+msgid "Invalid local Ollama model name."
+msgstr "Invalid local Ollama model name."
+
 msgid "Invalid modifiers"
 msgstr "Invalid modifiers"
 
@@ -2301,9 +2304,6 @@ msgstr "Invalid {field}"
 
 msgid "Invalidations"
 msgstr "Invalidations"
-
-msgid "It downloads Ollama (Arch package ollama, about 15 MB) and a language model ({model}, about 2.5 GB) once."
-msgstr "It downloads Ollama (Arch package ollama, about 15 MB) and a language model ({model}, about 2.5 GB) once."
 
 msgid "It is noticeably less reliable than the cloud assistants, especially with unusual phrasing."
 msgstr "It is noticeably less reliable than the cloud assistants, especially with unusual phrasing."
@@ -3877,6 +3877,9 @@ msgstr "Settings changed; the entry could not be removed safely."
 msgid "Settings could not be updated safely."
 msgstr "Settings could not be updated safely."
 
+msgid "Setup downloads Ollama (Arch package ollama, about 15 MB) and the model {model} if needed."
+msgstr "Setup downloads Ollama (Arch package ollama, about 15 MB) and the model {model} if needed."
+
 msgid "Setup steps"
 msgstr "Setup steps"
 
@@ -4422,6 +4425,9 @@ msgstr "The installer could not set the selected time zone"
 
 msgid "The layout your picture, color and greeting go into."
 msgstr "The layout your picture, color and greeting go into."
+
+msgid "The local Ollama model is unavailable."
+msgstr "The local Ollama model is unavailable."
 
 msgid "The lockscreen could not be changed."
 msgstr "The lockscreen could not be changed."
@@ -5589,6 +5595,9 @@ msgstr "{location}: unknown keys: {packages}"
 
 msgid "{menu} > {text} opens a submenu, not a command"
 msgstr "{menu} > {text} opens a submenu, not a command"
+
+msgid "{model}, about {size}"
+msgstr "{model}, about {size}"
 
 msgid "{names} now stop charging at {limit}%. The limit is restored at boot and after resume."
 msgstr "{names} now stop charging at {limit}%. The limit is restored at boot and after resume."

@@ -2212,6 +2212,9 @@ msgstr "Ungültiger Hostname {hostname}"
 msgid "Invalid key"
 msgstr "Ungültige Taste"
 
+msgid "Invalid local Ollama model name."
+msgstr "Ungültiger lokaler Ollama-Modellname."
+
 msgid "Invalid modifiers"
 msgstr "Ungültige Modifikatoren"
 
@@ -2301,9 +2304,6 @@ msgstr "Ungültiges Feld: {field}"
 
 msgid "Invalidations"
 msgstr "Invalidierungen"
-
-msgid "It downloads Ollama (Arch package ollama, about 15 MB) and a language model ({model}, about 2.5 GB) once."
-msgstr "Er lädt einmalig Ollama (Arch-Paket ollama, etwa 15 MB) und ein Sprachmodell ({model}, etwa 2,5 GB) herunter."
 
 msgid "It is noticeably less reliable than the cloud assistants, especially with unusual phrasing."
 msgstr "Er ist spürbar weniger zuverlässig als die Cloud-Assistenten, besonders bei ungewöhnlichen Formulierungen."
@@ -3877,6 +3877,9 @@ msgstr "Die Einstellungen wurden geändert; der Eintrag konnte nicht sicher entf
 msgid "Settings could not be updated safely."
 msgstr "Die Einstellungen konnten nicht sicher aktualisiert werden."
 
+msgid "Setup downloads Ollama (Arch package ollama, about 15 MB) and the model {model} if needed."
+msgstr "Bei Bedarf lädt die Einrichtung Ollama (Arch-Paket ollama, etwa 15 MB) und das Modell {model} herunter."
+
 msgid "Setup steps"
 msgstr "Einrichtungsschritte"
 
@@ -4422,6 +4425,9 @@ msgstr "Der Installer konnte die gewählte Zeitzone nicht einstellen"
 
 msgid "The layout your picture, color and greeting go into."
 msgstr "Das Layout für dein Bild, deine Farbe und Begrüßung."
+
+msgid "The local Ollama model is unavailable."
+msgstr "Das lokale Ollama-Modell ist nicht verfügbar."
 
 msgid "The lockscreen could not be changed."
 msgstr "Der Sperrbildschirm konnte nicht geändert werden."
@@ -5589,6 +5595,9 @@ msgstr "{location}: unbekannte Schlüssel: {packages}"
 
 msgid "{menu} > {text} opens a submenu, not a command"
 msgstr "{menu} > {text} öffnet ein Untermenü, keinen Befehl"
+
+msgid "{model}, about {size}"
+msgstr "{model}, etwa {size}"
 
 msgid "{names} now stop charging at {limit}%. The limit is restored at boot and after resume."
 msgstr "{names} laden jetzt bis {limit} %. Das Limit wird beim Start und nach dem Aufwachen wiederhergestellt."

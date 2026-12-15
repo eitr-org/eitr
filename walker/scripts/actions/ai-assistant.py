@@ -143,6 +143,20 @@ if __name__ == '__main__':
     elif action == 'installed':
         print(json.dumps([{'id': identifier, 'label': metadata['label']}
                           for identifier, metadata in assistants().items() if executable(identifier)]))
+    elif action == 'local-model':
+        if sys.argv[2:] == ['get']:
+            print(eitr_local_assistant.selected_model())
+        elif len(sys.argv) == 4 and sys.argv[2] in ('set', 'activate'):
+            try:
+                eitr_local_assistant.set_model(sys.argv[3], require_installed=sys.argv[2] == 'activate')
+            except (OSError, ValueError) as error:
+                sys.exit(str(error))
+        else:
+            sys.exit(2)
+    elif action == 'local-state' and sys.argv[2:] == ['--json']:
+        model = eitr_local_assistant.selected_model()
+        print(json.dumps({'ready': eitr_local_assistant.installed(model), 'defaultModel': model,
+                          'suggestions': eitr_local_assistant.OLLAMA_MODELS}))
     elif action == 'local-state':
         # For the Default Assistant menu: "ready", "partial" (setup left something to remove) or "none".
         print('ready' if eitr_local_assistant.installed() else 'partial' if eitr_local_assistant.present() else 'none')

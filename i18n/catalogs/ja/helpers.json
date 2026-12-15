@@ -736,7 +736,6 @@
   "Invalid workspace": "ワークスペースが無効です",
   "Invalid {field}": "{field} が無効です",
   "Invalidations": "無効化",
-  "It downloads Ollama (Arch package ollama, about 15 MB) and a language model ({model}, about 2.5 GB) once.": "Ollama（Archパッケージ ollama、約15MB）と言語モデル（{model}、約2.5GB）を一度だけダウンロードします。",
   "It is noticeably less reliable than the cloud assistants, especially with unusual phrasing.": "特に珍しい言い回しにおいて、クラウドのアシスタントよりも信頼性が明らかに劣ります。",
   "It runs only on this PC: your requests never leave it, and no account is needed.": "このPC上でのみ実行されます。リクエストが外部に送信されることはなく、アカウントも不要です。",
   "It shows at the next boot and follows your theme from then on. Your boot entries were not changed.": "次回の起動時に表示され、それ以降はテーマに従います。ブートエントリは変更されていません。",
@@ -1894,5 +1893,9 @@
   "Install this Store item before rating it.": "評価するにはこのストアアイテムをインストールしてください。",
   "Invalid vote.": "無効な投票です。",
   "Vote could not be confirmed. Try again.": "投票を確認できませんでした。もう一度お試しください。",
-  "Also delete its saved data ({size}), such as downloaded models?": "保存されたデータ（{size}、ダウンロードしたモデルなど）も削除しますか？"
+  "Also delete its saved data ({size}), such as downloaded models?": "保存されたデータ（{size}、ダウンロードしたモデルなど）も削除しますか？",
+  "Invalid local Ollama model name.": "ローカルの Ollama モデル名が無効です。",
+  "The local Ollama model is unavailable.": "ローカルの Ollama モデルを利用できません。",
+  "{model}, about {size}": "{model}（約 {size}）",
+  "Setup downloads Ollama (Arch package ollama, about 15 MB) and the model {model} if needed.": "必要に応じて Ollama（Arch パッケージ ollama、約 15 MB）とモデル {model} をダウンロードします。"
 }

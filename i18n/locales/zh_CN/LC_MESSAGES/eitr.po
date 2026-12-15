@@ -2212,6 +2212,9 @@ msgstr "无效的主机名 {hostname}"
 msgid "Invalid key"
 msgstr "按键无效"
 
+msgid "Invalid local Ollama model name."
+msgstr "本地 Ollama 模型名称无效。"
+
 msgid "Invalid modifiers"
 msgstr "修饰键无效"
 
@@ -2301,9 +2304,6 @@ msgstr "{field} 无效"
 
 msgid "Invalidations"
 msgstr "失效清除"
-
-msgid "It downloads Ollama (Arch package ollama, about 15 MB) and a language model ({model}, about 2.5 GB) once."
-msgstr "它会下载一次 Ollama（Arch 软件包 ollama，约 15 MB）和一个语言模型（{model}，约 2.5 GB）。"
 
 msgid "It is noticeably less reliable than the cloud assistants, especially with unusual phrasing."
 msgstr "它的可靠性明显低于云端助手，尤其是在遇到不寻常的措辞时。"
@@ -3877,6 +3877,9 @@ msgstr "设置已更改；无法安全移除该条目。"
 msgid "Settings could not be updated safely."
 msgstr "无法安全更新设置。"
 
+msgid "Setup downloads Ollama (Arch package ollama, about 15 MB) and the model {model} if needed."
+msgstr "如有需要，安装程序会下载 Ollama（Arch 软件包 ollama，约 15 MB）和模型 {model}。"
+
 msgid "Setup steps"
 msgstr "设置步骤"
 
@@ -4422,6 +4425,9 @@ msgstr "安装程序无法设置选定的时区"
 
 msgid "The layout your picture, color and greeting go into."
 msgstr "放置您的图片、颜色和问候语的布局。"
+
+msgid "The local Ollama model is unavailable."
+msgstr "本地 Ollama 模型不可用。"
 
 msgid "The lockscreen could not be changed."
 msgstr "无法更改锁屏。"
@@ -5589,6 +5595,9 @@ msgstr "{location}：未知键：{packages}"
 
 msgid "{menu} > {text} opens a submenu, not a command"
 msgstr "{menu} > {text} 打开的是子菜单，不是命令"
+
+msgid "{model}, about {size}"
+msgstr "{model}（约 {size}）"
 
 msgid "{names} now stop charging at {limit}%. The limit is restored at boot and after resume."
 msgstr "{names} 现在将在 {limit}% 时停止充电。该限制将在启动时及休眠恢复后重新生效。"

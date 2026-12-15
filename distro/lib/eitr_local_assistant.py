@@ -10,19 +10,46 @@ import time
 import urllib.error
 import urllib.request
 
+from eitr_choice_lists import OLLAMA_MODELS
 from eitr_i18n import tr
 from eitr_paths import code, config, data, read_settings, state, write_settings
 
 IDENTIFIER = 'local'
-MODEL = 'qwen3:4b'  # Apache-2.0; qwen2.5:3b is under a non-commercial research licence
+DEFAULT_MODEL = 'qwen3:4b'  # Apache-2.0; qwen2.5:3b is under a non-commercial research licence
 HOST = '127.0.0.1:11434'
 URL = 'http://' + HOST
 UNIT = 'eitr-ollama.service'
 TIMEOUT = 180
 START_TIMEOUT = 20
-# Ollama keeps one manifest per model tag; its layers name the blobs it needs.
-MANIFEST = Path('manifests/registry.ollama.ai/library/qwen3/4b')
+# Ollama types/model/name.go. Registry-qualified names are for existing local copies only.
+MODEL_NAME = re.compile(
+    r'(?:(?:(?P<host>[\w][\w.-]{0,244}(?::[0-9]{1,5})?)/)?(?P<namespace>\w[\w-]{0,79})/)?'
+    r'(?P<name>\w[\w.-]{0,79})(?::(?P<tag>\w[\w.-]{0,79}))?', re.ASCII)
 DIGEST = re.compile(r'sha256:[0-9a-f]{64}\Z')
+
+
+def model_manifest(value):
+    match = MODEL_NAME.fullmatch(value) if isinstance(value, str) else None
+    if not match or value.lower().endswith(('-cloud', ':cloud')):
+        raise ValueError(tr('Invalid local Ollama model name.'))
+    host, namespace, name, tag = match.groups()
+    return Path('manifests', host or 'registry.ollama.ai', namespace or 'library', name, tag or 'latest')
+
+
+def selected_model():
+    try:
+        value = read_settings(config('eitr/ai.json')).get('localModel', DEFAULT_MODEL)
+        model_manifest(value)
+        return value
+    except (OSError, ValueError):
+        return DEFAULT_MODEL
+
+
+def set_model(value, *, require_installed=False):
+    model_manifest(value)
+    if (require_installed or value.count('/') == 2) and not model_present(model=value):
+        raise ValueError(tr('The local Ollama model is unavailable.'))
+    write_settings(config('eitr/ai.json'), {'localModel': value})
 
 
 def binary():
@@ -43,20 +70,27 @@ def record_path():
     return state('eitr/local-assistant.json')
 
 
-def model_present(folder=None):
+def model_present(folder=None, *, model=None):
     folder = folder or models()
     try:
-        manifest = json.loads((folder / MANIFEST).read_text())
+        manifest = json.loads((folder / model_manifest(model if model is not None else selected_model())).read_text())
         layers = [manifest['config'], *manifest['layers']]
         digests = [layer['digest'] for layer in layers]
+        if not all(isinstance(digest, str) and DIGEST.match(digest) for digest in digests):
+            return False
+        blobs = [folder / 'blobs' / digest.replace(':', '-') for digest in digests]
+        if not all(blob.is_file() for blob in blobs):
+            return False
+        # A cloud-backed model can have a local alias and manifest. Never send it a prompt.
+        with blobs[0].open('rb') as source:
+            metadata = json.loads(source.read(1024 * 1024))
+        return isinstance(metadata, dict) and not (metadata.get('remote_host') or metadata.get('remote_model'))
     except (OSError, ValueError, KeyError, TypeError):
         return False
-    return all(isinstance(digest, str) and DIGEST.match(digest)
-               and (folder / 'blobs' / digest.replace(':', '-')).is_file() for digest in digests)
 
 
-def installed():
-    return binary() is not None and unit_path().is_file() and model_present()
+def installed(model=None):
+    return binary() is not None and unit_path().is_file() and model_present(model=model)
 
 
 def present():
@@ -113,11 +147,12 @@ def ensure_running(wait=START_TIMEOUT):
 
 def ask(question, *, response_format=None, timeout=TIMEOUT, context_tokens=None):
     """One tool-free local answer, with optional JSON format and explicit context budget."""
-    if not installed():
+    model = selected_model()
+    if not installed(model):
         raise ValueError(tr('Ollama is not set up.'))
     ensure_running()
     # Qwen3 reasons aloud by default; one-shot answers skip it (faster, plain text or JSON).
-    body = {'model': MODEL, 'prompt': question, 'stream': False, 'think': False}
+    body = {'model': model, 'prompt': question, 'stream': False, 'think': False}
     if response_format == 'json':
         body['format'] = 'json'
         body['options'] = {'temperature': 0}
@@ -158,8 +193,9 @@ def launch(arguments):
     """The terminal session SUPER + Shift + A opens; a prompt from the caller is answered first."""
     from eitr_terminal import wait_for_escape
     executable = binary()
+    model = selected_model()
     try:
-        if not installed():
+        if not installed(model):
             raise ValueError(tr('Ollama is not set up. Choose it in Development > AI > Default Assistant.'))
         ensure_running()
     except ValueError as error:
@@ -171,17 +207,19 @@ def launch(arguments):
             except (EOFError, KeyboardInterrupt):
                 pass
         return 1
-    print(tr('Ollama ({model}) runs only on this PC. Type /bye to close.', model=MODEL), flush=True)
+    print(tr('Ollama ({model}) runs only on this PC. Type /bye to close.', model=model), flush=True)
     if arguments:
-        subprocess.run([str(executable), 'run', MODEL, '--', ' '.join(arguments)], env=environment(), check=False)
-    os.execve(str(executable), [str(executable), 'run', MODEL], environment())
+        subprocess.run([str(executable), 'run', model, '--', ' '.join(arguments)], env=environment(), check=False)
+    os.execve(str(executable), [str(executable), 'run', model], environment())
     return 0
 
 
-def explain():
+def explain(model):
     print(tr('Ollama (offline, experimental)'))
     print()
-    for line in (tr('It downloads Ollama (Arch package ollama, about 15 MB) and a language model ({model}, about 2.5 GB) once.', model=MODEL),
+    size = next((choice['size'] for choice in OLLAMA_MODELS if choice['model'] == model), None)
+    description = tr('{model}, about {size}', model=model, size=size) if size else model
+    for line in (tr('Setup downloads Ollama (Arch package ollama, about 15 MB) and the model {model} if needed.', model=description),
                  tr('It runs only on this PC: your requests never leave it, and no account is needed.'),
                  tr('It is noticeably less reliable than the cloud assistants, especially with unusual phrasing.'),
                  tr('You can remove it later from Development > AI > Default Assistant.')):
@@ -192,7 +230,8 @@ def explain():
 def setup(confirm):
     """Install, start and pull, then make it the default. CONFIRM asks the single question."""
     from eitr_assistants import set_default
-    explain()
+    model = selected_model()
+    explain(model)
     if not confirm(tr('Set up Ollama?')):
         print(tr('Nothing changed.'))
         return 0
@@ -210,9 +249,12 @@ def setup(confirm):
         if systemctl('daemon-reload').returncode:
             raise ValueError(tr('The user service could not be loaded.'))
         ensure_running()
-        print(tr('Downloading {model}…', model=MODEL), flush=True)
-        if subprocess.run([str(binary()), 'pull', MODEL], env=environment(), check=False).returncode or not model_present():
-            raise ValueError(tr('The model download did not finish. Run setup again to resume it.'))
+        if not model_present(model=model):
+            if model.count('/') == 2:
+                raise ValueError(tr('The local Ollama model is unavailable.'))
+            print(tr('Downloading {model}…', model=model), flush=True)
+            if subprocess.run([str(binary()), 'pull', model], env=environment(), check=False).returncode or not model_present(model=model):
+                raise ValueError(tr('The model download did not finish. Run setup again to resume it.'))
         set_default(IDENTIFIER)
     except ValueError as error:
         print(error, file=sys.stderr)
