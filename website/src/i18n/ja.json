@@ -378,7 +378,7 @@
     "how_reports_are_handled": "レポートの取り扱いについて →"
   },
   "privacy": {
-    "nothing_is_collected_by_itself": "意図しないデータ収集は一切行われません",
+    "desktop_services": "デスクトップのサービス",
     "eitr_collects_no_usage_telemetry_weather_updates_and_co": "Eitrは利用状況のテレメトリを収集しません。天気、アップデート、接続ツールはそれぞれの正規サービスとのみ通信します。クラッシュ通知ではサポート情報または確認・送信が可能なレポートが提示されます（デフォルトで有効ですが、ハンドブックのウェルカム画面でオフにできます）。",
     "what_a_problem_report_holds": "問題レポートに含まれる内容",
     "versions_of_eitr_and_its_main_packages_graphics_hardwar": "Eitrおよびその主要パッケージのバージョン、グラフィックハードウェア、デスクトップのエラーと警告、最近のクラッシュ情報、インストールログ、直近のパッケージ変更履歴が含まれます。ユーザー名、コンピューター名、ホームフォルダー、メールアドレス、IPアドレス、MACアドレスは表示前に削除されます。送信前にレポートの全容を確認できます。",
@@ -394,7 +394,8 @@
     "your_machine": "あなたのマシン。",
     "your_choice": "あなたの選択。",
     "collects_no_usage_telemetry_a_problem_report_leaves_you": "は利用状況のテレメトリを収集しません。問題レポートは、あなたが送信した場合にのみコンピューターから送信されます。",
-    "how_problem_reports_are_handled": "問題レポートの取り扱いについて"
+    "update_checks": "更新の確認",
+    "update_check_counts": "コンピューターが更新を確認するとき、パッケージ一覧へのリクエストが成功するたびに、一覧に変更がなくても該当するチャンネルの合計に 1 を加えます。保存・公開するのは、UTC の日付とチャンネル（安定版・テスト版）ごとの合計件数だけです。繰り返し確認した場合もその都度数えます。カウンターは IP アドレス、リクエストヘッダー、ユーザーエージェント、Cookie、端末識別子を保存しないため、何台のコンピューターが確認したかはわかりません。"
   },
   "screenshots": {
     "inside_eitr": "Inside Eitr",

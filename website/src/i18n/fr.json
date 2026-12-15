@@ -378,7 +378,7 @@
     "how_reports_are_handled": "Traitement des rapports →"
   },
   "privacy": {
-    "nothing_is_collected_by_itself": "Aucune collecte automatique",
+    "desktop_services": "Services du bureau",
     "eitr_collects_no_usage_telemetry_weather_updates_and_co": "Eitr ne collecte pas de télémétrie d’usage. Météo, mises à jour et outils connectés contactent leurs services. Les notifications de plantage proposent une aide ou un rapport à relire et envoyer ; elles sont activées par défaut et peuvent être coupées dans l’accueil du Manuel.",
     "what_a_problem_report_holds": "Ce que contient un rapport",
     "versions_of_eitr_and_its_main_packages_graphics_hardwar": "Versions d’Eitr et de ses principaux paquets, matériel graphique, erreurs et avertissements du bureau, plantages récents, journal d’installation et changements récents de paquets. Nom d’utilisateur, nom d’ordinateur, dossier personnel, e-mail, adresses IP et MAC sont retirés avant affichage. Vous lisez tout avant d’envoyer.",
@@ -394,7 +394,8 @@
     "your_machine": "Votre machine.",
     "your_choice": "Votre choix.",
     "collects_no_usage_telemetry_a_problem_report_leaves_you": "ne collecte pas de télémétrie d’usage. Un rapport ne quitte votre ordinateur que si vous l’envoyez.",
-    "how_problem_reports_are_handled": "Traitement des rapports de problèmes"
+    "update_checks": "Vérification des mises à jour",
+    "update_check_counts": "Quand votre ordinateur recherche des mises à jour, chaque consultation réussie de la liste des paquets ajoute une unité au total du canal, même si la liste est inchangée. Nous conservons et publions un seul nombre par jour UTC et par canal (stable et test). Les vérifications répétées comptent à nouveau. Le compteur ne conserve ni adresse IP, ni en-tête de requête, ni agent utilisateur, ni cookie, ni identifiant d’appareil. Nous ne pouvons donc pas savoir combien d’ordinateurs différents ont vérifié les mises à jour."
   },
   "screenshots": {
     "inside_eitr": "Dans Eitr",

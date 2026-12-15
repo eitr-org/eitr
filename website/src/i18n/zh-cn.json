@@ -378,7 +378,7 @@
     "how_reports_are_handled": "了解报告的处理方式 →"
   },
   "privacy": {
-    "nothing_is_collected_by_itself": "绝无未经许可的自动收集",
+    "desktop_services": "桌面服务",
     "eitr_collects_no_usage_telemetry_weather_updates_and_co": "Eitr 不收集任何使用遥测数据。天气、更新及联网工具直接与各自的服务通信。崩溃通知会提供协助建议或生成报告供你查阅和发送；该功能默认开启，并可在用户手册的欢迎章节中关闭。",
     "what_a_problem_report_holds": "问题报告包含的内容",
     "versions_of_eitr_and_its_main_packages_graphics_hardwar": "Eitr 及其主要软件包的版本、显卡硬件、桌面错误与警告、最近的崩溃记录、安装日志以及近期的软件包变更。你的用户名、计算机名、用户主目录、电子邮件、IP 与 MAC 地址均会在你查看报告前被移除。在发送前，你可以完整查阅整份报告。",
@@ -394,7 +394,8 @@
     "your_machine": "你的设备。",
     "your_choice": "你的选择。",
     "collects_no_usage_telemetry_a_problem_report_leaves_you": "不收集任何使用遥测数据。问题报告仅在您主动发送时才会离开您的计算机。",
-    "how_problem_reports_are_handled": "问题报告的处理方式"
+    "update_checks": "检查更新",
+    "update_check_counts": "当你的电脑检查更新时，每次成功查询软件包列表都会让相应频道的计数加一，即使列表没有变化。我们按 UTC 日期为每个频道（稳定版和测试版）分别保存并公布一个总数。重复检查会重复计数。计数器不保存 IP 地址、请求头、用户代理、Cookie 或设备标识符，因此我们无法知道有多少台不同的电脑检查了更新。"
   },
   "screenshots": {
     "inside_eitr": "走进 Eitr",

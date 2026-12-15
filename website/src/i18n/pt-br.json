@@ -378,7 +378,7 @@
     "how_reports_are_handled": "Como os relatos são tratados →"
   },
   "privacy": {
-    "nothing_is_collected_by_itself": "Nada é coletado por conta própria",
+    "desktop_services": "Serviços do ambiente de trabalho",
     "eitr_collects_no_usage_telemetry_weather_updates_and_co": "Eitr não coleta telemetria de uso. Clima, atualizações e ferramentas conectadas contatam seus próprios serviços. Notificações de falha oferecem ajuda ou um relato para você revisar e enviar; vêm ativadas e podem ser desativadas nas boas-vindas do Manual.",
     "what_a_problem_report_holds": "O que contém um relato de problema",
     "versions_of_eitr_and_its_main_packages_graphics_hardwar": "Versões do Eitr e de seus principais pacotes, hardware gráfico, erros e avisos do desktop, falhas recentes, log de instalação e mudanças recentes de pacotes. Nome de usuário, nome do computador, pasta pessoal, email e endereços IP e MAC são removidos antes de você ver o relato. Você lê tudo antes de enviar.",
@@ -394,7 +394,8 @@
     "your_machine": "Sua máquina.",
     "your_choice": "Sua escolha.",
     "collects_no_usage_telemetry_a_problem_report_leaves_you": "não coleta telemetria de uso. Um relato de problema só sai do seu computador quando você o envia.",
-    "how_problem_reports_are_handled": "Como os relatos de problemas são tratados"
+    "update_checks": "Verificações de atualizações",
+    "update_check_counts": "Quando seu computador verifica se há atualizações, cada consulta bem-sucedida à lista de pacotes soma um ao total do canal, mesmo que a lista não tenha mudado. Guardamos e publicamos apenas um número por dia (UTC) e por canal (estável e de testes). Consultas repetidas contam de novo. O contador não armazena endereços IP, cabeçalhos de requisição, agentes de usuário, cookies nem identificadores de dispositivo. Não temos como saber quantos computadores diferentes fizeram a consulta."
   },
   "screenshots": {
     "inside_eitr": "Por dentro do Eitr",

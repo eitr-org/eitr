@@ -1,9 +1,29 @@
 const SITES = ['https://eitr.info', 'https://www.eitr.info'];
+const CHANNELS = new Map([
+  ['/repo/eitr.db', 'stable'],
+  ['/repo-testing/eitr-testing.db', 'testing'],
+]);
+
+function utcDay() {
+  return new Date().toISOString().slice(0, 10);
+}
+
+function increment(env, ctx, sql, key) {
+  const day = utcDay();
+  ctx.waitUntil(Promise.resolve().then(() => env.DB.prepare(sql).bind(day, key).run()).catch(() => {}));
+}
 
 export default {
   async fetch(request, env, ctx) {
-    const { pathname } = new URL(request.url);
+    const { pathname, searchParams } = new URL(request.url);
     if (pathname === '/stats.json' && request.method === 'GET') {
+      if (searchParams.get('metric') === 'updates') {
+        // Publish only closed days so polling cannot reveal when a check happens.
+        const { results } = await env.DB.prepare(
+          'SELECT day, channel, count FROM update_checks WHERE day < ? ORDER BY day, channel'
+        ).bind(utcDay()).all();
+        return Response.json({ checks: results }, { headers: { 'Cache-Control': 'public, max-age=300' } });
+      }
       const stats = await env.DB.prepare(
         'SELECT COALESCE(SUM(count), 0) AS total, MIN(day) AS since FROM downloads'
       ).first();
@@ -17,16 +37,19 @@ export default {
       });
     }
 
-    const range = request.headers.get('Range');
     const response = await fetch(request);
-    // Only a successful start of a new download counts; a missing file or a resumed range does not.
-    if (request.method === 'GET' && response.ok && /^\/eitr-[^/]+\.iso$/.test(pathname)
-        && (range === null || /^bytes=0-\d*$/i.test(range))) {
-      const day = new Date().toISOString().slice(0, 10);
-      ctx.waitUntil(Promise.resolve().then(() => env.DB.prepare(
-        'INSERT INTO downloads(day, file, count) VALUES (?, ?, 1) '
-        + 'ON CONFLICT(day, file) DO UPDATE SET count = count + 1'
-      ).bind(day, pathname.slice(1)).run()).catch(() => {}));
+    if (request.method !== 'GET') return response;
+    const range = request.headers.get('Range');
+    if (range !== null && !/^bytes=0-\d*$/i.test(range)) return response;
+
+    const channel = CHANNELS.get(pathname);
+    // A conditional GET also succeeds when the local database is still current.
+    if (channel && (response.ok || response.status === 304)) {
+      increment(env, ctx, 'INSERT INTO update_checks(day, channel, count) VALUES (?, ?, 1) '
+        + 'ON CONFLICT(day, channel) DO UPDATE SET count = count + 1', channel);
+    } else if (response.ok && /^\/eitr-[^/]+\.iso$/.test(pathname)) {
+      increment(env, ctx, 'INSERT INTO downloads(day, file, count) VALUES (?, ?, 1) '
+        + 'ON CONFLICT(day, file) DO UPDATE SET count = count + 1', pathname.slice(1));
     }
     return response;
   },

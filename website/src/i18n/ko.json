@@ -378,7 +378,7 @@
     "how_reports_are_handled": "보고서 처리 방식 →"
   },
   "privacy": {
-    "nothing_is_collected_by_itself": "자동으로 수집되는 정보는 없습니다",
+    "desktop_services": "데스크톱 서비스",
     "eitr_collects_no_usage_telemetry_weather_updates_and_co": "Eitr는 사용량 텔레메트리를 일절 수집하지 않습니다. 날씨, 업데이트 및 연결된 도구는 각자의 서비스와 통신합니다. 충돌 알림은 도움말을 제공하거나 검토 후 전송할 수 있는 보고서를 준비합니다. 이는 기본적으로 켜져 있으며 핸드북 환영 안내에서 끌 수 있습니다.",
     "what_a_problem_report_holds": "문제 보고서에 포함되는 내용",
     "versions_of_eitr_and_its_main_packages_graphics_hardwar": "Eitr 및 주요 패키지 버전, 그래픽 하드웨어, 데스크톱 오류 및 경고, 최근 충돌 기록, 설치 로그, 최근 패키지 변경 사항이 포함됩니다. 사용자 이름, 컴퓨터 이름, 홈 폴더, 이메일, IP 및 MAC 주소는 사용자가 확인하기 전에 미리 제거됩니다. 사용자는 전송 전 보고서 전체를 직접 검토할 수 있습니다.",
@@ -394,7 +394,8 @@
     "your_machine": "사용자의 기기.",
     "your_choice": "사용자의 선택.",
     "collects_no_usage_telemetry_a_problem_report_leaves_you": "사용량 텔레메트리를 수집하지 않습니다. 문제 보고서는 사용자가 직접 전송할 때만 컴퓨터 밖으로 나갑니다.",
-    "how_problem_reports_are_handled": "문제 보고서 처리 방법"
+    "update_checks": "업데이트 확인",
+    "update_check_counts": "컴퓨터가 업데이트를 확인할 때 패키지 목록 요청이 성공하면 목록이 그대로여도 해당 채널의 합계가 1씩 늘어납니다. UTC 기준으로 하루에 채널별(안정판, 테스트판) 합계 하나만 저장하고 공개합니다. 여러 번 확인하면 매번 집계됩니다. 카운터는 IP 주소, 요청 헤더, 사용자 에이전트, 쿠키, 기기 식별자를 저장하지 않으므로 몇 대의 컴퓨터가 확인했는지는 알 수 없습니다."
   },
   "screenshots": {
     "inside_eitr": "Eitr 살펴보기",

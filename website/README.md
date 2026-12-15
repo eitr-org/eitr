@@ -361,41 +361,75 @@ For browser validation, serve a production build and run `npm test`. Set
 `EITR_WEB_REVIEW_CAPTURES=/tmp/eitr-site-review npm run test:product` saves only
 headless local website views for visual review, with no live desktop capture.
 
-## ISO download counter
+## ISO download counter and update checks
 
-The separate dependency-free Worker in `workers/download-counter/` counts ISO
-GET requests without Range or with a single range starting at byte zero. It
-records only UTC day, filename and count in D1; resumed/split ranges, HEAD and
-package repositories are excluded. Counts measure starts, not completed transfers
-or unique visitors. Database writes run in the background and failures do not
-block downloads. `/stats.json` exposes the total and first day, cacheable for
-five minutes. The homepage shows a positive total after load and stays silent
-when statistics are unavailable.
+The dependency-free `workers/download-counter/` Worker handles both counters
+on `download.eitr.info`. They share the R2 pass-through, D1 binding and
+background write path. The Worker forwards the original request and returns
+the original response. It schedules one atomic increment with
+[`waitUntil`](https://developers.cloudflare.com/workers/runtime-apis/context/#waituntil).
+A failed or slow write can lose a count without holding up the download.
 
-The D1 database `eitr-stats` exists and its ID is in
-`workers/download-counter/wrangler.toml` (an ID alone grants no access). Only
-when recreating it, run `npx wrangler d1 create eitr-stats` and put the new ID
-there. Apply the schema and deploy from `website/`:
+- ISO starts use the existing `/eitr-*` route. A successful GET of a top-level
+  `.iso` increments the UTC day and filename total. `/stats.json` still returns
+  `total` and `since`. The homepage displays a positive total when available.
+- Update checks use exactly `/repo/eitr.db` (stable) and
+  `/repo-testing/eitr-testing.db` (testing). A successful GET adds one to the
+  UTC day and channel total. A [304 Not Modified](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/304)
+  also counts because the package list was checked and is still current.
+  The [exact routes](https://developers.cloudflare.com/workers/configuration/routing/routes/)
+  exclude query strings, signatures, archives, file lists and packages.
+- Both counters ignore HEAD, errors, resumed and multipart ranges. A single
+  range starting at byte zero counts. Neither counter stores IP addresses,
+  headers, cookies, user agents or machine identifiers.
+
+### Reading the totals
+
+Open [the update totals](https://download.eitr.info/stats.json?metric=updates)
+or GET `/stats.json?metric=updates`. The existing `/stats.json*` route covers
+both reads. Both responses are public and cacheable for five minutes. The
+update response contains only totals for **completed UTC days** so polling
+cannot reveal live activity on a quiet channel. Rows appear in day and channel
+order. Missing combinations have no recorded checks. An empty result is
+`{"checks":[]}`.
+
+```json
+{"checks":[{"day":"2026-10-01","channel":"stable","count":12},{"day":"2026-10-01","channel":"testing","count":2}]}
+```
+
+The [desktop broker](../quickshell/desktop-bar/README.md#update-data-ownership)
+normally runs `checkupdates` about 45 seconds after startup and every six hours
+while active. Manual checks and refreshes after partial updates can add more.
+A continuously running desktop might contribute about four scheduled checks
+per day. [Testing systems](../distro/REPOSITORY.md#update-channels) also query
+stable, so the two series overlap. Restarts, offline time, retries, other
+pacman syncs and direct requests all affect the numbers. Use the totals to
+follow activity trends. They cannot tell you how many computers run Eitr.
+
+### Deployment
+
+Publish the localized privacy page through the usual site build. Deploy
+`eitr-download-counter` separately from the static-site Worker `eitr`. The
+existing `eitr-stats` database ID is in `workers/download-counter/wrangler.toml`.
+Only when recreating the database, run `npx wrangler d1 create eitr-stats` and
+replace that ID. From `website/`, apply the additive, repeatable schema **before**
+deploying the Worker and routes. This preserves existing ISO counts.
 
 ```sh
 npx wrangler d1 execute eitr-stats --remote --config workers/download-counter/wrangler.toml --file workers/download-counter/schema.sql
 npx wrangler deploy --config workers/download-counter/wrangler.toml
 ```
 
-The routes cover `download.eitr.info/eitr-*` (only successful `.iso` downloads
-are counted) and `/stats.json` in the `eitr.info` zone. R2 remains the origin through `fetch(request)`; requests and
-responses retain their range, cache and header behavior. Package paths under
-`repo/` and `repo-testing/` bypass the Worker. Deploy this Worker separately from
-the static-site Worker `eitr`. No provisioning or deployment runs in tests:
+After deployment, check that `/stats.json` still returns the ISO total and
+`since`, and that the update endpoint returns `checks`. The first day's totals
+become visible after UTC midnight. For local verification without deployment,
+run the Worker tests and the download-count browser suite against a local
+production preview. The browser suite mocks the stats responses.
 
 ```sh
 node --test workers/download-counter/tests/*.test.js
 npm run test:downloads
 ```
-
-The download-count browser suite uses the production build with every request
-fulfilled or rejected by a mock, including the stats success, zero, invalid and
-error cases.
 
 ## Website languages
 

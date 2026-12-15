@@ -6,7 +6,7 @@ import Layout from "../layouts/Layout.astro";
 import { sitePages } from "../data/site-pages";
 const sections = [
   [
-    t('nothing_is_collected_by_itself'),
+    t('desktop_services'),
     t('eitr_collects_no_usage_telemetry_weather_updates_and_co'),
   ],
   [
@@ -29,6 +29,10 @@ const sections = [
     t('this_website'),
     t('the_site_sets_no_cookies_iso_download_starts_are_counte'),
   ],
+  [
+    t('update_checks'),
+    t('update_check_counts'),
+  ],
 ];
 ---
 
@@ -44,7 +48,7 @@ const sections = [
       <BrandText text="Eitr" /> {t('collects_no_usage_telemetry_a_problem_report_leaves_you')}
     </p>
   </section>
-  <section class="wrap guide-links" aria-label={t('how_problem_reports_are_handled')}>
+  <section class="wrap guide-links">
     {sections.map(([title, body], index) => (
       <div class="guide-link">
         <span class="feature-number">0{index + 1}</span>

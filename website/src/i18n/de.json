@@ -378,7 +378,7 @@
     "how_reports_are_handled": "Umgang mit Berichten →"
   },
   "privacy": {
-    "nothing_is_collected_by_itself": "Keine selbsttätige Datensammlung",
+    "desktop_services": "Desktop-Dienste",
     "eitr_collects_no_usage_telemetry_weather_updates_and_co": "Eitr sammelt keine Nutzungstelemetrie. Wetter, Updates und verbundene Werkzeuge kontaktieren ihre eigenen Dienste. Absturzmeldungen bieten Hilfe oder einen Bericht zum Prüfen und Senden. Sie sind voreingeschaltet und lassen sich auf der Willkommensseite des Handbuchs ausschalten.",
     "what_a_problem_report_holds": "Was ein Problembericht enthält",
     "versions_of_eitr_and_its_main_packages_graphics_hardwar": "Versionen von Eitr und wichtigen Paketen, Grafikhardware, Desktop-Fehler und -Warnungen, jüngste Abstürze, Installationsprotokoll und Paketänderungen. Nutzername, Rechnername, persönlicher Ordner, E-Mail-, IP- und MAC-Adressen werden vor der Anzeige entfernt. Du liest den gesamten Bericht vor dem Senden.",
@@ -394,7 +394,8 @@
     "your_machine": "Dein Rechner.",
     "your_choice": "Deine Entscheidung.",
     "collects_no_usage_telemetry_a_problem_report_leaves_you": "sammelt keine Nutzungstelemetrie. Ein Problembericht verlässt deinen Rechner nur, wenn du ihn sendest.",
-    "how_problem_reports_are_handled": "Umgang mit Problemberichten"
+    "update_checks": "Suche nach Updates",
+    "update_check_counts": "Wenn dein Computer nach Updates sucht, zählt jede erfolgreiche Anfrage nach der Paketliste für den jeweiligen Kanal mit, auch wenn die Liste unverändert ist. Pro UTC-Tag und Kanal (stabil oder Test) speichern und veröffentlichen wir nur eine Zahl. Wiederholte Anfragen zählen erneut. Der Zähler speichert weder IP-Adressen noch Anfrage-Header, User-Agents, Cookies oder Gerätekennungen. Wie viele verschiedene Computer nach Updates gesucht haben, lässt sich daraus nicht ablesen."
   },
   "screenshots": {
     "inside_eitr": "In Eitr",

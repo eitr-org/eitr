@@ -378,7 +378,7 @@
     "how_reports_are_handled": "How reports are handled →"
   },
   "privacy": {
-    "nothing_is_collected_by_itself": "Nothing is collected by itself",
+    "desktop_services": "Desktop services",
     "eitr_collects_no_usage_telemetry_weather_updates_and_co": "Eitr collects no usage telemetry. Weather, updates and connected tools contact their own services. Crash notifications offer help or a report for you to review and send; they are on by default and can be turned off in the Handbook welcome.",
     "what_a_problem_report_holds": "What a problem report holds",
     "versions_of_eitr_and_its_main_packages_graphics_hardwar": "Versions of Eitr and its main packages, graphics hardware, desktop errors and warnings, recent crashes, the installation log and recent package changes. Your user name, computer name, home folder, email, IP and MAC addresses are removed before you see it. You read the whole report before sending it.",
@@ -394,7 +394,8 @@
     "your_machine": "Your machine.",
     "your_choice": "Your choice.",
     "collects_no_usage_telemetry_a_problem_report_leaves_you": "collects no usage telemetry. A problem report leaves your computer only when you send it.",
-    "how_problem_reports_are_handled": "How problem reports are handled"
+    "update_checks": "Update checks",
+    "update_check_counts": "When your computer checks for updates, each successful request for the package list adds one to that channel’s total, even if the list is unchanged. We keep and publish just one number per UTC day for each channel (stable and testing). Repeat checks count again. The counter stores no IP addresses, request headers, user agents, cookies or device identifiers. We can’t tell how many different computers checked."
   },
   "screenshots": {
     "inside_eitr": "Inside Eitr",

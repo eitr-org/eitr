@@ -378,7 +378,7 @@
     "how_reports_are_handled": "Cómo se tratan los informes →"
   },
   "privacy": {
-    "nothing_is_collected_by_itself": "Nada se recoge por sí solo",
+    "desktop_services": "Servicios del escritorio",
     "eitr_collects_no_usage_telemetry_weather_updates_and_co": "Eitr no recoge telemetría de uso. Tiempo, actualizaciones y herramientas conectadas contactan con sus servicios. Las notificaciones de fallos ofrecen ayuda o un informe para revisar y enviar; están activadas por defecto y pueden desactivarse en la bienvenida del Manual.",
     "what_a_problem_report_holds": "Qué contiene un informe",
     "versions_of_eitr_and_its_main_packages_graphics_hardwar": "Versiones de Eitr y paquetes principales, hardware gráfico, errores y avisos del escritorio, fallos recientes, registro de instalación y cambios recientes de paquetes. Tu nombre de usuario, nombre de equipo, carpeta personal, correo y direcciones IP y MAC se retiran antes de mostrarlo. Lees el informe completo antes de enviarlo.",
@@ -394,7 +394,8 @@
     "your_machine": "Tu máquina.",
     "your_choice": "Tu elección.",
     "collects_no_usage_telemetry_a_problem_report_leaves_you": "no recoge telemetría de uso. Un informe solo sale de tu ordenador cuando lo envías.",
-    "how_problem_reports_are_handled": "Cómo se tratan los informes de problemas"
+    "update_checks": "Búsqueda de actualizaciones",
+    "update_check_counts": "Cuando tu equipo busca actualizaciones, cada consulta correcta de la lista de paquetes suma uno al total del canal, aunque la lista no haya cambiado. Solo guardamos y publicamos una cifra por día UTC y por canal (estable y de pruebas). Las consultas repetidas vuelven a contar. El contador no guarda direcciones IP, cabeceras de solicitud, agentes de usuario, cookies ni identificadores de dispositivo. No podemos saber cuántos equipos distintos hicieron consultas."
   },
   "screenshots": {
     "inside_eitr": "Dentro de Eitr",

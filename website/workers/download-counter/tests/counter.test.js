@@ -1,4 +1,6 @@
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { DatabaseSync } from 'node:sqlite';
 import test from 'node:test';
 import worker from '../index.js';
 
@@ -50,6 +52,14 @@ for (const [path, method, range] of [
   ['/eitr-1.iso', 'POST', null],
   ['/repo/eitr-1.iso', 'GET', null],
   ['/repo-testing/pkg.tar.zst', 'GET', null],
+  ['/repo/eitr.db', 'HEAD', null],
+  ['/repo-testing/eitr-testing.db', 'POST', null],
+  ['/repo/eitr.db', 'GET', 'bytes=100-'],
+  ['/repo/eitr.db.sig', 'GET', null],
+  ['/repo/eitr.files', 'GET', null],
+  ['/repo/eitr.db.tar.zst', 'GET', null],
+  ['/repo-testing/eitr.db', 'GET', null],
+  ['/repo-testing/eitr-testing.db/', 'GET', null],
   ['/eitr-1.iso.sha256', 'GET', null],
 ]) {
   test(`does not count ${method} ${path} ${range}`, async context => {
@@ -63,20 +73,21 @@ for (const [path, method, range] of [
   });
 }
 
-test('failed or pending database never blocks the file', async context => {
-  context.mock.method(globalThis, 'fetch', async () => new Response('ISO'));
-  for (const [index, DB] of [database({ failure: true }), { prepare() { throw new Error('prepare failed'); } }, {
-    prepare: () => ({ bind: () => ({ run: () => new Promise(() => {}) }) }),
-  }].entries()) {
-    const pending = [];
-    const response = await worker.fetch(new Request('https://download.eitr.info/eitr-1.iso'),
-      { DB }, { waitUntil: promise => pending.push(promise) });
-    assert.equal(await response.text(), 'ISO');
-    if (index < 2) {
-      await Promise.all(pending);
+for (const path of ['/eitr-1.iso', '/repo/eitr.db']) {
+  test(`failed or pending database never blocks ${path}`, async context => {
+    context.mock.method(globalThis, 'fetch', async () => new Response('origin'));
+    for (const [index, DB] of [database({ failure: true }), { prepare() { throw new Error('prepare failed'); } }, {
+      prepare: () => ({ bind: () => ({ run: () => new Promise(() => {}) }) }),
+    }].entries()) {
+      const pending = [];
+      const response = await worker.fetch(new Request(`https://download.eitr.info${path}`),
+        { DB }, { waitUntil: promise => pending.push(promise) });
+      assert.equal(await response.text(), 'origin');
+      assert.equal(pending.length, 1);
+      if (index < 2) await Promise.all(pending);
     }
-  }
-});
+  });
+}
 
 for (const stats of [{ total: 1234, since: '2026-10-01' }, { total: 0, since: null }]) {
   test(`stats returns ${stats.total}`, async context => {
@@ -110,4 +121,96 @@ test('stats answer both site addresses', async () => {
   const other = new Request('https://download.eitr.info/stats.json', { headers: { Origin: 'https://example.com' } });
   const response = await worker.fetch(other, { DB: database() }, { waitUntil() {} });
   assert.equal(response.headers.get('Access-Control-Allow-Origin'), 'https://eitr.info');
+});
+
+const host = 'https://download.eitr.info';
+const { update_channels } = JSON.parse(readFileSync(new URL('../../../../tools/choice-lists.json', import.meta.url)));
+const config = readFileSync(new URL('../wrangler.toml', import.meta.url), 'utf8');
+
+for (const { id, repository, database: name } of update_channels) {
+  const path = `/${repository}/${name}.db`;
+  test(`routes and counts the published ${id} database without recording request data`, async context => {
+    assert.ok(config.includes(`pattern = "download.eitr.info${path}"`));
+    const request = new Request(host + path, { headers: {
+      'If-None-Match': '"previous"', 'User-Agent': 'example', Cookie: 'test=value', 'CF-Connecting-IP': '192.0.2.1',
+    } });
+    const origin = new Response('database', { headers: { ETag: '"current"' } });
+    context.mock.method(globalThis, 'fetch', async forwarded => {
+      assert.equal(forwarded, request);
+      return origin;
+    });
+    context.mock.timers.enable({ apis: ['Date'], now: new Date('2026-10-02T00:12:00Z') });
+    const DB = database();
+    const pending = [];
+    assert.equal(await worker.fetch(request, { DB }, { waitUntil: promise => pending.push(promise) }), origin);
+    assert.equal(origin.bodyUsed, false);
+    assert.equal(pending.length, 1);
+    await Promise.all(pending);
+    assert.deepEqual(DB.calls.slice(1), [['2026-10-02', id]]);
+  });
+}
+
+for (const status of [302, 404, 500]) {
+  test(`passes through database status ${status} without counting`, async context => {
+    const origin = new Response(null, { status });
+    context.mock.method(globalThis, 'fetch', async () => origin);
+    const request = new Request(host + '/repo/eitr.db');
+    assert.equal(await worker.fetch(request, {}, { waitUntil: () => assert.fail('unexpected write') }), origin);
+  });
+}
+
+test('schema preserves ISO totals and publishes only completed UTC days by channel', async context => {
+  const sqlite = new DatabaseSync(':memory:');
+  context.after(() => sqlite.close());
+  const schema = readFileSync(new URL('../schema.sql', import.meta.url), 'utf8');
+  sqlite.exec(schema);
+  sqlite.exec("INSERT INTO downloads VALUES ('2026-10-01', 'eitr-1.iso', 42)");
+  const DB = {
+    prepare(sql) {
+      const statement = sqlite.prepare(sql);
+      return {
+        first: async () => statement.get(),
+        bind: (...values) => ({
+          run: async () => statement.run(...values),
+          all: async () => ({ results: statement.all(...values) }),
+        }),
+      };
+    },
+  };
+  context.mock.timers.enable({ apis: ['Date'], now: new Date('2026-10-01T23:59:59Z') });
+  context.mock.method(globalThis, 'fetch', async request => {
+    assert.ok(request.url.endsWith('.db'), 'stats must not fetch origin');
+    return new Response(null, { status: request.headers.has('If-None-Match') ? 304 : 200 });
+  });
+  async function check(path, headers) {
+    const pending = [];
+    const response = await worker.fetch(new Request(host + path, { headers }), { DB },
+      { waitUntil: promise => pending.push(promise) });
+    await Promise.all(pending);
+    return response.status;
+  }
+  async function totals() {
+    const response = await worker.fetch(new Request(host + '/stats.json?metric=updates'), { DB }, {});
+    assert.equal(response.headers.get('Cache-Control'), 'public, max-age=300');
+    return response.json();
+  }
+  assert.deepEqual(await totals(), { checks: [] });
+  await check('/repo-testing/eitr-testing.db');
+  await check('/repo/eitr.db');
+  assert.equal(await check('/repo/eitr.db', { 'If-None-Match': '"current"' }), 304);
+  sqlite.exec(schema);
+  assert.deepEqual(sqlite.prepare('PRAGMA table_info(update_checks)').all().map(column => column.name),
+    ['day', 'channel', 'count']);
+  assert.deepEqual(await totals(), { checks: [] });
+  context.mock.timers.tick(1000);
+  await check('/repo/eitr.db');
+  const checks = [
+    { day: '2026-10-01', channel: 'stable', count: 2 },
+    { day: '2026-10-01', channel: 'testing', count: 1 },
+  ];
+  assert.deepEqual(await totals(), { checks });
+  context.mock.timers.tick(86_400_000);
+  assert.deepEqual(await totals(), { checks: [...checks, { day: '2026-10-02', channel: 'stable', count: 1 }] });
+  const iso = await worker.fetch(new Request(host + '/stats.json'), { DB }, {});
+  assert.deepEqual(await iso.json(), { total: 42, since: '2026-10-01' });
 });
