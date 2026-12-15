@@ -108,6 +108,21 @@ def stop_inhibitor(record, sleep=time.sleep):
     clear_state()
 
 
+def _stop_spawned_inhibitor(proc):
+    """Rolls back an inhibitor this call just spawned, through its process handle:
+    right after the spawn its /proc cmdline may not show the token yet, so the
+    token check in stop_inhibitor could miss it and leave it holding for the full
+    safety time."""
+    if proc.poll() is None:
+        _terminate_pid(proc.pid, signal.SIGTERM)
+        try:
+            proc.wait(timeout=0.5)
+        except subprocess.TimeoutExpired:
+            _terminate_pid(proc.pid, signal.SIGKILL)
+            proc.wait()
+    clear_state()
+
+
 def _default_run(command):
     return subprocess.run(command, text=True, capture_output=True)
 
@@ -149,7 +164,7 @@ def _inhibit_command(token, max_seconds=SAFETY_HOLD_SECONDS):
     ]
 
 
-def start(runner=_default_run, spawner=_default_spawn, sleep=time.sleep):
+def start(runner=_default_run, spawner=_default_spawn):
     lock = lock_path()
     lock.parent.mkdir(parents=True, exist_ok=True)
     with lock.open("w") as handle:
@@ -173,11 +188,11 @@ def start(runner=_default_run, spawner=_default_spawn, sleep=time.sleep):
             overlay = runner(["eitr-shell", "desktop-bar", "ipc", "call", "--", "clean", "show"])
         except OSError as error:
             if started_inhibitor:
-                stop_inhibitor(read_state(), sleep=sleep)
+                _stop_spawned_inhibitor(proc)
             raise RuntimeError(f"Could not show cleaning overlay: {error}") from error
         if overlay.returncode != 0:
             if started_inhibitor:
-                stop_inhibitor(read_state(), sleep=sleep)
+                _stop_spawned_inhibitor(proc)
             detail = (overlay.stderr or overlay.stdout or "").strip()
             raise RuntimeError(detail or "Could not show cleaning overlay")
 
@@ -189,7 +204,7 @@ def start(runner=_default_run, spawner=_default_spawn, sleep=time.sleep):
             except OSError:
                 pass
             if started_inhibitor:
-                stop_inhibitor(read_state(), sleep=sleep)
+                _stop_spawned_inhibitor(proc)
             raise RuntimeError(f"Could not switch Hyprland to clean submap: {error}") from error
         if submap.returncode != 0:
             try:
@@ -197,7 +212,7 @@ def start(runner=_default_run, spawner=_default_spawn, sleep=time.sleep):
             except OSError:
                 pass
             if started_inhibitor:
-                stop_inhibitor(read_state(), sleep=sleep)
+                _stop_spawned_inhibitor(proc)
             detail = (submap.stderr or submap.stdout or "").strip()
             raise RuntimeError(detail or "Could not switch Hyprland to clean submap")
 

@@ -159,6 +159,38 @@ class CleanModeControllerTests(unittest.TestCase):
         self.assertIn(["eitr-shell", "desktop-bar", "ipc", "call", "--", "clean", "hide"], seen)
         self.assertFalse(eitr_clean.state_path().exists())
 
+    def test_rollback_stops_an_inhibitor_whose_cmdline_does_not_show_the_token_yet(self):
+        spawned = []
+
+        def spawn_without_token(_command):
+            # Stands in for the moment after the spawn when /proc/<pid>/cmdline is
+            # still the parent's and the token check cannot recognise the child.
+            proc = subprocess.Popen(
+                [sys.executable, "-c", "import time; time.sleep(30)"],
+                stdin=subprocess.DEVNULL,
+                stdout=subprocess.DEVNULL,
+                stderr=subprocess.DEVNULL,
+                start_new_session=True,
+            )
+            spawned.append(proc)
+            return proc
+
+        def fail_overlay(command):
+            if command[-2:] == ["clean", "show"]:
+                return subprocess.CompletedProcess(command, 1, stdout="", stderr="no bar")
+            return subprocess.CompletedProcess(command, 0, stdout="", stderr="")
+
+        try:
+            with self.assertRaises(RuntimeError):
+                eitr_clean.start(runner=fail_overlay, spawner=spawn_without_token)
+            spawned[0].wait(timeout=5)
+            self.assertFalse(eitr_clean.state_path().exists())
+        finally:
+            for proc in spawned:
+                if proc.poll() is None:
+                    proc.kill()
+                    proc.wait()
+
     def test_stale_state_or_reused_pid_is_not_treated_as_active(self):
         unrelated = subprocess.Popen([sys.executable, "-c", "import time; time.sleep(30)"])
         def cleanup_unrelated():
