@@ -147,6 +147,7 @@
   "Print": "Print",
   "Projects, AI CLIs, Cloud, Grafana, optional languages and databases": "プロジェクト、AI CLI、クラウド、Grafana、追加のプログラミング言語とデータベース",
   "Quick controls, tools, chat and installed plugins": "クイックコントロール、ツール、チャット、インストール済みプラグイン",
+  "Quit the active app, background included": "アクティブなアプリをバックグラウンドも含めて終了",
   "Raise brightness": "輝度を上げる",
   "Raise keyboard backlight": "キーボード照明を明るくする",
   "Raise volume": "音量を上げる",
@@ -196,6 +197,7 @@
   "Themes & Style": "テーマとスタイル",
   "Themes, wallpapers, fonts, cursors, window gaps, corners and lockscreen": "テーマ、壁紙、フォント、カーソル、ウィンドウの間隔、角の丸み、ロック画面",
   "These keys replace workspace controls while Focus is on. See the Focus chapter for recovery and monitor behavior.": "フォーカスがオンの間、これらのキーがワークスペース操作を置き換えます。復旧とモニター動作についてはフォーカスの章をご覧ください。",
+  "Toggle CJK input method (fcitx5, when installed)": "CJK 入力メソッドを切り替え (fcitx5 インストール時)",
   "Toggle EITR handbook": "EITRハンドブックの表示切替",
   "Toggle Eitr Store": "Eitr Storeを切り替え",
   "Toggle Focus": "フォーカスの切り替え",
@@ -229,6 +231,5 @@
   "XF86Calculator": "XF86Calculator",
   "XF86KbdBrightnessDown": "XF86KbdBrightnessDown",
   "XF86KbdBrightnessUp": "XF86KbdBrightnessUp",
-  "iwd, NetworkManager, reboot-only switching and enterprise configuration": "iwd、NetworkManager、再起動時のみの切り替え、エンタープライズ設定",
-  "Toggle CJK input method (fcitx5, when installed)": "CJK 入力メソッドを切り替え (fcitx5 インストール時)"
+  "iwd, NetworkManager, reboot-only switching and enterprise configuration": "iwd、NetworkManager、再起動時のみの切り替え、エンタープライズ設定"
 }

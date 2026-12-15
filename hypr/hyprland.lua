@@ -342,6 +342,7 @@ bind_key(
 
 -- Window state and layout
 bind_key(mainMod .. " + W", hl.dsp.window.close())
+bind_key(mainMod .. " + CTRL + W", hl.dsp.exec_cmd(actionsDir .. "/system/quit-app.sh"))
 -- Intentional pair: SUPER+T toggles floating and pin together (see Learn > Shortcuts).
 bind_key(mainMod .. " + T", hl.dsp.window.float({ action = "toggle" }))
 bind_key(mainMod .. " + T", hl.dsp.window.pin())

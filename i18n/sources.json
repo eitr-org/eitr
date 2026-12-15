@@ -5903,6 +5903,9 @@
       "elephant/menu-rows/main.json",
       "elephant/menus/toggle.lua"
     ],
+    "Quit App": [
+      "elephant/menu-rows/shortcuts.json"
+    ],
     "Ragnarök": [
       "elephant/menus/system-shortcuts.lua"
     ],
@@ -6197,6 +6200,9 @@
       "elephant/menu-rows/shortcuts.json"
     ],
     "SUPER + Ctrl + V": [
+      "elephant/menu-rows/shortcuts.json"
+    ],
+    "SUPER + Ctrl + W": [
       "elephant/menu-rows/shortcuts.json"
     ],
     "SUPER + E": [
@@ -7433,6 +7439,9 @@
     ],
     "Quick controls, tools, chat and installed plugins": [
       "quickshell/desktop-bar/handbook/chapters.json"
+    ],
+    "Quit the active app, background included": [
+      "tools/handbook-build.py"
     ],
     "Raise brightness": [
       "tools/handbook-build.py"

@@ -254,6 +254,14 @@
     }
   },
   {
+    "text": "Quit App",
+    "subtext": "SUPER + Ctrl + W",
+    "icon": "󰅖",
+    "actions": {
+      "open": "/usr/share/eitr/walker/scripts/actions/system/quit-app.sh"
+    }
+  },
+  {
     "text": "Screenshot Full",
     "subtext": "Print",
     "icon": "",

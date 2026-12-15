@@ -105,6 +105,10 @@
     "row": "Close Window"
   },
   {
+    "description": "Quit the active app, background included",
+    "row": "Quit App"
+  },
+  {
     "description": "Toggle floating and pin",
     "command": "hyprctl --batch \"dispatch togglefloating; dispatch pin\"",
     "row": "Toggle Floating And Pin"

@@ -147,6 +147,7 @@
   "Print": "Print",
   "Projects, AI CLIs, Cloud, Grafana, optional languages and databases": "项目、AI CLI、云、Grafana、可选语言与数据库",
   "Quick controls, tools, chat and installed plugins": "快捷控制、工具、聊天与已安装插件",
+  "Quit the active app, background included": "退出当前应用，包括后台进程",
   "Raise brightness": "提高亮度",
   "Raise keyboard backlight": "调高键盘背光",
   "Raise volume": "调高音量",
@@ -196,6 +197,7 @@
   "Themes & Style": "主题与风格",
   "Themes, wallpapers, fonts, cursors, window gaps, corners and lockscreen": "主题、壁纸、字体、光标、窗口间隙、圆角与锁屏",
   "These keys replace workspace controls while Focus is on. See the Focus chapter for recovery and monitor behavior.": "启用 Focus 时，这些按键会取代工作区控制。有关恢复和显示器行为，请参阅 Focus 章节。",
+  "Toggle CJK input method (fcitx5, when installed)": "切换 CJK 输入法（安装 fcitx5 时）",
   "Toggle EITR handbook": "打开/关闭 EITR 用户手册",
   "Toggle Eitr Store": "切换Eitr Store",
   "Toggle Focus": "切换 Focus",
@@ -229,6 +231,5 @@
   "XF86Calculator": "XF86Calculator",
   "XF86KbdBrightnessDown": "XF86KbdBrightnessDown",
   "XF86KbdBrightnessUp": "XF86KbdBrightnessUp",
-  "iwd, NetworkManager, reboot-only switching and enterprise configuration": "iwd、NetworkManager、仅重启切换与企业配置",
-  "Toggle CJK input method (fcitx5, when installed)": "切换 CJK 输入法（安装 fcitx5 时）"
+  "iwd, NetworkManager, reboot-only switching and enterprise configuration": "iwd、NetworkManager、仅重启切换与企业配置"
 }

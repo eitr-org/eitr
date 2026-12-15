@@ -2391,6 +2391,14 @@
         }
       },
       {
+        "text": "Quit App",
+        "subtext": "SUPER + Ctrl + W",
+        "icon": "󰅖",
+        "actions": {
+          "open": "/usr/share/eitr/walker/scripts/actions/system/quit-app.sh"
+        }
+      },
+      {
         "text": "Screenshot Full",
         "subtext": "Print",
         "icon": "",
@@ -3717,6 +3725,11 @@
       "key": "SUPER + W",
       "command": "hyprctl dispatch killactive",
       "line": "  SUPER + W                 Close active window"
+    },
+    {
+      "key": "SUPER + Ctrl + W",
+      "command": "/usr/share/eitr/walker/scripts/actions/system/quit-app.sh",
+      "line": "  SUPER + Ctrl + W          Quit the active app, background included"
     },
     {
       "key": "SUPER + T",
@@ -9103,6 +9116,26 @@
       "key": "815d407fd4a91eda78bcf705aba59155c7f62e30e1ba5a90e167a96688a39c51",
       "provider": "menus:shortcuts",
       "identifier": "shortcuts:31",
+      "text": "Quit App",
+      "subtext": "SUPER + Ctrl + W",
+      "icon": "󰅖",
+      "actions": [
+        "open"
+      ],
+      "keywords": [
+        "Quit App",
+        "Quit App",
+        "SUPER + Ctrl + W"
+      ],
+      "menus": [
+        "learn",
+        "main"
+      ]
+    },
+    {
+      "key": "9aa7ae680f44af8d833988685984bd409fac86d3383e3ee7e02edd29f8902fd3",
+      "provider": "menus:shortcuts",
+      "identifier": "shortcuts:32",
       "text": "Screenshot Full",
       "subtext": "Print",
       "icon": "",
@@ -9120,9 +9153,9 @@
       ]
     },
     {
-      "key": "9aa7ae680f44af8d833988685984bd409fac86d3383e3ee7e02edd29f8902fd3",
+      "key": "356ca3b1e5b539f66746eca8b2c7f541205f62649de6304a5c778b3ad60a9be1",
       "provider": "menus:shortcuts",
-      "identifier": "shortcuts:32",
+      "identifier": "shortcuts:33",
       "text": "Screenshot Selection",
       "subtext": "SUPER + Print",
       "icon": "󰄀",
@@ -9140,9 +9173,9 @@
       ]
     },
     {
-      "key": "356ca3b1e5b539f66746eca8b2c7f541205f62649de6304a5c778b3ad60a9be1",
+      "key": "da59893b838032800111073e2015d5a88a052c69ff2b1f6050bdb4c5ea2c6c6d",
       "provider": "menus:shortcuts",
-      "identifier": "shortcuts:33",
+      "identifier": "shortcuts:34",
       "text": "Search Apps",
       "subtext": "SUPER + Space",
       "icon": "󰍉",
@@ -9160,9 +9193,9 @@
       ]
     },
     {
-      "key": "da59893b838032800111073e2015d5a88a052c69ff2b1f6050bdb4c5ea2c6c6d",
+      "key": "3d3426368202215fe25a80b0357ec85d1a3fcf87ff2f36746dff121039bcf929",
       "provider": "menus:shortcuts",
-      "identifier": "shortcuts:34",
+      "identifier": "shortcuts:35",
       "text": "Search Google",
       "subtext": "SUPER + G",
       "icon": "",
@@ -9180,9 +9213,9 @@
       ]
     },
     {
-      "key": "3d3426368202215fe25a80b0357ec85d1a3fcf87ff2f36746dff121039bcf929",
+      "key": "8fee0cdfad989f9e3298065e23af4741d74d34f783fdb6c4859aa98ce888d11a",
       "provider": "menus:shortcuts",
-      "identifier": "shortcuts:35",
+      "identifier": "shortcuts:36",
       "text": "Settings",
       "subtext": "SUPER + ,",
       "icon": "󰒓",
@@ -9200,9 +9233,9 @@
       ]
     },
     {
-      "key": "8fee0cdfad989f9e3298065e23af4741d74d34f783fdb6c4859aa98ce888d11a",
+      "key": "7f0af6194106985970c038da70e5722186a373843e69b46838f94b31d31005f1",
       "provider": "menus:shortcuts",
-      "identifier": "shortcuts:36",
+      "identifier": "shortcuts:37",
       "text": "Theme Picker",
       "subtext": "SUPER + Ctrl + Shift + N",
       "icon": "󰏘",
@@ -9220,9 +9253,9 @@
       ]
     },
     {
-      "key": "7f0af6194106985970c038da70e5722186a373843e69b46838f94b31d31005f1",
+      "key": "086ed717de804cc4013306973faeaca6abf65bc14f5b6ed421fd6dce5561149e",
       "provider": "menus:shortcuts",
-      "identifier": "shortcuts:37",
+      "identifier": "shortcuts:38",
       "text": "Toggle Bar Auto-Hide",
       "subtext": "SUPER + Shift + Space",
       "icon": "󰍜",
@@ -9240,9 +9273,9 @@
       ]
     },
     {
-      "key": "086ed717de804cc4013306973faeaca6abf65bc14f5b6ed421fd6dce5561149e",
+      "key": "05ae4a9760d0b66d15a92994dfbd5b89f2bcb62799d6e9a85b9c7b5e1e140c22",
       "provider": "menus:shortcuts",
-      "identifier": "shortcuts:38",
+      "identifier": "shortcuts:39",
       "text": "Toggle Floating And Pin",
       "subtext": "SUPER + T",
       "icon": "󰖲",
@@ -9260,9 +9293,9 @@
       ]
     },
     {
-      "key": "05ae4a9760d0b66d15a92994dfbd5b89f2bcb62799d6e9a85b9c7b5e1e140c22",
+      "key": "596bc0e187d2ea02542747d971edf9249d02e874ed8770cf519c61a8017c5d79",
       "provider": "menus:shortcuts",
-      "identifier": "shortcuts:39",
+      "identifier": "shortcuts:40",
       "text": "Toggle Focus",
       "subtext": "SUPER + Shift + F",
       "icon": "󰍹",
@@ -9280,9 +9313,9 @@
       ]
     },
     {
-      "key": "596bc0e187d2ea02542747d971edf9249d02e874ed8770cf519c61a8017c5d79",
+      "key": "1597e847c7858f49e02c18b917caff78b447db25d4467fed02975f23cb0212e3",
       "provider": "menus:shortcuts",
-      "identifier": "shortcuts:40",
+      "identifier": "shortcuts:41",
       "text": "Toggle Fullscreen",
       "subtext": "SUPER + Ctrl + F",
       "icon": "󰊓",
@@ -9300,9 +9333,9 @@
       ]
     },
     {
-      "key": "1597e847c7858f49e02c18b917caff78b447db25d4467fed02975f23cb0212e3",
+      "key": "3e925f33a62e7ae4202ca0d58437b03823944276ca88e851104ef061b4ca40ea",
       "provider": "menus:shortcuts",
-      "identifier": "shortcuts:41",
+      "identifier": "shortcuts:42",
       "text": "Uninstall Selected App",
       "subtext": "Delete in Apps / SUPER + Space · confirmation required",
       "icon": "󰆴",
@@ -9320,9 +9353,9 @@
       ]
     },
     {
-      "key": "3e925f33a62e7ae4202ca0d58437b03823944276ca88e851104ef061b4ca40ea",
+      "key": "607603f02a726119a58e0ff43c9613cd8068e34413f7ba512ea5d7ea17439ba3",
       "provider": "menus:shortcuts",
-      "identifier": "shortcuts:42",
+      "identifier": "shortcuts:43",
       "text": "Wallpaper Picker",
       "subtext": "SUPER + Ctrl + N",
       "icon": "🖻",
@@ -9343,9 +9376,9 @@
       ]
     },
     {
-      "key": "607603f02a726119a58e0ff43c9613cd8068e34413f7ba512ea5d7ea17439ba3",
+      "key": "63fd70c6c8be3a1053a76c11b9c586ff93d16e98bef8f93e790a249e0f0d8586",
       "provider": "menus:shortcuts",
-      "identifier": "shortcuts:43",
+      "identifier": "shortcuts:44",
       "text": "WiFi Panel",
       "subtext": "SUPER + Shift + W",
       "icon": "󰍹",

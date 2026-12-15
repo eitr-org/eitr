@@ -147,6 +147,7 @@
   "Print": "Print",
   "Projects, AI CLIs, Cloud, Grafana, optional languages and databases": "프로젝트, AI CLI, Cloud, Grafana, 선택적 언어 및 데이터베이스",
   "Quick controls, tools, chat and installed plugins": "빠른 제어, 도구, 채팅 및 설치된 플러그인",
+  "Quit the active app, background included": "백그라운드를 포함해 활성 앱 종료",
   "Raise brightness": "밝기 높이기",
   "Raise keyboard backlight": "키보드 백라이트 밝게",
   "Raise volume": "볼륨 높이기",
@@ -196,6 +197,7 @@
   "Themes & Style": "테마 및 스타일",
   "Themes, wallpapers, fonts, cursors, window gaps, corners and lockscreen": "테마, 배경화면, 글꼴, 커서, 창 간격, 모서리 및 잠금 화면",
   "These keys replace workspace controls while Focus is on. See the Focus chapter for recovery and monitor behavior.": "이 키들은 Focus가 켜져 있는 동안 작업 공간 제어를 대체합니다. 복구 및 모니터 동작은 Focus 챕터를 참조하세요.",
+  "Toggle CJK input method (fcitx5, when installed)": "CJK 입력기 전환 (fcitx5 설치 시)",
   "Toggle EITR handbook": "EITR 핸드북 토글",
   "Toggle Eitr Store": "애드온 전환",
   "Toggle Focus": "Focus 토글",
@@ -229,6 +231,5 @@
   "XF86Calculator": "XF86Calculator",
   "XF86KbdBrightnessDown": "XF86KbdBrightnessDown",
   "XF86KbdBrightnessUp": "XF86KbdBrightnessUp",
-  "iwd, NetworkManager, reboot-only switching and enterprise configuration": "iwd, NetworkManager, 재부팅 시 전환 및 기업용 구성",
-  "Toggle CJK input method (fcitx5, when installed)": "CJK 입력기 전환 (fcitx5 설치 시)"
+  "iwd, NetworkManager, reboot-only switching and enterprise configuration": "iwd, NetworkManager, 재부팅 시 전환 및 기업용 구성"
 }

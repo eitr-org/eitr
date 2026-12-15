@@ -147,6 +147,7 @@
   "Print": "Imprimer",
   "Projects, AI CLIs, Cloud, Grafana, optional languages and databases": "Projets, ICL AI, Cloud, Grafana, langues et bases de données optionnelles",
   "Quick controls, tools, chat and installed plugins": "Commandes rapides, outils, discussion et plugins installés",
+  "Quit the active app, background included": "Quitter l'app active, arrière-plan compris",
   "Raise brightness": "Élever la luminosité",
   "Raise keyboard backlight": "Augmenter le rétroéclairage du clavier",
   "Raise volume": "Augmenter le volume",
@@ -196,6 +197,7 @@
   "Themes & Style": "Thèmes & Style",
   "Themes, wallpapers, fonts, cursors, window gaps, corners and lockscreen": "Thèmes, fonds, polices, curseurs, espacement des fenêtres, coins et verrouillage",
   "These keys replace workspace controls while Focus is on. See the Focus chapter for recovery and monitor behavior.": "Ces touches remplacent les commandes des espaces quand Focus est actif. Consultez le chapitre Focus pour la récupération et le comportement des écrans.",
+  "Toggle CJK input method (fcitx5, when installed)": "Basculer la méthode de saisie CJK (fcitx5, si installée)",
   "Toggle EITR handbook": "Toggle EITR manuel",
   "Toggle Eitr Store": "Afficher ou masquer Eitr Store",
   "Toggle Focus": "Basculer Focus",
@@ -229,6 +231,5 @@
   "XF86Calculator": "XF86Calculator",
   "XF86KbdBrightnessDown": "XF86KbdBrightnessDown",
   "XF86KbdBrightnessUp": "XF86KbdBrightnessUp",
-  "iwd, NetworkManager, reboot-only switching and enterprise configuration": "iwd, NetworkManager, redémarrage uniquement de la commutation et de la configuration d'entreprise",
-  "Toggle CJK input method (fcitx5, when installed)": "Basculer la méthode de saisie CJK (fcitx5, si installée)"
+  "iwd, NetworkManager, reboot-only switching and enterprise configuration": "iwd, NetworkManager, redémarrage uniquement de la commutation et de la configuration d'entreprise"
 }
