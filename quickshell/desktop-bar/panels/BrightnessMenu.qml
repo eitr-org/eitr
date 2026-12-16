@@ -241,7 +241,7 @@ ThemedPopup {
         onExited: {
             try { menu.state = JSON.parse(operationOutput.text); }
             catch (e) { menu.state = {available: false, name: Eitr.I18n.tr("Brightness unavailable"), value: 0}; }
-            if (menu.state.available) {
+            if (menu.state.available && !LevelMoments.show({kind: "brightness", level: Math.round(menu.state.value), icon: "󰃠", text: Eitr.I18n.tr("Brightness")})) {
                 brightnessOsd.command = ["swayosd-client", "--custom-icon", "display-brightness-symbolic", "--custom-progress", String(menu.state.value / 100)];
                 if (!brightnessOsd.running) brightnessOsd.running = true;
             }

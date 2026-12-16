@@ -80,4 +80,5 @@ class BarMomentRenderTests(unittest.TestCase):
                         self.assertIn('BAR_MOMENTS_OK', output)
                         for error in ('ReferenceError', 'TypeError', 'Binding loop', 'Cannot anchor', 'Unable to assign', 'Error:'):
                             self.assertNotIn(error, output)
-                        self.assertTrue((capture / f'moment-{layout}-volume-{theme}{"" if edge == "top" else "-left"}.png').is_file())
+                        for kind in ('volume', 'microphone'):
+                            self.assertTrue((capture / f'moment-{layout}-{kind}-{theme}{"" if edge == "top" else "-left"}.png').is_file())

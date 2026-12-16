@@ -167,6 +167,7 @@ ShellRoot {
             property var samples: [
                 {kind:"notification", id:1, icon:"󰂚", text:"Screenshot saved to Pictures — a long notification preview"},
                 {kind:"volume", icon:"", text:"Volume", level:64},
+                {kind:"microphone", icon:"󰍬", text:"Microphone", level:38},
                 {kind:"song", icon:"󰝚", text:"Northern Lights · Eitr Ensemble"}
             ]
             function positions() {

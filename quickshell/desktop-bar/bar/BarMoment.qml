@@ -14,7 +14,7 @@ Item {
     property var shown: null
     property real mix: 1
     readonly property bool vertical: host.verticalBar
-    readonly property bool level: !!payload && (payload.kind === "volume" || payload.kind === "brightness")
+    readonly property bool level: !!payload && (payload.kind === "volume" || payload.kind === "brightness" || payload.kind === "microphone")
     readonly property real naturalExtent: vertical ? (level ? 92 : 40)
         : level ? 208 : Math.min(320, metrics.width + 68)
     // Retain a notification click aimed at a fading preview.
@@ -32,7 +32,7 @@ Item {
         actionArmed = false;
         // A new level of the same kind updates in place: a cross-fade between two nearly equal
         // moments dims them halfway, so each volume step would blink.
-        if (shown && shown.kind === payload.kind && (payload.kind === "volume" || payload.kind === "brightness")) {
+        if (shown && shown.kind === payload.kind && level) {
             if (previous && previous.kind === payload.kind) previous = null;
             shown = payload;
             return;
@@ -48,7 +48,7 @@ Item {
     component Content: Item {
         id: content
         property var entry: null
-        readonly property bool level: !!entry && (entry.kind === "volume" || entry.kind === "brightness")
+        readonly property bool level: !!entry && (entry.kind === "volume" || entry.kind === "brightness" || entry.kind === "microphone")
         anchors.fill: parent
         Item {
             id: iconBox
@@ -108,7 +108,7 @@ Item {
     MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: moment.activated(moment.shown) }
     // A volume or brightness moment is a control while it shows: scroll over it, or click
     // and drag along its bar. Hovering holds the moment, and each change renews it.
-    readonly property bool adjustable: !!shown && !!payload && (shown.kind === "volume" || shown.kind === "brightness")
+    readonly property bool adjustable: !!shown && !!payload && !shown.fixed && (shown.kind === "volume" || shown.kind === "brightness")
     readonly property var sink: Pipewire.defaultAudioSink
     function setLevel(value) {
         const target = Math.round(Math.max(0, Math.min(100, value)));

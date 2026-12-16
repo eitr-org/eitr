@@ -1,26 +1,33 @@
 // Pure queue state. The QML owner supplies time and per-island interaction blocks.
-var priorities = {critical: 6, volume: 5, brightness: 5, notification: 4, audio: 3, bluetooth: 3, layout: 2, song: 1};
-var durations = {volume: 1500, brightness: 1500, notification: 4000, audio: 3000, bluetooth: 3000, layout: 2000, song: 3000};
+// A level the user just changed answers that change, so it shows even over a critical notification,
+// which returns once the level has gone.
+var priorities = {volume: 7, brightness: 7, microphone: 7, critical: 6, notification: 4, audio: 3, bluetooth: 3, layout: 2, song: 1};
+var durations = {volume: 1500, brightness: 1500, microphone: 1500, notification: 4000, audio: 3000, bluetooth: 3000, layout: 2000, song: 3000};
+var levelKinds = ["volume", "brightness", "microphone"];
+var waitMs = 6000;
 var audioOutputDebounceMs = 1000;
 function create() { return {active: null, queue: []}; }
 function island(moment) { return moment.kind === "song" ? "media" : "middle"; }
 function priority(moment) { return moment.critical ? priorities.critical : priorities[moment.kind]; }
+function isLevel(moment) { return !!moment && levelKinds.indexOf(moment.kind) !== -1; }
+// Critical notifications wait as long as their popup stays; everything else waits a few seconds.
+function waiting(moment, now) { return !!moment.critical || now - moment.created < waitMs; }
 // A moment under the pointer is held: its time stops, and it lingers briefly once the pointer leaves.
 function advance(state, now, blocked, holding) {
     let active = state.active;
-    let queue = state.queue.filter(moment => now - moment.created < 6000);
+    let queue = state.queue.filter(moment => waiting(moment, now));
     const held = !!active && !!holding && holding(island(active));
     if (held) active = Object.assign({}, active, {deadline: 0, held: true});
     else if (active && active.held) active = Object.assign({}, active, {held: false, deadline: active.critical ? 0 : now + 1500});
     if (active && active.deadline && active.deadline <= now) active = null;
-    if (active && !held && blocked(island(active))) {
-        if (now - active.created < 6000) queue.push(active);
+    if (active && !held && blocked(island(active), active)) {
+        if (waiting(active, now)) queue.push(active);
         active = null;
     }
     queue.sort((first, second) => priority(second) - priority(first) || first.created - second.created);
-    const index = queue.findIndex(moment => !blocked(island(moment)));
+    const index = queue.findIndex(moment => !blocked(island(moment), moment));
     if (index !== -1 && (!active || priority(queue[index]) > priority(active))) {
-        if (active && now - active.created < 6000) queue.push(active);
+        if (active && waiting(active, now)) queue.push(active);
         active = queue.splice(index, 1)[0];
         active = Object.assign({}, active, {deadline: active.critical ? 0 : now + (durations[active.kind] || 3000)});
     }
@@ -39,7 +46,7 @@ function retainNotifications(state, ids) {
     return {active: state.active && keep(state.active) ? state.active : null, queue: state.queue.filter(keep)};
 }
 function wakeAt(state, now) {
-    const deadlines = state.queue.map(moment => moment.created + 6000);
+    const deadlines = state.queue.filter(moment => !moment.critical).map(moment => moment.created + waitMs);
     if (state.active && state.active.deadline) deadlines.push(state.active.deadline);
     return deadlines.length ? Math.max(1, Math.min.apply(null, deadlines) - now) : 0;
 }
@@ -78,7 +85,7 @@ function updateAudioOutput(state, device, now, debounceMs) {
 }
 if (typeof module !== "undefined") {
     module.exports = {
-        create, push, advance, retainNotifications, wakeAt, island,
+        create, push, advance, retainNotifications, wakeAt, island, isLevel,
         createAudioOutputState, updateAudioOutput, audioOutputDebounceMs
     };
 }

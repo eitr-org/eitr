@@ -19,7 +19,17 @@ Column {
     spacing: 6
     PwObjectTracker { objects: [control.node] }
     Process { id: volumeOsd; command: ["swayosd-client", "--custom-icon", "audio-volume-high-symbolic", "--custom-progress", "0"] }
+    // Bar moments show the change when a bar takes them; otherwise swayosd does.
     function showVolumeOsd(value) {
+        const level = Math.round(value * 100);
+        const output = !control.microphone;
+        if (LevelMoments.show({
+            kind: output ? "volume" : "microphone", level: level,
+            icon: output ? (control.node.audio.muted ? "󰖁" : "") : (control.node.audio.muted ? "󰍭" : "󰍬"),
+            text: output ? Eitr.I18n.tr("Volume") : Eitr.I18n.tr("Microphone"),
+            // Scrolling over a volume moment sets the default output, so other streams' moments are display-only.
+            fixed: output && control.node !== Pipewire.defaultAudioSink
+        })) return;
         if (volumeOsd.running) return;
         volumeOsd.command = ["swayosd-client", "--custom-icon", control.microphone ? "microphone-sensitivity-high-symbolic" : "audio-volume-high-symbolic", "--custom-progress", String(value)];
         volumeOsd.running = true;

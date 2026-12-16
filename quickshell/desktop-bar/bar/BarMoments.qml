@@ -27,7 +27,14 @@ Item {
         ? middle.hovered || middle.expanded || middle.morphed : panelsBlocked || clockHovered
     readonly property bool mediaBlocked: barHost.dynamicLayout && media
         ? media.hovered || media.expanded || media.morphed : panelsBlocked || (songInMedia ? mediaHovered : clockHovered)
-    function blocked(island) { return !accepting || (island === "media" ? mediaBlocked : middleBlocked); }
+    // A level changed from a panel shows beside it; only Drop's pill becomes the panel and has no room.
+    readonly property bool levelBlocked: barHost.dynamicLayout || barHost.dropLayout ? middleBlocked
+        : clockHovered || !!barHost.appearanceOpen || !!barHost.overviewOpen || !!barHost.pendingOverview
+    function blocked(island, moment) {
+        if (!accepting) return true;
+        if (island === "media") return mediaBlocked;
+        return Queue.isLevel(moment) ? levelBlocked : middleBlocked;
+    }
     function holding(island) {
         if (!accepting) return false;
         if (barHost.dynamicLayout) {
@@ -52,10 +59,13 @@ Item {
     }
     function retainNotifications(ids) { queueState = Queue.retainNotifications(queueState, ids); refresh(); }
     onMiddleBlockedChanged: refresh()
+    onLevelBlockedChanged: Qt.callLater(refresh)
     onMediaBlockedChanged: refresh()
     onPanelsBlockedChanged: refresh()
     onSongInMediaChanged: refresh()
     onAcceptingChanged: refresh()
+    Component.onCompleted: LevelMoments.register(moments)
+    Component.onDestruction: LevelMoments.unregister(moments)
     Timer { id: expiry; onTriggered: moments.refresh() }
     BarMomentSources { host: moments.host; barHost: moments.barHost; owner: moments }
 }

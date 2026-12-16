@@ -521,6 +521,7 @@
     ],
     "Brightness": [
       "quickshell/desktop-bar/bar/BarMomentSources.qml",
+      "quickshell/desktop-bar/panels/BrightnessMenu.qml",
       "quickshell/desktop-bar/settings/SettingsCatalog.js"
     ],
     "Brightness unavailable": [
@@ -1973,6 +1974,7 @@
       "quickshell/desktop-bar/panels/AssistantChat.qml"
     ],
     "Microphone": [
+      "quickshell/desktop-bar/components/AudioLevelControl.qml",
       "quickshell/desktop-bar/panels/AudioMenu.qml",
       "quickshell/desktop-bar/panels/ControlCenterDetail.qml",
       "quickshell/desktop-bar/panels/ControlCenterSliders.qml",
@@ -3914,6 +3916,7 @@
     ],
     "Volume": [
       "quickshell/desktop-bar/bar/BarMomentSources.qml",
+      "quickshell/desktop-bar/components/AudioLevelControl.qml",
       "quickshell/desktop-bar/components/SettingsAudioDeviceCard.qml",
       "quickshell/desktop-bar/figures/SettingsWindowFigure.qml",
       "quickshell/desktop-bar/panels/AudioMenu.qml"

@@ -13,6 +13,8 @@ assert.equal(state.active.deadline, 2500);
 assert.equal(state.queue.length, 2);
 state = queue.push(state, {kind: "notification", id: 2, critical: true}, 1100, free);
 state = queue.push(state, {kind: "notification", id: 3}, 1200, free);
+assert.equal(state.active.kind, "volume");
+state = queue.advance(state, 2500, free);
 assert.equal(state.active.id, 2);
 assert.equal(state.active.deadline, 0);
 state = queue.advance(state, 20000, free);
@@ -51,6 +53,28 @@ assert.equal(state.active.kind, "brightness");
 state = queue.advance(state, 1504, free);
 assert.equal(state.active.kind, "notification");
 console.log("Dynamic queue: priorities, preemption, repeat replacement, expiry, critical dismissal and interaction waiting passed");
+
+// A level the user changes shows over a critical notification, which returns afterwards however long it waited.
+{
+    let state = queue.push(queue.create(), {kind: "notification", id: 7, critical: true}, 0, free);
+    state = queue.push(state, {kind: "volume", level: 40}, 10000, free);
+    assert.equal(state.active.kind, "volume");
+    assert.equal(state.queue[0].id, 7);
+    assert.equal(queue.wakeAt(state, 10000), 1500);
+    state = queue.advance(state, 11500, free);
+    assert.equal(state.active.id, 7);
+    assert.equal(state.active.deadline, 0);
+    state = queue.push(state, {kind: "microphone", level: 30}, 12000, free);
+    assert.equal(state.active.kind, "microphone");
+    // Levels are told apart from other moments on the same island, so a panel can block only the others.
+    const panelOpen = (island, moment) => !queue.isLevel(moment);
+    state = queue.push(queue.create(), {kind: "layout"}, 0, panelOpen);
+    state = queue.push(state, {kind: "brightness", level: 50}, 1, panelOpen);
+    assert.equal(state.active.kind, "brightness");
+    state = queue.advance(state, 1501, panelOpen);
+    assert.equal(state.active, null);
+    assert.equal(state.queue[0].kind, "layout");
+}
 
 // The pointer holds a moment: no deadline while hovered, a short linger after.
 {
