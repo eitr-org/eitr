@@ -1,0 +1,9 @@
+[Unit]
+Description=Stop Eitr's Windows VM when idle with no RDP session
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/eitr-windows idle-check
+Environment=EITR_CODE_ROOT=/usr/share/eitr
+NoNewPrivileges=yes
+UMask=0077

@@ -841,5 +841,16 @@
   "Remove this account and its local configuration": "移除此账户及其本地配置",
   "Review files before copying": "复制前检查文件",
   "Use in Folder…": "在文件夹中使用…",
-  "Use this account in a folder and its subfolders": "在此文件夹及其子文件夹中使用此账户"
+  "Use this account in a folder and its subfolders": "在此文件夹及其子文件夹中使用此账户",
+  "Configure and install Windows in a container": "在容器中配置并安装 Windows",
+  "Delete the Windows container and disk image": "删除 Windows 容器和虚拟磁盘镜像",
+  "Open Windows": "打开 Windows",
+  "Remove Windows": "移除 Windows",
+  "Set Up Windows": "设置 Windows",
+  "Show Windows state, progress and resources": "查看 Windows 状态、进度和资源",
+  "Shut down the running Windows VM": "关闭正在运行的 Windows 虚拟机",
+  "Start Windows and open the desktop": "启动 Windows 并打开桌面",
+  "Stop Windows": "停止 Windows",
+  "Windows Status": "Windows 状态",
+  "Windows VM": "Windows 虚拟机"
 }

@@ -35,18 +35,14 @@ item says what decides the next step. Remove an item when it ships;
   desktops refuse the whole index over one entry they do not understand. Screensavers and other
   future kinds are a registry entry plus a backend (`distro/STORE.md`).
 - **Windows apps (requested 2026-11-24).** Run single Windows programs, such as Microsoft
-  Office (Excel, Word), as ordinary windows on the desktop, opening Linux files in place.
-  Wine cannot run current Office, so this needs a Windows VM behind the scenes with each app
-  streamed as its own window over RDP (WinApps, WinBoat). Decide: which project to build on or
-  wrap, sharing the VM with the Windows desktop item below, an Install entry through
-  `eitr_wizard`, licence/activation guidance, resource use while idle. VM-test before shipping.
-- **Windows desktop (requested 2026-11-24).** Run a full Windows in a window. Omarchy uses
-  dockur/windows (QEMU/KVM inside Docker, shown over FreeRDP, `~/Windows` shared, ports bound
-  to localhost). Compare before choosing: dockur, libvirt/virt-manager, Quickemu, plain QEMU with
-  SPICE; weigh setup steps, GPU acceleration (virtio-gpu, passthrough), suspend/resume, disk
-  use, snapshots and what the Windows apps item can reuse. Needs KVM (refuse clearly when
-  virtualization is off in firmware), about 64 GB of disk, an Install entry through
-  `eitr_wizard` and a VM test.
+  Office (Excel, Word), as ordinary windows on the desktop, opening Linux files in place,
+  through RDP RemoteApp on the Windows VM that `eitr-windows` already runs (plan in the
+  owner's working notes): app discovery inside Windows, "Windows ·" launcher rows, opening
+  Linux files through the shared folder, and a Settings page choosing which apps show.
+- **Windows desktop: owner's checks.** On testing since 2026-12-18 (dockur/windows +
+  FreeRDP 3, installed and used on the owner's PC: clipboard, sound, shared folder and idle
+  stop work). Still to confirm there: Right Shift+G hands Eitr's shortcuts back, the time zone
+  on a fresh install, and the Install menu and launcher row from the package.
 - **Faster installation.** The guided install
   takes 138.5 s in the 4-vCPU release VM (0.7.6): 52 s base system, 78 s desktop (817 packages),
   8 s for the rest. Packages are already offline, so the time is package extraction and pacman

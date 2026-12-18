@@ -317,3 +317,31 @@ Choices stay on this PC in `~/.config/eitr/keybinds.json` and `window-rules.json
 (or `$XDG_CONFIG_HOME/eitr`). Helpers generate `hypr/keybinds.lua` and
 `hypr/window-rules.lua` and reload Hyprland after each change. Updates preserve them.
 Missing or broken Lua projections use defaults. Removing all changes removes the projection.
+
+## Windows on Eitr
+
+Eitr can run a local Windows virtual machine inside a `dockur/windows` QEMU/KVM container and display the full Windows desktop in a FreeRDP 3 window with dynamic resolution, clipboard sharing, sound and a shared folder (`~/Windows`, mounted as drive `Z:` inside Windows).
+
+Start setup from **Walker > Install > Windows VM > Set Up Windows** or run `eitr-windows install`. After checking your PC, the wizard downloads Windows from Microsoft (several GB) and installs it in the background (usually 20–40 minutes). Track progress with `eitr-windows status` or at `http://127.0.0.1:8006`. Windows appears in `SUPER+Space` when installation starts. **Remove Windows** removes the entry.
+
+- While Windows has focus, it receives Eitr shortcuts too. In FreeRDP’s SDL client, `Right Shift+G` releases or grabs the keyboard and mouse, `Right Shift+Enter` toggles fullscreen and `Right Shift+D` disconnects.
+- New installs use Eitr’s time zone when recognized. For existing installs or unknown zones, open Windows Settings > Time & language > Date & time, turn off automatic time zone selection and choose your time zone.
+- FreeRDP logs to `$XDG_STATE_HOME/eitr/windows-rdp.log` (default `~/.local/state/eitr/windows-rdp.log`).
+
+### Requirements and Docker access
+
+- **Virtualization:** hardware virtualization (`/dev/kvm`, Intel VT-x or AMD-V/SVM) must be enabled in firmware. Setup refuses to continue when `/dev/kvm` is missing or unreadable.
+- **Disk space:** 64 GB for Windows plus a 10 GB free reserve (at least 74 GB free in `~/.local/share/eitr/windows/`).
+- **Docker:** Eitr ships `docker` and `docker-compose` but leaves `docker.service` off by default because `docker` group membership is root-equivalent. Before running Windows setup, either set up rootless Docker (`dockerd-rootless-setuptool.sh install`) or enable `docker.service` and add your user to the `docker` group, then log out and back in.
+- **Display client:** FreeRDP 3 (`freerdp`) is included in Eitr's desktop packages.
+
+### Licence, RAM use and idle shutdown
+
+- **Editions and licence:** Setup defaults to Windows 11 Pro, not activated (runs without a time limit, with a watermark and locked personalization until you buy and enter a key); Windows 10 Pro is also offered, marked as out of support since October 2025. Using Windows requires a valid licence under Microsoft's terms; Eitr does not supply or bypass one. Microsoft Office and other commercial apps require their own activation.
+- **Memory:** a Windows VM holds several GB of RAM while running. Setup defaults to 6 GB and caps both RAM and CPU cores at half of your machine; computers with less than 16 GB of RAM receive a warning during setup.
+- **Automatic idle stop:** `eitr-windows-idle.timer` checks every two minutes and stops the container after 15 minutes with no active RDP session so an unused VM does not hold memory.
+- **Local bindings and removal:** RDP (`3389`) and the web viewer (`8006`) listen on `127.0.0.1` only. Credentials and compose files are stored locally with `0600` permissions and never placed in long-lived process arguments. Removing Windows (`eitr-windows remove`) requires two warnings and a typed confirmation; it deletes the container and `~/.local/share/eitr/windows/` while keeping `~/Windows`.
+
+### Limits
+
+Windows runs with virtual graphics and no GPU passthrough. It is intended for desktop and office software, not 3D games that require hardware GPU acceleration or programs that rely on kernel-level anti-cheat.

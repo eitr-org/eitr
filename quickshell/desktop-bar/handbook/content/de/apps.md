@@ -222,3 +222,31 @@ Die Auswahl bleibt auf diesem PC in `~/.config/eitr/keybinds.json` und `window-r
 (oder `$XDG_CONFIG_HOME/eitr`). Helfer erzeugen `hypr/keybinds.lua` und
 `hypr/window-rules.lua` und laden Hyprland nach jeder Änderung neu. Updates behalten die Dateien.
 Fehlende oder fehlerhafte Lua-Projektionen nutzen Standards. Ohne Änderungen wird die Projektion entfernt.
+
+## Windows auf Eitr
+
+Eitr kann eine lokale Windows-VM in einem `dockur/windows`-QEMU/KVM-Container ausführen und den vollständigen Windows-Desktop in einem FreeRDP-3-Fenster mit dynamischer Auflösung, Zwischenablage, Ton und einem freigegebenen Ordner (`~/Windows`, in Windows als Laufwerk `Z:` eingebunden) anzeigen.
+
+Starten Sie die Einrichtung über **Walker > Installieren > Windows-VM > Windows einrichten** oder mit `eitr-windows install`. Nach der Prüfung Ihres PCs lädt der Assistent Windows von Microsoft herunter (mehrere GB) und installiert es im Hintergrund (meist 20–40 Minuten). Den Fortschritt sehen Sie mit `eitr-windows status` oder unter `http://127.0.0.1:8006`. Windows erscheint bei Installationsbeginn in `SUPER+Space`. **Windows entfernen** löscht den Eintrag.
+
+- Hat Windows den Fokus, erhält es auch die Eitr-Tastenkürzel. Im SDL-Client von FreeRDP gibt `Right Shift+G` Tastatur und Maus frei oder fängt sie ein, `Right Shift+Enter` schaltet den Vollbildmodus um und `Right Shift+D` trennt die Verbindung.
+- Neue Installationen übernehmen die Zeitzone von Eitr, wenn sie erkannt wird. Bei bestehenden Installationen oder unbekannten Zeitzonen öffnen Sie in Windows Einstellungen > Zeit und Sprache > Datum und Uhrzeit, deaktivieren die automatische Zeitzonenauswahl und wählen Ihre Zeitzone.
+- FreeRDP schreibt sein Protokoll nach `$XDG_STATE_HOME/eitr/windows-rdp.log` (standardmäßig `~/.local/state/eitr/windows-rdp.log`).
+
+### Voraussetzungen und Docker-Zugriff
+
+- **Virtualisierung:** Hardware-Virtualisierung (`/dev/kvm`, Intel VT-x oder AMD-V/SVM) muss in der Firmware aktiviert sein. Fehlt `/dev/kvm` oder die Zugriffsberechtigung, bricht die Einrichtung ab.
+- **Speicherplatz:** 64 GB für Windows plus 10 GB Reserve (mindestens 74 GB frei in `~/.local/share/eitr/windows/`).
+- **Docker:** Eitr enthält `docker` und `docker-compose`, lässt `docker.service` jedoch standardmäßig aus, da die Mitgliedschaft in der Gruppe `docker` Root-Rechten entspricht. Richten Sie vor der Windows-Einrichtung entweder Rootless-Docker (`dockerd-rootless-setuptool.sh install`) ein oder aktivieren Sie `docker.service`, fügen Ihren Benutzer der Gruppe `docker` hinzu und melden sich neu an.
+- **Anzeigeclient:** FreeRDP 3 (`freerdp`) ist in den Desktop-Paketen von Eitr enthalten.
+
+### Lizenz, RAM-Verbrauch und automatischer Stopp
+
+- **Editionen und Lizenz:** Standardmäßig wird Windows 11 Pro (nicht aktiviert) eingerichtet – es läuft ohne Zeitlimit, mit Wasserzeichen und gesperrter Personalisierung, bis Sie einen Schlüssel kaufen und eingeben; als zweite Option steht Windows 10 Pro zur Auswahl (seit Oktober 2025 ohne Support). Die Nutzung von Windows erfordert eine gültige Lizenz nach den Bedingungen von Microsoft; Eitr stellt keine Lizenz bereit und umgeht keine Aktivierung. Microsoft Office und andere kommerzielle Programme erfordern eine eigene Aktivierung.
+- **Arbeitsspeicher:** Eine laufende Windows-VM belegt mehrere GB RAM. Standardmäßig weist der Assistent 6 GB zu und begrenzt RAM und CPU-Kerne auf die Hälfte des Rechners; bei weniger als 16 GB RAM erscheint eine Warnung.
+- **Automatischer Leerlauf-Stopp:** `eitr-windows-idle.timer` prüft alle zwei Minuten und stoppt den Container nach 15 Minuten ohne aktive RDP-Sitzung, damit eine ungenutzte VM keinen Arbeitsspeicher belegt.
+- **Lokale Bindung und Entfernen:** RDP (`3389`) und die Webansicht (`8006`) lauschen ausschließlich auf `127.0.0.1`. Zugangsdaten und Compose-Dateien liegen lokal mit den Rechten `0600` und stehen nie in langlebigen Prozessargumenten. Das Entfernen (`eitr-windows remove`) verlangt zwei Warnungen und eine eingetippte Bestätigung; es löscht Container und `~/.local/share/eitr/windows/`, behält aber `~/Windows`.
+
+### Grenzen
+
+Windows läuft mit virtueller Grafik ohne GPU-Passthrough. Es eignet sich für Desktop- und Büroprogramme, nicht für 3D-Spiele mit Hardware-GPU-Beschleunigung oder Software mit Kernel-Anti-Cheat.

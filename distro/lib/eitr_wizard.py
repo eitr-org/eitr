@@ -293,9 +293,13 @@ class SetupWizard(Wizard):
                     options = step.options(self.values) if callable(step.options) else step.options
                     value = next((label for label, choice in options if choice == value), value)
                 self.text(y, x, step.question or step.label, 2)
-                self.text(y + 4, x, '*' * len(str(value)) if step.secret else str(value))
-                for offset, line in enumerate(wrap_text(step.description, self.body_width)):
+                description_lines = [
+                    line for paragraph in step.description.splitlines()
+                    for line in wrap_text(paragraph, self.body_width)
+                ]
+                for offset, line in enumerate(description_lines):
                     self.text(y + 1 + offset, x, line)
+                self.text(y + max(4, len(description_lines) + 2), x, '*' * len(str(value)) if step.secret else str(value))
             else:
                 bottom = getattr(self, 'panel_bottom', self.screen.getmaxyx()[0] - 3)
                 count = max(1, bottom - y - 4)

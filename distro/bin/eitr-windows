@@ -1,0 +1,15 @@
+#!/usr/bin/env python3
+"""Install, manage and launch Windows on Eitr."""
+from pathlib import Path
+import sys
+
+for library in [parent / name for parent in Path(__file__).resolve().parents for name in ("lib", "distro/lib")] \
+        + [Path("/usr/share/eitr/lib")]:
+    if (library / "eitr_paths.py").is_file():
+        sys.path.insert(0, str(library))
+        break
+
+from eitr_windows.cli import main
+
+if __name__ == "__main__":
+    raise SystemExit(main())

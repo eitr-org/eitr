@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=Windows
+GenericName=Windows Desktop
+Comment=Open the Windows desktop
+Icon=eitr-windows
+Exec=eitr-windows desktop
+Keywords=Windows;VM;RDP;desktop;Microsoft;Office;
+Categories=System;Emulator;
+Terminal=false
+StartupNotify=false
+NoDisplay=true

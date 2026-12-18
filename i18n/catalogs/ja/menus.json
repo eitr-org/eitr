@@ -841,5 +841,16 @@
   "Remove this account and its local configuration": "このアカウントとローカル設定を削除",
   "Review files before copying": "コピー前にファイルを確認",
   "Use in Folder…": "フォルダで使用…",
-  "Use this account in a folder and its subfolders": "このフォルダとサブフォルダでこのアカウントを使用"
+  "Use this account in a folder and its subfolders": "このフォルダとサブフォルダでこのアカウントを使用",
+  "Configure and install Windows in a container": "コンテナーに Windows を設定してインストール",
+  "Delete the Windows container and disk image": "Windows コンテナーとディスクイメージを削除",
+  "Open Windows": "Windows を開く",
+  "Remove Windows": "Windows を削除",
+  "Set Up Windows": "Windows をセットアップ",
+  "Show Windows state, progress and resources": "Windows の状態・進捗・リソースを表示",
+  "Shut down the running Windows VM": "実行中の Windows VM を停止",
+  "Start Windows and open the desktop": "Windows を起動してデスクトップを開く",
+  "Stop Windows": "Windows を停止",
+  "Windows Status": "Windows の状態",
+  "Windows VM": "Windows VM"
 }

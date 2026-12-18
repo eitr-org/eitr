@@ -1,0 +1,10 @@
+[Unit]
+Description=Check every 2 minutes whether Eitr's Windows VM has been idle for 15 minutes
+
+[Timer]
+OnStartupSec=5min
+OnUnitActiveSec=2min
+AccuracySec=30s
+
+[Install]
+WantedBy=timers.target

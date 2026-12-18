@@ -69,7 +69,8 @@
     "limine.conf has no Arch Linux (linux) entry to rename",
     "pacman.conf has no [eitr] repository to add the testing channel before",
     "the theme colours must be a small regular file owned by the desktop user",
-    "{label}  {text}  (id {id})"
+    "{label}  {text}  (id {id})",
+    "{size} GB"
   ],
   "es": [
     "AWS SSO (IAM Identity Center)",
@@ -131,7 +132,9 @@
     "limine.conf has no Arch Linux (linux) entry to rename",
     "pacman.conf has no [eitr] repository to add the testing channel before",
     "the theme colours must be a small regular file owned by the desktop user",
-    "{label}  {text}  (id {id})"
+    "{label}  {text}  (id {id})",
+    "Error",
+    "{size} GB"
   ],
   "de": [
     "AWS SSO (IAM Identity Center)",
@@ -217,7 +220,11 @@
     "pacman.conf has no [eitr] repository to add the testing channel before",
     "the theme colours must be a small regular file owned by the desktop user",
     "{label}  {text}  (id {id})",
-    "Details"
+    "Details",
+    "Detail: {detail}",
+    "Edition",
+    "Status: {state}",
+    "{size} GB"
   ],
   "fr": [
     "AWS SSO (IAM Identity Center)",
@@ -329,7 +336,8 @@
     "Route 53",
     "S3",
     "VPC",
-    "{label}  {text}  (id {id})"
+    "{label}  {text}  (id {id})",
+    "{size} GB"
   ],
   "zh_CN": [
     "AWS SSO (IAM Identity Center)",
@@ -366,7 +374,8 @@
     "S3",
     "Shell",
     "VPC",
-    "{label}  {text}  (id {id})"
+    "{label}  {text}  (id {id})",
+    "{size} GB"
   ],
   "ko": [
     "AWS SSO (IAM Identity Center)",
@@ -402,6 +411,7 @@
     "Symlinks are not allowed in login designs",
     "Template partition sizes must be in MiB",
     "VPC",
-    "{label}  {text}  (id {id})"
+    "{label}  {text}  (id {id})",
+    "{size} GB"
   ]
 }

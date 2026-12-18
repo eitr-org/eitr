@@ -1,0 +1,179 @@
+"""FreeRDP 3 desktop launch, RDP readiness wait and active-session detection."""
+import os
+from pathlib import Path
+import shutil
+import socket
+import struct
+import subprocess
+import time
+
+from eitr_i18n import tr
+from eitr_paths import code as code_path, state
+from .config import (
+    RDP_HOST,
+    RDP_PORT,
+    data_dir,
+    installing_marker,
+    is_installed,
+    load_config,
+    read_password,
+)
+from .runtime import (
+    container_state,
+    get_status,
+    notify,
+    probe_rdp,
+    record_active,
+    start_vm,
+)
+
+FREERDP_CLIENTS = ("sdl-freerdp3", "xfreerdp3", "wlfreerdp3")
+
+
+def wait_for_rdp(base=None, timeout=120, interval=1.0, rdp_probe=None, runner=subprocess.run, sleeper=time.sleep):
+    probe = rdp_probe or probe_rdp
+    deadline = time.monotonic() + timeout
+    while True:
+        if probe():
+            installing_marker(base).unlink(missing_ok=True)
+            return True
+        state, exit_code, error_text = container_state(runner=runner)
+        if state != "running":
+            raise RuntimeError(
+                tr("Windows stopped while starting (exit code {code}): {detail}", code=exit_code, detail=error_text)
+            )
+        if time.monotonic() >= deadline:
+            return False
+        sleeper(interval)
+
+
+def freerdp_binary(which=shutil.which):
+    for candidate in FREERDP_CLIENTS:
+        if which(candidate):
+            return candidate
+    return None
+
+
+def freerdp_command(settings, client="sdl-freerdp3"):
+    argv = [
+        client,
+        f"/v:{RDP_HOST}:{RDP_PORT}",
+        f"/u:{settings['username']}",
+        "/d:",
+        "/from-stdin:force",
+        "/t:Windows",
+    ]
+    if client in ("sdl-freerdp3", "xfreerdp3"):
+        argv.append("/wm-class:eitr-windows")
+    argv.extend([
+        "/cert:tofu",
+        # Local accounts only: skip the Kerberos attempt and its errors.
+        "/auth-pkg-list:!kerberos",
+        "/log-level:WARN",
+        "+dynamic-resolution",
+        "/clipboard",
+        "/sound:sys:pulse",
+        f"/drive:Windows,{settings['shared_dir']}",
+        "+auto-reconnect",
+    ])
+    return argv
+
+
+def desktop_shortcuts(client):
+    if client == "sdl-freerdp3":
+        return tr("Windows · Hold Right Shift"), tr("G grab/release · Enter fullscreen · D disconnect")
+    if client == "xfreerdp3":
+        return tr("Windows · Close window to disconnect"), tr("Right Ctrl release · Ctrl+Alt+Enter fullscreen")
+    return tr("Windows desktop"), tr("Close the window to disconnect.")
+
+
+def launch_freerdp(settings, password, client=None, popen=subprocess.Popen, which=shutil.which, notifier=None):
+    selected = client or freerdp_binary(which=which)
+    if not selected:
+        raise RuntimeError(tr("FreeRDP 3 is not installed. Install the freerdp package and try again."))
+    argv = freerdp_command(settings, client=selected)
+    read_fd, write_fd = os.pipe()
+    try:
+        os.write(write_fd, (password + "\n").encode("utf-8"))
+    finally:
+        os.close(write_fd)
+    log = state("eitr/windows-rdp.log")
+    log.parent.mkdir(mode=0o700, parents=True, exist_ok=True)
+    # FreeRDP's diagnostics go to a private log instead of the terminal that launched it.
+    log_fd = os.open(log, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)
+    try:
+        process = popen(argv, stdin=read_fd, stdout=log_fd, stderr=log_fd, start_new_session=True)
+    finally:
+        os.close(read_fd)
+        os.close(log_fd)
+    if notifier is not None:
+        notifier(*desktop_shortcuts(selected))
+    return process
+
+
+def has_active_rdp_session(port=RDP_PORT, proc_net_tcp=Path("/proc/net/tcp"), proc_net_tcp6=Path("/proc/net/tcp6")):
+    loopback_v4 = f"{struct.unpack('=I', socket.inet_aton('127.0.0.1'))[0]:08X}"
+    port_hex = f"{port:04X}"
+    targets_v4 = {f"{loopback_v4}:{port_hex}"}
+    targets_v6 = {f"0000000000000000FFFF0000{loopback_v4}:{port_hex}", f"00000000000000000000000001000000:{port_hex}"}
+    for path, targets in ((proc_net_tcp, targets_v4), (proc_net_tcp6, targets_v6)):
+        try:
+            lines = Path(path).read_text(encoding="utf-8").splitlines()[1:]
+        except OSError:
+            continue
+        for line in lines:
+            fields = line.split()
+            if len(fields) >= 4 and fields[3] == "01" and (fields[1] in targets or fields[2] in targets):
+                return True
+    return False
+
+
+def launch_install_terminal(popen=subprocess.Popen, which=shutil.which):
+    terminal = which("kitty")
+    if not terminal:
+        return False
+    presenter = code_path("walker/scripts/actions/task-terminal.py")
+    helper = which("eitr-windows") or str(code_path("distro/bin/eitr-windows"))
+    popen([terminal, "--class", "eitr-software", "-e", "python3", str(presenter), helper, "install"], start_new_session=True)
+    return True
+
+
+def open_desktop(
+    base=None,
+    runner=subprocess.run,
+    popen=subprocess.Popen,
+    rdp_probe=None,
+    which=shutil.which,
+    notifier=notify,
+    kvm_device=Path("/dev/kvm"),
+    wait_timeout=120,
+    sleeper=time.sleep,
+):
+    root = Path(base) if base else data_dir()
+    if not is_installed(root):
+        return "not_installed"
+
+    current = get_status(root, runner=runner, rdp_probe=rdp_probe, which=which)
+    if current["state"] == "error":
+        raise RuntimeError(current["detail"] or tr("Windows is in an error state."))
+    if current["state"] == "installing":
+        notifier(
+            tr("Windows is still installing"),
+            tr("Installation takes 20–40 minutes. Check progress at {url}.", url=current["web_url"]),
+        )
+        return "installing"
+    if current["state"] == "stopped":
+        notifier(tr("Starting Windows..."), tr("Waiting for the Windows desktop to become ready."))
+        start_vm(root, runner=runner, which=which, kvm_device=kvm_device)
+        if not wait_for_rdp(root, timeout=wait_timeout, rdp_probe=rdp_probe, runner=runner, sleeper=sleeper):
+            raise RuntimeError(tr("Timed out waiting for Windows RDP on {address}.", address=current["rdp_address"]))
+    elif current["state"] == "starting":
+        notifier(tr("Starting Windows..."), tr("Waiting for the Windows desktop to become ready."))
+        if not wait_for_rdp(root, timeout=wait_timeout, rdp_probe=rdp_probe, runner=runner, sleeper=sleeper):
+            raise RuntimeError(tr("Timed out waiting for Windows RDP on {address}.", address=current["rdp_address"]))
+
+    settings = load_config(root)
+    password = read_password(root)
+    record_active(root)
+    launch_freerdp(settings, password, popen=popen, which=which, notifier=notifier)
+    return "launched"

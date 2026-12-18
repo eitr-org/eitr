@@ -112,6 +112,9 @@ msgstr "/home no está en Btrfs y no admite instantáneas"
 msgid "/home is not the @home subvolume beside the root filesystem"
 msgstr "/home no es el subvolumen @home junto al sistema de archivos raíz"
 
+msgid "1–20 letters, numbers, - or _. A strong local password is generated automatically and stored privately (0600)."
+msgstr "1–20 letras, números, - o _. Se genera automáticamente una contraseña local segura y se guarda en privado (0600)."
+
 msgid "==> Installed in {total} s; powering off"
 msgstr "==> Instalado en {total} s; apagando"
 
@@ -682,6 +685,9 @@ msgstr "Comandos y opciones de la CLI"
 msgid "CLI unavailable"
 msgstr "CLI no disponible"
 
+msgid "CPU cores"
+msgstr "Núcleos de CPU"
+
 msgid "Cache Sizes"
 msgstr "Tamaños de las cachés"
 
@@ -744,6 +750,9 @@ msgstr "No se pudo examinar la base de dependencias {database}: {error}"
 
 msgid "Cannot make the last administrator a standard account"
 msgstr "El último administrador no puede pasar a ser una cuenta estándar"
+
+msgid "Cannot open /dev/kvm with your user account. Add your user to the kvm group (sudo usermod -aG kvm {user}) and log out and back in."
+msgstr "No se puede abrir /dev/kvm con tu cuenta de usuario. Añade tu usuario al grupo kvm (sudo usermod -aG kvm {user}) y vuelve a iniciar sesión."
 
 msgid "Cannot open archive"
 msgstr "No se puede abrir el archivo"
@@ -822,6 +831,9 @@ msgstr "Comprobar este PC"
 
 msgid "Check for updates again"
 msgstr "Vuelve a buscar actualizaciones"
+
+msgid "Check progress with 'eitr-windows status' or open {url} in a browser."
+msgstr "Comprueba el progreso con 'eitr-windows status' o abre {url} en un navegador."
 
 msgid "Checking AUR updates…"
 msgstr "Buscando actualizaciones de AUR…"
@@ -942,6 +954,9 @@ msgstr "Cliente"
 
 msgid "Close OBS once so Eitr can turn on its WebSocket, then try again"
 msgstr "Cierra OBS una vez para que Eitr active WebSocket y vuelve a intentarlo"
+
+msgid "Close the window to disconnect."
+msgstr "Cierra la ventana para desconectar."
 
 msgid "Closing the recovery point of an interrupted earlier update."
 msgstr "Cerrando el punto de recuperación de una actualización anterior interrumpida."
@@ -1108,6 +1123,9 @@ msgstr "La conexión ha agotado el tiempo de espera; comprueba el panel de WiFi"
 msgid "Container Registries"
 msgstr "Registros de contenedores"
 
+msgid "Container exited with code {code}."
+msgstr "El contenedor terminó con el código {code}."
+
 msgid "Context"
 msgstr "Contexto"
 
@@ -1131,6 +1149,9 @@ msgstr "Informe copiado."
 
 msgid "Copied to the clipboard."
 msgstr "Copiado al portapapeles."
+
+msgid "Copy any files you need inside Windows into your shared folder ({shared}) before continuing."
+msgstr "Copia los archivos que necesites dentro de Windows a tu carpeta compartida ({shared}) antes de continuar."
 
 msgid "Copy path"
 msgstr "Copiar ruta"
@@ -1174,6 +1195,9 @@ msgstr "No se pudo descargar la imagen: {error}"
 msgid "Could not launch OBS in the background"
 msgstr "No se pudo iniciar OBS en segundo plano"
 
+msgid "Could not reach Docker: {error}"
+msgstr "No se pudo contactar con Docker: {error}"
+
 msgid "Could not read OBS status"
 msgstr "No se pudo leer el estado de OBS"
 
@@ -1188,6 +1212,15 @@ msgstr "No se pudo actualizar o activar la búsqueda; los menús existentes sigu
 
 msgid "Could not save local voting data."
 msgstr "No se pudieron guardar los datos locales de la votación."
+
+msgid "Could not start Windows: {detail}"
+msgstr "No se pudo iniciar Windows: {detail}"
+
+msgid "Could not start the Windows installation container: {detail}"
+msgstr "No se pudo iniciar el contenedor de instalación de Windows: {detail}"
+
+msgid "Could not stop Windows: {detail}"
+msgstr "No se pudo detener Windows: {detail}"
 
 msgid "Could not understand when: {when}"
 msgstr "No se entendió cuándo: {when}"
@@ -1336,6 +1369,12 @@ msgstr "Se ha eliminado el navegador predeterminado"
 msgid "Default: {key}: {value}"
 msgstr "Valor predeterminado: {key}: {value}"
 
+msgid "Defaults to your Eitr keyboard layout."
+msgstr "Usa de forma predeterminada tu distribución de teclado de Eitr."
+
+msgid "Defaults to your Eitr system language."
+msgstr "Usa de forma predeterminada el idioma del sistema de Eitr."
+
 msgid "Delete Account"
 msgstr "Eliminar cuenta"
 
@@ -1393,6 +1432,9 @@ msgstr "Destino no disponible"
 msgid "Destination {path} is on the same disk as your home folder. Continue?"
 msgstr "El destino {path} está en el mismo disco que tu carpeta personal. ¿Continuar?"
 
+msgid "Detail: {detail}"
+msgstr "Detalle: {detail}"
+
 msgid "Detailed disk and system setup logs are in /var/log/archinstall."
 msgstr "Los registros detallados de la configuración del disco y del sistema están en /var/log/archinstall."
 
@@ -1441,6 +1483,24 @@ msgstr "No incluyas credenciales de acceso en la dirección."
 msgid "Do not record installed apps"
 msgstr "No registrar aplicaciones instaladas"
 
+msgid "Docker Compose plugin is not available."
+msgstr "El complemento Docker Compose no está disponible."
+
+msgid "Docker Compose plugin is not available: {error}"
+msgstr "El complemento Docker Compose no está disponible: {error}"
+
+msgid "Docker is installed, but the Docker service is not running. Eitr leaves docker.service disabled by default until you choose rootless Docker or enable the system service."
+msgstr "Docker está instalado, pero el servicio Docker no está en ejecución. Eitr deja docker.service desactivado por defecto hasta que elijas Docker sin root o actives el servicio del sistema."
+
+msgid "Docker is not installed."
+msgstr "Docker no está instalado."
+
+msgid "Docker is not reachable: {detail}"
+msgstr "No se puede acceder a Docker: {detail}"
+
+msgid "Docker is running, but your account cannot access its socket yet. Eitr does not add users to the docker group automatically because docker group access is root-equivalent."
+msgstr "Docker está en ejecución, pero tu cuenta aún no puede acceder a su socket. Eitr no añade usuarios al grupo docker automáticamente porque equivale a acceso root."
+
 msgid "DocumentDB"
 msgstr "DocumentDB"
 
@@ -1452,6 +1512,9 @@ msgstr "Abajo"
 
 msgid "Download this plugin for review?"
 msgstr "¿Descargar este plugin para revisarlo?"
+
+msgid "Downloading Windows from Microsoft and installing in the background (20–40 minutes). View progress at {url}."
+msgstr "Descargando Windows desde Microsoft e instalando en segundo plano (20–40 minutos). Ver progreso en {url}."
 
 msgid "Downloading the plugin"
 msgstr "Descargando el plugin"
@@ -1509,6 +1572,9 @@ msgstr "Editar widgets"
 
 msgid "Edit {label}"
 msgstr "Editar {label}"
+
+msgid "Edition"
+msgstr "Edición"
 
 msgid "Eitr asks for your password only for a step you started: in a terminal it opened, such as System Update, or in the system password window, which names the command that will run as administrator. Plugins can use that window too, so read the command it names and do not type your password for one you did not expect."
 msgstr "Eitr solo te pide la contraseña en un paso que tú iniciaste: en una terminal que abrió, como Actualización del sistema, o en la ventana de contraseña del sistema, que indica el comando que se ejecutará como administrador. Los plugins también pueden usar esa ventana, así que lee el comando que indica y no escribas tu contraseña para uno que no esperabas."
@@ -1656,6 +1722,9 @@ msgstr "Ya existe un perfil empresarial; olvida la red en el panel antes de sust
 
 msgid "Erase the whole disk ({size_text}) and install Eitr"
 msgstr "Borrar todo el disco ({size_text}) e instalar Eitr"
+
+msgid "Error"
+msgstr "Error"
 
 msgid "Esc: cancel"
 msgstr "Esc: cancelar"
@@ -1834,6 +1903,9 @@ msgstr "Encontrado en tu configuración de Git"
 msgid "Free space: {free}"
 msgstr "Espacio libre: {free}"
 
+msgid "FreeRDP 3 is not installed. Install the freerdp package and try again."
+msgstr "FreeRDP 3 no está instalado. Instala el paquete freerdp e inténtalo de nuevo."
+
 msgid "Friday"
 msgstr "Viernes"
 
@@ -1857,6 +1929,9 @@ msgstr "Configuración de la función"
 
 msgid "Functions"
 msgstr "Funciones"
+
+msgid "G grab/release · Enter fullscreen · D disconnect"
+msgstr "G soltar · Intro pant. completa · D desconectar"
 
 msgid "GKE Clusters"
 msgstr "Clústeres GKE"
@@ -1927,6 +2002,9 @@ msgstr "Hardware"
 msgid "Hardware detection failed; see the log above"
 msgstr "Falló la detección de hardware; consulta el registro anterior"
 
+msgid "Hardware virtualization is not available (/dev/kvm is missing). Enable Intel VT-x or AMD-V (SVM) in your computer's BIOS/UEFI firmware and reboot."
+msgstr "La virtualización por hardware no está disponible (falta /dev/kvm). Activa Intel VT-x o AMD-V (SVM) en el firmware BIOS/UEFI de tu equipo y reinicia."
+
 msgid "Hardware-local display and Hyprland overrides for this PC"
 msgstr "Anulaciones locales de pantalla y Hyprland para este PC"
 
@@ -1954,11 +2032,23 @@ msgstr "Instantáneas de las carpetas personales: activadas, {snapshot_count} co
 msgid "Host"
 msgstr "Servidor"
 
+msgid "Host has {total} GB RAM (capped at {maximum} GB so Linux stays responsive)."
+msgstr "El equipo tiene {total} GB de RAM (limitado a {maximum} GB para que Linux siga ágil)."
+
+msgid "Host has {total} cores (capped at {maximum} cores, half of the machine)."
+msgstr "El equipo tiene {total} núcleos (limitado a {maximum} núcleos, la mitad del equipo)."
+
 msgid "Hosted zones"
 msgstr "Zonas alojadas"
 
 msgid "Hostname"
 msgstr "Nombre del equipo"
+
+msgid "How many CPU cores should Windows use?"
+msgstr "¿Cuántos núcleos de CPU debe usar Windows?"
+
+msgid "How much RAM should Windows use?"
+msgstr "¿Cuánta RAM debe usar Windows?"
 
 msgid "How should Eitr use {disk}?"
 msgstr "¿Cómo debe usar Eitr {disk}?"
@@ -2041,6 +2131,12 @@ msgstr "Instala primero un diseño de bloqueo desde Eitr Store."
 msgid "Install alongside the existing systems in {size_text} of free space"
 msgstr "Instalar junto a los sistemas existentes en {size_text} de espacio libre"
 
+msgid "Install docker and docker-compose with pacman, then re-run this setup."
+msgstr "Instala docker y docker-compose con pacman y vuelve a ejecutar esta configuración."
+
+msgid "Install docker-compose (pacman -S docker-compose) and try again."
+msgstr "Instala docker-compose (pacman -S docker-compose) e inténtalo de nuevo."
+
 msgid "Install eitr-desktop before configuring login selection"
 msgstr "Instala eitr-desktop antes de configurar la selección de acceso"
 
@@ -2095,6 +2191,12 @@ msgstr "Instala primero {package}: sudo pacman -Syu --needed {package_2}"
 msgid "Install {package} now?"
 msgstr "¿Instalar {package} ahora?"
 
+msgid "Install, manage and launch Windows on Eitr."
+msgstr "Instala, gestiona y abre Windows en Eitr."
+
+msgid "Installation takes 20–40 minutes. Check progress at {url}."
+msgstr "La instalación tarda 20–40 minutos. Comprueba el progreso en {url}."
+
 msgid "Installed"
 msgstr "Instalado"
 
@@ -2107,11 +2209,17 @@ msgstr "No se pudieron comprobar los plugins instalados con la nueva política: 
 msgid "Installer must use HTTPS"
 msgstr "El instalador debe usar HTTPS"
 
+msgid "Installing"
+msgstr "Instalando"
+
 msgid "Installing AUR package {index}/{total}: {name}…"
 msgstr "Instalando paquete AUR {index}/{total}: {name}…"
 
 msgid "Installing Flatpak app {index}/{total}: {name}…"
 msgstr "Instalando app Flatpak {index}/{total}: {name}…"
+
+msgid "Installing Windows (view progress at {url})."
+msgstr "Instalando Windows (ver progreso en {url})."
 
 msgid "Installing alongside is unavailable: {reason}"
 msgstr "La instalación junto a otros sistemas no está disponible: {reason}"
@@ -2368,6 +2476,9 @@ msgstr "Se conservó la sustitución de configuración del usuario: {target}"
 msgid "Kept: the disk encryption passphrase and each remaining account's password."
 msgstr "Se conservarán la contraseña de cifrado del disco y la contraseña de cada cuenta restante."
 
+msgid "Kept: your shared Linux folder ({shared}) is never deleted."
+msgstr "Se conserva: tu carpeta compartida de Linux ({shared}) nunca se elimina."
+
 msgid "Kernel"
 msgstr "Núcleo"
 
@@ -2559,6 +2670,9 @@ msgstr "Medio (80%)"
 
 msgid "Memory"
 msgstr "Memoria"
+
+msgid "Memory (RAM)"
+msgstr "Memoria (RAM)"
 
 msgid "Message queues"
 msgstr "Colas de mensajes"
@@ -2782,14 +2896,23 @@ msgstr "No disponible: {error}"
 msgid "Not enabled"
 msgstr "No activado"
 
+msgid "Not enough free disk space: {available} GB available, need at least {required} GB ({disk} GB for Windows plus a {reserve} GB reserve)."
+msgstr "No hay suficiente espacio libre en disco: {available} GB disponibles, se necesitan al menos {required} GB ({disk} GB para Windows más {reserve} GB de reserva)."
+
 msgid "Not enough free space at {path}: {free} available, {needed} needed."
 msgstr "No hay espacio suficiente en {path}: {free} disponible, {needed} necesario."
 
 msgid "Not enough space"
 msgstr "Espacio insuficiente"
 
+msgid "Not enough system memory: {total} GB detected. Windows needs at least {minimum} GB without exceeding half of this computer's RAM."
+msgstr "No hay suficiente memoria del sistema: {total} GB detectados. Windows necesita al menos {minimum} GB sin superar la mitad de la RAM de este equipo."
+
 msgid "Not found in repositories"
 msgstr "No encontrado en los repositorios"
+
+msgid "Not installed"
+msgstr "No instalado"
 
 msgid "Not one of your lockscreens"
 msgstr "No es una de tus pantallas de bloqueo"
@@ -2959,6 +3082,9 @@ msgstr "Abrir imagen"
 msgid "Open it from Plugins > Installed Plugins."
 msgstr "Ábrelo en Plugins > Plugins instalados."
 
+msgid "Open the full Windows desktop (or set up Windows if not installed)"
+msgstr "Abrir el escritorio completo de Windows (o configurarlo si no está instalado)"
+
 msgid "Open the picture itself, right-click it, choose Copy image address and paste that."
 msgstr "Abre la imagen en sí, haz clic derecho, elige Copiar dirección de imagen y pégala."
 
@@ -2973,6 +3099,12 @@ msgstr "Abre {path} para leer el informe."
 
 msgid "Opened the complete build repository: review PKGBUILD, .install files and patches."
 msgstr "Repositorio completo de compilación abierto: revisa PKGBUILD, archivos .install y parches."
+
+msgid "Option 1 (system Docker — note: docker group membership is root-equivalent):"
+msgstr "Opción 1 (Docker del sistema — nota: pertenecer al grupo docker equivale a root):"
+
+msgid "Option 2 (rootless Docker — no root-equivalent group):"
+msgstr "Opción 2 (Docker sin root — sin grupo equivalente a root):"
 
 msgid "Optional display name."
 msgstr "Nombre visible opcional."
@@ -3268,6 +3400,9 @@ msgstr "La versión del perfil debe ser 1"
 msgid "Program: {program}\nSignal: {signal}\n\n{backtrace}"
 msgstr "Programa: {program}\nSeñal: {signal}\n\n{backtrace}"
 
+msgid "Progress: {progress}%"
+msgstr "Progreso: {progress}%"
+
 msgid "Project"
 msgstr "Proyecto"
 
@@ -3448,6 +3583,9 @@ msgstr "Quitar Ollama"
 msgid "Remove Ollama?"
 msgstr "¿Quitar Ollama?"
 
+msgid "Remove Windows and its disk image (keeps ~/Windows)"
+msgstr "Eliminar Windows y su disco virtual (conserva ~/Windows)"
+
 msgid "Remove bar item"
 msgstr "Eliminar elemento de la barra"
 
@@ -3486,6 +3624,9 @@ msgstr "Estilo del menú de arranque de EITR eliminado de {config}. Copia de seg
 
 msgid "Removed: apps installed since, system settings and accounts added later (their home folders stay)."
 msgstr "Se eliminarán las aplicaciones instaladas después, los ajustes del sistema y las cuentas añadidas después (sus carpetas personales se conservan)."
+
+msgid "Removing Windows permanently deletes the Windows container, its virtual hard disk and every app or file stored inside Windows."
+msgstr "Eliminar Windows borra de forma permanente el contenedor de Windows, su disco duro virtual y todas las aplicaciones o archivos guardados dentro de Windows."
 
 msgid "Rename {current}"
 msgstr "Renombrar {current}"
@@ -3546,6 +3687,9 @@ msgstr "Compartimentos de recursos"
 
 msgid "Resource groups"
 msgstr "Grupos de recursos"
+
+msgid "Resources: {ram} GB RAM, {cores} CPU cores, {disk} GB disk"
+msgstr "Recursos: {ram} GB de RAM, {cores} núcleos de CPU, {disk} GB de disco"
 
 msgid "Restart now"
 msgstr "Reiniciar ahora"
@@ -3625,6 +3769,9 @@ msgstr "Revisar {kind}: {name}"
 msgid "Right"
 msgstr "Derecha"
 
+msgid "Right Ctrl release · Ctrl+Alt+Enter fullscreen"
+msgstr "Ctrl der. soltar · Ctrl+Alt+Intro pant. completa"
+
 msgid "Roles"
 msgstr "Roles"
 
@@ -3648,6 +3795,9 @@ msgstr "La regla ya no existe"
 
 msgid "Rules must be a list"
 msgstr "Las reglas deben ser una lista"
+
+msgid "Run 'eitr-windows install' or open Walker > Install > Windows VM to set it up."
+msgstr "Ejecuta 'eitr-windows install' o abre Walker > Instalar > VM de Windows para configurarlo."
 
 msgid "Run Sharing Setup first."
 msgstr "Configure primero el uso compartido."
@@ -3676,8 +3826,14 @@ msgstr "Ejecuta solo desde la ISO live de Eitr arrancada, nunca desde un sistema
 msgid "Run profile apply as the desktop user through sudo"
 msgstr "Ejecute profile apply como usuario del escritorio mediante sudo"
 
+msgid "Run the Windows setup wizard"
+msgstr "Ejecutar el asistente de configuración de Windows"
+
 msgid "Run the packaged login setup with sudo as the desktop user"
 msgstr "Ejecuta la configuración de acceso del paquete con sudo desde tu usuario del escritorio"
+
+msgid "Running"
+msgstr "En ejecución"
 
 msgid "Running now: {backends}"
 msgstr "En ejecución: {backends}"
@@ -3789,6 +3945,9 @@ msgstr "Palabra de búsqueda"
 
 msgid "Search: {query}"
 msgstr "Buscar: {query}"
+
+msgid "Second warning: this permanently removes ~/.local/share/eitr/windows and cannot be undone."
+msgstr "Segundo aviso: esto elimina ~/.local/share/eitr/windows de forma permanente y no se puede deshacer."
 
 msgid "Second warning: this resets the computer named \"{host}\"."
 msgstr "Segunda advertencia: esto restablece el equipo llamado \"{host}\"."
@@ -3907,6 +4066,12 @@ msgstr "Hay varios gestores de arranque configurados ({listing}). Elimina los ar
 msgid "Share the Login Screen is off."
 msgstr "Compartir la pantalla de inicio de sesión está desactivado."
 
+msgid "Shared folder: {shared}"
+msgstr "Carpeta compartida: {shared}"
+
+msgid "Shared folder: {shared} (mounted as drive Z: inside Windows)."
+msgstr "Carpeta compartida: {shared} (montada como unidad Z: en Windows)."
+
 msgid "Shared numbers"
 msgstr "Números compartidos"
 
@@ -3939,6 +4104,9 @@ msgstr "Archivo del sistema incluido o generado rechazado: {path}"
 
 msgid "Short-lived cloud login cache rejected from backup: {path}"
 msgstr "Caché temporal de sesión en la nube rechazada de la copia de seguridad: {path}"
+
+msgid "Show Windows installation and runtime status"
+msgstr "Mostrar el estado de instalación y ejecución de Windows"
 
 msgid "Show above windows"
 msgstr "Mostrar sobre las ventanas"
@@ -4117,6 +4285,15 @@ msgstr "Primero inicia el uso compartido una vez y define la contraseña de Suns
 msgid "Start sharing this PC?"
 msgstr "¿Empezar a compartir este PC?"
 
+msgid "Start the Windows container"
+msgstr "Iniciar el contenedor de Windows"
+
+msgid "Starting"
+msgstr "Iniciando"
+
+msgid "Starting Windows..."
+msgstr "Iniciando Windows..."
+
 msgid "Starts a background service at every login: {command}"
 msgstr "Inicia un servicio en segundo plano en cada inicio de sesión: {command}"
 
@@ -4125,6 +4302,9 @@ msgstr "IP estáticas"
 
 msgid "Status"
 msgstr "Estado"
+
+msgid "Status: {state}"
+msgstr "Estado: {state}"
 
 msgid "Step {step_number} of {step_count}"
 msgstr "Paso {step_number} de {step_count}"
@@ -4135,17 +4315,29 @@ msgstr "El paquete de la memoria también se elimina: {package}"
 msgid "Stick symlinks are refused: {name}"
 msgstr "Se rechazan enlaces simbólicos en la memoria: {name}"
 
+msgid "Stop Windows if idle with no RDP session for 15 minutes"
+msgstr "Detener Windows tras 15 minutos sin sesión RDP activa"
+
 msgid "Stop and disable the existing Sunshine user service before using Eitr sharing. Its settings will be kept."
 msgstr "Detenga y desactive el servicio de usuario de Sunshine antes de compartir con Eitr. Se conservarán sus ajustes."
 
 msgid "Stop sharing and restore the original system permissions?"
 msgstr "¿Dejar de compartir y restaurar los permisos originales del sistema?"
 
+msgid "Stop the Windows container"
+msgstr "Detener el contenedor de Windows"
+
 msgid "Stop using {label} in {picked}?"
 msgstr "¿Dejar de usar {label} en {picked}?"
 
 msgid "Stop using {label} outside its folders?"
 msgstr "¿Dejar de usar {label} fuera de sus carpetas?"
+
+msgid "Stopped"
+msgstr "Detenido"
+
+msgid "Stopped after {minutes} minutes with no active desktop session."
+msgstr "Detenido tras {minutes} minutos sin ninguna sesión de escritorio activa."
 
 msgid "Stopped tasks"
 msgstr "Tareas detenidas"
@@ -4579,6 +4771,9 @@ msgstr "El llavero de inicio de sesión de esa cuenta conservará la contraseña
 msgid "Theme"
 msgstr "Tema"
 
+msgid "Then log out and log back in before running Windows setup again."
+msgstr "Luego cierra sesión y vuelve a iniciarla antes de ejecutar de nuevo la configuración de Windows."
+
 msgid "There is no update snapshot to go back to; the next System Update creates one."
 msgstr "No hay ninguna instantánea de actualización a la que volver; la próxima Actualización del sistema creará una."
 
@@ -4624,11 +4819,17 @@ msgstr "Este color no se puede cambiar aquí."
 msgid "This computer has no factory reset point. Only computers installed with the Eitr ISO have one."
 msgstr "Este equipo no tiene punto de restablecimiento de fábrica. Solo lo tienen los equipos instalados desde la ISO de Eitr."
 
+msgid "This computer has {total} GB of RAM (under 16 GB). Running Windows alongside your Linux desktop may feel tight; close heavy apps while Windows is running."
+msgstr "Este equipo tiene {total} GB de RAM (menos de 16 GB). Ejecutar Windows junto con tu escritorio Linux puede ir justo; cierra aplicaciones pesadas mientras Windows esté activo."
+
 msgid "This connects {assistants}. Each of them can then ask another one for a review, an explanation or a suggestion."
 msgstr "Esto conecta {assistants}. Cada uno podrá pedir a otro una revisión, una explicación o una sugerencia."
 
 msgid "This display does not report HDR support."
 msgstr "Esta pantalla no indica compatibilidad con HDR."
+
+msgid "This downloads Windows from Microsoft (several GB) and takes 20–40 minutes."
+msgstr "Esto descarga Windows desde Microsoft (varios GB) y tarda 20–40 minutos."
 
 msgid "This family spans multiple packages; remove it with the package manager"
 msgstr "Esta familia está en varios paquetes; elimínala con el gestor de paquetes"
@@ -4707,6 +4908,9 @@ msgstr "Tiempo"
 
 msgid "Time must use HH:MM (00:00-23:59)"
 msgstr "Usa el formato HH:MM (00:00-23:59)"
+
+msgid "Timed out waiting for Windows RDP on {address}."
+msgstr "Tiempo de espera agotado para Windows RDP en {address}."
 
 msgid "Timezone not detected yet: {error}"
 msgstr "Zona horaria aún no detectada: {error}"
@@ -4812,6 +5016,9 @@ msgstr "Escribe {confirmation} para confirmar (cualquier otra respuesta cancela)
 
 msgid "Type {confirmation} to enroll TPM unlock (anything else cancels): "
 msgstr "Escribe {confirmation} para registrar el desbloqueo por TPM (cualquier otra respuesta cancela): "
+
+msgid "Type {confirmation} to remove Windows (anything else cancels): "
+msgstr "Escribe {confirmation} para eliminar Windows (cualquier otra entrada cancela): "
 
 msgid "Type {path} exactly to start installation."
 msgstr "Escribe exactamente {path} para iniciar la instalación."
@@ -5167,6 +5374,9 @@ msgstr "No se pudo confirmar el voto. Inténtalo de nuevo."
 msgid "WARN logs"
 msgstr "Registros WARN"
 
+msgid "Waiting for the Windows desktop to become ready."
+msgstr "Esperando a que el escritorio de Windows esté listo."
+
 msgid "Wallpaper added"
 msgstr "Fondo de pantalla añadido"
 
@@ -5200,6 +5410,9 @@ msgstr "Las aplicaciones web necesitan un navegador basado en Chromium. ¿Instal
 msgid "Web browser"
 msgstr "Navegador web"
 
+msgid "Web viewer: {url}"
+msgstr "Visor web: {url}"
+
 msgid "Website names cannot be looked up, so the internet may not work; check your network connection."
 msgstr "No se pueden resolver los nombres de los sitios web, así que internet puede no funcionar; comprueba tu conexión de red."
 
@@ -5220,6 +5433,9 @@ msgstr "Qué incluir en la copia"
 
 msgid "When? (10m, 18:30, every day 08:00)"
 msgstr "¿Cuándo? (10m, 18:30, every day 08:00)"
+
+msgid "Which Windows edition do you want to install?"
+msgstr "¿Qué edición de Windows deseas instalar?"
 
 msgid "Which calendar?"
 msgstr "¿Qué calendario?"
@@ -5250,6 +5466,78 @@ msgstr "El perfil WiFi debe ser un archivo regular: {path}"
 
 msgid "WiFi profiles changed during restore."
 msgstr "Los perfiles WiFi cambiaron durante la restauración."
+
+msgid "Windows 10 Pro (out of support since October 2025)"
+msgstr "Windows 10 Pro (sin soporte desde octubre de 2025)"
+
+msgid "Windows 11 Pro (not activated) runs without a time limit, with a watermark and locked personalization until you buy and enter a key.\nUsing Windows requires a valid licence under Microsoft's terms; Eitr does not supply or bypass one."
+msgstr "Windows 11 Pro (sin activar) funciona sin límite de tiempo, con marca de agua y personalización bloqueada hasta que compres e introduzcas una clave.\nUsar Windows requiere una licencia válida según los términos de Microsoft; Eitr no proporciona ni elude ninguna."
+
+msgid "Windows 11 Pro, not activated (default)"
+msgstr "Windows 11 Pro, sin activar (predeterminado)"
+
+msgid "Windows Setup"
+msgstr "Configuración de Windows"
+
+msgid "Windows account username"
+msgstr "Nombre de usuario de la cuenta de Windows"
+
+msgid "Windows cannot be set up on this computer yet:"
+msgstr "Todavía no se puede configurar Windows en este equipo:"
+
+msgid "Windows desktop"
+msgstr "Escritorio de Windows"
+
+msgid "Windows display language"
+msgstr "Idioma de pantalla de Windows"
+
+msgid "Windows installation started"
+msgstr "Instalación de Windows iniciada"
+
+msgid "Windows installation started in the background."
+msgstr "La instalación de Windows comenzó en segundo plano."
+
+msgid "Windows is already set up in {path}. Open it with 'eitr-windows desktop' or remove it first with 'eitr-windows remove'."
+msgstr "Windows ya está configurado en {path}. Ábrelo con 'eitr-windows desktop' o elimínalo primero con 'eitr-windows remove'."
+
+msgid "Windows is in an error state."
+msgstr "Windows está en estado de error."
+
+msgid "Windows is not installed."
+msgstr "Windows no está instalado."
+
+msgid "Windows is not set up yet. Run 'eitr-windows install' in a terminal."
+msgstr "Windows aún no está configurado. Ejecuta 'eitr-windows install' en una terminal."
+
+msgid "Windows is not set up yet. Run eitr-windows install first."
+msgstr "Windows aún no está configurado. Ejecuta primero eitr-windows install."
+
+msgid "Windows is still installing"
+msgstr "Windows todavía se está instalando"
+
+msgid "Windows keyboard layout"
+msgstr "Distribución de teclado de Windows"
+
+msgid "Windows started."
+msgstr "Windows iniciado."
+
+msgid "Windows stopped"
+msgstr "Windows detenido"
+
+msgid "Windows stopped while starting (exit code {code}): {detail}"
+msgstr "Windows se detuvo al iniciar (código {code}): {detail}"
+
+msgid "Windows stopped."
+msgstr "Windows detenido."
+
+msgid "Windows was removed. Your shared folder ({shared}) was kept."
+msgstr "Se eliminó Windows. Tu carpeta compartida ({shared}) se conservó."
+
+msgid "Windows · Close window to disconnect"
+msgstr "Windows · Cierra para desconectar"
+
+msgid "Windows · Hold Right Shift"
+msgstr "Windows · Mantén pulsada Mayús derecha"
 
 msgid "Workspace details"
 msgstr "Detalles del espacio de trabajo"
@@ -5467,6 +5755,9 @@ msgstr "faltan colores del tema: {colors}"
 msgid "too large"
 msgstr "demasiado grande"
 
+msgid "unknown error"
+msgstr "error desconocido"
+
 msgid "untangling fate"
 msgstr "desenredando el destino"
 
@@ -5520,6 +5811,9 @@ msgstr "{command} no está instalado; usa Walker → Instalar → Pacman"
 
 msgid "{config} has an unfinished EITR style block; fix it by hand. Nothing was changed."
 msgstr "{config} contiene un bloque de estilo de EITR sin terminar; corrígelo a mano. No se cambió nada."
+
+msgid "{count} cores"
+msgstr "{count} núcleos"
 
 msgid "{count} events from the last week to the next 60 days."
 msgstr "{count} eventos desde la semana pasada hasta los próximos 60 días."
@@ -5706,6 +6000,9 @@ msgstr "{setup} ya existe"
 
 msgid "{shown} and {count} more"
 msgstr "{shown} y {count} más"
+
+msgid "{size} GB"
+msgstr "{size} GB"
 
 msgid "{staging} or {old} is left over from an earlier attempt; check and remove it"
 msgstr "{staging} u {old} quedó de un intento anterior; revísalo antes de eliminarlo"

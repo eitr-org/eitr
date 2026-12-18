@@ -234,3 +234,31 @@ As escolhas ficam neste PC em `~/.config/eitr/keybinds.json` e `window-rules.jso
 (ou `$XDG_CONFIG_HOME/eitr`). Os auxiliares geram `hypr/keybinds.lua` e
 `hypr/window-rules.lua` e recarregam o Hyprland a cada alteração. Atualizações preservam esses
 arquivos. Projeções Lua ausentes ou inválidas usam os padrões. Remover todas as alterações remove a projeção.
+
+## Windows no Eitr
+
+O Eitr pode executar uma máquina virtual local do Windows dentro de um contêiner QEMU/KVM `dockur/windows` e exibir a área de trabalho completa do Windows em uma janela do FreeRDP 3 com resolução dinâmica, área de transferência compartilhada, som e uma pasta compartilhada (`~/Windows`, montada como unidade `Z:` dentro do Windows).
+
+Inicie a configuração em **Walker > Instalar > VM do Windows > Configurar Windows** ou execute `eitr-windows install`. Depois de verificar o computador, o assistente baixa o Windows da Microsoft (vários GB) e o instala em segundo plano (geralmente de 20 a 40 minutos). Acompanhe o progresso com `eitr-windows status` ou em `http://127.0.0.1:8006`. O Windows aparece em `SUPER+Space` quando a instalação começa. **Remover Windows** exclui a entrada.
+
+- Com a janela do Windows em foco, os atalhos do Eitr também vão para o Windows. No cliente SDL do FreeRDP, `Right Shift+G` libera ou captura o teclado e o mouse, `Right Shift+Enter` alterna a tela cheia e `Right Shift+D` desconecta a sessão.
+- Novas instalações usam o fuso horário do Eitr quando ele é reconhecido. Em instalações existentes ou se o fuso não for reconhecido, abra Configurações > Hora e idioma > Data e hora no Windows, desative a seleção automática de fuso horário e escolha o seu.
+- O FreeRDP grava o log em `$XDG_STATE_HOME/eitr/windows-rdp.log` (por padrão, `~/.local/state/eitr/windows-rdp.log`).
+
+### Requisitos e acesso ao Docker
+
+- **Virtualização:** a virtualização por hardware (`/dev/kvm`, Intel VT-x ou AMD-V/SVM) precisa estar habilitada no firmware. A configuração recusa continuar se `/dev/kvm` estiver ausente ou sem permissão.
+- **Espaço em disco:** 64 GB para o Windows mais 10 GB de reserva livre (pelo menos 74 GB livres em `~/.local/share/eitr/windows/`).
+- **Docker:** o Eitr inclui `docker` e `docker-compose`, mas deixa `docker.service` desativado por padrão porque participar do grupo `docker` equivale a acesso root. Antes de configurar o Windows, configure o Docker sem root (`dockerd-rootless-setuptool.sh install`) ou ative `docker.service`, adicione seu usuário ao grupo `docker` e faça login novamente.
+- **Cliente de vídeo:** o FreeRDP 3 (`freerdp`) já faz parte dos pacotes do desktop Eitr.
+
+### Licença, uso de RAM e parada por inatividade
+
+- **Edições e licença:** A configuração usa como padrão o Windows 11 Pro, não ativado (funciona sem limite de tempo, com marca d'água e personalização bloqueada até que você compre e informe uma chave); o Windows 10 Pro também está disponível, marcado como sem suporte desde outubro de 2025. Usar o Windows exige uma licença válida nos termos da Microsoft; o Eitr não fornece nem contorna nenhuma licença. O Microsoft Office e outros programas comerciais exigem ativação própria.
+- **Memória:** uma VM do Windows ocupa vários GB de RAM enquanto está ativa. O padrão é 6 GB, com limite de metade da RAM e dos núcleos de CPU do computador; máquinas com menos de 16 GB de RAM recebem um aviso durante a configuração.
+- **Parada automática por inatividade:** `eitr-windows-idle.timer` verifica a cada dois minutos e para o contêiner após 15 minutos sem sessão RDP ativa para não reter memória sem uso.
+- **Escuta local e remoção:** RDP (`3389`) e o visualizador web (`8006`) escutam apenas em `127.0.0.1`. Credenciais e arquivos Compose ficam armazenados localmente com permissão `0600` e nunca aparecem nos argumentos de processos persistentes. Remover o Windows (`eitr-windows remove`) exige dois avisos e uma confirmação digitada; exclui o contêiner e `~/.local/share/eitr/windows/`, preservando `~/Windows`.
+
+### Limites
+
+O Windows usa gráficos virtuais sem passthrough de GPU. É voltado a aplicativos de escritório e produtividade, não a jogos 3D que exigem aceleração de GPU por hardware nem a programas com anti-cheat em nível de kernel.

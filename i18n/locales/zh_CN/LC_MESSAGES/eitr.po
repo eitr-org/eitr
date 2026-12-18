@@ -112,6 +112,9 @@ msgstr "/home 不在 Btrfs 上，因此无法创建快照"
 msgid "/home is not the @home subvolume beside the root filesystem"
 msgstr "/home 不是根文件系统旁的 @home 子卷"
 
+msgid "1–20 letters, numbers, - or _. A strong local password is generated automatically and stored privately (0600)."
+msgstr "1–20 个字母、数字、- 或 _。系统会自动生成高强度本地密码并以私有权限（0600）保存。"
+
 msgid "==> Installed in {total} s; powering off"
 msgstr "==> 已在 {total} 秒内安装完成；正在关机"
 
@@ -682,6 +685,9 @@ msgstr "CLI 命令与选项"
 msgid "CLI unavailable"
 msgstr "CLI 不可用"
 
+msgid "CPU cores"
+msgstr "CPU 核心数"
+
 msgid "Cache Sizes"
 msgstr "缓存大小"
 
@@ -744,6 +750,9 @@ msgstr "无法检查软件包依赖数据库 {database}：{error}"
 
 msgid "Cannot make the last administrator a standard account"
 msgstr "无法将最后一个管理员变更为标准账户"
+
+msgid "Cannot open /dev/kvm with your user account. Add your user to the kvm group (sudo usermod -aG kvm {user}) and log out and back in."
+msgstr "当前用户无法打开 /dev/kvm。请将用户加入 kvm 组（sudo usermod -aG kvm {user}）后注销并重新登录。"
 
 msgid "Cannot open archive"
 msgstr "无法打开归档文件"
@@ -822,6 +831,9 @@ msgstr "检查此电脑"
 
 msgid "Check for updates again"
 msgstr "请重新检查更新"
+
+msgid "Check progress with 'eitr-windows status' or open {url} in a browser."
+msgstr "运行 'eitr-windows status' 查看进度，或在浏览器中打开 {url}。"
 
 msgid "Checking AUR updates…"
 msgstr "正在检查 AUR 更新…"
@@ -942,6 +954,9 @@ msgstr "客户端"
 
 msgid "Close OBS once so Eitr can turn on its WebSocket, then try again"
 msgstr "请关闭 OBS 一次以便 Eitr 启用其 WebSocket，然后再试"
+
+msgid "Close the window to disconnect."
+msgstr "关闭窗口即可断开连接。"
 
 msgid "Closing the recovery point of an interrupted earlier update."
 msgstr "正在关闭之前中断更新的恢复点。"
@@ -1108,6 +1123,9 @@ msgstr "连接超时；请检查 WiFi 面板"
 msgid "Container Registries"
 msgstr "容器镜像仓库"
 
+msgid "Container exited with code {code}."
+msgstr "容器已退出，退出码为 {code}。"
+
 msgid "Context"
 msgstr "上下文"
 
@@ -1131,6 +1149,9 @@ msgstr "已复制报告。"
 
 msgid "Copied to the clipboard."
 msgstr "已复制到剪贴板。"
+
+msgid "Copy any files you need inside Windows into your shared folder ({shared}) before continuing."
+msgstr "继续前，请将 Windows 中需要保留的文件复制到共享文件夹（{shared}）。"
 
 msgid "Copy path"
 msgstr "复制路径"
@@ -1174,6 +1195,9 @@ msgstr "无法下载图片：{error}"
 msgid "Could not launch OBS in the background"
 msgstr "无法在后台启动 OBS"
 
+msgid "Could not reach Docker: {error}"
+msgstr "无法连接到 Docker：{error}"
+
 msgid "Could not read OBS status"
 msgstr "无法读取 OBS 状态"
 
@@ -1188,6 +1212,15 @@ msgstr "无法刷新或激活菜单搜索；现有菜单仍然可用。"
 
 msgid "Could not save local voting data."
 msgstr "无法保存本地投票数据。"
+
+msgid "Could not start Windows: {detail}"
+msgstr "无法启动 Windows：{detail}"
+
+msgid "Could not start the Windows installation container: {detail}"
+msgstr "无法启动 Windows 安装容器：{detail}"
+
+msgid "Could not stop Windows: {detail}"
+msgstr "无法停止 Windows：{detail}"
 
 msgid "Could not understand when: {when}"
 msgstr "无法识别时间：{when}"
@@ -1336,6 +1369,12 @@ msgstr "默认浏览器已被移除"
 msgid "Default: {key}: {value}"
 msgstr "默认：{key}：{value}"
 
+msgid "Defaults to your Eitr keyboard layout."
+msgstr "默认使用您的 Eitr 键盘布局。"
+
+msgid "Defaults to your Eitr system language."
+msgstr "默认使用您的 Eitr 系统语言。"
+
 msgid "Delete Account"
 msgstr "删除账户"
 
@@ -1393,6 +1432,9 @@ msgstr "目标位置不可用"
 msgid "Destination {path} is on the same disk as your home folder. Continue?"
 msgstr "目标路径 {path} 与主目录位于同一磁盘上，是否继续？"
 
+msgid "Detail: {detail}"
+msgstr "详情：{detail}"
+
 msgid "Detailed disk and system setup logs are in /var/log/archinstall."
 msgstr "磁盘和系统的详细设置日志位于 /var/log/archinstall。"
 
@@ -1441,6 +1483,24 @@ msgstr "请勿在地址中包含登录凭据。"
 msgid "Do not record installed apps"
 msgstr "不记录已安装应用"
 
+msgid "Docker Compose plugin is not available."
+msgstr "Docker Compose 插件不可用。"
+
+msgid "Docker Compose plugin is not available: {error}"
+msgstr "Docker Compose 插件不可用：{error}"
+
+msgid "Docker is installed, but the Docker service is not running. Eitr leaves docker.service disabled by default until you choose rootless Docker or enable the system service."
+msgstr "已安装 Docker，但 Docker 服务未运行。在您选择无 root Docker 或启用系统服务之前，Eitr 默认不启用 docker.service。"
+
+msgid "Docker is not installed."
+msgstr "未安装 Docker。"
+
+msgid "Docker is not reachable: {detail}"
+msgstr "无法访问 Docker：{detail}"
+
+msgid "Docker is running, but your account cannot access its socket yet. Eitr does not add users to the docker group automatically because docker group access is root-equivalent."
+msgstr "Docker 正在运行，但您的账户尚无权访问其套接字。因加入 docker 组等同于 root 权限，Eitr 不会自动添加。"
+
 msgid "DocumentDB"
 msgstr "DocumentDB"
 
@@ -1452,6 +1512,9 @@ msgstr "向下"
 
 msgid "Download this plugin for review?"
 msgstr "下载此插件以供审查？"
+
+msgid "Downloading Windows from Microsoft and installing in the background (20–40 minutes). View progress at {url}."
+msgstr "正在从 Microsoft 下载 Windows 并在后台安装（约 20–40 分钟）。可在 {url} 查看进度。"
 
 msgid "Downloading the plugin"
 msgstr "正在下载插件"
@@ -1509,6 +1572,9 @@ msgstr "编辑小组件"
 
 msgid "Edit {label}"
 msgstr "编辑 {label}"
+
+msgid "Edition"
+msgstr "版本"
 
 msgid "Eitr asks for your password only for a step you started: in a terminal it opened, such as System Update, or in the system password window, which names the command that will run as administrator. Plugins can use that window too, so read the command it names and do not type your password for one you did not expect."
 msgstr "Eitr 只会在你启动的步骤中询问密码：在它打开的终端中（例如系统更新），或在系统密码窗口中，该窗口会显示将以管理员身份运行的命令。插件也可以使用这个窗口，因此请查看其中显示的命令，不要为意料之外的命令输入密码。"
@@ -1656,6 +1722,9 @@ msgstr "企业配置文件已存在；更换凭据前请先在面板中忽略此
 
 msgid "Erase the whole disk ({size_text}) and install Eitr"
 msgstr "擦除整个磁盘（{size_text}）并安装 Eitr"
+
+msgid "Error"
+msgstr "错误"
 
 msgid "Esc: cancel"
 msgstr "Esc: 取消"
@@ -1834,6 +1903,9 @@ msgstr "在您的 Git 配置中找到"
 msgid "Free space: {free}"
 msgstr "可用空间：{free}"
 
+msgid "FreeRDP 3 is not installed. Install the freerdp package and try again."
+msgstr "未安装 FreeRDP 3。请安装 freerdp 软件包后重试。"
+
 msgid "Friday"
 msgstr "星期五"
 
@@ -1857,6 +1929,9 @@ msgstr "函数配置"
 
 msgid "Functions"
 msgstr "函数"
+
+msgid "G grab/release · Enter fullscreen · D disconnect"
+msgstr "G 捕获或释放键鼠 · Enter 切换全屏 · D 断开连接"
 
 msgid "GKE Clusters"
 msgstr "GKE 集群"
@@ -1927,6 +2002,9 @@ msgstr "硬件"
 msgid "Hardware detection failed; see the log above"
 msgstr "硬件检测失败；请查看上方日志"
 
+msgid "Hardware virtualization is not available (/dev/kvm is missing). Enable Intel VT-x or AMD-V (SVM) in your computer's BIOS/UEFI firmware and reboot."
+msgstr "硬件虚拟化不可用（缺少 /dev/kvm）。请在电脑的 BIOS/UEFI 固件中启用 Intel VT-x 或 AMD-V（SVM）并重启。"
+
 msgid "Hardware-local display and Hyprland overrides for this PC"
 msgstr "此电脑的本地显示器与 Hyprland 覆盖配置"
 
@@ -1954,11 +2032,23 @@ msgstr "主文件夹快照：已开启，保留 {snapshot_count} 个{pending}"
 msgid "Host"
 msgstr "主机"
 
+msgid "Host has {total} GB RAM (capped at {maximum} GB so Linux stays responsive)."
+msgstr "本机共有 {total} GB 内存（上限为 {maximum} GB，以保证 Linux 流畅）。"
+
+msgid "Host has {total} cores (capped at {maximum} cores, half of the machine)."
+msgstr "本机共有 {total} 个核心（上限为本机一半，即 {maximum} 核）。"
+
 msgid "Hosted zones"
 msgstr "托管区域"
 
 msgid "Hostname"
 msgstr "主机名"
+
+msgid "How many CPU cores should Windows use?"
+msgstr "要为 Windows 分配多少个 CPU 核心？"
+
+msgid "How much RAM should Windows use?"
+msgstr "要为 Windows 分配多少内存？"
 
 msgid "How should Eitr use {disk}?"
 msgstr "Eitr 应当如何使用 {disk}？"
@@ -2041,6 +2131,12 @@ msgstr "请先从Eitr Store安装锁屏设计。"
 msgid "Install alongside the existing systems in {size_text} of free space"
 msgstr "在 {size_text} 的空闲空间中与现有系统并存安装"
 
+msgid "Install docker and docker-compose with pacman, then re-run this setup."
+msgstr "请使用 pacman 安装 docker 和 docker-compose，然后重新运行此设置。"
+
+msgid "Install docker-compose (pacman -S docker-compose) and try again."
+msgstr "请安装 docker-compose（pacman -S docker-compose）后重试。"
+
 msgid "Install eitr-desktop before configuring login selection"
 msgstr "在配置登录选择前请先安装 eitr-desktop"
 
@@ -2095,6 +2191,12 @@ msgstr "请先安装 {package}：sudo pacman -Syu --needed {package_2}"
 msgid "Install {package} now?"
 msgstr "立即安装 {package}？"
 
+msgid "Install, manage and launch Windows on Eitr."
+msgstr "在 Eitr 上安装、管理和启动 Windows。"
+
+msgid "Installation takes 20–40 minutes. Check progress at {url}."
+msgstr "安装约需 20–40 分钟。可在 {url} 查看进度。"
+
 msgid "Installed"
 msgstr "已安装"
 
@@ -2107,11 +2209,17 @@ msgstr "无法根据新策略检查已安装的插件：{error}"
 msgid "Installer must use HTTPS"
 msgstr "安装程序必须使用 HTTPS"
 
+msgid "Installing"
+msgstr "正在安装"
+
 msgid "Installing AUR package {index}/{total}: {name}…"
 msgstr "正在安装 AUR 软件包 {index}/{total}：{name}…"
 
 msgid "Installing Flatpak app {index}/{total}: {name}…"
 msgstr "正在安装 Flatpak 应用 {index}/{total}：{name}…"
+
+msgid "Installing Windows (view progress at {url})."
+msgstr "正在安装 Windows（在 {url} 查看进度）。"
 
 msgid "Installing alongside is unavailable: {reason}"
 msgstr "并存安装不可用：{reason}"
@@ -2368,6 +2476,9 @@ msgstr "已保留用户布局覆盖：{target}"
 msgid "Kept: the disk encryption passphrase and each remaining account's password."
 msgstr "保留项：磁盘加密密码短语和每个保留账户的密码。"
 
+msgid "Kept: your shared Linux folder ({shared}) is never deleted."
+msgstr "保留：您的 Linux 共享文件夹（{shared}）不会被删除。"
+
 msgid "Kernel"
 msgstr "内核"
 
@@ -2559,6 +2670,9 @@ msgstr "中等 (80%)"
 
 msgid "Memory"
 msgstr "内存"
+
+msgid "Memory (RAM)"
+msgstr "内存 (RAM)"
 
 msgid "Message queues"
 msgstr "消息队列"
@@ -2782,14 +2896,23 @@ msgstr "不可用：{error}"
 msgid "Not enabled"
 msgstr "未启用"
 
+msgid "Not enough free disk space: {available} GB available, need at least {required} GB ({disk} GB for Windows plus a {reserve} GB reserve)."
+msgstr "可用磁盘空间不足：当前可用 {available} GB，至少需要 {required} GB（Windows 占用 {disk} GB 加 {reserve} GB 预留空间）。"
+
 msgid "Not enough free space at {path}: {free} available, {needed} needed."
 msgstr "{path} 可用空间不足：可用 {free}，需要 {needed}。"
 
 msgid "Not enough space"
 msgstr "空间不足"
 
+msgid "Not enough system memory: {total} GB detected. Windows needs at least {minimum} GB without exceeding half of this computer's RAM."
+msgstr "系统内存不足：检测到 {total} GB。Windows 至少需要 {minimum} GB 且不能超过本机内存的一半。"
+
 msgid "Not found in repositories"
 msgstr "仓库中未找到"
+
+msgid "Not installed"
+msgstr "未安装"
 
 msgid "Not one of your lockscreens"
 msgstr "不属于您的锁屏"
@@ -2959,6 +3082,9 @@ msgstr "打开图片"
 msgid "Open it from Plugins > Installed Plugins."
 msgstr "请从“插件 > 已安装插件”中打开。"
 
+msgid "Open the full Windows desktop (or set up Windows if not installed)"
+msgstr "打开完整 Windows 桌面（未安装时启动设置向导）"
+
 msgid "Open the picture itself, right-click it, choose Copy image address and paste that."
 msgstr "打开图片本身，右键点击，选择“复制图片地址”并粘贴于此。"
 
@@ -2973,6 +3099,12 @@ msgstr "打开 {path} 阅读。"
 
 msgid "Opened the complete build repository: review PKGBUILD, .install files and patches."
 msgstr "已打开完整构建仓库：审查 PKGBUILD、.install 文件和补丁。"
+
+msgid "Option 1 (system Docker — note: docker group membership is root-equivalent):"
+msgstr "方式 1（系统 Docker — 注意：加入 docker 组等同于 root 权限）："
+
+msgid "Option 2 (rootless Docker — no root-equivalent group):"
+msgstr "方式 2（无 root Docker — 无需加入等效 root 组）："
 
 msgid "Optional display name."
 msgstr "可选的显示名称。"
@@ -3268,6 +3400,9 @@ msgstr "配置文件版本必须为 1"
 msgid "Program: {program}\nSignal: {signal}\n\n{backtrace}"
 msgstr "程序：{program}\n信号：{signal}\n\n{backtrace}"
 
+msgid "Progress: {progress}%"
+msgstr "进度：{progress}%"
+
 msgid "Project"
 msgstr "项目"
 
@@ -3448,6 +3583,9 @@ msgstr "移除 Ollama"
 msgid "Remove Ollama?"
 msgstr "移除 Ollama？"
 
+msgid "Remove Windows and its disk image (keeps ~/Windows)"
+msgstr "移除 Windows 及其虚拟磁盘镜像（保留 ~/Windows）"
+
 msgid "Remove bar item"
 msgstr "移除状态栏项"
 
@@ -3486,6 +3624,9 @@ msgstr "已从 {config} 移除 EITR 启动菜单样式。备份：{backup}"
 
 msgid "Removed: apps installed since, system settings and accounts added later (their home folders stay)."
 msgstr "已移除：此后安装的应用、系统设置以及后来添加的账户（它们的主文件夹保留）。"
+
+msgid "Removing Windows permanently deletes the Windows container, its virtual hard disk and every app or file stored inside Windows."
+msgstr "移除 Windows 将永久删除 Windows 容器、虚拟硬盘以及保存在 Windows 内的所有应用和文件。"
 
 msgid "Rename {current}"
 msgstr "重命名 {current}"
@@ -3546,6 +3687,9 @@ msgstr "资源区间"
 
 msgid "Resource groups"
 msgstr "资源组"
+
+msgid "Resources: {ram} GB RAM, {cores} CPU cores, {disk} GB disk"
+msgstr "资源：{ram} GB 内存、{cores} 核 CPU、{disk} GB 磁盘"
 
 msgid "Restart now"
 msgstr "立即重启"
@@ -3625,6 +3769,9 @@ msgstr "审核 {kind}：{name}"
 msgid "Right"
 msgstr "向右"
 
+msgid "Right Ctrl release · Ctrl+Alt+Enter fullscreen"
+msgstr "右 Ctrl 释放键鼠 · Ctrl+Alt+Enter 切换全屏"
+
 msgid "Roles"
 msgstr "角色"
 
@@ -3648,6 +3795,9 @@ msgstr "规则已不存在"
 
 msgid "Rules must be a list"
 msgstr "规则必须为列表"
+
+msgid "Run 'eitr-windows install' or open Walker > Install > Windows VM to set it up."
+msgstr "运行 'eitr-windows install' 或打开 Walker > 安装 > Windows 虚拟机 进行设置。"
 
 msgid "Run Sharing Setup first."
 msgstr "请先运行共享设置。"
@@ -3676,8 +3826,14 @@ msgstr "仅可从启动的 Eitr live ISO 运行，绝不能在已安装的主机
 msgid "Run profile apply as the desktop user through sudo"
 msgstr "通过 sudo 以桌面用户身份运行 profile apply"
 
+msgid "Run the Windows setup wizard"
+msgstr "运行 Windows 设置向导"
+
 msgid "Run the packaged login setup with sudo as the desktop user"
 msgstr "通过 sudo 以桌面用户身份运行打包的登录设置"
+
+msgid "Running"
+msgstr "运行中"
 
 msgid "Running now: {backends}"
 msgstr "当前正在运行：{backends}"
@@ -3789,6 +3945,9 @@ msgstr "搜索词"
 
 msgid "Search: {query}"
 msgstr "搜索：{query}"
+
+msgid "Second warning: this permanently removes ~/.local/share/eitr/windows and cannot be undone."
+msgstr "二次警告：此操作将永久删除 ~/.local/share/eitr/windows 且无法撤销。"
 
 msgid "Second warning: this resets the computer named \"{host}\"."
 msgstr "第二次警告：这将重置名为“{host}”的电脑。"
@@ -3907,6 +4066,12 @@ msgstr "配置了多个启动引导加载程序 ({listing})。请移除陈旧的
 msgid "Share the Login Screen is off."
 msgstr "共享登录界面已关闭。"
 
+msgid "Shared folder: {shared}"
+msgstr "共享文件夹：{shared}"
+
+msgid "Shared folder: {shared} (mounted as drive Z: inside Windows)."
+msgstr "共享文件夹：{shared}（在 Windows 中挂载为 Z: 盘）。"
+
 msgid "Shared numbers"
 msgstr "共享编号"
 
@@ -3939,6 +4104,9 @@ msgstr "已拒绝系统自带或派生的文件：{path}"
 
 msgid "Short-lived cloud login cache rejected from backup: {path}"
 msgstr "已从备份中拒绝短期云登录缓存：{path}"
+
+msgid "Show Windows installation and runtime status"
+msgstr "显示 Windows 安装和运行状态"
 
 msgid "Show above windows"
 msgstr "在窗口上方显示"
@@ -4117,6 +4285,15 @@ msgstr "请先启动一次共享并设置 Sunshine 的密码。"
 msgid "Start sharing this PC?"
 msgstr "开始共享此电脑？"
 
+msgid "Start the Windows container"
+msgstr "启动 Windows 容器"
+
+msgid "Starting"
+msgstr "正在启动"
+
+msgid "Starting Windows..."
+msgstr "正在启动 Windows..."
+
 msgid "Starts a background service at every login: {command}"
 msgstr "每次登录时启动后台服务：{command}"
 
@@ -4125,6 +4302,9 @@ msgstr "静态 IP"
 
 msgid "Status"
 msgstr "状态"
+
+msgid "Status: {state}"
+msgstr "状态：{state}"
 
 msgid "Step {step_number} of {step_count}"
 msgstr "第 {step_number} 步，共 {step_count} 步"
@@ -4135,17 +4315,29 @@ msgstr "U 盘软件包也已移除：{package}"
 msgid "Stick symlinks are refused: {name}"
 msgstr "拒绝 U 盘符号链接：{name}"
 
+msgid "Stop Windows if idle with no RDP session for 15 minutes"
+msgstr "若连续 15 分钟无 RDP 会话则停止 Windows"
+
 msgid "Stop and disable the existing Sunshine user service before using Eitr sharing. Its settings will be kept."
 msgstr "在使用 Eitr 共享前，请停止并禁用现有的 Sunshine 用户服务。其设置将被保留。"
 
 msgid "Stop sharing and restore the original system permissions?"
 msgstr "停止共享并恢复原始系统权限？"
 
+msgid "Stop the Windows container"
+msgstr "停止 Windows 容器"
+
 msgid "Stop using {label} in {picked}?"
 msgstr "停止在 {picked} 中使用 {label}？"
 
 msgid "Stop using {label} outside its folders?"
 msgstr "停止在其文件夹之外使用 {label}？"
+
+msgid "Stopped"
+msgstr "已停止"
+
+msgid "Stopped after {minutes} minutes with no active desktop session."
+msgstr "因连续 {minutes} 分钟无活动桌面会话已自动停止。"
 
 msgid "Stopped tasks"
 msgstr "已停止的任务"
@@ -4579,6 +4771,9 @@ msgstr "该账户的登录密钥环将保留其旧密码。"
 msgid "Theme"
 msgstr "主题"
 
+msgid "Then log out and log back in before running Windows setup again."
+msgstr "然后注销并重新登录，再重新运行 Windows 设置。"
+
 msgid "There is no update snapshot to go back to; the next System Update creates one."
 msgstr "没有可回退的更新快照；下一次“系统更新”将创建一个。"
 
@@ -4624,11 +4819,17 @@ msgstr "此颜色无法在此处更改。"
 msgid "This computer has no factory reset point. Only computers installed with the Eitr ISO have one."
 msgstr "此电脑没有出厂重置点。仅通过 Eitr ISO 安装的电脑才具备此功能。"
 
+msgid "This computer has {total} GB of RAM (under 16 GB). Running Windows alongside your Linux desktop may feel tight; close heavy apps while Windows is running."
+msgstr "此电脑内存为 {total} GB（低于 16 GB）。在 Linux 桌面旁运行 Windows 可能会内存紧张；运行 Windows 时请关闭占用较高的应用。"
+
 msgid "This connects {assistants}. Each of them can then ask another one for a review, an explanation or a suggestion."
 msgstr "这将连接 {assistants}。之后它们中的每一个都可以向另一个请求审查、解释或建议。"
 
 msgid "This display does not report HDR support."
 msgstr "此显示器未报告 HDR 支持。"
+
+msgid "This downloads Windows from Microsoft (several GB) and takes 20–40 minutes."
+msgstr "此过程会从 Microsoft 下载 Windows（数 GB），约需 20–40 分钟。"
 
 msgid "This family spans multiple packages; remove it with the package manager"
 msgstr "此字体系列跨越多个软件包；请使用软件包管理器将其移除"
@@ -4707,6 +4908,9 @@ msgstr "时间"
 
 msgid "Time must use HH:MM (00:00-23:59)"
 msgstr "时间必须使用 HH:MM (00:00-23:59)"
+
+msgid "Timed out waiting for Windows RDP on {address}."
+msgstr "等待 {address} 上的 Windows RDP 超时。"
 
 msgid "Timezone not detected yet: {error}"
 msgstr "尚未检测到时区：{error}"
@@ -4812,6 +5016,9 @@ msgstr "键入 {confirmation} 确认（输入其他内容取消）: "
 
 msgid "Type {confirmation} to enroll TPM unlock (anything else cancels): "
 msgstr "键入 {confirmation} 注册 TPM 解锁（输入其他内容取消）: "
+
+msgid "Type {confirmation} to remove Windows (anything else cancels): "
+msgstr "请输入 {confirmation} 以移除 Windows（输入其他内容则取消）："
 
 msgid "Type {path} exactly to start installation."
 msgstr "请准确键入 {path} 以开始安装。"
@@ -5167,6 +5374,9 @@ msgstr "无法确认投票，请重试。"
 msgid "WARN logs"
 msgstr "WARN 日志"
 
+msgid "Waiting for the Windows desktop to become ready."
+msgstr "正在等待 Windows 桌面就绪。"
+
 msgid "Wallpaper added"
 msgstr "已添加壁纸"
 
@@ -5200,6 +5410,9 @@ msgstr "Web 应用需要基于 Chromium 的浏览器。现在安装 Chromium 吗
 msgid "Web browser"
 msgstr "网页浏览器"
 
+msgid "Web viewer: {url}"
+msgstr "网页查看器：{url}"
+
 msgid "Website names cannot be looked up, so the internet may not work; check your network connection."
 msgstr "无法解析网站名称，因此互联网可能无法工作；请检查您的网络连接。"
 
@@ -5220,6 +5433,9 @@ msgstr "选择备份内容"
 
 msgid "When? (10m, 18:30, every day 08:00)"
 msgstr "何时？(10m, 18:30, every day 08:00)"
+
+msgid "Which Windows edition do you want to install?"
+msgstr "您想安装哪个 Windows 版本？"
 
 msgid "Which calendar?"
 msgstr "哪个日历？"
@@ -5250,6 +5466,78 @@ msgstr "WiFi 配置文件必须是常规文件：{path}"
 
 msgid "WiFi profiles changed during restore."
 msgstr "Wi-Fi 配置在还原期间发生了变化。"
+
+msgid "Windows 10 Pro (out of support since October 2025)"
+msgstr "Windows 10 Pro（2025 年 10 月起停止支持）"
+
+msgid "Windows 11 Pro (not activated) runs without a time limit, with a watermark and locked personalization until you buy and enter a key.\nUsing Windows requires a valid licence under Microsoft's terms; Eitr does not supply or bypass one."
+msgstr "Windows 11 Pro（未激活）无使用时间限制，但在购买并输入密钥前会显示水印并锁定个性化设置。\n使用 Windows 需要遵守 Microsoft 条款的有效许可证；Eitr 不提供也不绕过许可证。"
+
+msgid "Windows 11 Pro, not activated (default)"
+msgstr "Windows 11 Pro，未激活（默认）"
+
+msgid "Windows Setup"
+msgstr "Windows 设置"
+
+msgid "Windows account username"
+msgstr "Windows 账户用户名"
+
+msgid "Windows cannot be set up on this computer yet:"
+msgstr "当前尚无法在此电脑上设置 Windows："
+
+msgid "Windows desktop"
+msgstr "Windows 桌面"
+
+msgid "Windows display language"
+msgstr "Windows 显示语言"
+
+msgid "Windows installation started"
+msgstr "已开始安装 Windows"
+
+msgid "Windows installation started in the background."
+msgstr "Windows 安装已在后台启动。"
+
+msgid "Windows is already set up in {path}. Open it with 'eitr-windows desktop' or remove it first with 'eitr-windows remove'."
+msgstr "Windows 已设置在 {path}。请运行 'eitr-windows desktop' 打开，或先运行 'eitr-windows remove' 移除。"
+
+msgid "Windows is in an error state."
+msgstr "Windows 处于错误状态。"
+
+msgid "Windows is not installed."
+msgstr "未安装 Windows。"
+
+msgid "Windows is not set up yet. Run 'eitr-windows install' in a terminal."
+msgstr "Windows 尚未设置。请在终端中运行 'eitr-windows install'。"
+
+msgid "Windows is not set up yet. Run eitr-windows install first."
+msgstr "Windows 尚未设置。请先运行 eitr-windows install。"
+
+msgid "Windows is still installing"
+msgstr "Windows 仍在安装中"
+
+msgid "Windows keyboard layout"
+msgstr "Windows 键盘布局"
+
+msgid "Windows started."
+msgstr "Windows 已启动。"
+
+msgid "Windows stopped"
+msgstr "Windows 已停止"
+
+msgid "Windows stopped while starting (exit code {code}): {detail}"
+msgstr "Windows 在启动时停止（退出码 {code}）：{detail}"
+
+msgid "Windows stopped."
+msgstr "Windows 已停止。"
+
+msgid "Windows was removed. Your shared folder ({shared}) was kept."
+msgstr "Windows 已移除。您的共享文件夹（{shared}）已保留。"
+
+msgid "Windows · Close window to disconnect"
+msgstr "Windows · 关闭窗口即可断开连接"
+
+msgid "Windows · Hold Right Shift"
+msgstr "Windows · 按住右 Shift"
 
 msgid "Workspace details"
 msgstr "工作区详情"
@@ -5467,6 +5755,9 @@ msgstr "缺少主题颜色：{colors}"
 msgid "too large"
 msgstr "过大"
 
+msgid "unknown error"
+msgstr "未知错误"
+
 msgid "untangling fate"
 msgstr "厘清命运"
 
@@ -5520,6 +5811,9 @@ msgstr "{command} 未安装；请使用 Walker → 安装 → Pacman"
 
 msgid "{config} has an unfinished EITR style block; fix it by hand. Nothing was changed."
 msgstr "{config} 包含未完成的 EITR 样式块；请手动修复。未进行任何更改。"
+
+msgid "{count} cores"
+msgstr "{count} 核"
 
 msgid "{count} events from the last week to the next 60 days."
 msgstr "从上周到未来 60 天共有 {count} 个日程。"
@@ -5706,6 +6000,9 @@ msgstr "{setup} 已存在"
 
 msgid "{shown} and {count} more"
 msgstr "{shown} 及另外 {count} 个"
+
+msgid "{size} GB"
+msgstr "{size} GB"
 
 msgid "{staging} or {old} is left over from an earlier attempt; check and remove it"
 msgstr "{staging} 或 {old} 是先前尝试的残留项；请检查并将其移除"

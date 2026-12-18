@@ -77,6 +77,7 @@ GROUPS = [
         ("plugin", "list, add, update or remove per-user plugins"),
         ("config", "your settings files compared with Eitr's defaults (eitr-config)"),
         ("git", "Git accounts and folder identities (eitr-git)"),
+        ("windows", "set up, start, stop or open Windows on Eitr (eitr-windows)"),
     ]),
 ]
 
@@ -221,7 +222,7 @@ def parser():
     hook_run.add_argument("event", choices=sorted(HOOKS))
     hook_run.add_argument("arguments", nargs="*")
 
-    for name, tool in (("backup", "eitr-backup"), ("config", "eitr-config"), ("git", "eitr-git")):
+    for name, tool in (("backup", "eitr-backup"), ("config", "eitr-config"), ("git", "eitr-git"), ("windows", "eitr-windows")):
         passthrough = commands.add_parser(name, help='run {tool}'.format(tool=f'{tool}'), add_help=False)
         passthrough.add_argument("arguments", nargs=argparse.REMAINDER)
     return top
@@ -326,7 +327,7 @@ def plan(arguments, code=None, config=None):
             lines.append(f"  {event:<12} {state:<15} {when}")
         lines += ["", "Output and failures are logged to ~/.local/state/eitr/hooks.log."]
         return "\n".join(lines)
-    if command in ("backup", "config", "git"):
+    if command in ("backup", "config", "git", "windows"):
         return [f"eitr-{command}", *arguments.arguments]
     return overview()
 

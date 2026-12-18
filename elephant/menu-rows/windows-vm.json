@@ -1,0 +1,71 @@
+[
+  {
+    "text": "Open Windows",
+    "subtext": "Start Windows and open the desktop",
+    "keywords": [
+      "windows",
+      "desktop",
+      "rdp",
+      "freerdp"
+    ],
+    "icon": "󰖳",
+    "actions": {
+      "open": "eitr-windows desktop"
+    }
+  },
+  {
+    "text": "Remove Windows",
+    "subtext": "Delete the Windows container and disk image",
+    "keywords": [
+      "windows",
+      "remove",
+      "uninstall",
+      "delete"
+    ],
+    "icon": "󰩹",
+    "actions": {
+      "open": "kitty --class eitr-software -e python3 /usr/share/eitr/walker/scripts/actions/task-terminal.py eitr-windows remove"
+    }
+  },
+  {
+    "text": "Set Up Windows",
+    "subtext": "Configure and install Windows in a container",
+    "keywords": [
+      "windows",
+      "install",
+      "setup",
+      "wizard",
+      "dockur"
+    ],
+    "icon": "󰏖",
+    "actions": {
+      "open": "kitty --class eitr-software -e python3 /usr/share/eitr/walker/scripts/actions/task-terminal.py eitr-windows install"
+    }
+  },
+  {
+    "text": "Stop Windows",
+    "subtext": "Shut down the running Windows VM",
+    "keywords": [
+      "windows",
+      "stop",
+      "shutdown"
+    ],
+    "icon": "󰓛",
+    "actions": {
+      "open": "eitr-windows stop"
+    }
+  },
+  {
+    "text": "Windows Status",
+    "subtext": "Show Windows state, progress and resources",
+    "keywords": [
+      "windows",
+      "status",
+      "progress"
+    ],
+    "icon": "󰋼",
+    "actions": {
+      "open": "kitty --hold --class eitr-software -e python3 /usr/share/eitr/walker/scripts/actions/task-terminal.py eitr-windows status"
+    }
+  }
+]

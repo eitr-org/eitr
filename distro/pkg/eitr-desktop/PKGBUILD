@@ -54,7 +54,7 @@ check() {
   python3 tools/handbook-build.py --check
   python3 -m json.tool distro/user-defaults.json >/dev/null
   python3 -m py_compile distro/lib/eitr_collaboration.py walker/scripts/actions/assistant-collaboration.py
-  python3 -m py_compile distro/bin/eitr-config distro/system/eitr-system.py distro/system/factory-reset.py
+  python3 -m py_compile distro/bin/eitr-config distro/bin/eitr-windows distro/lib/eitr_windows/*.py distro/system/eitr-system.py distro/system/factory-reset.py
   find . -name __pycache__ -type d -prune -exec rm -r -- {} +
 }
 
@@ -118,9 +118,9 @@ package() {
     "$pkgdir/usr/lib/systemd/system/systemd-networkd-wait-online.service.d/eitr.conf"
   install -Dm644 -t "$pkgdir/usr/share/applications" distro/applications/eitr-calculator.desktop \
     distro/applications/eitr-store.desktop distro/applications/eitr-settings.desktop distro/applications/eitr-handbook.desktop \
-    distro/applications/eitr-clock.desktop
+    distro/applications/eitr-clock.desktop distro/applications/eitr-windows.desktop
   install -Dm644 -t "$pkgdir/usr/share/icons/hicolor/scalable/apps" \
-    distro/icons/eitr-settings.svg distro/icons/eitr-store.svg distro/icons/eitr-handbook.svg distro/icons/eitr-clock.svg
+    distro/icons/eitr-settings.svg distro/icons/eitr-store.svg distro/icons/eitr-handbook.svg distro/icons/eitr-clock.svg distro/icons/eitr-windows.svg
   install -Dm755 distro/bin/eitr "$pkgdir/usr/bin/eitr"
   install -Dm755 distro/bin/eitr-backup "$pkgdir/usr/bin/eitr-backup"
   install -Dm755 distro/bin/eitr-config "$pkgdir/usr/bin/eitr-config"
@@ -128,6 +128,7 @@ package() {
   install -Dm644 distro/assistant-path.sh "$pkgdir/etc/profile.d/eitr-assistants.sh"
   install -Dm755 distro/bin/eitr-session "$pkgdir/usr/bin/eitr-session"
   install -Dm755 distro/bin/eitr-git "$pkgdir/usr/bin/eitr-git"
+  install -Dm755 distro/bin/eitr-windows "$pkgdir/usr/bin/eitr-windows"
   for launcher in eitr-shell eitr-run eitr-paths eitr-walker eitr-hypridle eitr-hyprpaper eitr-hyprlock; do
     ln -s eitr-launch "$pkgdir/usr/bin/$launcher"
   done

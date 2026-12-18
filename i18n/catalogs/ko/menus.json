@@ -841,5 +841,16 @@
   "Remove this account and its local configuration": "이 계정과 로컬 설정 삭제",
   "Review files before copying": "복사 전에 파일 검토",
   "Use in Folder…": "폴더에서 사용…",
-  "Use this account in a folder and its subfolders": "이 폴더와 하위 폴더에서 이 계정 사용"
+  "Use this account in a folder and its subfolders": "이 폴더와 하위 폴더에서 이 계정 사용",
+  "Configure and install Windows in a container": "컨테이너에 Windows 설정 및 설치",
+  "Delete the Windows container and disk image": "Windows 컨테이너와 디스크 이미지 삭제",
+  "Open Windows": "Windows 열기",
+  "Remove Windows": "Windows 제거",
+  "Set Up Windows": "Windows 설정",
+  "Show Windows state, progress and resources": "Windows 상태, 진행률 및 리소스 표시",
+  "Shut down the running Windows VM": "실행 중인 Windows VM 종료",
+  "Start Windows and open the desktop": "Windows를 시작하고 데스크톱 열기",
+  "Stop Windows": "Windows 중지",
+  "Windows Status": "Windows 상태",
+  "Windows VM": "Windows VM"
 }

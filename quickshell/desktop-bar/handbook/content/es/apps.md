@@ -237,3 +237,31 @@ Las opciones permanecen en este PC en `~/.config/eitr/keybinds.json` y `window-r
 (o `$XDG_CONFIG_HOME/eitr`). Los ayudantes generan `hypr/keybinds.lua` y
 `hypr/window-rules.lua` y recargan Hyprland tras cada cambio. Las actualizaciones los conservan.
 Las proyecciones Lua ausentes o inválidas usan los valores predeterminados. Quitar todos los cambios elimina la proyección.
+
+## Windows en Eitr
+
+Eitr puede ejecutar una máquina virtual local de Windows dentro de un contenedor QEMU/KVM `dockur/windows` y mostrar el escritorio completo de Windows en una ventana de FreeRDP 3 con resolución dinámica, portapapeles compartido, sonido y una carpeta compartida (`~/Windows`, montada como unidad `Z:` dentro de Windows).
+
+Inicia la configuración desde **Walker > Instalar > VM de Windows > Configurar Windows** o ejecuta `eitr-windows install`. Tras comprobar el equipo, el asistente descarga Windows de Microsoft (varios GB) y lo instala en segundo plano (normalmente de 20 a 40 minutos). Sigue el progreso con `eitr-windows status` o en `http://127.0.0.1:8006`. Windows aparece en `SUPER+Space` al empezar la instalación. **Eliminar Windows** quita la entrada.
+
+- Cuando Windows tiene el foco, también recibe los atajos de Eitr. En el cliente SDL de FreeRDP, `Right Shift+G` libera o captura el teclado y el ratón, `Right Shift+Enter` alterna la pantalla completa y `Right Shift+D` desconecta la sesión.
+- Las instalaciones nuevas usan la zona horaria de Eitr si se reconoce. En instalaciones existentes o si no se reconoce la zona, abre Configuración > Hora e idioma > Fecha y hora en Windows, desactiva la selección automática de zona horaria y elige la tuya.
+- FreeRDP guarda el registro en `$XDG_STATE_HOME/eitr/windows-rdp.log` (por defecto, `~/.local/state/eitr/windows-rdp.log`).
+
+### Requisitos y acceso a Docker
+
+- **Virtualización:** la virtualización por hardware (`/dev/kvm`, Intel VT-x o AMD-V/SVM) debe estar activada en el firmware. La configuración se detiene si falta `/dev/kvm` o no tiene permisos.
+- **Espacio en disco:** 64 GB para Windows más 10 GB de reserva libre (al menos 74 GB libres en `~/.local/share/eitr/windows/`).
+- **Docker:** Eitr incluye `docker` y `docker-compose`, pero deja `docker.service` desactivado por defecto porque pertenecer al grupo `docker` equivale a tener acceso root. Antes de configurar Windows, instala Docker sin root (`dockerd-rootless-setuptool.sh install`) o activa `docker.service`, añade tu usuario al grupo `docker` y vuelve a iniciar sesión.
+- **Cliente de pantalla:** FreeRDP 3 (`freerdp`) viene incluido en los paquetes de escritorio de Eitr.
+
+### Licencia, uso de RAM y apagado por inactividad
+
+- **Ediciones y licencia:** La configuración elige de forma predeterminada Windows 11 Pro sin activar (funciona sin límite de tiempo, con marca de agua y personalización bloqueada hasta que compres e introduzcas una clave); también se ofrece Windows 10 Pro, marcado sin soporte desde octubre de 2025. Usar Windows requiere una licencia válida según los términos de Microsoft; Eitr no proporciona ni elude ninguna licencia. Microsoft Office y otros programas comerciales necesitan su propia activación.
+- **Memoria:** una VM de Windows ocupa varios GB de RAM mientras está en marcha. El asistente usa 6 GB por defecto y limita la RAM y los núcleos de CPU a la mitad del equipo; los equipos con menos de 16 GB de RAM muestran un aviso durante la configuración.
+- **Detención automática por inactividad:** `eitr-windows-idle.timer` comprueba cada dos minutos y detiene el contenedor tras 15 minutos sin ninguna sesión RDP activa para no retener memoria sin uso.
+- **Puertos locales y eliminación:** RDP (`3389`) y el visor web (`8006`) escuchan solo en `127.0.0.1`. Las credenciales y archivos Compose se guardan localmente con permisos `0600` y nunca aparecen en argumentos de procesos persistentes. Eliminar Windows (`eitr-windows remove`) pide dos avisos y una confirmación escrita; borra el contenedor y `~/.local/share/eitr/windows/`, pero conserva `~/Windows`.
+
+### Límites
+
+Windows funciona con gráficos virtuales y sin passthrough de GPU. Está pensado para aplicaciones de escritorio y ofimática, no para juegos 3D que requieran aceleración por GPU ni programas con antitrampas a nivel de kernel.

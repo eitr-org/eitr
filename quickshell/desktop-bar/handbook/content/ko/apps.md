@@ -227,3 +227,31 @@ SUPER + M(잠금)과 D / SUPER + D / SUPER + SHIFT + D(받아쓰기 종료)는 �
 `$XDG_CONFIG_HOME/eitr`)에 유지됩니다. 도우미는 `hypr/keybinds.lua` 및
 `hypr/window-rules.lua`를 생성하고 변경할 때마다 Hyprland를 다시 읽습니다. 업데이트해도 유지됩니다.
 Lua 파일이 없거나 손상되면 기본값을 사용합니다. 모든 변경을 제거하면 생성 파일도 제거됩니다.
+
+## Eitr의 Windows
+
+Eitr는 `dockur/windows` QEMU/KVM 컨테이너 안에서 로컬 Windows 가상 머신을 실행하고, 동적 해상도, 클립보드 공유, 오디오, 공유 폴더(`~/Windows`, Windows 내부 드라이브 `Z:`로 마운트)를 지원하는 FreeRDP 3 창으로 전체 Windows 데스크톱을 표시할 수 있습니다.
+
+**Walker > 설치 > Windows VM > Windows 설정**을 선택하거나 `eitr-windows install`을 실행하세요. 마법사가 PC를 확인한 후 Microsoft에서 Windows(수 GB)를 내려받아 백그라운드에서 설치합니다(보통 20~40분). 진행 상황은 `eitr-windows status` 또는 `http://127.0.0.1:8006`에서 확인할 수 있습니다. 설치가 시작되면 `SUPER+Space`에 Windows가 표시되고 **Windows 제거**를 선택하면 항목이 사라집니다.
+
+- Windows 창에 포커스가 있으면 Eitr 단축키도 Windows로 전달됩니다. FreeRDP SDL 클라이언트에서 `Right Shift+G`로 키보드와 마우스 입력을 캡처하거나 해제하고, `Right Shift+Enter`로 전체 화면을 전환하며, `Right Shift+D`로 연결을 끊습니다.
+- 새로 설치할 때는 Eitr의 표준 시간대를 인식하면 그대로 사용합니다. 기존 설치이거나 시간대를 인식하지 못한 경우 Windows 설정 > 시간 및 언어 > 날짜 및 시간에서 자동 표준 시간대 설정을 끄고 원하는 시간대를 선택하세요.
+- FreeRDP 로그는 `$XDG_STATE_HOME/eitr/windows-rdp.log`에 저장됩니다(기본값 `~/.local/state/eitr/windows-rdp.log`).
+
+### 요구 사항 및 Docker 접근
+
+- **가상화:** 펌웨어에서 하드웨어 가상화(`/dev/kvm`, Intel VT-x 또는 AMD-V/SVM)가 활성화되어 있어야 합니다. `/dev/kvm`이 없거나 읽고 쓸 수 없으면 설정을 거부합니다.
+- **디스크 공간:** Windows용 64 GB와 여유 공간 10 GB가 필요합니다(`~/.local/share/eitr/windows/`에 최소 74 GB 여유 필요).
+- **Docker:** Eitr는 `docker`와 `docker-compose`를 포함하지만, `docker` 그룹 권한이 root와 동일하므로 기본값으로 `docker.service`를 꺼 둡니다. Windows를 설정하기 전에 루트리스 Docker(`dockerd-rootless-setuptool.sh install`)를 구성하거나 `docker.service`를 켜고 사용자를 `docker` 그룹에 추가한 뒤 다시 로그인하세요.
+- **디스플레이 클라이언트:** FreeRDP 3(`freerdp`)가 Eitr 데스크톱 패키지에 포함되어 있습니다.
+
+### 라이선스, RAM 사용량 및 자동 유휴 중지
+
+- **에디션 및 라이선스:** 기본값은 정품 미인증 Windows 11 Pro입니다(시간 제한 없이 실행되며, 키를 구매해 입력할 때까지 워터마크가 표시되고 개인 설정이 잠깁니다). 두 번째 선택지로 Windows 10 Pro도 제공됩니다(2025년 10월 지원 종료). Windows를 사용하려면 Microsoft 약관에 따른 유효한 라이선스가 필요하며, Eitr는 라이선스를 제공하거나 우회하지 않습니다. Microsoft Office 같은 상용 앱은 별도의 인증이 필요합니다.
+- **메모리:** 실행 중인 Windows VM은 수 GB의 RAM을 점유합니다. 기본값은 6 GB이며 RAM과 CPU 코어는 모두 호스트의 절반 이하로 제한됩니다. RAM이 16 GB 미만인 컴퓨터에는 설정 중 경고가 표시됩니다.
+- **자동 유휴 중지:** `eitr-windows-idle.timer`가 2분마다 확인해 활성 RDP 세션 없이 15분이 지나면 컨테이너를 자동으로 중지해 메모리를 비웁니다.
+- **로컬 바인딩 및 제거:** RDP(`3389`)와 웹 뷰어(`8006`)는 `127.0.0.1`에서만 수신합니다. 자격 증명과 Compose 파일은 `0600` 권한으로 로컬에 저장되며 실행 중인 프로세스 인자에 절대 노출되지 않습니다. Windows 제거(`eitr-windows remove`)는 두 번의 경고와 직접 입력 확인이 필요하며 컨테이너와 `~/.local/share/eitr/windows/`를 삭제하되 `~/Windows`는 보존합니다.
+
+### 한계
+
+Windows는 GPU 패스스루 없이 가상 그래픽으로 실행됩니다. 데스크톱 및 오피스 작업용이며, 하드웨어 GPU 가속이 필요한 3D 게임이나 커널 수준 안티치트 프로그램에는 적합하지 않습니다.

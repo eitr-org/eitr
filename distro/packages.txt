@@ -114,6 +114,7 @@ github-cli
 glab
 docker
 docker-compose
+freerdp
 flatpak
 snapper
 fprintd

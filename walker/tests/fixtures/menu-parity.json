@@ -1447,6 +1447,20 @@
         "subtext": ">",
         "icon": "󰘔",
         "submenu": "webapps"
+      },
+      {
+        "text": "Windows VM",
+        "subtext": ">",
+        "keywords": [
+          "windows",
+          "vm",
+          "rdp",
+          "microsoft",
+          "office",
+          "dockur"
+        ],
+        "icon": "󰖳",
+        "submenu": "windows-vm"
       }
     ],
     "learn": [
@@ -3434,6 +3448,77 @@
         "submenu": "scrolling-fullscreen"
       }
     ],
+    "windows-vm": [
+      {
+        "text": "Open Windows",
+        "subtext": "Start Windows and open the desktop",
+        "keywords": [
+          "windows",
+          "desktop",
+          "rdp",
+          "freerdp"
+        ],
+        "icon": "󰖳",
+        "actions": {
+          "open": "eitr-windows desktop"
+        }
+      },
+      {
+        "text": "Remove Windows",
+        "subtext": "Delete the Windows container and disk image",
+        "keywords": [
+          "windows",
+          "remove",
+          "uninstall",
+          "delete"
+        ],
+        "icon": "󰩹",
+        "actions": {
+          "open": "kitty --class eitr-software -e python3 /usr/share/eitr/walker/scripts/actions/task-terminal.py eitr-windows remove"
+        }
+      },
+      {
+        "text": "Set Up Windows",
+        "subtext": "Configure and install Windows in a container",
+        "keywords": [
+          "windows",
+          "install",
+          "setup",
+          "wizard",
+          "dockur"
+        ],
+        "icon": "󰏖",
+        "actions": {
+          "open": "kitty --class eitr-software -e python3 /usr/share/eitr/walker/scripts/actions/task-terminal.py eitr-windows install"
+        }
+      },
+      {
+        "text": "Stop Windows",
+        "subtext": "Shut down the running Windows VM",
+        "keywords": [
+          "windows",
+          "stop",
+          "shutdown"
+        ],
+        "icon": "󰓛",
+        "actions": {
+          "open": "eitr-windows stop"
+        }
+      },
+      {
+        "text": "Windows Status",
+        "subtext": "Show Windows state, progress and resources",
+        "keywords": [
+          "windows",
+          "status",
+          "progress"
+        ],
+        "icon": "󰋼",
+        "actions": {
+          "open": "kitty --hold --class eitr-software -e python3 /usr/share/eitr/walker/scripts/actions/task-terminal.py eitr-windows status"
+        }
+      }
+    ],
     "windows": [
       {
         "text": "Window gaps",
@@ -3718,6 +3803,7 @@
     "webapps": "install",
     "window-gaps": "windows",
     "window-layout": "windows",
+    "windows-vm": "install",
     "windows": "style",
     "workspace-always-show": "workspaces",
     "workspace-count": "workspaces",
@@ -7258,6 +7344,29 @@
         "main"
       ],
       "submenu": "webapps"
+    },
+    {
+      "key": "11afc11556e954a79f8fb863a91aea1998c8e827d2eddb98be014abaa58a7e9f",
+      "provider": "menus:install",
+      "identifier": "install:11",
+      "text": "Windows VM",
+      "subtext": ">",
+      "icon": "󰖳",
+      "actions": [],
+      "keywords": [
+        "windows",
+        "vm",
+        "rdp",
+        "microsoft",
+        "office",
+        "dockur",
+        "Windows VM",
+        "Windows VM"
+      ],
+      "menus": [
+        "main"
+      ],
+      "submenu": "windows-vm"
     },
     {
       "key": "c8fcd8d828391eb2e82958fb89798c96fd2abec170c80a8de800b7206efc5b34",
@@ -11348,6 +11457,125 @@
         "main"
       ],
       "submenu": "scrolling-fullscreen"
+    },
+    {
+      "key": "78d54a8e1a7b77670cf5f605668ebebf6a4e27f94a050768fcd90800e017d320",
+      "provider": "menus:windows-vm",
+      "identifier": "windows-vm:0",
+      "text": "Open Windows",
+      "subtext": "Start Windows and open the desktop",
+      "icon": "󰖳",
+      "actions": [
+        "open"
+      ],
+      "keywords": [
+        "windows",
+        "desktop",
+        "rdp",
+        "freerdp",
+        "Open Windows",
+        "Open Windows",
+        "Start Windows and open the desktop"
+      ],
+      "menus": [
+        "install",
+        "main"
+      ]
+    },
+    {
+      "key": "dd5bac499bb7cdaca1b654292905709609b9c620905aa8f2232b1cffa7d4d5dd",
+      "provider": "menus:windows-vm",
+      "identifier": "windows-vm:1",
+      "text": "Remove Windows",
+      "subtext": "Delete the Windows container and disk image",
+      "icon": "󰩹",
+      "actions": [
+        "open"
+      ],
+      "keywords": [
+        "windows",
+        "remove",
+        "uninstall",
+        "delete",
+        "Remove Windows",
+        "Remove Windows",
+        "Delete the Windows container and disk image"
+      ],
+      "menus": [
+        "install",
+        "main"
+      ]
+    },
+    {
+      "key": "1bf8904cd441a7e0898bcb2f5bc0affb9378c0f4f60a49d5d822a8a3ceb5b8fe",
+      "provider": "menus:windows-vm",
+      "identifier": "windows-vm:2",
+      "text": "Set Up Windows",
+      "subtext": "Configure and install Windows in a container",
+      "icon": "󰏖",
+      "actions": [
+        "open"
+      ],
+      "keywords": [
+        "windows",
+        "install",
+        "setup",
+        "wizard",
+        "dockur",
+        "Set Up Windows",
+        "Set Up Windows",
+        "Configure and install Windows in a container"
+      ],
+      "menus": [
+        "install",
+        "main"
+      ]
+    },
+    {
+      "key": "7c5e08c2b9502e6af6a2d6b0bca1ae3b97dd24f006589712b83a39864b1a4a64",
+      "provider": "menus:windows-vm",
+      "identifier": "windows-vm:3",
+      "text": "Stop Windows",
+      "subtext": "Shut down the running Windows VM",
+      "icon": "󰓛",
+      "actions": [
+        "open"
+      ],
+      "keywords": [
+        "windows",
+        "stop",
+        "shutdown",
+        "Stop Windows",
+        "Stop Windows",
+        "Shut down the running Windows VM"
+      ],
+      "menus": [
+        "install",
+        "main"
+      ]
+    },
+    {
+      "key": "72b202612bfe8b535f7cf5f31048e60990d0fec69b0cab1c4e4b98ede4726f57",
+      "provider": "menus:windows-vm",
+      "identifier": "windows-vm:4",
+      "text": "Windows Status",
+      "subtext": "Show Windows state, progress and resources",
+      "icon": "󰋼",
+      "actions": [
+        "open"
+      ],
+      "keywords": [
+        "windows",
+        "status",
+        "progress",
+        "Windows Status",
+        "Windows Status",
+        "Show Windows state, progress and resources"
+      ],
+      "menus": [
+        "install",
+        "main"
+      ]
     },
     {
       "key": "81b5d665863a4476b009c7eaf4e6deea3f13d024afbd65261cfaf6bf8fe536a2",

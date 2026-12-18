@@ -227,3 +227,31 @@ SUPER + M（ロック）と D / SUPER + D / SUPER + SHIFT + D（音声入力の�
 `$XDG_CONFIG_HOME/eitr`）に保存されます。ヘルパーは `hypr/keybinds.lua` と
 `hypr/window-rules.lua` を生成し、変更ごとに Hyprland を再読み込みします。更新でも保持されます。
 Lua がない場合や壊れている場合は既定値を使います。変更をすべて削除すると生成ファイルも削除されます。
+
+## Eitr 上の Windows
+
+Eitr では、`dockur/windows` の QEMU/KVM コンテナー上でローカルの Windows 仮想マシンを実行し、動的解像度・クリップボード共有・音声・共有フォルダー（`~/Windows`、Windows 内ではドライブ `Z:` としてマウント）を備えた FreeRDP 3 ウィンドウとして Windows デスクトップ全体を表示できます。
+
+**Walker > インストール > Windows VM > Windows をセットアップ** または `eitr-windows install` でセットアップを開始します。ウィザードは PC を確認し、Microsoft から Windows（数 GB）をダウンロードしてバックグラウンドでインストールします（通常 20～40 分）。進行状況は `eitr-windows status` または `http://127.0.0.1:8006` で確認できます。インストールが始まると `SUPER+Space` に Windows が表示され、**Windows を削除** で項目が消えます。
+
+- Windows にフォーカスがある間は、Eitr のショートカットも Windows に送られます。FreeRDP の SDL クライアントでは、`Right Shift+G` でキーボードとマウスの取得・解放、`Right Shift+Enter` で全画面表示の切り替え、`Right Shift+D` で切断ができます。
+- 新規インストール時は、Eitr のタイムゾーンを認識できればその設定を使います。既存の環境や認識できない場合は、Windows の「設定 > 時刻と言語 > 日付と時刻」でタイムゾーンの自動設定をオフにし、タイムゾーンを選びます。
+- FreeRDP のログは `$XDG_STATE_HOME/eitr/windows-rdp.log`（既定では `~/.local/state/eitr/windows-rdp.log`）に保存されます。
+
+### 要件と Docker アクセス
+
+- **仮想化:** ハードウェア仮想化（`/dev/kvm`、Intel VT-x または AMD-V/SVM）がファームウェアで有効である必要があります。`/dev/kvm` がない、または読み書きできない場合はセットアップを拒否します。
+- **ディスク容量:** Windows 用 64 GB に加えて 10 GB の空き余裕が必要です（`~/.local/share/eitr/windows/` に最低 74 GB の空き容量）。
+- **Docker:** Eitr は `docker` と `docker-compose` を含みますが、`docker` グループへの所属は root 権限と同等であるため、既定では `docker.service` を無効のままにしています。Windows のセットアップ前に、ルートレス Docker（`dockerd-rootless-setuptool.sh install`）を設定するか、`docker.service` を有効にしてユーザーを `docker` グループへ追加し、再ログインしてください。
+- **表示クライアント:** FreeRDP 3（`freerdp`）は Eitr のデスクトップパッケージに含まれています。
+
+### ライセンス、RAM 使用量、自動停止
+
+- **エディションとライセンス:** 既定では未認証の Windows 11 Pro が選ばれます（利用期限はありませんが、ライセンスキーを購入して入力するまで透かしが表示され、個人用設定は制限されます）。第 2 選択肢として Windows 10 Pro も用意されています（2025 年 10 月サポート終了）。Windows の利用には Microsoft の規約に基づく有効なライセンスが必要であり、Eitr はライセンスの提供や回避を行いません。Microsoft Office などの商用アプリも別途ライセンス認証が必要です。
+- **メモリ:** 実行中の Windows VM は数 GB の RAM を占有します。既定は 6 GB で、RAM と CPU コア数はともにホストの半分までに制限されます。RAM が 16 GB 未満の PC ではセットアップ時に警告を表示します。
+- **アイドル時の自動停止:** `eitr-windows-idle.timer` が 2 分ごとに確認し、アクティブな RDP セッションがない状態が 15 分続くとコンテナーを自動停止してメモリを解放します。
+- **ローカルバインドと削除:** RDP（`3389`）と Web ビューアー（`8006`）は `127.0.0.1` のみで待ち受けます。認証情報と Compose ファイルは `0600` 権限でローカルに保存され、常駐プロセスの引数には決して渡されません。削除（`eitr-windows remove`）には 2 回の警告と入力確認が必要で、コンテナーと `~/.local/share/eitr/windows/` を削除しますが `~/Windows` は保持されます。
+
+### 制限事項
+
+Windows は GPU パススルーなしの仮想グラフィックスで動作します。デスクトップやオフィス用途向けであり、ハードウェア GPU アクセラレーションを必要とする 3D ゲームやカーネルレベルのアンチチートには対応しません。

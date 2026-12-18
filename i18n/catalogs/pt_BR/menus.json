@@ -841,5 +841,16 @@
   "Remove this account and its local configuration": "Remover esta conta e sua configuração local",
   "Review files before copying": "Revisar os arquivos antes de copiar",
   "Use in Folder…": "Usar na pasta…",
-  "Use this account in a folder and its subfolders": "Usar esta conta em uma pasta e suas subpastas"
+  "Use this account in a folder and its subfolders": "Usar esta conta em uma pasta e suas subpastas",
+  "Configure and install Windows in a container": "Configurar e instalar o Windows em um contêiner",
+  "Delete the Windows container and disk image": "Excluir o contêiner e o disco virtual do Windows",
+  "Open Windows": "Abrir Windows",
+  "Remove Windows": "Remover Windows",
+  "Set Up Windows": "Configurar Windows",
+  "Show Windows state, progress and resources": "Mostrar estado, progresso e recursos do Windows",
+  "Shut down the running Windows VM": "Desligar a VM do Windows em execução",
+  "Start Windows and open the desktop": "Iniciar o Windows e abrir a área de trabalho",
+  "Stop Windows": "Parar Windows",
+  "Windows Status": "Estado do Windows",
+  "Windows VM": "VM do Windows"
 }

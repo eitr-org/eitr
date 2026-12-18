@@ -83,5 +83,19 @@
     "subtext": ">",
     "icon": "󰘔",
     "submenu": "webapps"
+  },
+  {
+    "text": "Windows VM",
+    "subtext": ">",
+    "keywords": [
+      "windows",
+      "vm",
+      "rdp",
+      "microsoft",
+      "office",
+      "dockur"
+    ],
+    "icon": "󰖳",
+    "submenu": "windows-vm"
   }
 ]

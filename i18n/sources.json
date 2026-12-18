@@ -5027,6 +5027,9 @@
     "Configure Snapshot Protection": [
       "elephant/menu-rows/snapshots.json"
     ],
+    "Configure and install Windows in a container": [
+      "elephant/menu-rows/windows-vm.json"
+    ],
     "Connect to another PC": [
       "elephant/menu-rows/remote-access.json"
     ],
@@ -5183,6 +5186,9 @@
     ],
     "Delete in SUPER + Ctrl + V": [
       "elephant/menu-rows/shortcuts.json"
+    ],
+    "Delete the Windows container and disk image": [
+      "elephant/menu-rows/windows-vm.json"
     ],
     "Deployments": [
       "elephant/menus/aws-ecs-deployments-1.lua",
@@ -6083,6 +6089,9 @@
     "Open Terminal": [
       "elephant/menu-rows/shortcuts.json"
     ],
+    "Open Windows": [
+      "elephant/menu-rows/windows-vm.json"
+    ],
     "Open quick toggles, media and tools": [
       "elephant/menu-rows/settings.json"
     ],
@@ -6332,6 +6341,9 @@
     ],
     "Remove TPM Unlock": [
       "elephant/menu-rows/tpm-unlock.json"
+    ],
+    "Remove Windows": [
+      "elephant/menu-rows/windows-vm.json"
     ],
     "Remove this account and its local configuration": [
       "elephant/ai-account-entries.lua"
@@ -6699,6 +6711,9 @@
     "Set Up Sharing": [
       "elephant/menu-rows/remote-share-setup.json"
     ],
+    "Set Up Windows": [
+      "elephant/menu-rows/windows-vm.json"
+    ],
     "Set blur strength: Gentle": [
       "elephant/menus/bar-blur-strength.lua",
       "elephant/menus/terminal-blur-strength.lua"
@@ -6791,6 +6806,9 @@
     "Show Public Key": [
       "walker/scripts/actions/development/git_accounts_model.py"
     ],
+    "Show Windows state, progress and resources": [
+      "elephant/menu-rows/windows-vm.json"
+    ],
     "Show a Google, Outlook or iCal calendar beside your reminders": [
       "elephant/menu-rows/calendars.json"
     ],
@@ -6838,6 +6856,9 @@
     ],
     "Show whether Sunshine is running": [
       "elephant/menu-rows/remote-access.json"
+    ],
+    "Shut down the running Windows VM": [
+      "elephant/menu-rows/windows-vm.json"
     ],
     "Shutdown": [
       "elephant/menu-rows/power.json"
@@ -6914,6 +6935,9 @@
     "Start Sharing": [
       "elephant/menu-rows/remote-access.json"
     ],
+    "Start Windows and open the desktop": [
+      "elephant/menu-rows/windows-vm.json"
+    ],
     "Start a Claude Code session in a project": [
       "elephant/menu-rows/ai-claude.json"
     ],
@@ -6963,6 +6987,9 @@
     ],
     "Stop Using as Default": [
       "walker/scripts/actions/development/git_accounts_model.py"
+    ],
+    "Stop Windows": [
+      "elephant/menu-rows/windows-vm.json"
     ],
     "Stop and save the recording": [
       "elephant/menu-rows/screenrecord.json"
@@ -7320,6 +7347,13 @@
     "Windows": [
       "elephant/menu-rows/style.json",
       "elephant/menus/windows.lua"
+    ],
+    "Windows Status": [
+      "elephant/menu-rows/windows-vm.json"
+    ],
+    "Windows VM": [
+      "elephant/menu-rows/install.json",
+      "elephant/menus/windows-vm.lua"
     ],
     "Workspace Overview": [
       "elephant/menus/system-shortcuts.lua"
@@ -8174,6 +8208,9 @@
     "/home is not the @home subvolume beside the root filesystem": [
       "distro/system/factory-reset.py"
     ],
+    "1–20 letters, numbers, - or _. A strong local password is generated automatically and stored privately (0600).": [
+      "distro/lib/eitr_windows/wizard.py"
+    ],
     "==> Installed in {total} s; powering off": [
       "distro/archinstall/eitr-guided-install"
     ],
@@ -8752,6 +8789,9 @@
     "CLI unavailable": [
       "walker/scripts/menus/cloud/providers.py"
     ],
+    "CPU cores": [
+      "distro/lib/eitr_windows/wizard.py"
+    ],
     "Cache Sizes": [
       "walker/scripts/actions/system/cleanup.sh"
     ],
@@ -8798,6 +8838,7 @@
       "distro/lib/eitr_profile_apply.py"
     ],
     "Cancelled; nothing was changed.": [
+      "distro/lib/eitr_windows/wizard.py",
       "walker/scripts/actions/system/factory-reset.py"
     ],
     "Cannot arm the boot guard without a snapshot and its boot files.": [
@@ -8817,6 +8858,9 @@
     ],
     "Cannot make the last administrator a standard account": [
       "distro/lib/eitr_accounts.py"
+    ],
+    "Cannot open /dev/kvm with your user account. Add your user to the kvm group (sudo usermod -aG kvm {user}) and log out and back in.": [
+      "distro/lib/eitr_windows/preflight.py"
     ],
     "Cannot open archive": [
       "distro/lib/eitr_backup/wizard_restore.py"
@@ -8897,6 +8941,9 @@
     ],
     "Check for updates again": [
       "distro/lib/eitr_store_changes.py"
+    ],
+    "Check progress with 'eitr-windows status' or open {url} in a browser.": [
+      "distro/lib/eitr_windows/wizard.py"
     ],
     "Checking AUR updates…": [
       "walker/scripts/actions/system/update.sh"
@@ -9018,6 +9065,9 @@
     ],
     "Close OBS once so Eitr can turn on its WebSocket, then try again": [
       "quickshell/desktop-bar/scripts/obs-control.py"
+    ],
+    "Close the window to disconnect.": [
+      "distro/lib/eitr_windows/rdp.py"
     ],
     "Closing the recovery point of an interrupted earlier update.": [
       "distro/system/eitr-system.py"
@@ -9186,6 +9236,9 @@
     "Container Registries": [
       "walker/scripts/menus/cloud/navigation.py"
     ],
+    "Container exited with code {code}.": [
+      "distro/lib/eitr_windows/runtime.py"
+    ],
     "Context": [
       "walker/scripts/menus/cloud/providers.py"
     ],
@@ -9204,6 +9257,7 @@
       "walker/scripts/actions/system/update.sh"
     ],
     "Continue?": [
+      "distro/lib/eitr_windows/wizard.py",
       "walker/scripts/actions/development/git-accounts.py",
       "walker/scripts/actions/install/software.py",
       "walker/scripts/actions/system/factory-reset.py"
@@ -9214,6 +9268,9 @@
     ],
     "Copied to the clipboard.": [
       "walker/scripts/actions/development/git-accounts.py"
+    ],
+    "Copy any files you need inside Windows into your shared folder ({shared}) before continuing.": [
+      "distro/lib/eitr_windows/wizard.py"
     ],
     "Copy path": [
       "quickshell/desktop-bar/scripts/obs-control.py"
@@ -9257,6 +9314,9 @@
     "Could not launch OBS in the background": [
       "quickshell/desktop-bar/scripts/obs-control.py"
     ],
+    "Could not reach Docker: {error}": [
+      "distro/lib/eitr_windows/preflight.py"
+    ],
     "Could not read OBS status": [
       "quickshell/desktop-bar/scripts/obs-control.py"
     ],
@@ -9271,6 +9331,15 @@
     ],
     "Could not save local voting data.": [
       "distro/lib/eitr_store_ratings.py"
+    ],
+    "Could not start Windows: {detail}": [
+      "distro/lib/eitr_windows/runtime.py"
+    ],
+    "Could not start the Windows installation container: {detail}": [
+      "distro/lib/eitr_windows/wizard.py"
+    ],
+    "Could not stop Windows: {detail}": [
+      "distro/lib/eitr_windows/runtime.py"
     ],
     "Could not understand when: {when}": [
       "walker/scripts/actions/tools/voice-command.py"
@@ -9421,6 +9490,12 @@
     "Default: {key}: {value}": [
       "distro/lib/eitr_profile.py"
     ],
+    "Defaults to your Eitr keyboard layout.": [
+      "distro/lib/eitr_windows/wizard.py"
+    ],
+    "Defaults to your Eitr system language.": [
+      "distro/lib/eitr_windows/wizard.py"
+    ],
     "Delete Account": [
       "walker/scripts/menus/cloud/providers.py"
     ],
@@ -9479,6 +9554,9 @@
     "Destination {path} is on the same disk as your home folder. Continue?": [
       "distro/lib/eitr_backup/cli.py"
     ],
+    "Detail: {detail}": [
+      "distro/lib/eitr_windows/cli.py"
+    ],
     "Detailed disk and system setup logs are in /var/log/archinstall.": [
       "distro/archinstall/eitr-guided-install"
     ],
@@ -9530,6 +9608,24 @@
     "Do not record installed apps": [
       "distro/lib/eitr_backup/cli.py"
     ],
+    "Docker Compose plugin is not available.": [
+      "distro/lib/eitr_windows/preflight.py"
+    ],
+    "Docker Compose plugin is not available: {error}": [
+      "distro/lib/eitr_windows/preflight.py"
+    ],
+    "Docker is installed, but the Docker service is not running. Eitr leaves docker.service disabled by default until you choose rootless Docker or enable the system service.": [
+      "distro/lib/eitr_windows/preflight.py"
+    ],
+    "Docker is not installed.": [
+      "distro/lib/eitr_windows/preflight.py"
+    ],
+    "Docker is not reachable: {detail}": [
+      "distro/lib/eitr_windows/preflight.py"
+    ],
+    "Docker is running, but your account cannot access its socket yet. Eitr does not add users to the docker group automatically because docker group access is root-equivalent.": [
+      "distro/lib/eitr_windows/preflight.py"
+    ],
     "DocumentDB": [
       "walker/scripts/menus/cloud/navigation.py"
     ],
@@ -9541,6 +9637,9 @@
     ],
     "Download this plugin for review?": [
       "walker/scripts/actions/install/plugins.py"
+    ],
+    "Downloading Windows from Microsoft and installing in the background (20–40 minutes). View progress at {url}.": [
+      "distro/lib/eitr_windows/wizard.py"
     ],
     "Downloading the plugin": [
       "walker/scripts/actions/install/plugins.py"
@@ -9599,6 +9698,9 @@
     ],
     "Edit {label}": [
       "walker/scripts/actions/development/git-accounts.py"
+    ],
+    "Edition": [
+      "distro/lib/eitr_windows/wizard.py"
     ],
     "Eitr asks for your password only for a step you started: in a terminal it opened, such as System Update, or in the system password window, which names the command that will run as administrator. Plugins can use that window too, so read the command it names and do not type your password for one you did not expect.": [
       "walker/scripts/actions/install/plugins.py"
@@ -9749,6 +9851,9 @@
     ],
     "Erase the whole disk ({size_text}) and install Eitr": [
       "distro/archinstall/installer-ui.py"
+    ],
+    "Error": [
+      "distro/lib/eitr_windows/cli.py"
     ],
     "Esc: cancel": [
       "distro/lib/eitr_backup/wizard_ui.py"
@@ -9929,6 +10034,9 @@
     "Free space: {free}": [
       "distro/lib/eitr_backup/wizard.py"
     ],
+    "FreeRDP 3 is not installed. Install the freerdp package and try again.": [
+      "distro/lib/eitr_windows/rdp.py"
+    ],
     "Friday": [
       "walker/scripts/actions/tools/reminder_rules.py"
     ],
@@ -9952,6 +10060,9 @@
     ],
     "Functions": [
       "walker/scripts/menus/cloud/navigation.py"
+    ],
+    "G grab/release · Enter fullscreen · D disconnect": [
+      "distro/lib/eitr_windows/rdp.py"
     ],
     "GKE Clusters": [
       "walker/scripts/menus/cloud/navigation.py"
@@ -10022,6 +10133,9 @@
     "Hardware detection failed; see the log above": [
       "distro/archinstall/eitr-guided-install"
     ],
+    "Hardware virtualization is not available (/dev/kvm is missing). Enable Intel VT-x or AMD-V (SVM) in your computer's BIOS/UEFI firmware and reboot.": [
+      "distro/lib/eitr_windows/preflight.py"
+    ],
     "Hardware-local display and Hyprland overrides for this PC": [
       "distro/lib/eitr_backup/catalog.py"
     ],
@@ -10049,12 +10163,24 @@
     "Host": [
       "quickshell/desktop-bar/scripts/remote-status.py"
     ],
+    "Host has {total} GB RAM (capped at {maximum} GB so Linux stays responsive).": [
+      "distro/lib/eitr_windows/wizard.py"
+    ],
+    "Host has {total} cores (capped at {maximum} cores, half of the machine).": [
+      "distro/lib/eitr_windows/wizard.py"
+    ],
     "Hosted zones": [
       "walker/scripts/menus/cloud/navigation.py"
     ],
     "Hostname": [
       "distro/archinstall/installer-ui.py",
       "walker/scripts/actions/development/git-accounts.py"
+    ],
+    "How many CPU cores should Windows use?": [
+      "distro/lib/eitr_windows/wizard.py"
+    ],
+    "How much RAM should Windows use?": [
+      "distro/lib/eitr_windows/wizard.py"
     ],
     "How should Eitr use {disk}?": [
       "distro/archinstall/installer-ui.py"
@@ -10137,6 +10263,12 @@
     "Install alongside the existing systems in {size_text} of free space": [
       "distro/archinstall/installer-ui.py"
     ],
+    "Install docker and docker-compose with pacman, then re-run this setup.": [
+      "distro/lib/eitr_windows/preflight.py"
+    ],
+    "Install docker-compose (pacman -S docker-compose) and try again.": [
+      "distro/lib/eitr_windows/preflight.py"
+    ],
     "Install eitr-desktop before configuring login selection": [
       "quickshell/lockscreen/scripts/install-login.py"
     ],
@@ -10192,6 +10324,12 @@
       "walker/scripts/menus/cloud/accounts.py",
       "walker/scripts/menus/cloud/providers.py"
     ],
+    "Install, manage and launch Windows on Eitr.": [
+      "distro/lib/eitr_windows/cli.py"
+    ],
+    "Installation takes 20–40 minutes. Check progress at {url}.": [
+      "distro/lib/eitr_windows/rdp.py"
+    ],
     "Installed": [
       "walker/scripts/actions/install/plugins.py"
     ],
@@ -10205,11 +10343,17 @@
     "Installer must use HTTPS": [
       "walker/scripts/actions/install/software_catalog.py"
     ],
+    "Installing": [
+      "distro/lib/eitr_windows/cli.py"
+    ],
     "Installing AUR package {index}/{total}: {name}…": [
       "distro/lib/eitr_backup/packages.py"
     ],
     "Installing Flatpak app {index}/{total}: {name}…": [
       "distro/lib/eitr_backup/packages.py"
+    ],
+    "Installing Windows (view progress at {url}).": [
+      "distro/lib/eitr_windows/runtime.py"
     ],
     "Installing alongside is unavailable: {reason}": [
       "distro/archinstall/installer-ui.py"
@@ -10477,6 +10621,9 @@
     "Kept: the disk encryption passphrase and each remaining account's password.": [
       "walker/scripts/actions/system/factory-reset.py"
     ],
+    "Kept: your shared Linux folder ({shared}) is never deleted.": [
+      "distro/lib/eitr_windows/wizard.py"
+    ],
     "Kernel": [
       "fastfetch/eitr.py",
       "quickshell/desktop-bar/scripts/settings-system.py"
@@ -10486,6 +10633,7 @@
     ],
     "Keyboard": [
       "distro/archinstall/installer-ui.py",
+      "distro/lib/eitr_windows/wizard.py",
       "quickshell/desktop-bar/scripts/keyboard-layout.py"
     ],
     "Keyboard layout": [
@@ -10515,7 +10663,8 @@
     ],
     "Language": [
       "distro/archinstall/installer-ui.py",
-      "distro/lib/eitr_language.py"
+      "distro/lib/eitr_language.py",
+      "distro/lib/eitr_windows/wizard.py"
     ],
     "Language saved. Sign out and back in to apply it.": [
       "distro/lib/eitr_language.py"
@@ -10674,6 +10823,9 @@
     ],
     "Memory": [
       "fastfetch/eitr.py"
+    ],
+    "Memory (RAM)": [
+      "distro/lib/eitr_windows/wizard.py"
     ],
     "Message queues": [
       "walker/scripts/menus/cloud/providers.py"
@@ -10910,14 +11062,23 @@
     "Not enabled": [
       "quickshell/desktop-bar/scripts/settings-system.py"
     ],
+    "Not enough free disk space: {available} GB available, need at least {required} GB ({disk} GB for Windows plus a {reserve} GB reserve).": [
+      "distro/lib/eitr_windows/preflight.py"
+    ],
     "Not enough free space at {path}: {free} available, {needed} needed.": [
       "distro/lib/eitr_backup/sizes.py"
     ],
     "Not enough space": [
       "distro/lib/eitr_backup/wizard.py"
     ],
+    "Not enough system memory: {total} GB detected. Windows needs at least {minimum} GB without exceeding half of this computer's RAM.": [
+      "distro/lib/eitr_windows/preflight.py"
+    ],
     "Not found in repositories": [
       "distro/lib/eitr_backup/packages.py"
+    ],
+    "Not installed": [
+      "distro/lib/eitr_windows/cli.py"
     ],
     "Not one of your lockscreens": [
       "distro/lib/eitr_own_lockscreens.py"
@@ -11093,6 +11254,9 @@
     "Open it from Plugins > Installed Plugins.": [
       "walker/scripts/actions/install/plugins.py"
     ],
+    "Open the full Windows desktop (or set up Windows if not installed)": [
+      "distro/lib/eitr_windows/cli.py"
+    ],
     "Open the picture itself, right-click it, choose Copy image address and paste that.": [
       "distro/lib/eitr_own_pictures.py"
     ],
@@ -11107,6 +11271,12 @@
     ],
     "Opened the complete build repository: review PKGBUILD, .install files and patches.": [
       "walker/scripts/actions/install/software_packages.py"
+    ],
+    "Option 1 (system Docker — note: docker group membership is root-equivalent):": [
+      "distro/lib/eitr_windows/preflight.py"
+    ],
+    "Option 2 (rootless Docker — no root-equivalent group):": [
+      "distro/lib/eitr_windows/preflight.py"
     ],
     "Optional display name.": [
       "walker/scripts/actions/system/users.py"
@@ -11381,7 +11551,8 @@
       "distro/lib/eitr_backup/cli.py"
     ],
     "Print status as JSON": [
-      "distro/lib/eitr_backup/cli.py"
+      "distro/lib/eitr_backup/cli.py",
+      "distro/lib/eitr_windows/cli.py"
     ],
     "Private SSH key": [
       "walker/scripts/actions/development/git-accounts.py"
@@ -11410,6 +11581,9 @@
     ],
     "Program: {program}\nSignal: {signal}\n\n{backtrace}": [
       "walker/scripts/actions/system/crash-help.py"
+    ],
+    "Progress: {progress}%": [
+      "distro/lib/eitr_windows/cli.py"
     ],
     "Project": [
       "walker/scripts/menus/cloud/accounts.py"
@@ -11594,6 +11768,9 @@
     "Remove Ollama?": [
       "distro/lib/eitr_local_assistant.py"
     ],
+    "Remove Windows and its disk image (keeps ~/Windows)": [
+      "distro/lib/eitr_windows/cli.py"
+    ],
     "Remove bar item": [
       "walker/scripts/actions/install/plugins.py"
     ],
@@ -11632,6 +11809,9 @@
     ],
     "Removed: apps installed since, system settings and accounts added later (their home folders stay).": [
       "walker/scripts/actions/system/factory-reset.py"
+    ],
+    "Removing Windows permanently deletes the Windows container, its virtual hard disk and every app or file stored inside Windows.": [
+      "distro/lib/eitr_windows/wizard.py"
     ],
     "Rename {current}": [
       "walker/scripts/menus/cloud/accounts.py"
@@ -11693,6 +11873,9 @@
     ],
     "Resource groups": [
       "walker/scripts/menus/cloud/providers.py"
+    ],
+    "Resources: {ram} GB RAM, {cores} CPU cores, {disk} GB disk": [
+      "distro/lib/eitr_windows/cli.py"
     ],
     "Restart now": [
       "walker/scripts/actions/system/restart-check.py"
@@ -11774,6 +11957,9 @@
     "Right": [
       "tools/choice-lists.json"
     ],
+    "Right Ctrl release · Ctrl+Alt+Enter fullscreen": [
+      "distro/lib/eitr_windows/rdp.py"
+    ],
     "Roles": [
       "walker/scripts/menus/cloud/navigation.py"
     ],
@@ -11797,6 +11983,9 @@
     ],
     "Rules must be a list": [
       "distro/lib/eitr_window_rules.py"
+    ],
+    "Run 'eitr-windows install' or open Walker > Install > Windows VM to set it up.": [
+      "distro/lib/eitr_windows/cli.py"
     ],
     "Run Sharing Setup first.": [
       "distro/system/eitr_remote.py",
@@ -11827,8 +12016,14 @@
     "Run profile apply as the desktop user through sudo": [
       "distro/lib/eitr_profile_apply.py"
     ],
+    "Run the Windows setup wizard": [
+      "distro/lib/eitr_windows/cli.py"
+    ],
     "Run the packaged login setup with sudo as the desktop user": [
       "quickshell/lockscreen/scripts/install-login.py"
+    ],
+    "Running": [
+      "distro/lib/eitr_windows/cli.py"
     ],
     "Running now: {backends}": [
       "walker/scripts/actions/system/network-backend.py"
@@ -11941,6 +12136,9 @@
     "Search: {query}": [
       "distro/lib/eitr_backup/wizard_ui.py",
       "distro/lib/eitr_wizard.py"
+    ],
+    "Second warning: this permanently removes ~/.local/share/eitr/windows and cannot be undone.": [
+      "distro/lib/eitr_windows/wizard.py"
     ],
     "Second warning: this resets the computer named \"{host}\".": [
       "walker/scripts/actions/system/factory-reset.py"
@@ -12062,6 +12260,12 @@
     "Share the Login Screen is off.": [
       "distro/system/eitr_remote_login.py"
     ],
+    "Shared folder: {shared}": [
+      "distro/lib/eitr_windows/cli.py"
+    ],
+    "Shared folder: {shared} (mounted as drive Z: inside Windows).": [
+      "distro/lib/eitr_windows/wizard.py"
+    ],
     "Shared numbers": [
       "tools/choice-lists.json"
     ],
@@ -12094,6 +12298,9 @@
     ],
     "Short-lived cloud login cache rejected from backup: {path}": [
       "distro/lib/eitr_backup/exclusions.py"
+    ],
+    "Show Windows installation and runtime status": [
+      "distro/lib/eitr_windows/cli.py"
     ],
     "Show above windows": [
       "walker/scripts/actions/install/plugins.py"
@@ -12274,6 +12481,16 @@
     "Start sharing this PC?": [
       "walker/scripts/actions/system/remote-access.py"
     ],
+    "Start the Windows container": [
+      "distro/lib/eitr_windows/cli.py"
+    ],
+    "Starting": [
+      "distro/lib/eitr_windows/cli.py"
+    ],
+    "Starting Windows...": [
+      "distro/lib/eitr_windows/rdp.py",
+      "distro/lib/eitr_windows/runtime.py"
+    ],
     "Starts a background service at every login: {command}": [
       "distro/lib/eitr_plugin_install.py"
     ],
@@ -12282,6 +12499,9 @@
     ],
     "Status": [
       "walker/scripts/menus/cloud/providers.py"
+    ],
+    "Status: {state}": [
+      "distro/lib/eitr_windows/cli.py"
     ],
     "Step {step_number} of {step_count}": [
       "distro/archinstall/installer-ui.py"
@@ -12292,11 +12512,17 @@
     "Stick symlinks are refused: {name}": [
       "distro/lib/eitr_profile.py"
     ],
+    "Stop Windows if idle with no RDP session for 15 minutes": [
+      "distro/lib/eitr_windows/cli.py"
+    ],
     "Stop and disable the existing Sunshine user service before using Eitr sharing. Its settings will be kept.": [
       "walker/scripts/actions/system/remote-access.py"
     ],
     "Stop sharing and restore the original system permissions?": [
       "walker/scripts/actions/system/remote-access.py"
+    ],
+    "Stop the Windows container": [
+      "distro/lib/eitr_windows/cli.py"
     ],
     "Stop using {label} in {picked}?": [
       "distro/lib/eitr_ai_accounts.py",
@@ -12304,6 +12530,12 @@
     ],
     "Stop using {label} outside its folders?": [
       "walker/scripts/actions/development/git-accounts.py"
+    ],
+    "Stopped": [
+      "distro/lib/eitr_windows/cli.py"
+    ],
+    "Stopped after {minutes} minutes with no active desktop session.": [
+      "distro/lib/eitr_windows/runtime.py"
     ],
     "Stopped tasks": [
       "walker/scripts/menus/cloud/navigation.py"
@@ -12751,6 +12983,9 @@
     "Theme": [
       "fastfetch/eitr.py"
     ],
+    "Then log out and log back in before running Windows setup again.": [
+      "distro/lib/eitr_windows/preflight.py"
+    ],
     "There is no update snapshot to go back to; the next System Update creates one.": [
       "distro/lib/eitr_selfcheck.py"
     ],
@@ -12797,11 +13032,17 @@
     "This computer has no factory reset point. Only computers installed with the Eitr ISO have one.": [
       "distro/system/factory-reset.py"
     ],
+    "This computer has {total} GB of RAM (under 16 GB). Running Windows alongside your Linux desktop may feel tight; close heavy apps while Windows is running.": [
+      "distro/lib/eitr_windows/preflight.py"
+    ],
     "This connects {assistants}. Each of them can then ask another one for a review, an explanation or a suggestion.": [
       "walker/scripts/actions/assistant-collaboration.py"
     ],
     "This display does not report HDR support.": [
       "quickshell/desktop-bar/scripts/display-settings.py"
+    ],
+    "This downloads Windows from Microsoft (several GB) and takes 20–40 minutes.": [
+      "distro/lib/eitr_windows/wizard.py"
     ],
     "This family spans multiple packages; remove it with the package manager": [
       "walker/scripts/actions/style/fonts.py"
@@ -12880,6 +13121,9 @@
     ],
     "Time must use HH:MM (00:00-23:59)": [
       "walker/scripts/actions/toggle/nightlight.py"
+    ],
+    "Timed out waiting for Windows RDP on {address}.": [
+      "distro/lib/eitr_windows/rdp.py"
     ],
     "Timezone not detected yet: {error}": [
       "distro/system/eitr-timezone.py"
@@ -12985,6 +13229,9 @@
     ],
     "Type {confirmation} to enroll TPM unlock (anything else cancels): ": [
       "walker/scripts/actions/system/security.py"
+    ],
+    "Type {confirmation} to remove Windows (anything else cancels): ": [
+      "distro/lib/eitr_windows/wizard.py"
     ],
     "Type {path} exactly to start installation.": [
       "distro/archinstall/installer-ui.py"
@@ -13290,6 +13537,7 @@
     ],
     "Username": [
       "distro/archinstall/installer-ui.py",
+      "distro/lib/eitr_windows/wizard.py",
       "walker/scripts/actions/system/users.py"
     ],
     "Users": [
@@ -13349,6 +13597,9 @@
     "WARN logs": [
       "walker/scripts/menus/cloud/navigation.py"
     ],
+    "Waiting for the Windows desktop to become ready.": [
+      "distro/lib/eitr_windows/rdp.py"
+    ],
     "Wallpaper added": [
       "walker/scripts/actions/style/own.py"
     ],
@@ -13383,6 +13634,9 @@
     "Web browser": [
       "quickshell/desktop-bar/scripts/default-apps.py"
     ],
+    "Web viewer: {url}": [
+      "distro/lib/eitr_windows/cli.py"
+    ],
     "Website names cannot be looked up, so the internet may not work; check your network connection.": [
       "distro/lib/eitr_selfcheck.py"
     ],
@@ -13403,6 +13657,9 @@
     ],
     "When? (10m, 18:30, every day 08:00)": [
       "walker/scripts/actions/tools/reminders.py"
+    ],
+    "Which Windows edition do you want to install?": [
+      "distro/lib/eitr_windows/wizard.py"
     ],
     "Which calendar?": [
       "walker/scripts/actions/tools/calendars.py"
@@ -13433,6 +13690,78 @@
     ],
     "WiFi profiles changed during restore.": [
       "distro/system/network-backend.py"
+    ],
+    "Windows 10 Pro (out of support since October 2025)": [
+      "distro/lib/eitr_windows/config.py"
+    ],
+    "Windows 11 Pro (not activated) runs without a time limit, with a watermark and locked personalization until you buy and enter a key.\nUsing Windows requires a valid licence under Microsoft's terms; Eitr does not supply or bypass one.": [
+      "distro/lib/eitr_windows/wizard.py"
+    ],
+    "Windows 11 Pro, not activated (default)": [
+      "distro/lib/eitr_windows/config.py"
+    ],
+    "Windows Setup": [
+      "distro/lib/eitr_windows/wizard.py"
+    ],
+    "Windows account username": [
+      "distro/lib/eitr_windows/wizard.py"
+    ],
+    "Windows cannot be set up on this computer yet:": [
+      "distro/lib/eitr_windows/wizard.py"
+    ],
+    "Windows desktop": [
+      "distro/lib/eitr_windows/rdp.py"
+    ],
+    "Windows display language": [
+      "distro/lib/eitr_windows/wizard.py"
+    ],
+    "Windows installation started": [
+      "distro/lib/eitr_windows/wizard.py"
+    ],
+    "Windows installation started in the background.": [
+      "distro/lib/eitr_windows/wizard.py"
+    ],
+    "Windows is already set up in {path}. Open it with 'eitr-windows desktop' or remove it first with 'eitr-windows remove'.": [
+      "distro/lib/eitr_windows/wizard.py"
+    ],
+    "Windows is in an error state.": [
+      "distro/lib/eitr_windows/rdp.py"
+    ],
+    "Windows is not installed.": [
+      "distro/lib/eitr_windows/wizard.py"
+    ],
+    "Windows is not set up yet. Run 'eitr-windows install' in a terminal.": [
+      "distro/lib/eitr_windows/cli.py"
+    ],
+    "Windows is not set up yet. Run eitr-windows install first.": [
+      "distro/lib/eitr_windows/runtime.py"
+    ],
+    "Windows is still installing": [
+      "distro/lib/eitr_windows/rdp.py"
+    ],
+    "Windows keyboard layout": [
+      "distro/lib/eitr_windows/wizard.py"
+    ],
+    "Windows started.": [
+      "distro/lib/eitr_windows/cli.py"
+    ],
+    "Windows stopped": [
+      "distro/lib/eitr_windows/runtime.py"
+    ],
+    "Windows stopped while starting (exit code {code}): {detail}": [
+      "distro/lib/eitr_windows/rdp.py"
+    ],
+    "Windows stopped.": [
+      "distro/lib/eitr_windows/cli.py"
+    ],
+    "Windows was removed. Your shared folder ({shared}) was kept.": [
+      "distro/lib/eitr_windows/wizard.py"
+    ],
+    "Windows · Close window to disconnect": [
+      "distro/lib/eitr_windows/rdp.py"
+    ],
+    "Windows · Hold Right Shift": [
+      "distro/lib/eitr_windows/rdp.py"
     ],
     "Workspace details": [
       "walker/scripts/menus/cloud/navigation.py"
@@ -13654,6 +13983,9 @@
     "too large": [
       "walker/scripts/actions/install/webapps.py"
     ],
+    "unknown error": [
+      "distro/lib/eitr_windows/preflight.py"
+    ],
     "untangling fate": [
       "distro/lib/spinner.sh"
     ],
@@ -13708,6 +14040,9 @@
     ],
     "{config} has an unfinished EITR style block; fix it by hand. Nothing was changed.": [
       "distro/system/eitr-system.py"
+    ],
+    "{count} cores": [
+      "distro/lib/eitr_windows/wizard.py"
     ],
     "{count} events from the last week to the next 60 days.": [
       "walker/scripts/actions/tools/calendars.py"
@@ -13895,6 +14230,9 @@
     ],
     "{shown} and {count} more": [
       "walker/scripts/actions/system/restart-check.py"
+    ],
+    "{size} GB": [
+      "distro/lib/eitr_windows/wizard.py"
     ],
     "{staging} or {old} is left over from an earlier attempt; check and remove it": [
       "distro/system/home-snapshots.py"

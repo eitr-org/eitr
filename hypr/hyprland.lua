@@ -569,6 +569,16 @@ hl.window_rule({
 	no_blur = true,
 })
 
+-- Windows desktop via FreeRDP 3: keep opaque, unblurred and native color. Windows gets
+-- every key while focused; Right Shift+G releases the keyboard back to Eitr.
+hl.window_rule({
+	name = "eitr-windows-desktop",
+	match = { class = "^(eitr-windows|com\\.freerdp\\.client\\..*|xfreerdp3?|sdl-freerdp3|wlfreerdp3)$", title = "^(Windows)$" },
+	opacity = "1 1",
+	no_blur = true,
+	no_auto_hdr = true,
+})
+
 -- App opacity
 opacity_rule("set-dolphin-transparency", "^(org.kde.dolphin)$", "1 0.94")
 opacity_rule("set-google-chrome-transparency", "^(google-chrome)$", "1 0.96")

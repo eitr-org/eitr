@@ -841,5 +841,16 @@
   "Remove this account and its local configuration": "Remove this account and its local configuration",
   "Review files before copying": "Review files before copying",
   "Use in Folder…": "Use in Folder…",
-  "Use this account in a folder and its subfolders": "Use this account in a folder and its subfolders"
+  "Use this account in a folder and its subfolders": "Use this account in a folder and its subfolders",
+  "Configure and install Windows in a container": "Configure and install Windows in a container",
+  "Delete the Windows container and disk image": "Delete the Windows container and disk image",
+  "Open Windows": "Open Windows",
+  "Remove Windows": "Remove Windows",
+  "Set Up Windows": "Set Up Windows",
+  "Show Windows state, progress and resources": "Show Windows state, progress and resources",
+  "Shut down the running Windows VM": "Shut down the running Windows VM",
+  "Start Windows and open the desktop": "Start Windows and open the desktop",
+  "Stop Windows": "Stop Windows",
+  "Windows Status": "Windows Status",
+  "Windows VM": "Windows VM"
 }
