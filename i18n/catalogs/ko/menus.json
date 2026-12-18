@@ -602,7 +602,6 @@
   "See what takes space and clear caches, one question at a time": "용량을 차지하는 항목을 확인하고 캐시를 한 번에 하나씩 정리",
   "Select or preview this lockscreen": "이 잠금 화면 선택 또는 미리보기",
   "Select tab {number}": "탭 {number} 선택",
-  "Select this account": "이 계정 선택",
   "Selection": "선택 영역",
   "Selection: Copy": "선택 영역: 복사",
   "Selection: Save and Copy": "선택 영역: 저장 및 복사",
@@ -836,5 +835,11 @@
   "Roll dice and race the computer": "주사위를 굴려 컴퓨터와 대결",
   "Snake": "뱀 게임",
   "Stack pieces and clear lines": "블록을 쌓아 줄 없애기",
-  "Sudoku": "스도쿠"
+  "Sudoku": "스도쿠",
+  "Copy settings from Default": "기본값에서 설정 복사",
+  "Delete": "삭제",
+  "Remove this account and its local configuration": "이 계정과 로컬 설정 삭제",
+  "Review files before copying": "복사 전에 파일 검토",
+  "Use in Folder…": "폴더에서 사용…",
+  "Use this account in a folder and its subfolders": "이 폴더와 하위 폴더에서 이 계정 사용"
 }

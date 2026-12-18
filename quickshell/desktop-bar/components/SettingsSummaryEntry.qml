@@ -41,11 +41,12 @@ Column {
                 text: actionRow.title
                 description: Eitr.I18n.tr(actionRow.modelData.detail || "")
                 foreground: entry.context.foreground
-                controlWidth: 120
+                controlWidth: actionRow.modelData.buttonLabel ? Math.min(260, width * 0.46) : 120
                 PanelButton {
                     anchors.right: parent.right
-                    width: 120
-                    text: Eitr.I18n.tr("Open")
+                    visible: !actionRow.modelData.readOnly
+                    width: plainRow.controlWidth
+                    text: actionRow.modelData.buttonLabel || Eitr.I18n.tr("Open")
                     foreground: entry.context.foreground
                     available: !entry.context.helper.busy
                     onClicked: entry.context.runControl(actionRow.modelData, "")

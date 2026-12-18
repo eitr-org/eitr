@@ -4609,12 +4609,18 @@
       "elephant/menu-rows/ai-opencode.json",
       "elephant/menu-rows/ai-pi.json",
       "elephant/menus/ai-agy-accounts.lua",
+      "elephant/menus/ai-claude-account.lua",
       "elephant/menus/ai-claude-accounts.lua",
+      "elephant/menus/ai-codex-account.lua",
       "elephant/menus/ai-codex-accounts.lua",
+      "elephant/menus/ai-copilot-account.lua",
       "elephant/menus/ai-copilot-accounts.lua",
+      "elephant/menus/ai-gemini-account.lua",
       "elephant/menus/ai-gemini-accounts.lua",
+      "elephant/menus/ai-grok-account.lua",
       "elephant/menus/ai-grok-accounts.lua",
       "elephant/menus/ai-opencode-accounts.lua",
+      "elephant/menus/ai-pi-account.lua",
       "elephant/menus/ai-pi-accounts.lua"
     ],
     "Accounts & Security": [
@@ -5068,6 +5074,9 @@
     "Convert an image or video to another format": [
       "elephant/menu-rows/tools.json"
     ],
+    "Copy settings from Default": [
+      "elephant/ai-account-entries.lua"
+    ],
     "Copy the text inside a selected area": [
       "elephant/menu-rows/tools.json"
     ],
@@ -5162,6 +5171,9 @@
     ],
     "Default · {folders}": [
       "elephant/menus/git-accounts.lua"
+    ],
+    "Delete": [
+      "elephant/ai-account-entries.lua"
     ],
     "Delete Clipboard Entry": [
       "elephant/menu-rows/shortcuts.json"
@@ -5844,6 +5856,7 @@
       "elephant/menus/system-maintenance.lua"
     ],
     "Make Default": [
+      "elephant/ai-account-entries.lua",
       "walker/scripts/actions/development/git_accounts_model.py"
     ],
     "Match free pairs of tiles": [
@@ -6311,6 +6324,7 @@
       "walker/scripts/actions/development/git_accounts_model.py"
     ],
     "Remove Folder": [
+      "elephant/ai-account-entries.lua",
       "walker/scripts/actions/development/git_accounts_model.py"
     ],
     "Remove Limit": [
@@ -6318,6 +6332,9 @@
     ],
     "Remove TPM Unlock": [
       "elephant/menu-rows/tpm-unlock.json"
+    ],
+    "Remove this account and its local configuration": [
+      "elephant/ai-account-entries.lua"
     ],
     "Remove this plugin and its service": [
       "elephant/menu-rows/plugin-actions.json",
@@ -6432,6 +6449,9 @@
     ],
     "Review and update installed plugins": [
       "elephant/plugin-entries.lua"
+    ],
+    "Review files before copying": [
+      "elephant/ai-account-entries.lua"
     ],
     "Review screen capture and input permissions": [
       "elephant/menu-rows/remote-share-setup.json"
@@ -6643,9 +6663,6 @@
     ],
     "Select tab {number}": [
       "distro/lib/eitr_focus.py"
-    ],
-    "Select this account": [
-      "elephant/ai-account-entries.lua"
     ],
     "Selection": [
       "elephant/menu-rows/screenshot.json"
@@ -6951,6 +6968,7 @@
       "elephant/menu-rows/screenrecord.json"
     ],
     "Stop using it in a folder": [
+      "elephant/ai-account-entries.lua",
       "walker/scripts/actions/development/git_accounts_model.py"
     ],
     "Stopped tasks": [
@@ -7160,7 +7178,11 @@
     "Use half of the screen": [
       "tools/choice-lists.json"
     ],
+    "Use in Folder…": [
+      "elephant/ai-account-entries.lua"
+    ],
     "Use it in folders without their own account": [
+      "elephant/ai-account-entries.lua",
       "walker/scripts/actions/development/git_accounts_model.py"
     ],
     "Use one third of the screen": [
@@ -7183,6 +7205,9 @@
     ],
     "Use these workspace markers": [
       "elephant/menus/workspace-style.lua"
+    ],
+    "Use this account in a folder and its subfolders": [
+      "elephant/ai-account-entries.lua"
     ],
     "Use this folder": [
       "elephant/menus/choose-folder.lua"
@@ -8131,6 +8156,9 @@
     "(none)": [
       "distro/lib/eitr_wizard.py"
     ],
+    "(portable settings only)": [
+      "distro/lib/eitr_ai_copy.py"
+    ],
     "+: add folder": [
       "distro/lib/eitr_backup/wizard_ui.py"
     ],
@@ -8747,7 +8775,7 @@
     ],
     "Cancel": [
       "distro/archinstall/installer-ui.py",
-      "walker/scripts/actions/development/git-accounts.py",
+      "distro/lib/eitr_account_folders.py",
       "walker/scripts/actions/install/software.py"
     ],
     "Cancel '{text}'?": [
@@ -9131,7 +9159,7 @@
       "distro/archinstall/eitr-guided-install"
     ],
     "Confirm": [
-      "walker/scripts/actions/development/git-accounts.py",
+      "distro/lib/eitr_account_folders.py",
       "walker/scripts/actions/install/software.py"
     ],
     "Confirm same-disk warning non-interactively": [
@@ -9189,6 +9217,12 @@
     ],
     "Copy path": [
       "quickshell/desktop-bar/scripts/obs-control.py"
+    ],
+    "Copy settings from Default": [
+      "distro/lib/eitr_ai_copy.py"
+    ],
+    "Copy these files?": [
+      "distro/lib/eitr_ai_copy.py"
     ],
     "Copying needs wl-copy.": [
       "distro/lib/eitr_selfcheck.py"
@@ -9524,6 +9558,7 @@
       "distro/lib/eitr_profile.py"
     ],
     "Duplicate folder or unknown account": [
+      "distro/lib/eitr_ai_accounts.py",
       "walker/scripts/actions/development/git_accounts_model.py"
     ],
     "Duplicate login theme name": [
@@ -9854,6 +9889,7 @@
       "walker/scripts/actions/development/git-accounts.py"
     ],
     "Folder to stop using {label} in": [
+      "distro/lib/eitr_ai_accounts.py",
       "walker/scripts/actions/development/git-accounts.py"
     ],
     "Folder whose repositories use only this account": [
@@ -10273,6 +10309,7 @@
       "quickshell/lockscreen/scripts/install-login.py"
     ],
     "Invalid folder rule": [
+      "distro/lib/eitr_ai_accounts.py",
       "walker/scripts/actions/development/git_accounts_model.py"
     ],
     "Invalid font package": [
@@ -10616,6 +10653,9 @@
     "Malformed base64 content in exported WiFi profile: {name}": [
       "distro/lib/eitr_backup/secrets.py"
     ],
+    "Manage folder rules in Walker > Development > AI > Accounts.": [
+      "quickshell/desktop-bar/scripts/settings-system.py"
+    ],
     "Managed databases": [
       "walker/scripts/menus/cloud/providers.py"
     ],
@@ -10792,6 +10832,9 @@
       "distro/lib/eitr_backup/wizard_ui.py",
       "distro/lib/eitr_wizard.py"
     ],
+    "No new files to copy.": [
+      "distro/lib/eitr_ai_copy.py"
+    ],
     "No other display named {value}": [
       "quickshell/desktop-bar/scripts/display-settings.py"
     ],
@@ -10885,6 +10928,9 @@
     ],
     "Not one of your wallpapers": [
       "distro/lib/eitr_own_pictures.py"
+    ],
+    "Not used yet": [
+      "distro/lib/eitr_ai_accounts.py"
     ],
     "Nothing changed.": [
       "distro/lib/eitr_local_assistant.py",
@@ -11090,6 +11136,7 @@
       "walker/scripts/actions/tools/calendars.py"
     ],
     "Other folder…": [
+      "distro/lib/eitr_ai_accounts.py",
       "walker/scripts/actions/development/git-accounts.py"
     ],
     "Other picture": [
@@ -11994,6 +12041,7 @@
       "quickshell/desktop-bar/scripts/remote-status.py"
     ],
     "Settings changed during the update; try again.": [
+      "distro/lib/eitr_ai_copy.py",
       "distro/lib/eitr_collaboration.py"
     ],
     "Settings changed; the entry could not be removed safely.": [
@@ -12115,6 +12163,9 @@
     ],
     "Skipped snapshot boot entries.": [
       "distro/bootloader/setup.sh"
+    ],
+    "Skipped {path}": [
+      "distro/lib/eitr_ai_copy.py"
     ],
     "Skipped {pattern}: only plain existing folders can be imported.": [
       "walker/scripts/actions/development/git-accounts.py"
@@ -12248,6 +12299,7 @@
       "walker/scripts/actions/system/remote-access.py"
     ],
     "Stop using {label} in {picked}?": [
+      "distro/lib/eitr_ai_accounts.py",
       "walker/scripts/actions/development/git-accounts.py"
     ],
     "Stop using {label} outside its folders?": [
@@ -13207,6 +13259,12 @@
     ],
     "Use {label} in every folder without its own account?": [
       "walker/scripts/actions/development/git-accounts.py"
+    ],
+    "Use {label} in folder": [
+      "distro/lib/eitr_ai_accounts.py"
+    ],
+    "Use {label} in {picked}?": [
+      "distro/lib/eitr_ai_accounts.py"
     ],
     "Use {picked} for {label}?": [
       "walker/scripts/actions/development/git-accounts.py"

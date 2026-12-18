@@ -49,7 +49,11 @@ Open Settings > AI Assistant to select your default, manage accounts and Assista
 
 Each cloud assistant has an Accounts submenu under Development > AI. Default uses the existing configuration and login without moving files. Add Account… asks for a label, shows a review, then opens the CLI’s own sign-in with a private browser window where supported (unknown browsers use their normal opener). Enter confirms; Esc cancels.
 
-Select an account to switch future interactive sessions, Ask the AI and read-only helpers manually; running sessions keep their account. Delete removes an added account and its local configuration after confirmation; Default cannot be removed. Removing the selected account returns to Default and never logs another account out. Antigravity offers only Default because its CLI has no supported config-folder override.
+For Claude Code, Codex, Gemini CLI, Grok Build, GitHub Copilot CLI and Pi, open an account in Walker. **Make Default** covers folders without a rule. **Use in Folder…** includes subfolders. The deepest matching folder wins, even when it points back to Default. **Remove Folder** removes just the rule. Settings > AI Assistant shows where each account applies. New sessions and read-only helpers use their working folder. SUPER + A and Ask the AI use home. Running sessions keep their account.
+
+After sign-in or from an added account, **Copy settings from Default** previews instructions, skills and portable preferences. Enter copies missing files and Esc skips copying. Existing files and sign-ins stay separate. Set up folder rules first, then repeat the copy to include Claude memory for identified projects assigned to this account. Delete removes the added account, its rules and local files after confirmation. Deleting the fallback restores Default. Antigravity and OpenCode support only Default.
+
+Eitr’s zsh hook follows folder changes and respects manual exports. If you maintain your own zsh or Bash startup file, add `source /usr/share/eitr/lib/ai-accounts.sh` to it. Bash updates at the next prompt.
 
 Ollama has one local account. Account labels and selection stay on this PC in `eitr/ai-accounts.json` (0600); separate folders live under `$XDG_DATA_HOME/eitr/ai-accounts/` (0700). AI Usage groups readable accounts by assistant and hides unreadable or unsupported usage. Sections start closed at login and keep their open or closed state for the session.
 

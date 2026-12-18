@@ -94,6 +94,9 @@ msgstr "'{spoken}' is not a time: try 10m, 1h30m or 18:30."
 msgid "(none)"
 msgstr "(none)"
 
+msgid "(portable settings only)"
+msgstr "(portable settings only)"
+
 msgid "+: add folder"
 msgstr "+: add folder"
 
@@ -1131,6 +1134,12 @@ msgstr "Copied to the clipboard."
 
 msgid "Copy path"
 msgstr "Copy path"
+
+msgid "Copy settings from Default"
+msgstr "Copy settings from Default"
+
+msgid "Copy these files?"
+msgstr "Copy these files?"
 
 msgid "Copying needs wl-copy."
 msgstr "Copying needs wl-copy."
@@ -2530,6 +2539,9 @@ msgstr "Malformed EITR include block; review ~/.gitconfig manually"
 msgid "Malformed base64 content in exported WiFi profile: {name}"
 msgstr "Malformed base64 content in exported WiFi profile: {name}"
 
+msgid "Manage folder rules in Walker > Development > AI > Accounts."
+msgstr "Manage folder rules in Walker > Development > AI > Accounts."
+
 msgid "Managed databases"
 msgstr "Managed databases"
 
@@ -2695,6 +2707,9 @@ msgstr "No login account exists to restore"
 msgid "No matches"
 msgstr "No matches"
 
+msgid "No new files to copy."
+msgstr "No new files to copy."
+
 msgid "No other display named {value}"
 msgstr "No other display named {value}"
 
@@ -2784,6 +2799,9 @@ msgstr "Not one of your themes"
 
 msgid "Not one of your wallpapers"
 msgstr "Not one of your wallpapers"
+
+msgid "Not used yet"
+msgstr "Not used yet"
 
 msgid "Nothing changed."
 msgstr "Nothing changed."
@@ -3991,6 +4009,9 @@ msgstr "Skip reinstalling recorded packages/apps"
 msgid "Skipped snapshot boot entries."
 msgstr "Skipped snapshot boot entries."
 
+msgid "Skipped {path}"
+msgstr "Skipped {path}"
+
 msgid "Skipped {pattern}: only plain existing folders can be imported."
 msgstr "Skipped {pattern}: only plain existing folders can be imported."
 
@@ -5061,6 +5082,12 @@ msgstr "Use {label} for repositories in {picked}?"
 
 msgid "Use {label} in every folder without its own account?"
 msgstr "Use {label} in every folder without its own account?"
+
+msgid "Use {label} in folder"
+msgstr "Use {label} in folder"
+
+msgid "Use {label} in {picked}?"
+msgstr "Use {label} in {picked}?"
 
 msgid "Use {picked} for {label}?"
 msgstr "Use {picked} for {label}?"

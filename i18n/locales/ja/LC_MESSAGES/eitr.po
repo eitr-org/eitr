@@ -94,6 +94,9 @@ msgstr "'{spoken}' は有効な時刻形式ではありません。10m、1h30m�
 msgid "(none)"
 msgstr "(なし)"
 
+msgid "(portable settings only)"
+msgstr "（移行可能な設定のみ）"
+
 msgid "+: add folder"
 msgstr "+: フォルダーを追加"
 
@@ -1131,6 +1134,12 @@ msgstr "クリップボードにコピーしました。"
 
 msgid "Copy path"
 msgstr "パスをコピー"
+
+msgid "Copy settings from Default"
+msgstr "デフォルトから設定をコピー"
+
+msgid "Copy these files?"
+msgstr "これらのファイルをコピーしますか？"
 
 msgid "Copying needs wl-copy."
 msgstr "コピーには wl-copy が必要です。"
@@ -2530,6 +2539,9 @@ msgstr "EITR includeブロックの形式が正しくありません。~/.gitcon
 msgid "Malformed base64 content in exported WiFi profile: {name}"
 msgstr "エクスポートされた WiFi プロファイルの Base64 内容が不正です: {name}"
 
+msgid "Manage folder rules in Walker > Development > AI > Accounts."
+msgstr "フォルダのルールは Walker > 開発 > AI > アカウントで管理できます。"
+
 msgid "Managed databases"
 msgstr "マネージドデータベース"
 
@@ -2695,6 +2707,9 @@ msgstr "復元対象のログインアカウントが存在しません"
 msgid "No matches"
 msgstr "一致する項目はありません"
 
+msgid "No new files to copy."
+msgstr "コピーする新しいファイルはありません。"
+
 msgid "No other display named {value}"
 msgstr "{value} という名前の他のディスプレイはありません"
 
@@ -2784,6 +2799,9 @@ msgstr "所有しているテーマではありません"
 
 msgid "Not one of your wallpapers"
 msgstr "所有している壁紙ではありません"
+
+msgid "Not used yet"
+msgstr "未使用"
 
 msgid "Nothing changed."
 msgstr "何も変更されませんでした。"
@@ -3991,6 +4009,9 @@ msgstr "記録されたパッケージ/アプリの再インストールをス�
 msgid "Skipped snapshot boot entries."
 msgstr "スナップショットのブートエントリをスキップしました。"
 
+msgid "Skipped {path}"
+msgstr "{path} をスキップしました"
+
 msgid "Skipped {pattern}: only plain existing folders can be imported."
 msgstr "{pattern} をスキップしました: インポートできるのは既存の通常のフォルダーのみです。"
 
@@ -5061,6 +5082,12 @@ msgstr "{picked} 内のリポジトリに {label} を使用しますか？"
 
 msgid "Use {label} in every folder without its own account?"
 msgstr "独自のアカウントが設定されていないすべてのフォルダーで {label} を使用しますか？"
+
+msgid "Use {label} in folder"
+msgstr "{label} を使うフォルダを選択"
+
+msgid "Use {label} in {picked}?"
+msgstr "{picked} で {label} を使用しますか？"
 
 msgid "Use {picked} for {label}?"
 msgstr "{label} に {picked} を使用しますか？"

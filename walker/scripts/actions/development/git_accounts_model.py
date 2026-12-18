@@ -15,6 +15,7 @@ for parent in Path(__file__).resolve().parents:
     if (library / 'eitr_paths.py').is_file():
         sys.path.insert(0, str(library))
         break
+from eitr_account_folders import project_folders, short
 from eitr_paths import config, read_settings
 from eitr_i18n import mark as menu_mark, tr
 
@@ -254,20 +255,6 @@ def rows():
                                for name in account_actions(model, identifier)],
              'detail': scope(model, identifier), 'isDefault': model.get('default') == identifier,
              'folders': [Path(rule['path']).name for rule in model['folders'] if rule['account'] == identifier]} for identifier, account in accounts]
-
-
-def project_folders():
-    """Likely project folders: ~/Development and the folders directly inside it."""
-    base = Path.home() / 'Development'
-    found = [base] if base.is_dir() else []
-    if base.is_dir():
-        found += sorted((path for path in base.iterdir() if path.is_dir() and not path.name.startswith('.')),
-                        key=lambda path: path.name.casefold())
-    return [str(path) for path in found]
-
-
-def short(path):
-    return str(path).replace(str(Path.home()), '~', 1)
 
 
 ACTION_HINTS = {

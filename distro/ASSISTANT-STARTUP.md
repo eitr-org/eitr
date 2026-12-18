@@ -1,7 +1,8 @@
 # Interactive assistant startup
 
-Eitr interactive launchers start in the user's home, after selecting the account
-environment. Ollama and headless read-only calls retain their own behavior.
+SUPER + A and Ask the AI select the account for the user's home before applying
+trust and starting there. Walker uses the chosen project folder for session lists
+and launches. Read-only helpers use their working directory. Ollama stays local.
 Startup does not write per-CLI instruction files. The packaged Eitr skill is
 seeded separately as described below. Trusting home also trusts its descendants
 according to the CLI's own trust rules. Existing trust entries remain intact.
@@ -95,8 +96,8 @@ Every qualifying model receives serialized repository text in its prompt and has
 no tools at all: no shell, file reads, web, MCP or subagents. Repository instructions
 cannot grant capabilities. No user secrets, credentials, configuration contents or
 local machine paths are added to the prompt. Ollama uses its fixed tool-free
-loopback `/api/generate` endpoint. Claude uses the selected Claude account through
-`eitr_ai_accounts.environment`, and sends the text to its provider.
+loopback `/api/generate` endpoint. Claude resolves the account for its temporary review workspace through
+`eitr_ai_accounts.environment` and sends the text to its provider.
 
 Verified against this machine's installed `--help` on 2026-10-29, without starting
 any assistant session. OpenCode help was retried with temporary XDG directories

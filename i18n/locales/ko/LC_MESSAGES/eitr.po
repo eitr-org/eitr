@@ -94,6 +94,9 @@ msgstr "'{spoken}'은(는) 올바른 시간이 아닙니다: 10m, 1h30m 또는 1
 msgid "(none)"
 msgstr "(없음)"
 
+msgid "(portable settings only)"
+msgstr "(이전 가능한 설정만)"
+
 msgid "+: add folder"
 msgstr "+: 폴더 추가"
 
@@ -1131,6 +1134,12 @@ msgstr "클립보드에 복사되었습니다."
 
 msgid "Copy path"
 msgstr "경로 복사"
+
+msgid "Copy settings from Default"
+msgstr "기본값에서 설정 복사"
+
+msgid "Copy these files?"
+msgstr "이 파일들을 복사할까요?"
 
 msgid "Copying needs wl-copy."
 msgstr "복사하려면 wl-copy가 필요합니다."
@@ -2530,6 +2539,9 @@ msgstr "잘못된 EITR include 블록입니다. ~/.gitconfig를 수동으로 검
 msgid "Malformed base64 content in exported WiFi profile: {name}"
 msgstr "내보낸 WiFi 프로필의 Base64 내용이 손상됨: {name}"
 
+msgid "Manage folder rules in Walker > Development > AI > Accounts."
+msgstr "Walker > 개발 > AI > 계정에서 폴더 규칙을 관리하세요."
+
 msgid "Managed databases"
 msgstr "관리형 데이터베이스"
 
@@ -2695,6 +2707,9 @@ msgstr "복원할 로그인 계정이 없습니다"
 msgid "No matches"
 msgstr "일치하는 항목 없음"
 
+msgid "No new files to copy."
+msgstr "복사할 새 파일이 없습니다."
+
 msgid "No other display named {value}"
 msgstr "{value} 이름을 가진 다른 디스플레이가 없습니다"
 
@@ -2784,6 +2799,9 @@ msgstr "사용자의 테마가 아닙니다"
 
 msgid "Not one of your wallpapers"
 msgstr "사용자의 배경화면이 아닙니다"
+
+msgid "Not used yet"
+msgstr "아직 사용되지 않음"
 
 msgid "Nothing changed."
 msgstr "변경된 내용이 없습니다."
@@ -3991,6 +4009,9 @@ msgstr "기록된 패키지/앱 다시 설치 건너뛰기"
 msgid "Skipped snapshot boot entries."
 msgstr "스냅샷 부팅 항목을 건너뛰었습니다."
 
+msgid "Skipped {path}"
+msgstr "{path} 건너뜀"
+
 msgid "Skipped {pattern}: only plain existing folders can be imported."
 msgstr "{pattern} 건너뜀: 기존의 일반 폴더만 가져올 수 있습니다."
 
@@ -5061,6 +5082,12 @@ msgstr "{picked}의 저장소에 {label}을(를) 사용하시겠습니까?"
 
 msgid "Use {label} in every folder without its own account?"
 msgstr "자체 계정이 없는 모든 폴더에서 {label}을(를) 사용하시겠습니까?"
+
+msgid "Use {label} in folder"
+msgstr "{label} 계정을 사용할 폴더 선택"
+
+msgid "Use {label} in {picked}?"
+msgstr "{picked}에서 {label} 계정을 사용할까요?"
 
 msgid "Use {picked} for {label}?"
 msgstr "{label}에 {picked}을(를) 사용하시겠습니까?"

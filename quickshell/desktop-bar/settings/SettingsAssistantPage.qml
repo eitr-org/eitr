@@ -32,6 +32,7 @@ Column {
     Component.onDestruction: DesktopData.releaseOwner(pageBody)
     onObservingUsageChanged: demand()
     PreferenceWatch { path: pageBody.view.live && pageBody.view.active ? Eitr.Paths.config("eitr/ai.json") : ""; onChanged: pageBody.helper.refresh() }
+    PreferenceWatch { path: pageBody.view.live && pageBody.view.active ? Eitr.Paths.config("eitr/ai-accounts.json") : ""; onChanged: pageBody.helper.refresh() }
     TabStrip { foreground: SettingsPalette.foreground; gold: SettingsPalette.gold; carved: true;
         width: parent.width
         height: 42

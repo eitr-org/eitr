@@ -113,6 +113,7 @@ def assistants():
     import eitr_local_assistant
     items = []
     choices = []
+    default_action = table('menus').get('Make Default', 'Make Default')
     for identifier, definition in definitions().items():
         installed = available(identifier)
         controls = [] if installed else [{'title': 'Install', 'command': terminal('walker/scripts/actions/install/software.py', 'recipe', 'ai', identifier)}]
@@ -120,13 +121,15 @@ def assistants():
             choices.append({'value': identifier, 'label': definition['label']})
             accounts = account_rows(identifier)
             for account in accounts.get('accounts', []):
-                controls.append({'title': account['label'], 'detail': 'Current' if account.get('current') else '',
+                controls.append({'title': account['label'], 'detail': account.get('detail', ''),
+                                 'buttonLabel': default_action, 'readOnly': account.get('current', False),
                                  'command': ['python3', str(code('walker/scripts/actions/ai-accounts.py')), 'switch', identifier, account['id']]})
                 if account['id'] != 'default':
                     controls.append({'title': 'Delete Account', 'detail': account['label'],
                                      'command': terminal('walker/scripts/actions/ai-accounts.py', 'delete', identifier, account['id'])})
             if accounts.get('supported'):
-                controls.append({'title': 'Add Account…', 'command': terminal('walker/scripts/actions/ai-accounts.py', 'add', identifier)})
+                controls.append({'title': 'Add Account…', 'detail': tr('Manage folder rules in Walker > Development > AI > Accounts.'),
+                                 'command': terminal('walker/scripts/actions/ai-accounts.py', 'add', identifier)})
         items.append({'title': definition['label'], 'detail': 'Installed' if installed else 'Not installed', 'controls': controls})
     local_ready = eitr_local_assistant.installed()
     if local_ready:

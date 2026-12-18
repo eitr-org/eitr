@@ -9,7 +9,7 @@ import subprocess
 import tempfile
 
 from eitr_assistants import executable
-from eitr_ai_accounts import environment as account_environment, config_folder
+from eitr_ai_accounts import environment as account_environment, config_folder, account_for, DEFAULT, load as account_settings
 import eitr_local_assistant
 from eitr_i18n import tr
 from eitr_paths import code, state
@@ -52,7 +52,7 @@ def gemini_signed_in():
     if os.environ.get('GEMINI_API_KEY') or os.environ.get('GOOGLE_API_KEY'):
         return True
     try:
-        settings = json.loads((config_folder('gemini') / 'settings.json').read_bytes())
+        settings = json.loads((config_folder('gemini', directory=Path.cwd()) / 'settings.json').read_bytes())
         return settings.get('security', {}).get('auth', {}).get('selectedType') in ('gemini-api-key', 'vertex-ai')
     except (OSError, ValueError, AttributeError):
         return False
@@ -60,7 +60,7 @@ def gemini_signed_in():
 
 def connected():
     """Offline hints only; never refresh credentials or start a CLI to check auth."""
-    homes = {identifier: config_folder(identifier) for identifier in ('claude', 'codex', 'copilot', 'grok')}
+    homes = {identifier: config_folder(identifier, directory=Path.cwd()) for identifier in ('claude', 'codex', 'copilot', 'grok')}
     signed = {'claude': credential(homes['claude'] / '.credentials.json', 'claudeAiOauth', 'accessToken'),
               'codex': credential(homes['codex'] / 'auth.json', 'tokens', 'access_token'),
               'copilot': copilot_signed_in(homes['copilot'] / 'config.json'),
@@ -106,7 +106,8 @@ def ask(identifier, question, *, announce=True, response_format=None, process_st
     binary = connected().get(identifier) if not os.environ.get(DEPTH) else None
     if not binary:
         raise ValueError(tr('This assistant is unavailable.'))
-    environment = account_environment(identifier, dict(os.environ, **{DEPTH: '1'}))
+    directory = Path.cwd()
+    environment = account_environment(identifier, dict(os.environ, **{DEPTH: '1'}), directory=directory)
     environment['PATH'] = str(binary.parent) + os.pathsep + environment.get('PATH', '')
     caller = LABELS.get(os.environ.get('EITR_ASSISTANTS_CALLER'), tr('Assistant'))
     try:
@@ -119,7 +120,7 @@ def ask(identifier, question, *, announce=True, response_format=None, process_st
     process = subprocess.Popen(command(identifier, binary, question), stdin=subprocess.PIPE,
                                stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True,
                                encoding='utf-8', errors='replace', env=environment,
-                               cwd=Path.cwd(), start_new_session=True)
+                               cwd=directory, start_new_session=True)
     if process_started is not None:
         process_started(process)
     try:
@@ -233,9 +234,9 @@ def atomic(path, original, updated):
             os.unlink(temporary)
 
 
-def settings_path():
+def settings_path(account):
     """Claude Code's user settings, read only to check the entry Eitr registered."""
-    directory = os.environ.get('CLAUDE_CONFIG_DIR')
+    directory = account_environment('claude', account=account).get('CLAUDE_CONFIG_DIR')
     return Path(directory) / '.claude.json' if directory else Path.home() / '.claude.json'
 
 
@@ -244,19 +245,21 @@ def registration(identifier):
             'env': {'EITR_ASSISTANTS_CALLER': identifier}}
 
 
-def run_cli(binary, arguments):
+def run_cli(identifier, account, binary, arguments):
     return subprocess.run([str(binary), *arguments], stdin=subprocess.DEVNULL, capture_output=True,
-                          text=True, timeout=30, check=False)
+                          text=True, timeout=30, check=False, env=account_environment(identifier, account=account))
 
 
-def registered(identifier, binary):
+def registered(identifier, binary, account=None):
     """The tool's own "assistants" MCP entry as {command, args, env}, or None.
 
     Never starts the server: Claude's `mcp get` would health-check it, so its
     settings file is read instead; Codex's `mcp get --json` only prints config.
     """
+    if account is None:
+        account = account_for(identifier, Path.cwd())
     if identifier in ('claude', 'gemini'):
-        path = settings_path() if identifier == 'claude' else Path.home() / '.gemini/settings.json'
+        path = settings_path(account) if identifier == 'claude' else config_folder('gemini', account=account) / 'settings.json'
         if not path.exists():
             return None
         servers = json.loads(path.read_bytes()).get('mcpServers', {})
@@ -265,13 +268,13 @@ def registered(identifier, binary):
             return None
         return {'command': entry.get('command'), 'args': entry.get('args'), 'env': entry.get('env')}
     if identifier == 'grok':
-        result = run_cli(binary, ['mcp', 'list', '--json'])
+        result = run_cli(identifier, account, binary, ['mcp', 'list', '--json'])
         if result.returncode:
             return None
         entry = next((item for item in json.loads(result.stdout)
                       if isinstance(item, dict) and item.get('name') == SERVER and item.get('scope') == 'user'), None)
         return None if entry is None else {'command': entry.get('command'), 'args': entry.get('args'), 'env': entry.get('env')}
-    result = run_cli(binary, ['mcp', 'get', SERVER, '--json'])
+    result = run_cli(identifier, account, binary, ['mcp', 'get', SERVER, '--json'])
     if result.returncode:
         return None
     found = json.loads(result.stdout)
@@ -335,12 +338,13 @@ def enable(identifiers):
         try:
             if binary is None:
                 raise ValueError(tr('This assistant is unavailable.'))
-            if registered(identifier, binary) is not None:
+            account = account_for(identifier, Path.cwd())
+            if registered(identifier, binary, account) is not None:
                 raise ValueError(tr('An assistants server already exists; settings were left unchanged.'))
-            result = run_cli(binary, add_command(identifier))
+            result = run_cli(identifier, account, binary, add_command(identifier))
             if result.returncode:
                 raise ValueError(tr('Settings could not be updated safely.'))
-            record['entries'].append({'identifier': identifier, 'entry': registration(identifier)})
+            record['entries'].append({'identifier': identifier, 'account': account, 'entry': registration(identifier)})
             save_record(record)
         except (OSError, ValueError, subprocess.TimeoutExpired) as error:
             errors.append(f'{LABELS[identifier]}: {error}')
@@ -357,11 +361,13 @@ def disable():
         identifier = edit['identifier']
         binary = executable(identifier)
         try:
-            current = registered(identifier, binary) if binary else None
+            account = edit.get('account', DEFAULT)
+            present = account == DEFAULT or account in account_settings(identifier).get('accounts', {})
+            current = registered(identifier, binary, account) if binary and present else None
             if current is not None:
                 if current != edit['entry']:
                     raise ValueError(tr('The assistants entry changed; it was left unchanged.'))
-                if run_cli(binary, remove_command(identifier)).returncode:
+                if run_cli(identifier, account, binary, remove_command(identifier)).returncode:
                     raise ValueError(tr('Settings changed; the entry could not be removed safely.'))
             record['entries'].remove(edit)
             save_record(record)

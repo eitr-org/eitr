@@ -109,3 +109,9 @@ export PATH="$HOME/.local/bin:$PATH"
 
 alias ls='eza --icons=auto --group-directories-first'
 alias ll='eza -la --icons=auto --group-directories-first --git'
+
+_eitr_ai_hook="${EITR_LIBRARY_ROOT:-/usr/share/eitr/lib}/ai-accounts.sh"
+if [[ -r "$_eitr_ai_hook" ]]; then
+  source "$_eitr_ai_hook"
+fi
+unset _eitr_ai_hook

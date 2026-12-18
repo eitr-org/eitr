@@ -602,7 +602,6 @@
   "See what takes space and clear caches, one question at a time": "查看空间占用并逐项清理缓存",
   "Select or preview this lockscreen": "选择或预览此锁屏",
   "Select tab {number}": "选择标签页 {number}",
-  "Select this account": "选择此账户",
   "Selection": "选区",
   "Selection: Copy": "选区：复制",
   "Selection: Save and Copy": "选区：保存并复制",
@@ -836,5 +835,11 @@
   "Roll dice and race the computer": "掷骰子与电脑竞速",
   "Snake": "贪吃蛇",
   "Stack pieces and clear lines": "堆叠方块并消除整行",
-  "Sudoku": "数独"
+  "Sudoku": "数独",
+  "Copy settings from Default": "从默认账户复制设置",
+  "Delete": "删除",
+  "Remove this account and its local configuration": "移除此账户及其本地配置",
+  "Review files before copying": "复制前检查文件",
+  "Use in Folder…": "在文件夹中使用…",
+  "Use this account in a folder and its subfolders": "在此文件夹及其子文件夹中使用此账户"
 }

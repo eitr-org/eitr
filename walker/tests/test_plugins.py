@@ -2274,7 +2274,7 @@ class AIReviewTests(unittest.TestCase):
             self.assertEqual(run.call_args.kwargs['timeout'], 180)
             self.assertFalse(run.call_args.kwargs.get('shell', False))
             self.assertFalse(run.call_args.kwargs.get('start_new_session', False))
-            environment.assert_called_once_with('claude')
+            environment.assert_called_once_with('claude', directory=Path(temporary))
 
     def test_default_selection_notice_and_no_unsupported_runner(self):
         import importlib.util

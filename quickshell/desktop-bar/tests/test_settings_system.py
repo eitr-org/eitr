@@ -58,9 +58,14 @@ class SettingsSystemTests(unittest.TestCase):
         self.assertEqual(result['access'], 'ask')
 
     def test_assistant_account_actions_are_direct_and_forms_use_task_terminals(self):
-        accounts = {'supported': True, 'accounts': [{'id': 'default', 'label': 'Default', 'current': True}, {'id': 'fixture', 'label': 'Example'}]}
+        accounts = {'supported': True, 'accounts': [{'id': 'default', 'label': 'Default', 'current': True, 'detail': 'Default'},
+                                                      {'id': 'fixture', 'label': 'Example', 'detail': 'Studio · Archive'}]}
         with patch('eitr_assistants.assistants', return_value={'codex': {'label': 'Example assistant'}}), patch('eitr_assistants.available', return_value=True), patch('eitr_ai_accounts.menu', return_value=accounts):
             result = settings.assistants()['items']
+        self.assertTrue(result[0]['controls'][0]['readOnly'])
+        self.assertEqual(result[0]['controls'][1]['detail'], 'Studio · Archive')
+        self.assertEqual(result[0]['controls'][1]['buttonLabel'], 'Make Default')
+        self.assertIn('Walker', result[0]['controls'][-1]['detail'])
         commands = [entry['command'] for item in result for entry in item['controls']]
         self.assertTrue(any('switch' in command and 'fixture' in command for command in commands))
         self.assertTrue(any('delete' in command and any('task-terminal.py' in argument for argument in command) for command in commands))

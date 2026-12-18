@@ -106,7 +106,7 @@ def launch(identifier, arguments, *, interactive=True, trusted=False):
     # npm entrypoints use /usr/bin/env node; use the Node version owning that tool.
     environment = dict(os.environ, PATH=str(binary.parent) + os.pathsep + os.environ.get('PATH', ''))
     from eitr_ai_accounts import environment as account_environment
-    environment = account_environment(identifier, environment)
+    environment = account_environment(identifier, environment, directory=Path.home() if trusted else Path.cwd())
     flags = FULL_ACCESS_FLAGS.get(identifier, []) if trusted and assistant_access() == 'full' else []
     if trusted:
         flags = [*flags, *interactive_context(identifier, environment)]

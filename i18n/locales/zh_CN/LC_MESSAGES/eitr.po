@@ -94,6 +94,9 @@ msgstr "'{spoken}' 不是有效时间：请尝试 10m、1h30m 或 18:30。"
 msgid "(none)"
 msgstr "(无)"
 
+msgid "(portable settings only)"
+msgstr "（仅限可迁移的设置）"
+
 msgid "+: add folder"
 msgstr "+: 添加文件夹"
 
@@ -1131,6 +1134,12 @@ msgstr "已复制到剪贴板。"
 
 msgid "Copy path"
 msgstr "复制路径"
+
+msgid "Copy settings from Default"
+msgstr "从默认账户复制设置"
+
+msgid "Copy these files?"
+msgstr "复制这些文件吗？"
 
 msgid "Copying needs wl-copy."
 msgstr "复制需要 wl-copy。"
@@ -2530,6 +2539,9 @@ msgstr "EITR include 块格式错误；请手动检查 ~/.gitconfig"
 msgid "Malformed base64 content in exported WiFi profile: {name}"
 msgstr "导出的 WiFi 配置文件中的 Base64 内容格式错误：{name}"
 
+msgid "Manage folder rules in Walker > Development > AI > Accounts."
+msgstr "请在 Walker > 开发 > AI > 账户中管理文件夹规则。"
+
 msgid "Managed databases"
 msgstr "托管数据库"
 
@@ -2695,6 +2707,9 @@ msgstr "不存在可恢复的登录账户"
 msgid "No matches"
 msgstr "无匹配项"
 
+msgid "No new files to copy."
+msgstr "没有可复制的新文件。"
+
 msgid "No other display named {value}"
 msgstr "没有其他名为 {value} 的显示器"
 
@@ -2784,6 +2799,9 @@ msgstr "不属于您的主题"
 
 msgid "Not one of your wallpapers"
 msgstr "不属于您的壁纸"
+
+msgid "Not used yet"
+msgstr "尚未使用"
 
 msgid "Nothing changed."
 msgstr "未更改任何内容。"
@@ -3991,6 +4009,9 @@ msgstr "跳过重装记录的软件包/应用"
 msgid "Skipped snapshot boot entries."
 msgstr "已跳过快照启动条目。"
 
+msgid "Skipped {path}"
+msgstr "已跳过 {path}"
+
 msgid "Skipped {pattern}: only plain existing folders can be imported."
 msgstr "已跳过 {pattern}：只能导入纯现有文件夹。"
 
@@ -5061,6 +5082,12 @@ msgstr "对 {picked} 中的仓库使用 {label}？"
 
 msgid "Use {label} in every folder without its own account?"
 msgstr "在所有没有独立账户的文件夹中使用 {label}？"
+
+msgid "Use {label} in folder"
+msgstr "选择使用 {label} 的文件夹"
+
+msgid "Use {label} in {picked}?"
+msgstr "在 {picked} 中使用 {label} 吗？"
 
 msgid "Use {picked} for {label}?"
 msgstr "对 {label} 使用 {picked}？"

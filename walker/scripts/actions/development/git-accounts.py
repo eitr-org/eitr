@@ -21,6 +21,7 @@ for parent in Path(__file__).resolve().parents:
         sys.path.insert(0, str(library))
         break
 sys.path.append(str(Path(__file__).resolve().parent))
+from eitr_account_folders import walker, approved as confirm_choice
 from eitr_terminal import wait_for_escape
 from eitr_paths import code, state, read_settings
 from eitr_i18n import tr
@@ -205,17 +206,8 @@ def show_existing(found):
     return True
 
 
-def walker(options, placeholder):
-    """Choose with Walker's dmenu; None when dismissed."""
-    result = subprocess.run([str(code('walker/bin/walker')), '--dmenu', '--placeholder', placeholder,
-                             '--width', '600', '--minheight', '100'],
-                            input=''.join(option + '\n' for option in options), text=True, capture_output=True)
-    answer = result.stdout.strip()
-    return answer if result.returncode == 0 and answer in options else None
-
-
 def approved(question):
-    return walker([tr('Cancel'), tr('Confirm')], question) == tr('Confirm')
+    return confirm_choice(question, walker)
 
 
 def notify(title, body=''):

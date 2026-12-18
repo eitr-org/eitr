@@ -110,6 +110,7 @@ class AccountTests(unittest.TestCase):
 
     def test_usage_hides_unreadable_accounts_and_preserves_isolation(self):
         account, _ = self.add_account()
+        accounts.set_folder('codex', account, Path.cwd())
         specification = importlib.util.spec_from_file_location('account_usage', ROOT / 'quickshell/desktop-bar/scripts/ai-usage.py')
         usage = importlib.util.module_from_spec(specification)
         specification.loader.exec_module(usage)
@@ -120,6 +121,7 @@ class AccountTests(unittest.TestCase):
         self.assertEqual([entry['label'] for entry in entries], ['Default'])
         self.assertEqual(entries[0]['windows'], [{'used': 10}])
         self.assertNotIn('private-token', json.dumps(result))
+        self.assertNotIn('CODEX_HOME', reader.call_args_list[0].args[0])
         self.assertEqual(reader.call_args_list[1].args[0]['CODEX_HOME'], str(accounts.folder('codex', account)))
 
     def test_menu_structure_and_delete_binding(self):
@@ -141,17 +143,25 @@ class AccountTests(unittest.TestCase):
             harness = r'''jsonDecode = function()
                 return {supported = SUPPORTED, accounts = {
                     {id = "default", label = "Default", current = true},
-                    {id = "0123456789abcdef0123456789abcdef", label = "Personal", current = false}}}
+                    {id = "0123456789abcdef0123456789abcdef", label = "Personal", current = false, folders = {"Examples"}, detail = "Examples"}}}
             end
             io.popen = function() return {read = function() return "{}" end, close = function() end} end
-            local entries = dofile("elephant/ai-account-entries.lua")("codex")()
+            local load = dofile("elephant/ai-account-entries.lua")
+            local entries, descendants = load("codex")()
             assert(entries[1].Text == "Default")
             assert(entries[1].State[1] == "current")
             assert(entries[1].Icon == "\239\128\140")
             assert(entries[1].Actions.ai_account_delete == nil)
-            assert(entries[2].Actions.ai_account_delete:find(" delete ", 1, true))
-            assert(entries[2].Actions.open:find(" switch ", 1, true))
             if SUPPORTED then
+                assert(entries[2].Actions.ai_account_delete:find(" delete ", 1, true))
+                assert(entries[2].SubMenu == "ai-codex-account" and entries[2].Subtext == "Examples")
+                lastMenuValue = function(parent) assert(parent == "ai-codex-accounts"); return entries[2].Value end
+                local actions = load("codex", "ai-codex-accounts")()
+                for index, command in ipairs({"copy", "delete", "switch", "remove-folder", "use-folder"}) do
+                    assert(actions[index].Actions.open:find(" " .. command .. " ", 1, true))
+                    assert(descendants[2].entries[index].Actions.open == actions[index].Actions.open)
+                    assert(actions[index].Actions.open:find(entries[2].Value, 1, true))
+                end
                 assert(entries[3].Text == "Add Account…")
             else
                 assert(entries[3].Text == "Separate accounts unavailable")

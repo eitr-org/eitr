@@ -482,7 +482,6 @@
   "See what takes space and clear caches, one question at a time": "See what takes space and clear caches, one question at a time",
   "Select or preview this lockscreen": "Select or preview this lockscreen",
   "Select tab {number}": "Select tab {number}",
-  "Select this account": "Select this account",
   "Selection": "Selection",
   "Selection: Copy": "Selection: Copy",
   "Selection: Save and Copy": "Selection: Save and Copy",
@@ -836,5 +835,11 @@
   "Roll dice and race the computer": "Roll dice and race the computer",
   "Snake": "Snake",
   "Stack pieces and clear lines": "Stack pieces and clear lines",
-  "Sudoku": "Sudoku"
+  "Sudoku": "Sudoku",
+  "Copy settings from Default": "Copy settings from Default",
+  "Delete": "Delete",
+  "Remove this account and its local configuration": "Remove this account and its local configuration",
+  "Review files before copying": "Review files before copying",
+  "Use in Folder…": "Use in Folder…",
+  "Use this account in a folder and its subfolders": "Use this account in a folder and its subfolders"
 }

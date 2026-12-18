@@ -1897,5 +1897,14 @@
   "Invalid local Ollama model name.": "ローカルの Ollama モデル名が無効です。",
   "The local Ollama model is unavailable.": "ローカルの Ollama モデルを利用できません。",
   "{model}, about {size}": "{model}（約 {size}）",
-  "Setup downloads Ollama (Arch package ollama, about 15 MB) and the model {model} if needed.": "必要に応じて Ollama（Arch パッケージ ollama、約 15 MB）とモデル {model} をダウンロードします。"
+  "Setup downloads Ollama (Arch package ollama, about 15 MB) and the model {model} if needed.": "必要に応じて Ollama（Arch パッケージ ollama、約 15 MB）とモデル {model} をダウンロードします。",
+  "(portable settings only)": "（移行可能な設定のみ）",
+  "Copy settings from Default": "デフォルトから設定をコピー",
+  "Copy these files?": "これらのファイルをコピーしますか？",
+  "Manage folder rules in Walker > Development > AI > Accounts.": "フォルダのルールは Walker > 開発 > AI > アカウントで管理できます。",
+  "No new files to copy.": "コピーする新しいファイルはありません。",
+  "Not used yet": "未使用",
+  "Skipped {path}": "{path} をスキップしました",
+  "Use {label} in folder": "{label} を使うフォルダを選択",
+  "Use {label} in {picked}?": "{picked} で {label} を使用しますか？"
 }

@@ -1897,5 +1897,14 @@
   "Invalid local Ollama model name.": "本地 Ollama 模型名称无效。",
   "The local Ollama model is unavailable.": "本地 Ollama 模型不可用。",
   "{model}, about {size}": "{model}（约 {size}）",
-  "Setup downloads Ollama (Arch package ollama, about 15 MB) and the model {model} if needed.": "如有需要，安装程序会下载 Ollama（Arch 软件包 ollama，约 15 MB）和模型 {model}。"
+  "Setup downloads Ollama (Arch package ollama, about 15 MB) and the model {model} if needed.": "如有需要，安装程序会下载 Ollama（Arch 软件包 ollama，约 15 MB）和模型 {model}。",
+  "(portable settings only)": "（仅限可迁移的设置）",
+  "Copy settings from Default": "从默认账户复制设置",
+  "Copy these files?": "复制这些文件吗？",
+  "Manage folder rules in Walker > Development > AI > Accounts.": "请在 Walker > 开发 > AI > 账户中管理文件夹规则。",
+  "No new files to copy.": "没有可复制的新文件。",
+  "Not used yet": "尚未使用",
+  "Skipped {path}": "已跳过 {path}",
+  "Use {label} in folder": "选择使用 {label} 的文件夹",
+  "Use {label} in {picked}?": "在 {picked} 中使用 {label} 吗？"
 }

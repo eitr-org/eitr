@@ -60,7 +60,7 @@ def ask_claude(question, workspace):
     if binary is None:
         raise ValueError('Unavailable')
     result = subprocess.run(claude_command(binary), input=question, text=True, capture_output=True,
-                            cwd=workspace, env=account_environment('claude'), timeout=TIMEOUT, check=False)
+                            cwd=workspace, env=account_environment('claude', directory=workspace), timeout=TIMEOUT, check=False)
     if result.returncode:
         raise ValueError('Assistant failed')
     return result.stdout

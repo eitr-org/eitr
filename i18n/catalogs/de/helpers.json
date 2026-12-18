@@ -1897,5 +1897,14 @@
   "Invalid local Ollama model name.": "Ungültiger lokaler Ollama-Modellname.",
   "The local Ollama model is unavailable.": "Das lokale Ollama-Modell ist nicht verfügbar.",
   "{model}, about {size}": "{model}, etwa {size}",
-  "Setup downloads Ollama (Arch package ollama, about 15 MB) and the model {model} if needed.": "Bei Bedarf lädt die Einrichtung Ollama (Arch-Paket ollama, etwa 15 MB) und das Modell {model} herunter."
+  "Setup downloads Ollama (Arch package ollama, about 15 MB) and the model {model} if needed.": "Bei Bedarf lädt die Einrichtung Ollama (Arch-Paket ollama, etwa 15 MB) und das Modell {model} herunter.",
+  "(portable settings only)": "(nur übertragbare Einstellungen)",
+  "Copy settings from Default": "Einstellungen von Standard kopieren",
+  "Copy these files?": "Diese Dateien kopieren?",
+  "Manage folder rules in Walker > Development > AI > Accounts.": "Ordnerregeln in Walker unter Entwicklung > KI > Konten verwalten.",
+  "No new files to copy.": "Keine neuen Dateien zum Kopieren.",
+  "Not used yet": "Noch nicht verwendet",
+  "Skipped {path}": "Übersprungen: {path}",
+  "Use {label} in folder": "Ordner für {label} auswählen",
+  "Use {label} in {picked}?": "{label} in {picked} verwenden?"
 }

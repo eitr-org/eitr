@@ -94,6 +94,9 @@ msgstr "'{spoken}' no es una hora válida: prueba 10m, 1h30m o 18:30."
 msgid "(none)"
 msgstr "(ninguno)"
 
+msgid "(portable settings only)"
+msgstr "(solo ajustes transferibles)"
+
 msgid "+: add folder"
 msgstr "+: añadir carpeta"
 
@@ -1131,6 +1134,12 @@ msgstr "Copiado al portapapeles."
 
 msgid "Copy path"
 msgstr "Copiar ruta"
+
+msgid "Copy settings from Default"
+msgstr "Copiar ajustes de Predeterminado"
+
+msgid "Copy these files?"
+msgstr "¿Copiar estos archivos?"
 
 msgid "Copying needs wl-copy."
 msgstr "La copia requiere wl-copy."
@@ -2530,6 +2539,9 @@ msgstr "Bloque include de EITR mal formado; revisa ~/.gitconfig manualmente"
 msgid "Malformed base64 content in exported WiFi profile: {name}"
 msgstr "Contenido base64 mal formado en el perfil WiFi exportado: {name}"
 
+msgid "Manage folder rules in Walker > Development > AI > Accounts."
+msgstr "Gestiona las reglas de carpeta en Walker > Desarrollo > IA > Cuentas."
+
 msgid "Managed databases"
 msgstr "Bases de datos gestionadas"
 
@@ -2695,6 +2707,9 @@ msgstr "No hay ninguna cuenta de acceso que restaurar"
 msgid "No matches"
 msgstr "Sin resultados"
 
+msgid "No new files to copy."
+msgstr "No hay archivos nuevos para copiar."
+
 msgid "No other display named {value}"
 msgstr "No hay otra pantalla llamada {value}"
 
@@ -2784,6 +2799,9 @@ msgstr "No es uno de tus temas"
 
 msgid "Not one of your wallpapers"
 msgstr "No es uno de tus fondos de pantalla"
+
+msgid "Not used yet"
+msgstr "Todavía sin usar"
 
 msgid "Nothing changed."
 msgstr "No se cambió nada."
@@ -3991,6 +4009,9 @@ msgstr "Omitir la reinstalación de paquetes/apps registrados"
 msgid "Skipped snapshot boot entries."
 msgstr "Se omitieron las entradas de arranque de instantáneas."
 
+msgid "Skipped {path}"
+msgstr "Se omitió {path}"
+
 msgid "Skipped {pattern}: only plain existing folders can be imported."
 msgstr "Se omitió {pattern}: solo se pueden importar carpetas existentes sin patrones."
 
@@ -5061,6 +5082,12 @@ msgstr "¿Usar {label} para los repositorios de {picked}?"
 
 msgid "Use {label} in every folder without its own account?"
 msgstr "¿Usar {label} en todas las carpetas sin cuenta propia?"
+
+msgid "Use {label} in folder"
+msgstr "Elegir carpeta para {label}"
+
+msgid "Use {label} in {picked}?"
+msgstr "¿Usar {label} en {picked}?"
 
 msgid "Use {picked} for {label}?"
 msgstr "¿Usar {picked} para {label}?"

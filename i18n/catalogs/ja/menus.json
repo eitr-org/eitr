@@ -602,7 +602,6 @@
   "See what takes space and clear caches, one question at a time": "容量の使用状況を確認してキャッシュを削除（1問ずつ確認）",
   "Select or preview this lockscreen": "このロック画面を選択またはプレビュー",
   "Select tab {number}": "タブ {number} を選択",
-  "Select this account": "このアカウントを選択",
   "Selection": "選択範囲",
   "Selection: Copy": "選択範囲: コピー",
   "Selection: Save and Copy": "選択範囲: 保存とコピー",
@@ -836,5 +835,11 @@
   "Roll dice and race the computer": "サイコロを振ってコンピューターと競う",
   "Snake": "スネーク",
   "Stack pieces and clear lines": "ブロックを積んで列を消す",
-  "Sudoku": "数独"
+  "Sudoku": "数独",
+  "Copy settings from Default": "デフォルトから設定をコピー",
+  "Delete": "削除",
+  "Remove this account and its local configuration": "このアカウントとローカル設定を削除",
+  "Review files before copying": "コピー前にファイルを確認",
+  "Use in Folder…": "フォルダで使用…",
+  "Use this account in a folder and its subfolders": "このフォルダとサブフォルダでこのアカウントを使用"
 }

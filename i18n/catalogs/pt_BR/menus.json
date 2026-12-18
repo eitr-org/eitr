@@ -602,7 +602,6 @@
   "See what takes space and clear caches, one question at a time": "Veja o que leva espaço e limpar caches, uma pergunta de cada vez",
   "Select or preview this lockscreen": "Selecionar ou visualizar esta tela de bloqueio",
   "Select tab {number}": "Selecionar aba {number}",
-  "Select this account": "Selecionar esta conta",
   "Selection": "Seleção",
   "Selection: Copy": "Seleção: copiar",
   "Selection: Save and Copy": "Seleção: Salvar e Copiar",
@@ -836,5 +835,11 @@
   "Roll dice and race the computer": "Lance os dados e dispute com o computador",
   "Snake": "Cobrinha",
   "Stack pieces and clear lines": "Empilhe peças e elimine linhas",
-  "Sudoku": "Sudoku"
+  "Sudoku": "Sudoku",
+  "Copy settings from Default": "Copiar configurações de Padrão",
+  "Delete": "Excluir",
+  "Remove this account and its local configuration": "Remover esta conta e sua configuração local",
+  "Review files before copying": "Revisar os arquivos antes de copiar",
+  "Use in Folder…": "Usar na pasta…",
+  "Use this account in a folder and its subfolders": "Usar esta conta em uma pasta e suas subpastas"
 }
