@@ -1,0 +1,41 @@
+const assert = require("node:assert/strict")
+const game = require("./model")("Go")
+for (const size of [9,13,19]) for (let level=0;level<4;level++) {
+    const state = game.initial(size,false,level,true)
+    for (let pos=0;pos<size*size;pos++) assert.equal(game.parse(size,game.vertex(size,pos)),pos)
+    assert.equal(state.setup.length,[3,2,0,0][level])
+    assert.ok(game.setupCommands(state).includes("boardsize "+size))
+    assert.ok(game.engine(level,true).includes("--chinese-rules"))
+    assert.equal(game.reply(state,"resign").result,game.color(-state.turn))
+    assert.equal(game.reply(state,"I4"),state)
+}
+let state = game.initial(9,false,0,false)
+for (const pos of [1,0,9]) state = game.play(state,pos)
+assert.equal(state.board[0],0)
+assert.equal(state.captured[0],1)
+assert.equal(game.play(state,0),state)
+assert.equal(game.play(state,1),state)
+state = game.initial(9,false,0,false)
+for (const pos of [1,9,19]) state.board[pos]=-1
+for (const pos of [10,2,12,20]) state.board[pos]=1
+state=game.play(state,11)
+assert.equal(state.board[10],0)
+assert.equal(game.play(state,10),state)
+state=game.play(game.play(state,-1),-1)
+assert.ok(state.review)
+assert.equal(game.play(state,15),state)
+state=game.mark(state,1)
+assert.ok(state.dead.includes(1))
+assert.equal(game.mark(state,1).dead.length,0)
+state=game.initial(9,false,0,false)
+state.board[1]=state.board[9]=-1
+state.board[79]=state.board[71]=1
+state.captured=[2,1]
+state=game.play(game.play(state,-1),-1)
+const result=game.finish(state)
+assert.equal(result.territory[0],-1)
+assert.equal(result.territory[80],1)
+assert.equal(result.territory[40],0)
+assert.equal(result.totals.join(","),"3,8.5")
+assert.equal(game.score({...state,chinese:true,komi:7.5}).totals.join(","),"3,10.5")
+assert.equal(result.result,"white")

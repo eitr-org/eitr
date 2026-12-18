@@ -157,6 +157,9 @@
     "Accent": [
       "quickshell/desktop-bar/capture/BeautifyContent.qml"
     ],
+    "Accept": [
+      "quickshell/games/BackgammonView.qml"
+    ],
     "Accounts & Security": [
       "quickshell/desktop-bar/figures/LauncherFigure.qml",
       "quickshell/desktop-bar/settings/SettingsIndex.js"
@@ -415,6 +418,9 @@
     "Back to your location": [
       "quickshell/desktop-bar/drop/DropWeatherDetail.qml"
     ],
+    "Backgammon": [
+      "quickshell/games/GamesView.qml"
+    ],
     "Background": [
       "quickshell/desktop-bar/plugins/PluginWidgetControls.qml"
     ],
@@ -446,6 +452,9 @@
     "Battery health: {percent}%": [
       "quickshell/desktop-bar/panels/BatteryMenu.qml"
     ],
+    "Bear off": [
+      "quickshell/games/BackgammonView.qml"
+    ],
     "Beautify screenshot": [
       "quickshell/desktop-bar/capture/BeautifyContent.qml"
     ],
@@ -467,6 +476,18 @@
     ],
     "Beside the workspaces.": [
       "quickshell/desktop-bar/settings/SettingsBarIconsPage.qml"
+    ],
+    "Best": [
+      "quickshell/games/GamesView.qml"
+    ],
+    "Black": [
+      "quickshell/games/Duel.qml"
+    ],
+    "Black to move": [
+      "quickshell/games/Duel.qml"
+    ],
+    "Black wins": [
+      "quickshell/games/GamesView.qml"
     ],
     "Blanks the screens.": [
       "quickshell/desktop-bar/settings/SettingsIdleSheet.qml"
@@ -508,6 +529,9 @@
     "Bottom": [
       "quickshell/desktop-bar/panels/DisplaySettingsEditor.qml"
     ],
+    "Brazilian Dama": [
+      "quickshell/games/DamaView.qml"
+    ],
     "Break": [
       "quickshell/desktop-bar/clock/FocusPage.qml",
       "quickshell/desktop-bar/components/FocusTimerControls.qml"
@@ -518,6 +542,9 @@
     "Break length": [
       "quickshell/desktop-bar/settings/SettingsCatalog.js",
       "quickshell/desktop-bar/settings/SettingsFocusPage.qml"
+    ],
+    "Bridge": [
+      "quickshell/games/MahjongView.qml"
     ],
     "Brightness": [
       "quickshell/desktop-bar/bar/BarMomentSources.qml",
@@ -576,6 +603,13 @@
     "Cancel preview": [
       "quickshell/desktop-bar/settings/SettingsAppearancePage.qml"
     ],
+    "Capture required": [
+      "quickshell/games/DamaView.qml"
+    ],
+    "Captured": [
+      "quickshell/games/ChessView.qml",
+      "quickshell/games/GoView.qml"
+    ],
     "Cards": [
       "quickshell/desktop-bar/figures/SettingsWindowFigure.qml"
     ],
@@ -626,6 +660,9 @@
     "Chat with %1": [
       "quickshell/desktop-bar/panels/ControlCenterNavigation.qml"
     ],
+    "Check": [
+      "quickshell/games/ChessView.qml"
+    ],
     "Check This PC": [
       "quickshell/desktop-bar/settings/SettingsCatalog.js",
       "quickshell/desktop-bar/settings/SettingsCheckPage.qml",
@@ -645,8 +682,17 @@
     "Checking status…": [
       "quickshell/desktop-bar/panels/RemoteAccessContent.qml"
     ],
+    "Chess": [
+      "quickshell/games/GamesView.qml"
+    ],
     "Chinese (Pinyin)": [
       "quickshell/desktop-bar/components/SettingsInputMethodsCard.qml"
+    ],
+    "Chinese scoring": [
+      "quickshell/games/GoView.qml"
+    ],
+    "Choose a column": [
+      "quickshell/games/FourView.qml"
     ],
     "Choose a file…": [
       "quickshell/desktop-bar/clock/AlarmEditor.qml",
@@ -826,6 +872,9 @@
     "Completed rounds: {rounds}": [
       "quickshell/desktop-bar/clock/FocusPage.qml"
     ],
+    "Computer": [
+      "quickshell/games/Duel.qml"
+    ],
     "Configure fcitx5…": [
       "quickshell/desktop-bar/components/SettingsInputMethodsCard.qml"
     ],
@@ -972,6 +1021,9 @@
     "Could not save recording settings": [
       "quickshell/desktop-bar/panels/ObsMenu.qml"
     ],
+    "Could not save results": [
+      "quickshell/games/GamesView.qml"
+    ],
     "Could not save the picture": [
       "quickshell/desktop-bar/capture/BeautifyContent.qml"
     ],
@@ -1042,8 +1094,14 @@
       "quickshell/desktop-bar/settings/SettingsAppearancePage.qml",
       "quickshell/desktop-bar/settings/SettingsCatalog.js"
     ],
+    "D to draw · F to send to foundation · H for a hint": [
+      "quickshell/games/SolitaireView.qml"
+    ],
     "DNS": [
       "quickshell/desktop-bar/settings/SettingsWifiPage.qml"
+    ],
+    "Dama": [
+      "quickshell/games/GamesView.qml"
     ],
     "Dark": [
       "distro/store-kinds.json",
@@ -1058,6 +1116,9 @@
     "Data-only themes · Review selected sources": [
       "quickshell/desktop-bar/store/StoreInstallReview.qml",
       "quickshell/desktop-bar/store/StoreReview.qml"
+    ],
+    "Decline": [
+      "quickshell/games/BackgammonView.qml"
     ],
     "Default Assistant": [
       "quickshell/desktop-bar/settings/SettingsAssistantPage.qml",
@@ -1226,6 +1287,12 @@
     "Dotfiles": [
       "quickshell/desktop-bar/figures/LauncherFigure.qml"
     ],
+    "Double": [
+      "quickshell/games/BackgammonView.qml"
+    ],
+    "Doubling cube": [
+      "quickshell/games/BackgammonView.qml"
+    ],
     "Down": [
       "tools/choice-lists.json"
     ],
@@ -1242,7 +1309,14 @@
     "Drag to any angle, or turn by 45°.": [
       "quickshell/desktop-bar/plugins/PluginWidgetControls.qml"
     ],
+    "Draw": [
+      "quickshell/games/GamesView.qml"
+    ],
+    "Draw cards": [
+      "quickshell/games/SolitaireView.qml"
+    ],
     "Drop": [
+      "quickshell/games/BlocksView.qml",
       "tools/choice-lists.json"
     ],
     "Drop icons here": [
@@ -1274,6 +1348,9 @@
     ],
     "Each delay counts from your last activity. Changes save automatically.": [
       "quickshell/desktop-bar/settings/SettingsIdleSheet.qml"
+    ],
+    "Easy": [
+      "quickshell/games/GamesView.qml"
     ],
     "Edit": [
       "quickshell/desktop-bar/clock/AlarmsPage.qml",
@@ -1308,6 +1385,9 @@
     ],
     "Eitr Calculator": [
       "quickshell/calculator/shell.qml"
+    ],
+    "Eitr Games": [
+      "quickshell/games/GamesView.qml"
     ],
     "Eitr and Eitr Light are built in. Switch themes before removing your current Store theme.": [
       "distro/store-kinds.json"
@@ -1348,6 +1428,9 @@
       "quickshell/desktop-bar/clock/TimerRow.qml",
       "quickshell/desktop-bar/clock/TimersPage.qml"
     ],
+    "English Checkers": [
+      "quickshell/games/DamaView.qml"
+    ],
     "Enroll Fingerprint": [
       "quickshell/desktop-bar/settings/SettingsCatalog.js"
     ],
@@ -1378,15 +1461,27 @@
     "Enterprise WiFi requires username, password, CA certificate and server domain": [
       "quickshell/desktop-bar/services/NetworkService.qml"
     ],
+    "Erase": [
+      "quickshell/games/SudokuView.qml"
+    ],
     "Event sounds": [
       "quickshell/desktop-bar/figures/SettingsWindowFigure.qml",
       "quickshell/desktop-bar/settings/SettingsSoundPage.qml"
     ],
+    "Expert": [
+      "quickshell/games/GamesView.qml"
+    ],
     "FIDO2 Security Key": [
       "quickshell/desktop-bar/settings/SettingsCatalog.js"
     ],
+    "Falling blocks": [
+      "quickshell/games/GamesView.qml"
+    ],
     "Fast movements carry the pointer further. Off moves it the same distance at any speed.": [
       "quickshell/desktop-bar/components/SettingsPointerCard.qml"
+    ],
+    "Fifty-move draw": [
+      "quickshell/games/GamesView.qml"
     ],
     "File manager": [
       "quickshell/desktop-bar/settings/SettingsCatalog.js"
@@ -1400,6 +1495,9 @@
     "Find lyrics on LRCLIB? The title, artist and album of each song you play are sent to lrclib.net.": [
       "quickshell/desktop-bar/media/MediaPage.qml"
     ],
+    "Finding a solvable deal…": [
+      "quickshell/games/SolitaireView.qml"
+    ],
     "Fingerprint": [
       "quickshell/desktop-bar/settings/SettingsCatalog.js"
     ],
@@ -1408,6 +1506,9 @@
     ],
     "Fit": [
       "tools/choice-lists.json"
+    ],
+    "Flip board": [
+      "quickshell/games/Duel.qml"
     ],
     "Float": [
       "quickshell/desktop-bar/panels/ControlCenterWindowInfo.qml"
@@ -1470,6 +1571,9 @@
     "Forget network?": [
       "quickshell/desktop-bar/settings/SettingsWifiPage.qml"
     ],
+    "Four in a Row": [
+      "quickshell/games/GamesView.qml"
+    ],
     "Full": [
       "tools/choice-lists.json"
     ],
@@ -1498,8 +1602,17 @@
       "quickshell/desktop-bar/settings/SettingsCatalog.js",
       "quickshell/desktop-bar/settings/SettingsWindowsPage.qml"
     ],
+    "GNU Go unavailable · Choose Two players": [
+      "quickshell/games/GoView.qml"
+    ],
     "Game Mode": [
       "quickshell/desktop-bar/panels/ControlCenterConnectivity.qml"
+    ],
+    "Game over": [
+      "quickshell/games/GamesView.qml"
+    ],
+    "Games": [
+      "quickshell/games/GamesView.qml"
     ],
     "Gateway": [
       "quickshell/desktop-bar/settings/SettingsWifiPage.qml"
@@ -1524,6 +1637,9 @@
     "Give each enabled step a longer delay than the step before it.": [
       "quickshell/desktop-bar/settings/SettingsIdleSheet.qml"
     ],
+    "Go": [
+      "quickshell/games/GamesView.qml"
+    ],
     "Go live": [
       "quickshell/desktop-bar/drop/DropObsPage.qml"
     ],
@@ -1542,6 +1658,12 @@
     ],
     "Handbook": [
       "quickshell/desktop-bar/panels/Handbook.qml"
+    ],
+    "Handicap": [
+      "quickshell/games/GoView.qml"
+    ],
+    "Hard": [
+      "quickshell/games/GamesView.qml"
     ],
     "Hardware": [
       "quickshell/desktop-bar/bar/BarZoneItems.qml",
@@ -1575,6 +1697,14 @@
     ],
     "Hide the bar; press SUPER + Shift + Space to restore it.": [
       "quickshell/desktop-bar/panels/ControlCenterConnectivity.qml"
+    ],
+    "Hint": [
+      "quickshell/games/MahjongView.qml",
+      "quickshell/games/SolitaireView.qml",
+      "quickshell/games/SudokuView.qml"
+    ],
+    "Hold": [
+      "quickshell/games/BlocksView.qml"
     ],
     "How far the pointer moves for the same hand movement.": [
       "quickshell/desktop-bar/components/SettingsPointerCard.qml"
@@ -1613,6 +1743,9 @@
     "Ignore the touchpad while typing": [
       "quickshell/desktop-bar/components/SettingsPointerCard.qml",
       "quickshell/desktop-bar/settings/SettingsCatalog.js"
+    ],
+    "Illegal move": [
+      "quickshell/games/GoView.qml"
     ],
     "Image viewer": [
       "quickshell/desktop-bar/settings/SettingsCatalog.js"
@@ -1676,11 +1809,17 @@
     "Installs packages": [
       "distro/store-kinds.json"
     ],
+    "Insufficient material": [
+      "quickshell/games/GamesView.qml"
+    ],
     "Interface": [
       "quickshell/desktop-bar/settings/SettingsWifiPage.qml"
     ],
     "Invalid assistant response.": [
       "quickshell/desktop-bar/panels/AssistantChat.qml"
+    ],
+    "Island": [
+      "quickshell/games/MahjongView.qml"
     ],
     "Island style": [
       "quickshell/desktop-bar/settings/SettingsBarPage.qml",
@@ -1691,6 +1830,9 @@
     ],
     "Japanese (Mozc)": [
       "quickshell/desktop-bar/components/SettingsInputMethodsCard.qml"
+    ],
+    "Japanese scoring": [
+      "quickshell/games/GoView.qml"
     ],
     "KNOWN DEVICES": [
       "quickshell/desktop-bar/drop/DropBluetoothDetail.qml",
@@ -1757,6 +1899,9 @@
     ],
     "Known networks": [
       "quickshell/desktop-bar/settings/SettingsWifiPage.qml"
+    ],
+    "Komi": [
+      "quickshell/games/GoView.qml"
     ],
     "Korean (Hangul)": [
       "quickshell/desktop-bar/components/SettingsInputMethodsCard.qml"
@@ -1842,6 +1987,9 @@
       "quickshell/desktop-bar/store/StoreGitThemeCard.qml",
       "quickshell/lockscreen/design-gallery.qml"
     ],
+    "Lines": [
+      "quickshell/games/BlocksView.qml"
+    ],
     "Link speed": [
       "quickshell/desktop-bar/settings/SettingsWifiPage.qml"
     ],
@@ -1918,6 +2066,9 @@
     "MAC address": [
       "quickshell/desktop-bar/settings/SettingsWifiPage.qml"
     ],
+    "Mahjong Solitaire": [
+      "quickshell/games/GamesView.qml"
+    ],
     "Mail": [
       "quickshell/desktop-bar/settings/SettingsCatalog.js"
     ],
@@ -1942,6 +2093,9 @@
     "Manual": [
       "quickshell/desktop-bar/panels/NightLightSection.qml"
     ],
+    "Mark dead groups, then score": [
+      "quickshell/games/GoView.qml"
+    ],
     "Match a window title": [
       "quickshell/desktop-bar/settings/SettingsWindowRulesPage.qml"
     ],
@@ -1962,6 +2116,7 @@
       "quickshell/desktop-bar/settings/SettingsCatalog.js"
     ],
     "Medium": [
+      "quickshell/games/GamesView.qml",
       "tools/choice-lists.json"
     ],
     "Meet the screen edge with slopes or straight sides.": [
@@ -1983,6 +2138,12 @@
     ],
     "Middle": [
       "quickshell/desktop-bar/panels/DisplaySettingsEditor.qml"
+    ],
+    "Mines left": [
+      "quickshell/games/MinesView.qml"
+    ],
+    "Minesweeper": [
+      "quickshell/games/GamesView.qml"
     ],
     "Minimise decorative movement.": [
       "quickshell/desktop-bar/settings/SettingsBarPage.qml",
@@ -2020,6 +2181,9 @@
     ],
     "Move up": [
       "quickshell/desktop-bar/components/KeyboardLayoutRow.qml"
+    ],
+    "Moves": [
+      "quickshell/games/SolitaireView.qml"
     ],
     "Moving {name} · arrow keys reorder, Enter or Space drops, Esc cancels": [
       "quickshell/desktop-bar/settings/SettingsBarIconsPage.qml"
@@ -2086,6 +2250,9 @@
     "New chat": [
       "quickshell/desktop-bar/panels/AssistantChat.qml"
     ],
+    "New game": [
+      "quickshell/games/GamesView.qml"
+    ],
     "New or changed hooks: %1": [
       "quickshell/desktop-bar/store/StoreUpdateRow.qml"
     ],
@@ -2107,6 +2274,7 @@
       "quickshell/desktop-bar/panels/Handbook.qml",
       "quickshell/desktop-bar/store/StoreDetail.qml",
       "quickshell/desktop-bar/store/StoreReview.qml",
+      "quickshell/games/BlocksView.qml",
       "quickshell/lockscreen/design-gallery.qml"
     ],
     "Next panel": [
@@ -2205,6 +2373,9 @@
     "No media playing": [
       "quickshell/desktop-bar/media/MediaCard.qml"
     ],
+    "No moves left": [
+      "quickshell/games/SolitaireView.qml"
+    ],
     "No networks": [
       "quickshell/desktop-bar/drop/DropWifiDetail.qml",
       "quickshell/desktop-bar/panels/WifiMenu.qml",
@@ -2221,6 +2392,9 @@
     ],
     "No paired devices": [
       "quickshell/desktop-bar/settings/SettingsBluetoothPage.qml"
+    ],
+    "No pairs": [
+      "quickshell/games/MahjongView.qml"
     ],
     "No playback applications": [
       "quickshell/desktop-bar/panels/AudioMenu.qml"
@@ -2438,6 +2612,11 @@
     "OpenCode": [
       "quickshell/desktop-bar/settings/SettingsCatalog.js"
     ],
+    "Opponent passed": [
+      "quickshell/games/BackgammonView.qml",
+      "quickshell/games/GoView.qml",
+      "quickshell/games/ReversiView.qml"
+    ],
     "Optional CJK input method (fcitx5)": [
       "quickshell/desktop-bar/components/SettingsInputMethodsCard.qml"
     ],
@@ -2526,9 +2705,17 @@
     "Pairing...": [
       "quickshell/desktop-bar/components/BluetoothConnector.qml"
     ],
+    "Pairs left": [
+      "quickshell/games/MahjongView.qml"
+    ],
     "Panel": [
       "distro/store-kinds.json",
       "quickshell/desktop-bar/plugins/PluginWidgetControls.qml"
+    ],
+    "Pass": [
+      "quickshell/games/BackgammonView.qml",
+      "quickshell/games/GoView.qml",
+      "quickshell/games/SolitaireView.qml"
     ],
     "Password": [
       "quickshell/desktop-bar/components/SettingsWifiCredentials.qml",
@@ -2553,7 +2740,8 @@
       "quickshell/desktop-bar/drop/DropObsPage.qml",
       "quickshell/desktop-bar/media/MediaCard.qml",
       "quickshell/desktop-bar/media/MediaStrip.qml",
-      "quickshell/desktop-bar/store/StoreDetail.qml"
+      "quickshell/desktop-bar/store/StoreDetail.qml",
+      "quickshell/games/Arcade.qml"
     ],
     "Pause notification popups.": [
       "quickshell/desktop-bar/settings/SettingsNotificationsPage.qml"
@@ -2568,6 +2756,9 @@
       "quickshell/desktop-bar/clock/TimerRow.qml",
       "quickshell/desktop-bar/components/FocusTimerControls.qml",
       "quickshell/desktop-bar/drop/DropObsPage.qml"
+    ],
+    "Pencil marks": [
+      "quickshell/games/SudokuView.qml"
     ],
     "Pending updates unavailable": [
       "quickshell/desktop-bar/settings/SettingsUpdatesPage.qml"
@@ -2698,6 +2889,9 @@
     ],
     "Profile picture": [
       "quickshell/desktop-bar/settings/SettingsUserPage.qml"
+    ],
+    "Promote pawn": [
+      "quickshell/games/ChessView.qml"
     ],
     "Protection": [
       "quickshell/desktop-bar/settings/SettingsSecurityPage.qml"
@@ -2912,6 +3106,10 @@
       "quickshell/desktop-bar/components/SettingsPointerCard.qml",
       "quickshell/desktop-bar/settings/SettingsCatalog.js"
     ],
+    "Resign": [
+      "quickshell/games/BackgammonView.qml",
+      "quickshell/games/Duel.qml"
+    ],
     "Resolution": [
       "quickshell/desktop-bar/panels/DisplaySettingsEditor.qml",
       "quickshell/desktop-bar/settings/SettingsCatalog.js"
@@ -2958,7 +3156,8 @@
       "quickshell/desktop-bar/clock/StopwatchPage.qml",
       "quickshell/desktop-bar/clock/TimersPage.qml",
       "quickshell/desktop-bar/components/FocusTimerControls.qml",
-      "quickshell/desktop-bar/drop/DropObsPage.qml"
+      "quickshell/desktop-bar/drop/DropObsPage.qml",
+      "quickshell/games/Arcade.qml"
     ],
     "Resume recording": [
       "quickshell/desktop-bar/panels/ObsMenu.qml",
@@ -2969,6 +3168,9 @@
     ],
     "Return to Password Authentication": [
       "quickshell/desktop-bar/settings/SettingsCatalog.js"
+    ],
+    "Reversi": [
+      "quickshell/games/GamesView.qml"
     ],
     "Revert": [
       "quickshell/desktop-bar/panels/BrightnessMenu.qml"
@@ -3005,6 +3207,12 @@
     "Right side": [
       "quickshell/desktop-bar/plugins/PluginManagement.qml",
       "quickshell/desktop-bar/settings/SettingsBarIconsPage.qml"
+    ],
+    "Right-click or F to flag · Click a satisfied number to clear its neighbours": [
+      "quickshell/games/MinesView.qml"
+    ],
+    "Roll": [
+      "quickshell/games/BackgammonView.qml"
     ],
     "Rotation": [
       "quickshell/desktop-bar/panels/DisplaySettingsEditor.qml",
@@ -3106,6 +3314,11 @@
     ],
     "Scene": [
       "quickshell/desktop-bar/panels/RecordingMenu.qml"
+    ],
+    "Score": [
+      "quickshell/games/Arcade.qml",
+      "quickshell/games/BackgammonView.qml",
+      "quickshell/games/GoView.qml"
     ],
     "Screen": [
       "quickshell/desktop-bar/panels/ControlCenterConnectivity.qml"
@@ -3324,6 +3537,9 @@
     "Shrink, grow or fill the screen width.": [
       "quickshell/desktop-bar/plugins/PluginWidgetControls.qml"
     ],
+    "Shuffle": [
+      "quickshell/games/MahjongView.qml"
+    ],
     "Shut Down": [
       "quickshell/lockscreen/themes/theme-wallpaper/Main.qml"
     ],
@@ -3365,11 +3581,17 @@
     "Smaller": [
       "quickshell/desktop-bar/plugins/PluginWidgetControls.qml"
     ],
+    "Snake": [
+      "quickshell/games/GamesView.qml"
+    ],
     "Snooze": [
       "quickshell/desktop-bar/clock/AlarmRingingContent.qml"
     ],
     "Soften the desktop behind terminal windows.": [
       "quickshell/desktop-bar/settings/SettingsAppearancePage.qml"
+    ],
+    "Solitaire": [
+      "quickshell/games/GamesView.qml"
     ],
     "Sort": [
       "quickshell/desktop-bar/store/StoreState.qml"
@@ -3395,6 +3617,9 @@
     "Stable": [
       "tools/choice-lists.json"
     ],
+    "Stalemate": [
+      "quickshell/games/GamesView.qml"
+    ],
     "Standard": [
       "quickshell/desktop-bar/settings/SettingsManageUsers.qml"
     ],
@@ -3404,7 +3629,8 @@
       "quickshell/desktop-bar/clock/TimersPage.qml",
       "quickshell/desktop-bar/panels/NightLightSection.qml",
       "quickshell/desktop-bar/settings/SettingsCatalog.js",
-      "quickshell/desktop-bar/settings/SettingsCheckPage.qml"
+      "quickshell/desktop-bar/settings/SettingsCheckPage.qml",
+      "quickshell/games/Arcade.qml"
     ],
     "Start Screensaver": [
       "quickshell/desktop-bar/panels/ControlCenterConnectivity.qml"
@@ -3447,6 +3673,9 @@
     "Step %1": [
       "quickshell/desktop-bar/welcome/WelcomeTour.qml"
     ],
+    "Stockfish unavailable · Choose Two players": [
+      "quickshell/games/Duel.qml"
+    ],
     "Stop": [
       "quickshell/desktop-bar/clock/AlarmRingingContent.qml",
       "quickshell/desktop-bar/clock/FocusPage.qml",
@@ -3487,6 +3716,9 @@
     ],
     "Submenu": [
       "quickshell/desktop-bar/figures/LauncherFigure.qml"
+    ],
+    "Sudoku": [
+      "quickshell/games/GamesView.qml"
     ],
     "Supported enterprise methods: PEAP/MSCHAPv2 and TTLS/PAP": [
       "quickshell/desktop-bar/services/NetworkService.qml"
@@ -3630,7 +3862,10 @@
       "distro/store-kinds.json"
     ],
     "Thinking…": [
-      "quickshell/desktop-bar/panels/AssistantChat.qml"
+      "quickshell/desktop-bar/panels/AssistantChat.qml",
+      "quickshell/games/BackgammonView.qml",
+      "quickshell/games/Duel.qml",
+      "quickshell/games/SudokuView.qml"
     ],
     "Third-party": [
       "quickshell/desktop-bar/store/StoreState.qml"
@@ -3653,6 +3888,9 @@
     ],
     "This welcome": [
       "quickshell/desktop-bar/welcome/WelcomePage.qml"
+    ],
+    "Threefold repetition": [
+      "quickshell/games/GamesView.qml"
     ],
     "Tile": [
       "quickshell/desktop-bar/panels/ControlCenterWindowInfo.qml"
@@ -3742,8 +3980,14 @@
     "Turned right": [
       "quickshell/desktop-bar/panels/DisplaySettingsEditor.qml"
     ],
+    "Turtle": [
+      "quickshell/games/MahjongView.qml"
+    ],
     "Two fingers move the content, like a touchscreen.": [
       "quickshell/desktop-bar/components/SettingsPointerCard.qml"
+    ],
+    "Two players": [
+      "quickshell/games/Duel.qml"
     ],
     "Two thirds": [
       "tools/choice-lists.json"
@@ -3783,7 +4027,8 @@
       "quickshell/desktop-bar/settings/SettingsUserPage.qml"
     ],
     "Undo": [
-      "quickshell/desktop-bar/settings/SettingsBackupPage.qml"
+      "quickshell/desktop-bar/settings/SettingsBackupPage.qml",
+      "quickshell/games/GamesView.qml"
     ],
     "Unknown": [
       "quickshell/desktop-bar/panels/ControlCenterWindowInfo.qml"
@@ -3986,6 +4231,16 @@
     "Where this app's windows open.": [
       "quickshell/desktop-bar/settings/SettingsWindowRulesPage.qml"
     ],
+    "White": [
+      "quickshell/games/Duel.qml"
+    ],
+    "White to move": [
+      "quickshell/games/BackgammonView.qml",
+      "quickshell/games/Duel.qml"
+    ],
+    "White wins": [
+      "quickshell/games/GamesView.qml"
+    ],
     "Wi-Fi": [
       "quickshell/desktop-bar/settings/SettingsCatalog.js",
       "quickshell/desktop-bar/settings/SettingsDevicesPage.qml",
@@ -4092,6 +4347,9 @@
     "You": [
       "quickshell/desktop-bar/settings/SettingsOverview.qml",
       "quickshell/desktop-bar/settings/SettingsUserPage.qml"
+    ],
+    "You won!": [
+      "quickshell/games/GamesView.qml"
     ],
     "Your desktop, at a glance": [
       "quickshell/desktop-bar/settings/SettingsOverview.qml"
@@ -4501,6 +4759,9 @@
     "Back up or restore settings, apps and folders": [
       "elephant/menu-rows/system.json"
     ],
+    "Backgammon": [
+      "elephant/menu-rows/games.json"
+    ],
     "Backup and Restore": [
       "elephant/menu-rows/system.json"
     ],
@@ -4537,6 +4798,9 @@
     ],
     "Bootable Snapshot Status": [
       "elephant/menu-rows/snapshots.json"
+    ],
+    "Brazilian or English draughts": [
+      "elephant/menu-rows/games.json"
     ],
     "Brightness, Night Light, resolution, refresh rate and scale": [
       "elephant/menu-rows/system-devices.json"
@@ -4625,6 +4889,9 @@
     ],
     "Check the restore point; changes nothing": [
       "elephant/menu-rows/factory-reset.json"
+    ],
+    "Chess": [
+      "elephant/menu-rows/games.json"
     ],
     "Choose Fastest Mirrors": [
       "elephant/menu-rows/system-maintenance.json"
@@ -4731,6 +4998,9 @@
     ],
     "Collect a report and send it by email or GitHub": [
       "elephant/menu-rows/system.json"
+    ],
+    "Collect food and avoid collisions": [
+      "elephant/menu-rows/games.json"
     ],
     "Color": [
       "elephant/menu-rows/cursor.json",
@@ -4860,6 +5130,9 @@
     ],
     "Cursor Size": [
       "elephant/menus/cursor-size.lua"
+    ],
+    "Dama": [
+      "elephant/menu-rows/games.json"
     ],
     "Dark": [
       "elephant/menu-rows/theme.json",
@@ -5076,6 +5349,9 @@
       "elephant/menu-rows/system-maintenance.json",
       "elephant/menus/factory-reset.lua"
     ],
+    "Falling blocks": [
+      "elephant/menu-rows/games.json"
+    ],
     "Family": [
       "elephant/menu-rows/cursor.json"
     ],
@@ -5088,6 +5364,9 @@
     "File Manager": [
       "elephant/menu-rows/shortcuts.json"
     ],
+    "Fill the grid with digits": [
+      "elephant/menu-rows/games.json"
+    ],
     "Fingerprint": [
       "elephant/menu-rows/security.json",
       "elephant/menus/fingerprint.lua"
@@ -5097,6 +5376,12 @@
     ],
     "Fit": [
       "tools/choice-lists.json"
+    ],
+    "Flag the mines and clear the board": [
+      "elephant/menu-rows/games.json"
+    ],
+    "Flip discs to win the board": [
+      "elephant/menu-rows/games.json"
     ],
     "Floating": [
       "elephant/menus/bar-island-style.lua"
@@ -5154,6 +5439,9 @@
       "elephant/menu-rows/appearance.json",
       "elephant/menus/fonts.lua"
     ],
+    "Four in a Row": [
+      "elephant/menu-rows/games.json"
+    ],
     "From a picture, with colors you can adjust; kept on this computer": [
       "elephant/menu-rows/theme.json"
     ],
@@ -5195,6 +5483,10 @@
     "Game Mode": [
       "elephant/menu-rows/toggle.json"
     ],
+    "Games": [
+      "elephant/menu-rows/main.json",
+      "elephant/menus/games.lua"
+    ],
     "Gaming": [
       "elephant/menu-rows/main.json",
       "elephant/menus/gaming.lua"
@@ -5228,6 +5520,9 @@
     ],
     "Give trusted devices control of this desktop": [
       "elephant/menu-rows/remote-access.json"
+    ],
+    "Go": [
+      "elephant/menu-rows/games.json"
     ],
     "Go up one folder": [
       "elephant/menus/choose-folder.lua"
@@ -5481,6 +5776,9 @@
     "Line": [
       "elephant/menus/bar-media.lua"
     ],
+    "Line up four discs": [
+      "elephant/menu-rows/games.json"
+    ],
     "List Recovery Snapshots": [
       "elephant/menu-rows/snapshots.json"
     ],
@@ -5532,6 +5830,9 @@
     "Look up lyrics on LRCLIB; sends each song's title, artist and album": [
       "elephant/menus/bar-lyrics.lua"
     ],
+    "Mahjong Solitaire": [
+      "elephant/menu-rows/games.json"
+    ],
     "Main": [
       "elephant/menus/main.lua"
     ],
@@ -5544,6 +5845,9 @@
     ],
     "Make Default": [
       "walker/scripts/actions/development/git_accounts_model.py"
+    ],
+    "Match free pairs of tiles": [
+      "elephant/menu-rows/games.json"
     ],
     "Media style": [
       "elephant/menu-rows/bar.json",
@@ -5559,6 +5863,9 @@
     ],
     "Microphone": [
       "elephant/menu-rows/system-devices.json"
+    ],
+    "Minesweeper": [
+      "elephant/menu-rows/games.json"
     ],
     "Monitoring": [
       "elephant/menu-rows/development.json",
@@ -5854,6 +6161,15 @@
     "Place the bar on the right": [
       "elephant/menus/bar-position.lua"
     ],
+    "Play GNU Go or a friend": [
+      "elephant/menu-rows/games.json"
+    ],
+    "Play Klondike with one or three cards": [
+      "elephant/menu-rows/games.json"
+    ],
+    "Play Stockfish or a friend": [
+      "elephant/menu-rows/games.json"
+    ],
     "Play a sound when the charger is connected": [
       "elephant/menus/sound-charger.lua"
     ],
@@ -6102,6 +6418,9 @@
     "Reveal the bar at the screen edge": [
       "elephant/menus/bar-autohide.lua"
     ],
+    "Reversi": [
+      "elephant/menu-rows/games.json"
+    ],
     "Review a new plugin commit": [
       "elephant/menu-rows/plugin-actions.json",
       "elephant/plugin-entries.lua",
@@ -6119,6 +6438,9 @@
     ],
     "Right": [
       "tools/choice-lists.json"
+    ],
+    "Roll dice and race the computer": [
+      "elephant/menu-rows/games.json"
     ],
     "Route 53": [
       "elephant/menus/aws-route53.lua"
@@ -6532,6 +6854,9 @@
       "elephant/menus/terminal-padding.lua",
       "tools/choice-lists.json"
     ],
+    "Snake": [
+      "elephant/menu-rows/games.json"
+    ],
     "Snapshot, then update Arch, AUR, Flatpak and Eitr": [
       "elephant/menu-rows/system.json"
     ],
@@ -6541,6 +6866,9 @@
     ],
     "Solid (100%)": [
       "elephant/menus/terminal-opacity.lua"
+    ],
+    "Solitaire": [
+      "elephant/menu-rows/games.json"
     ],
     "Split across monitors": [
       "tools/choice-lists.json"
@@ -6556,6 +6884,9 @@
     ],
     "Stable": [
       "tools/choice-lists.json"
+    ],
+    "Stack pieces and clear lines": [
+      "elephant/menu-rows/games.json"
     ],
     "Standard window spacing (the default)": [
       "tools/choice-lists.json"
@@ -6646,6 +6977,9 @@
     ],
     "Subnets": [
       "elephant/menus/aws-vpc-subnets-1.lua"
+    ],
+    "Sudoku": [
+      "elephant/menu-rows/games.json"
     ],
     "Suspend": [
       "elephant/menu-rows/power.json"

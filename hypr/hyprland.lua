@@ -539,6 +539,7 @@ local topRightPanelPosition = "top-right"
 
 floating_window_rule("setup-wifi-float", "^(setup-wifi)$", { 700, 480 }, topRightPanelPosition)
 hl.window_rule({ name = "eitr-calculator-float", match = { title = "^(Eitr Calculator)$" }, float = true, size = { 340, 540 } })
+hl.window_rule({ name = "eitr-games-float", match = { title = "^(Eitr Games)$" }, float = true, size = { 1024, 792 } })
 floating_window_rule("imv-float", "^(imv)$", { 1400, 850 })
 floating_window_rule("screenshot-editor-float", "^(dev.local.ScreenshotEditor)$", { 1100, 720 })
 floating_window_rule("fif-terminal-float", "^(fif-terminal)$", { 1000, 650 })

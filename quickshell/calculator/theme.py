@@ -26,4 +26,4 @@ try:
 except (OSError, ValueError, KeyError, ImportError):
     corner_scale = 1.0
 print(json.dumps({"cornerScale": corner_scale, "background": palette.get("background", "#0a0b12"), "foreground": palette.get("foreground", "#e4dcd2"),
-                  "accent": palette.get("accent", "#2bb87a"), "font": family or "JetBrainsMono Nerd Font"}))
+                  "alert": palette.get("alert", "#dd777c"), "accent": palette.get("accent", "#2bb87a"), "font": family or "JetBrainsMono Nerd Font"}))

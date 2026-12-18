@@ -25,7 +25,7 @@ function module.row(entry, menu)
     local scope = (entry.SubMenu or '') .. ' ' .. (menu or '') .. ' ' .. (entry.Provider or '')
     for _, command in pairs(entry.Actions or {}) do scope = scope .. ' ' .. command end
     if not module.allowed('sharing') and (entry.SubMenu == 'share' or menu == 'share' or scope:find('localsend') or scope:find('kdeconnect')) then return false end
-    if not module.allowed('gaming') and scope:find('game%-mode') then return false end
+    if not module.allowed('gaming') and (entry.SubMenu == 'games' or menu == 'games' or scope:find('eitr%-shell games') or scope:find('game%-mode')) then return false end
     if not module.allowed('remote_access') and (scope:find('remote%-') or scope:find('gaming moonlight')) then return false end
     if not module.allowed('assistants_together') and (scope:find('assistant%-collaboration.py') or entry.Text == 'Let assistants work together') then return false end
     if not module.allowed('update_channel') and (scope:find('update%-channel') or scope:find('channel%-set')) then return false end

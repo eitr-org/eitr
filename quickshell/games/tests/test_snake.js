@@ -1,0 +1,18 @@
+const assert = require("node:assert/strict")
+const game = require("./model")("Snake")
+for (let level=0;level<4;level++) {
+    const state = game.initial(level)
+    assert.ok(!state.body.includes(state.food) && !state.walls.includes(state.food))
+    assert.equal(game.turn(state,-1),state)
+    const queued = game.turn(game.turn(state,-24),-1)
+    assert.equal(game.tick(game.tick(queued)).body[0],227)
+    const ate = game.tick({...state,food:253})
+    assert.equal(ate.score,10)
+    assert.equal(ate.body.length,5)
+    const edge = game.tick({...state,body:[23,22,21],food:42})
+    assert.equal(level ? edge.result : edge.body[0],level ? "lost" : 0)
+    if (level>=2) assert.equal(game.tick({...state,body:[126]}).result,"lost")
+}
+const state = game.initial(1)
+assert.equal(game.tick({...state,body:[25,1,2,26,50],food:99}).result,"lost")
+assert.equal(game.tick({...state,body:[25,1,2,26],food:99}).result,"")

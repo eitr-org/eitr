@@ -85,6 +85,20 @@ ones; pick one to cancel it. Reminders survive a restart, and any that came due
 while the computer was off appear at the next login. From a terminal:
 `eitr remind 25m Take the tea out`, and `eitr remind` alone lists them.
 
+## Games
+
+**Main > Games** includes twelve offline games: Backgammon, Chess, Dama, Falling blocks, Four in a Row, Go, Mahjong Solitaire, Minesweeper, Reversi, Snake, Solitaire and Sudoku. Play at four levels. Results, scores and best times stay on this computer. Esc returns to the game cards, then closes the window. Changing the level starts a new game.
+
+Click or use the arrows and Enter. N starts over and U undoes a move where available. In Chess, choose your color against Stockfish or play a friend. Dama uses Brazilian rules by default. Follow the highlighted jumps to take the most pieces, or switch to English Checkers.
+
+In Minesweeper, right-click or press F to flag a mine. Click a number once the matching flags are in place. In Solitaire, drag cards or click the source and destination. Double-click to send a card to its foundation. Use ↑ and ↓ to choose a stack, D to draw, F for the foundation and H for a hint. Easy and Medium deals have a verified solution.
+
+Sudoku uses 1–9 for digits, P for pencil marks and H for a hint. In Mahjong Solitaire, match uncovered tiles with a free left or right side. H shows a pair and S shuffles. Easy and Medium deals have a solution.
+
+Reversi and Four in a Row support computer and local play. In Backgammon, move White by choosing a point and a destination. The doubling cube starts off. In Go, choose 9×9, 13×13 or 19×19 and Japanese or Chinese scoring. After both sides pass, mark dead groups and score. Two players can play without GNU Go.
+
+Steer Snake with the arrows. In Falling blocks, use ↑ or Z to rotate, ↓ to move down, Space to drop and C to hold. P pauses either game. Each level keeps its own high score.
+
 ## Gaming
 
 Main > Gaming lists **GeForce NOW**, **RetroArch** and **Steam**. Choosing one

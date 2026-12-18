@@ -1190,6 +1190,104 @@
         }
       }
     ],
+    "games": [
+      {
+        "text": "Backgammon",
+        "subtext": "Roll dice and race the computer",
+        "icon": "⚄",
+        "actions": {
+          "open": "/usr/share/eitr/walker/bin/app-launch eitr-shell games backgammon --daemonize"
+        }
+      },
+      {
+        "text": "Chess",
+        "subtext": "Play Stockfish or a friend",
+        "icon": "♞",
+        "actions": {
+          "open": "/usr/share/eitr/walker/bin/app-launch eitr-shell games chess --daemonize"
+        }
+      },
+      {
+        "text": "Dama",
+        "subtext": "Brazilian or English draughts",
+        "icon": "⛀",
+        "actions": {
+          "open": "/usr/share/eitr/walker/bin/app-launch eitr-shell games dama --daemonize"
+        }
+      },
+      {
+        "text": "Falling blocks",
+        "subtext": "Stack pieces and clear lines",
+        "icon": "▟",
+        "actions": {
+          "open": "/usr/share/eitr/walker/bin/app-launch eitr-shell games blocks --daemonize"
+        }
+      },
+      {
+        "text": "Four in a Row",
+        "subtext": "Line up four discs",
+        "icon": "●",
+        "actions": {
+          "open": "/usr/share/eitr/walker/bin/app-launch eitr-shell games four --daemonize"
+        }
+      },
+      {
+        "text": "Go",
+        "subtext": "Play GNU Go or a friend",
+        "icon": "◉",
+        "actions": {
+          "open": "/usr/share/eitr/walker/bin/app-launch eitr-shell games go --daemonize"
+        }
+      },
+      {
+        "text": "Mahjong Solitaire",
+        "subtext": "Match free pairs of tiles",
+        "icon": "◫",
+        "actions": {
+          "open": "/usr/share/eitr/walker/bin/app-launch eitr-shell games mahjong --daemonize"
+        }
+      },
+      {
+        "text": "Minesweeper",
+        "subtext": "Flag the mines and clear the board",
+        "icon": "⚑",
+        "actions": {
+          "open": "/usr/share/eitr/walker/bin/app-launch eitr-shell games mines --daemonize"
+        }
+      },
+      {
+        "text": "Reversi",
+        "subtext": "Flip discs to win the board",
+        "icon": "◐",
+        "actions": {
+          "open": "/usr/share/eitr/walker/bin/app-launch eitr-shell games reversi --daemonize"
+        }
+      },
+      {
+        "text": "Snake",
+        "subtext": "Collect food and avoid collisions",
+        "icon": "∿",
+        "actions": {
+          "open": "/usr/share/eitr/walker/bin/app-launch eitr-shell games snake --daemonize"
+        }
+      },
+      {
+        "text": "Solitaire",
+        "subtext": "Play Klondike with one or three cards",
+        "icon": "♠",
+        "actions": {
+          "open": "/usr/share/eitr/walker/bin/app-launch eitr-shell games solitaire --daemonize"
+        }
+      },
+      {
+        "text": "Sudoku",
+        "subtext": "Fill the grid with digits",
+        "icon": "▦",
+        "actions": {
+          "open": "/usr/share/eitr/walker/bin/app-launch eitr-shell games sudoku --daemonize"
+        }
+      }
+    ],
     "gaming": [
       {
         "text": "GeForce NOW",
@@ -1519,6 +1617,12 @@
         "subtext": ">",
         "icon": "󰏖",
         "submenu": "install"
+      },
+      {
+        "text": "Games",
+        "subtext": ">",
+        "icon": "󰊗",
+        "submenu": "games"
       },
       {
         "text": "Gaming",
@@ -3526,6 +3630,7 @@
     "focus": "style",
     "fonts": "appearance",
     "fun": "tools",
+    "games": "main",
     "gaming": "main",
     "gcp-account": "gcp-contexts",
     "gcp-contexts": "cloud",
@@ -6572,6 +6677,234 @@
       ]
     },
     {
+      "key": "4ec0fe9d27e3118a31d3b3cf34b69a3dd85ec6cae0b52426a4fd00077f8f6bf1",
+      "provider": "menus:games",
+      "identifier": "games:0",
+      "text": "Backgammon",
+      "subtext": "Roll dice and race the computer",
+      "icon": "⚄",
+      "actions": [
+        "open"
+      ],
+      "keywords": [
+        "Backgammon",
+        "Backgammon",
+        "Roll dice and race the computer"
+      ],
+      "menus": [
+        "main"
+      ]
+    },
+    {
+      "key": "d99936bcc78b3b0b9211f44aa7378e832aa2468453c0806b93a7e167bd4bed5e",
+      "provider": "menus:games",
+      "identifier": "games:1",
+      "text": "Chess",
+      "subtext": "Play Stockfish or a friend",
+      "icon": "♞",
+      "actions": [
+        "open"
+      ],
+      "keywords": [
+        "Chess",
+        "Chess",
+        "Play Stockfish or a friend"
+      ],
+      "menus": [
+        "main"
+      ]
+    },
+    {
+      "key": "da4290b8f1fbdc949c5b62c5c4cb5782e58ff25bd69cd13bc4c437f9abf681f5",
+      "provider": "menus:games",
+      "identifier": "games:2",
+      "text": "Dama",
+      "subtext": "Brazilian or English draughts",
+      "icon": "⛀",
+      "actions": [
+        "open"
+      ],
+      "keywords": [
+        "Dama",
+        "Dama",
+        "Brazilian or English draughts"
+      ],
+      "menus": [
+        "main"
+      ]
+    },
+    {
+      "key": "633981a3dc352f52f071fd584840ab059431a3c36121e4226fa71a4e8803eec4",
+      "provider": "menus:games",
+      "identifier": "games:3",
+      "text": "Falling blocks",
+      "subtext": "Stack pieces and clear lines",
+      "icon": "▟",
+      "actions": [
+        "open"
+      ],
+      "keywords": [
+        "Falling blocks",
+        "Falling blocks",
+        "Stack pieces and clear lines"
+      ],
+      "menus": [
+        "main"
+      ]
+    },
+    {
+      "key": "bcc3b9bf2ed8eae0bf5914d1c378069863a80c780673d46b1cb6f7268f56e02a",
+      "provider": "menus:games",
+      "identifier": "games:4",
+      "text": "Four in a Row",
+      "subtext": "Line up four discs",
+      "icon": "●",
+      "actions": [
+        "open"
+      ],
+      "keywords": [
+        "Four in a Row",
+        "Four in a Row",
+        "Line up four discs"
+      ],
+      "menus": [
+        "main"
+      ]
+    },
+    {
+      "key": "0dd8dea84abac2a01a192a87ecc83b7de0396913d3e5ddc64793b6fa0adf861b",
+      "provider": "menus:games",
+      "identifier": "games:5",
+      "text": "Go",
+      "subtext": "Play GNU Go or a friend",
+      "icon": "◉",
+      "actions": [
+        "open"
+      ],
+      "keywords": [
+        "Go",
+        "Go",
+        "Play GNU Go or a friend"
+      ],
+      "menus": [
+        "main"
+      ]
+    },
+    {
+      "key": "ce5d48c00eb65b2ba3a71763c6e6e3e959689d34f3cf072a51420264788f868a",
+      "provider": "menus:games",
+      "identifier": "games:6",
+      "text": "Mahjong Solitaire",
+      "subtext": "Match free pairs of tiles",
+      "icon": "◫",
+      "actions": [
+        "open"
+      ],
+      "keywords": [
+        "Mahjong Solitaire",
+        "Mahjong Solitaire",
+        "Match free pairs of tiles"
+      ],
+      "menus": [
+        "main"
+      ]
+    },
+    {
+      "key": "6abeaf355b056c4d09625fa8d127d9613a0a1e25f7397d1698c2ea46263cd457",
+      "provider": "menus:games",
+      "identifier": "games:7",
+      "text": "Minesweeper",
+      "subtext": "Flag the mines and clear the board",
+      "icon": "⚑",
+      "actions": [
+        "open"
+      ],
+      "keywords": [
+        "Minesweeper",
+        "Minesweeper",
+        "Flag the mines and clear the board"
+      ],
+      "menus": [
+        "main"
+      ]
+    },
+    {
+      "key": "10b45b2fbe4ae19a885e9dc99e0369fe7aa9ebad269b2594de04b2f077d8f80e",
+      "provider": "menus:games",
+      "identifier": "games:8",
+      "text": "Reversi",
+      "subtext": "Flip discs to win the board",
+      "icon": "◐",
+      "actions": [
+        "open"
+      ],
+      "keywords": [
+        "Reversi",
+        "Reversi",
+        "Flip discs to win the board"
+      ],
+      "menus": [
+        "main"
+      ]
+    },
+    {
+      "key": "f569cf6cb82a1f4709b78b059a1ce1a051ef4bf90b14d41560699d8ad56352ba",
+      "provider": "menus:games",
+      "identifier": "games:9",
+      "text": "Snake",
+      "subtext": "Collect food and avoid collisions",
+      "icon": "∿",
+      "actions": [
+        "open"
+      ],
+      "keywords": [
+        "Snake",
+        "Snake",
+        "Collect food and avoid collisions"
+      ],
+      "menus": [
+        "main"
+      ]
+    },
+    {
+      "key": "5d31cc91ff57e86069a70dfbba72f16ead138360b117251f9c139bc53ac7dfa4",
+      "provider": "menus:games",
+      "identifier": "games:10",
+      "text": "Solitaire",
+      "subtext": "Play Klondike with one or three cards",
+      "icon": "♠",
+      "actions": [
+        "open"
+      ],
+      "keywords": [
+        "Solitaire",
+        "Solitaire",
+        "Play Klondike with one or three cards"
+      ],
+      "menus": [
+        "main"
+      ]
+    },
+    {
+      "key": "252352750bd3d5665eb2cd8a06e0337f42e4a2dbccefbb8dd5c37ded4e338979",
+      "provider": "menus:games",
+      "identifier": "games:11",
+      "text": "Sudoku",
+      "subtext": "Fill the grid with digits",
+      "icon": "▦",
+      "actions": [
+        "open"
+      ],
+      "keywords": [
+        "Sudoku",
+        "Sudoku",
+        "Fill the grid with digits"
+      ],
+      "menus": [
+        "main"
+      ]
+    },
+    {
       "key": "79bf45075a20753d8a76621dc9ea7ae3f66ca0f1fde190d0109e5d2cbad56cb3",
       "provider": "menus:gaming",
       "identifier": "gaming:0",
@@ -7190,6 +7523,21 @@
       "key": "7e4ceb6eea114575a853a15db01ff472ba986145ddb332acd37116f37c8955e5",
       "provider": "menus:main",
       "identifier": "main:5",
+      "text": "Games",
+      "subtext": ">",
+      "icon": "󰊗",
+      "actions": [],
+      "keywords": [
+        "Games",
+        "Games"
+      ],
+      "menus": [],
+      "submenu": "games"
+    },
+    {
+      "key": "1235d3b20c5dd82c315c75301e9c358d8a449923f89d4b2700d3408ef747a8e2",
+      "provider": "menus:main",
+      "identifier": "main:6",
       "text": "Gaming",
       "subtext": ">",
       "icon": "󰊴",
@@ -7202,9 +7550,9 @@
       "submenu": "gaming"
     },
     {
-      "key": "1235d3b20c5dd82c315c75301e9c358d8a449923f89d4b2700d3408ef747a8e2",
+      "key": "d65140c6f80f9809b21bbfb10f29183a4ee295146ef370638f607201e0254c20",
       "provider": "menus:main",
-      "identifier": "main:6",
+      "identifier": "main:7",
       "text": "Learn",
       "subtext": ">",
       "icon": "󰧑",
@@ -7222,9 +7570,9 @@
       "submenu": "learn"
     },
     {
-      "key": "d65140c6f80f9809b21bbfb10f29183a4ee295146ef370638f607201e0254c20",
+      "key": "077033ebb1d7849d8645c0ef5e155ddb6ba9b8f181bef3fec5c1b9ca98fd7c4c",
       "provider": "menus:main",
-      "identifier": "main:7",
+      "identifier": "main:8",
       "text": "Settings",
       "subtext": ">",
       "icon": "",
@@ -7240,9 +7588,9 @@
       "submenu": "settings"
     },
     {
-      "key": "077033ebb1d7849d8645c0ef5e155ddb6ba9b8f181bef3fec5c1b9ca98fd7c4c",
+      "key": "a580ab5aafca2a8a97161d348fec4bbf3e10a52f648b99aa225b130ffc30a79d",
       "provider": "menus:main",
-      "identifier": "main:8",
+      "identifier": "main:9",
       "text": "Power",
       "subtext": ">",
       "icon": "⏻",

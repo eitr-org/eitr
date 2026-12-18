@@ -15,7 +15,7 @@ spec.loader.exec_module(payload)
 class PayloadDefinitionTests(unittest.TestCase):
     def test_local_packages_are_built_and_installed_on_both_paths(self):
         # The committed signing key adds the keyring that trusts the [eitr] repository.
-        self.assertEqual(payload.desktop_local(), ["eitr-artwork", "eitr-cmux-tui-bin", "eitr-sunshine", *["eitr-lockscreen-" + row["id"].replace("/", "-") for row in __import__("eitr_choice_lists").LOCKSCREEN_DESIGNS if not row["builtin"]], "eitr-keyring"])
+        self.assertEqual(payload.desktop_local(), ["eitr-artwork", "eitr-cmux-tui-bin", "eitr-sunshine", "stockfish", *["eitr-lockscreen-" + row["id"].replace("/", "-") for row in __import__("eitr_choice_lists").LOCKSCREEN_DESIGNS if not row["builtin"]], "eitr-keyring"])
         builder = (DISTRO / "payload/build-payload.py").read_text()
         self.assertIn("builder.build_local_packages()", builder)
         self.assertTrue(set(payload.desktop_local()) <= set(payload.fixed_transactions()[-1]))

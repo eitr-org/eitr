@@ -137,6 +137,14 @@ GPUs or a real Windows/BitLocker disk, waits for the public preview and lands in
 Later codenames are planned, not promised: a release may move to the next row
 when its milestone changes. Patch releases (0.3.1) keep their minor's codename.
 
+## Eitr Games (unreleased)
+
+Main > Games includes Chess, Dama, Minesweeper, Solitaire, Sudoku, Reversi,
+Four in a Row, Mahjong Solitaire, Snake, Falling blocks, Backgammon and Go.
+GNU Go provides offline computer play on three board sizes. Each game has
+four levels and saves results locally. Chess includes Stockfish and a shared
+board for two players. Dama also supports English checkers.
+
 ## Walker follows the Settings app (unreleased)
 
 Walker's Main menu reads Apps, Development, Tools, Quick Actions, Install, Gaming,

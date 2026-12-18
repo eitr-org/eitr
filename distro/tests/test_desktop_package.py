@@ -47,7 +47,7 @@ class DesktopPackageTests(unittest.TestCase):
         depends = self.source_pkgbuild('printf "%s\\n" "${depends[@]}"')
         system_choices = {"base", "base-devel", "linux", "linux-firmware"}
         self.assertEqual(depends, [*(name for name in manifest("packages.txt") if name not in system_choices),
-                                   "eitr-artwork"])
+                                   "eitr-artwork", "stockfish"])
         hardware = {name for path in (DISTRO / "hardware").glob("*.txt") for name in manifest(path.relative_to(DISTRO))}
         self.assertFalse(hardware & set(depends))
         self.assertFalse(set(manifest("apps.txt")) & set(depends) - set(manifest("packages.txt")))

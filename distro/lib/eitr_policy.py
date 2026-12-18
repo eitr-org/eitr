@@ -61,7 +61,7 @@ def row_allowed(row, policies=None):
     scope = ' '.join((submenu, provider, commands))
     if not allowed('sharing', policies) and (submenu == 'share' or provider == 'share' or 'localsend' in scope or 'kdeconnect' in scope):
         return False
-    if not allowed('gaming', policies) and 'game-mode' in scope:
+    if not allowed('gaming', policies) and (submenu == 'games' or provider == 'games' or 'eitr-shell games' in scope or 'game-mode' in scope):
         return False
     if not allowed('remote_access', policies) and ('remote-' in scope or 'remote-access.py' in scope or 'gaming moonlight' in scope):
         return False

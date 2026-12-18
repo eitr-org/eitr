@@ -38,8 +38,8 @@
       "reason": "One destructive transaction, kept together so it can be reviewed in one place."
     },
     "hypr/hyprland.lua": {
-      "lines": 655,
-      "reason": "One compositor configuration, including preference-backed layout options and bindings; machine-specific settings live in local.lua."
+      "lines": 656,
+      "reason": "One compositor configuration, including preference-backed layout options, bindings and utility window rules; machine-specific settings live in local.lua."
     },
     "quickshell/desktop-bar/bar/BarWindow.qml": {
       "lines": 538,

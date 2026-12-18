@@ -56,6 +56,12 @@
     "submenu": "install"
   },
   {
+    "text": "Games",
+    "subtext": ">",
+    "icon": "󰊗",
+    "submenu": "games"
+  },
+  {
     "text": "Gaming",
     "subtext": ">",
     "icon": "󰊴",

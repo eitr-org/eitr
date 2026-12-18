@@ -6,7 +6,9 @@ import tempfile
 
 # Source tools use the checkout; installed tools use the package prefix.
 ROOT = Path(__file__).resolve().parents[2] if Path(__file__).parent.name == 'lib' and Path(__file__).parent.parent.name == 'distro' else Path('/usr/share/eitr')
-COMPONENTS = {'desktop-bar', 'lockscreen', 'emoji-picker', 'calculator', 'wallpaper-transition'}
+GAMES = ('chess', 'dama', 'mines', 'solitaire', 'sudoku', 'reversi', 'four', 'mahjong',
+         'snake', 'blocks', 'backgammon', 'go')
+COMPONENTS = {'desktop-bar', 'lockscreen', 'emoji-picker', 'calculator', 'games', 'wallpaper-transition'}
 
 
 def xdg(name, fallback):

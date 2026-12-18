@@ -45,6 +45,20 @@ Beim ersten Einsatz wird einmalig das Sprachmodell heruntergeladen (148 MB, mit 
 
 **Hauptmenü > Werkzeuge > Erinnerungen > Neue Erinnerung** fragt nach Zeitpunkt (Dauer wie `10m` oder `1h30m`, Uhrzeit wie `18:30`) und Inhalt. Dann erscheint eine Benachrichtigung mit Schaltflächen zum Schlummern und Schließen. **Kommende Erinnerungen** listet wartende Einträge; wähle einen zum Abbrechen. Sie überstehen Neustarts; bei ausgeschaltetem Rechner fällige Erinnerungen erscheinen bei der nächsten Anmeldung. Im Terminal: `eitr remind 25m Take the tea out`; `eitr remind` allein listet sie auf.
 
+## Lokale Spiele
+
+**Hauptmenü > Lokale Spiele** bietet zwölf Offline-Spiele: Backgammon, Schach, Dame, Fallende Blöcke, Vier in einer Reihe, Go, Mahjong-Solitär, Minesweeper, Reversi, Schlange, Solitär und Sudoku. Alle vier Stufen funktionieren offline. Ergebnisse und Bestzeiten bleiben auf diesem Computer. Esc führt zur Spielauswahl zurück und schließt danach das Fenster. Ein Stufenwechsel beginnt ein neues Spiel.
+
+Klicke oder verwende Pfeiltasten und Eingabe. N startet neu, U nimmt einen Zug zurück, wenn möglich. Wähle beim Schach deine Farbe gegen Stockfish oder spiele zu zweit. Dame folgt zunächst den brasilianischen Regeln. Folge den markierten Sprüngen, um möglichst viele Steine zu schlagen, oder wähle Englische Dame.
+
+Markiere Minen per Rechtsklick oder F. Klicke auf eine Zahl, wenn die richtige Anzahl Flaggen gesetzt ist. Ziehe beim Solitär Karten oder klicke auf Quelle und Ziel. Ein Doppelklick legt die Karte auf den Zielstapel. ↑ und ↓ wählen den Stapel, D zieht Karten, F legt ab und H gibt einen Tipp. Auf Leicht und Mittel ist die Lösbarkeit geprüft.
+
+Bei Sudoku gibt man mit 1–9 Ziffern ein, P schaltet Notizen um und H gibt einen Hinweis. Bei Mahjong-Solitär entfernt man gleiche, unbedeckte Steine mit freier linker oder rechter Seite. H zeigt ein Paar, S mischt. Leicht und Mittel sind lösbar.
+
+Reversi und Vier in einer Reihe kann man gegen den Computer oder zu zweit spielen. Beim Backgammon für Weiß Start und Ziel wählen. Der Dopplerwürfel ist zunächst aus. Go bietet 9×9, 13×13 oder 19×19 mit japanischer oder chinesischer Zählung. Wenn beide passen, tote Gruppen markieren und zählen. Zu zweit geht es auch ohne GNU Go.
+
+Die Schlange mit den Pfeiltasten lenken. Bei Fallende Blöcke drehen ↑ und Z, ↓ senkt ab, die Leertaste lässt fallen und C hält einen Block. P pausiert beide Spiele. Jede Stufe speichert ihren Punkterekord.
+
 ## Spielen
 
 Hauptmenü > Spielen listet **GeForce NOW**, **RetroArch** und **Steam**. Die Auswahl öffnet installierte Programme und installiert fehlende. RetroArch stammt aus offiziellen Arch-Paketen mit Kernen für NES, SNES, Game Boy und Game Boy Advance, Mega Drive/Genesis, PlayStation, Nintendo 64, Nintendo DS, PSP und Dreamcast. Füge eigene Spiele und nötige BIOS-Dateien hinzu; Eitr liefert beides nicht mit. GeForce NOW wird per Flatpak installiert.

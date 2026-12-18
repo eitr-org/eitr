@@ -1,0 +1,37 @@
+# shellcheck shell=bash disable=SC2034,SC2154
+pkgname=stockfish
+pkgver=17.1
+pkgrel=1
+pkgdesc='Offline UCI chess engine with embedded NNUE networks'
+arch=(x86_64)
+url='https://stockfishchess.org'
+license=('GPL-3.0-or-later')
+depends=(glibc gcc-libs)
+options=(!debug)
+_networks=https://raw.githubusercontent.com/official-stockfish/networks/master
+source=("stockfish-$pkgver.tar.gz::https://codeload.github.com/official-stockfish/Stockfish/tar.gz/refs/tags/sf_$pkgver"
+        "$_networks/nn-1c0000000000.nnue"
+        "$_networks/nn-37f18f62d772.nnue")
+sha256sums=('0cfd9396438798cc68f5c0d5fa0bb458bb8ffff7de06add841aaeace86bec1f1'
+            '1c0000000000a67d629999d932d0c373f7450ce43cd12d0562868f4eaf9ae2ad'
+            '37f18f62d772f3107e1d6aaca3898c130c3c86f2ab63e6555fbbca20635a899d')
+
+build() {
+  cd "Stockfish-sf_$pkgver/src" || return
+  cp "$srcdir"/nn-*.nnue .
+  # The two verified source files replace the Makefile's network fetch.
+  make -o net build ARCH=x86-64
+}
+
+check() {
+  cd "Stockfish-sf_$pkgver/src" || return
+  ./stockfish 'go perft 2' | grep -F 'Nodes searched: 400'
+}
+
+package() {
+  cd "Stockfish-sf_$pkgver" || return
+  install -Dm755 src/stockfish "$pkgdir/usr/bin/stockfish"
+  install -Dm644 Copying.txt "$pkgdir/usr/share/licenses/$pkgname/Copying.txt"
+  install -Dm644 "$startdir/PKGBUILD" "$pkgdir/usr/share/doc/$pkgname/PKGBUILD"
+  install -Dm644 README.md "$pkgdir/usr/share/doc/$pkgname/README.md"
+}

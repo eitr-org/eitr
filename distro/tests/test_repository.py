@@ -219,7 +219,7 @@ class ReleaseDesktopTests(unittest.TestCase):
 
     def test_artwork_is_rebuilt_only_when_its_version_is_not_published(self):
         release = self.load()
-        for published, expected in ((True, ["eitr-desktop", "eitr-sunshine"]), (False, ["eitr-desktop", "eitr-artwork", "eitr-sunshine"])):
+        for published, expected in ((True, ["eitr-desktop", "stockfish", "eitr-sunshine"]), (False, ["eitr-desktop", "eitr-artwork", "stockfish", "eitr-sunshine"])):
             artwork = "eitr-artwork-20261014.211144.gea4111e-1-any.pkg.tar.zst"
             assets = ["eitr.db", "linux-1-1-x86_64.pkg.tar.zst", "eitr-desktop-1.0.3.0-1-any.pkg.tar.zst",
                       *([artwork] if published else ["eitr-artwork-20261001.000000.g1111111-1-any.pkg.tar.zst"])]

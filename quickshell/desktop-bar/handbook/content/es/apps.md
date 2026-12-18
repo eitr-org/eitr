@@ -47,6 +47,20 @@ El primer uso descarga una sola vez el modelo de voz (148 MB, comprobado con su 
 
 **Principal > Herramientas > Recordatorios > Nuevo recordatorio** pide cuándo (un intervalo como `10m` o `1h30m`, o una hora como `18:30`) y el contenido; muestra entonces una notificación con botones para posponer o descartar. **Próximos recordatorios** lista los pendientes; elige uno para cancelarlo. Sobreviven a reinicios; los vencidos con el equipo apagado aparecen al iniciar sesión. En la terminal: `eitr remind 25m Take the tea out`; `eitr remind` solo los lista.
 
+## Juegos locales
+
+**Principal > Juegos locales** incluye doce juegos sin conexión: Backgammon, Ajedrez, Damas, Bloques en caída, Cuatro en línea, Go, Solitario Mahjong, Buscaminas, Reversi, Serpiente, Solitario y Sudoku. Hay cuatro niveles sin conexión. Los resultados y récords se guardan en este equipo. Esc vuelve a la selección de juegos y luego cierra la ventana. Cambiar el nivel inicia otra partida.
+
+Haz clic o usa las flechas e Intro. N reinicia y U deshace una jugada cuando es posible. En Ajedrez, elige color contra Stockfish o juega con un amigo. Las Damas usan las reglas brasileñas. Sigue los saltos resaltados para capturar el máximo de fichas o elige Damas inglesas.
+
+En Buscaminas, marca con clic derecho o F. Pulsa un número cuando tenga las banderas correspondientes. En Solitario, arrastra las cartas o pulsa el origen y el destino. Haz doble clic para enviar una carta a la base. Usa ↑ y ↓ para elegir la pila, D para robar, F para enviar a la base y H para una pista. Los repartos fácil y medio tienen una solución verificada.
+
+En Sudoku, usa 1–9 para escribir, P para las anotaciones y H para una pista. En Solitario Mahjong, empareja fichas descubiertas con un lado libre a izquierda o derecha. H muestra una pareja y S mezcla. Fácil y Medio tienen solución.
+
+Reversi y Cuatro en línea admiten uno o dos jugadores. En Backgammon, elige origen y destino de las blancas. El dado de doblaje empieza desactivado. En Go, elige 9×9, 13×13 o 19×19 y puntuación japonesa o china. Tras dos pases, marca los grupos muertos y cuenta. Se puede jugar entre dos sin GNU Go.
+
+Guía a la Serpiente con las flechas. En Bloques en caída, gira con ↑ o Z, baja con ↓, suelta con Espacio y reserva con C. P pausa ambos juegos. Cada nivel guarda su récord.
+
 ## Juegos
 
 Principal > Juegos muestra **GeForce NOW**, **RetroArch** y **Steam**. Elegir uno lo abre si está instalado, o lo instala si no. RetroArch viene de los paquetes oficiales de Arch con núcleos para NES, SNES, Game Boy y Game Boy Advance, Mega Drive/Genesis, PlayStation, Nintendo 64, Nintendo DS, PSP y Dreamcast. Añade tus juegos y, cuando una consola los requiera, sus archivos BIOS; Eitr no distribuye ninguno. GeForce NOW se instala con Flatpak.

@@ -38,6 +38,10 @@ entries. Validate the actual boot, shutdown and unlock in a VM before release.
   including Walker and Elephant. Packages EITR may not redistribute
   (`redistribution.json`: VS Code, 1Password, Chrome, Postman, Slack) never enter
   these lists; Walker → Install offers them instead.
+- Eitr Games uses `stockfish`, a required local dependency of `eitr-desktop`.
+  GNU Go comes from Arch extra via `gnugo` in `packages.txt`.
+  The Stockfish recipe pins the engine and both embedded networks. Update all three
+  checksums together and keep the generic x86-64 target for older machines.
 - `local-packages.txt`: reviewed local recipes in `pkg/`. cmux TUI ships as
   `eitr-cmux-tui-bin`, using an official commit-pinned binary and SHA-256 checks.
   It installs `/usr/bin/cmux`, without editing shell profiles or installing Node,

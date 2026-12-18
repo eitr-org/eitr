@@ -1,0 +1,98 @@
+[
+  {
+    "text": "Backgammon",
+    "subtext": "Roll dice and race the computer",
+    "icon": "⚄",
+    "actions": {
+      "open": "/usr/share/eitr/walker/bin/app-launch eitr-shell games backgammon --daemonize"
+    }
+  },
+  {
+    "text": "Chess",
+    "subtext": "Play Stockfish or a friend",
+    "icon": "♞",
+    "actions": {
+      "open": "/usr/share/eitr/walker/bin/app-launch eitr-shell games chess --daemonize"
+    }
+  },
+  {
+    "text": "Dama",
+    "subtext": "Brazilian or English draughts",
+    "icon": "⛀",
+    "actions": {
+      "open": "/usr/share/eitr/walker/bin/app-launch eitr-shell games dama --daemonize"
+    }
+  },
+  {
+    "text": "Falling blocks",
+    "subtext": "Stack pieces and clear lines",
+    "icon": "▟",
+    "actions": {
+      "open": "/usr/share/eitr/walker/bin/app-launch eitr-shell games blocks --daemonize"
+    }
+  },
+  {
+    "text": "Four in a Row",
+    "subtext": "Line up four discs",
+    "icon": "●",
+    "actions": {
+      "open": "/usr/share/eitr/walker/bin/app-launch eitr-shell games four --daemonize"
+    }
+  },
+  {
+    "text": "Go",
+    "subtext": "Play GNU Go or a friend",
+    "icon": "◉",
+    "actions": {
+      "open": "/usr/share/eitr/walker/bin/app-launch eitr-shell games go --daemonize"
+    }
+  },
+  {
+    "text": "Mahjong Solitaire",
+    "subtext": "Match free pairs of tiles",
+    "icon": "◫",
+    "actions": {
+      "open": "/usr/share/eitr/walker/bin/app-launch eitr-shell games mahjong --daemonize"
+    }
+  },
+  {
+    "text": "Minesweeper",
+    "subtext": "Flag the mines and clear the board",
+    "icon": "⚑",
+    "actions": {
+      "open": "/usr/share/eitr/walker/bin/app-launch eitr-shell games mines --daemonize"
+    }
+  },
+  {
+    "text": "Reversi",
+    "subtext": "Flip discs to win the board",
+    "icon": "◐",
+    "actions": {
+      "open": "/usr/share/eitr/walker/bin/app-launch eitr-shell games reversi --daemonize"
+    }
+  },
+  {
+    "text": "Snake",
+    "subtext": "Collect food and avoid collisions",
+    "icon": "∿",
+    "actions": {
+      "open": "/usr/share/eitr/walker/bin/app-launch eitr-shell games snake --daemonize"
+    }
+  },
+  {
+    "text": "Solitaire",
+    "subtext": "Play Klondike with one or three cards",
+    "icon": "♠",
+    "actions": {
+      "open": "/usr/share/eitr/walker/bin/app-launch eitr-shell games solitaire --daemonize"
+    }
+  },
+  {
+    "text": "Sudoku",
+    "subtext": "Fill the grid with digits",
+    "icon": "▦",
+    "actions": {
+      "open": "/usr/share/eitr/walker/bin/app-launch eitr-shell games sudoku --daemonize"
+    }
+  }
+]

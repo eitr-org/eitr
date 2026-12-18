@@ -52,6 +52,7 @@ hyprpicker
 hyprsunset
 uwsm
 quickshell
+gnugo
 qt6-declarative
 qt6-5compat
 qt6-multimedia

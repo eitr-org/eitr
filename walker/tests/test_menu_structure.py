@@ -16,7 +16,7 @@ def menu(name):
 class MenuStructureTests(unittest.TestCase):
     def test_approved_main_order_and_settings_command(self):
         self.assertEqual([row["text"] for row in menu("main")["entries"]],
-                         ["Apps", "Development", "Tools", "Quick Actions", "Install", "Gaming", "Learn", "Settings", "Power"])
+                         ["Apps", "Development", "Tools", "Quick Actions", "Install", "Games", "Gaming", "Learn", "Settings", "Power"])
         settings = next(row for row in menu("main")["entries"] if row["text"] == "Settings")
         self.assertTrue({"system", "settings", "preferences"}.issubset(settings["keywords"]))
         control = next(row for row in menu("settings")["entries"] if row["text"] == "Control Center")

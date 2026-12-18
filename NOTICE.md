@@ -41,6 +41,7 @@ packaged by EITR. Their licenses travel inside each package under
 | obs-cmd | https://github.com/grigio/obs-cmd | MIT |
 | kvantum-theme-catppuccin-git | https://github.com/catppuccin/Kvantum | MIT |
 | eitr-cmux-tui-bin | https://cmux.com/tui | GPL-3.0-or-later |
+| stockfish | https://github.com/official-stockfish/Stockfish/releases/tag/sf_17.1 | GPL-3.0-or-later |
 | eitr-sunshine (Sunshine, upstream's prebuilt release) | https://github.com/LizardByte/Sunshine | GPL-3.0-only |
 
 | eitr-lockscreen-clockwork-neo-orbital | Eitr / qylock, sources in `quickshell/lockscreen/themes/clockwork/neo-orbital` | GPL-3.0-only, GPL-3.0-or-later, CC BY 4.0 (per file) |

@@ -30,7 +30,7 @@ options=(!debug !strip)
 _system_choices=(base base-devel linux linux-firmware)
 mapfile -t depends < <(_manifest packages.txt | grep -vxF -f <(printf '%s\n' "${_system_choices[@]}"))
 # Theme wallpapers and previews ship separately and change far less often.
-depends+=(eitr-artwork)
+depends+=(eitr-artwork stockfish)
 # AUR packages cannot be pacman dependencies; install.sh installs them with yay.
 mapfile -t optdepends < <(_manifest aur-packages.txt | sed 's/$/: Eitr desktop component from the AUR/')
 install=eitr-desktop.install
