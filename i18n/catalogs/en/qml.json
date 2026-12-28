@@ -1430,5 +1430,14 @@
   "Windows runs in a virtual machine on this computer. Setup asks a few questions, then downloads and installs it in the background (20–40 minutes).": "Windows runs in a virtual machine on this computer. Setup asks a few questions, then downloads and installs it in the background (20–40 minutes).",
   "Check Again": "Check Again",
   "New resources are saved and apply when Windows next starts.": "New resources are saved and apply when Windows next starts.",
-  "Windows did not stop. Try again, or shut it down from inside Windows.": "Windows did not stop. Try again, or shut it down from inside Windows."
+  "Windows did not stop. Try again, or shut it down from inside Windows.": "Windows did not stop. Try again, or shut it down from inside Windows.",
+  "Wrong password · attempt %1": "Wrong password · attempt %1",
+  "Wrong password. Try again.": "Wrong password. Try again.",
+  "%1 of %2": "%1 of %2",
+  "Can't unlock yet": "Can't unlock yet",
+  "Click again": "Click again",
+  "Locked": "Locked",
+  "Power off": "Power off",
+  "Sign in": "Sign in",
+  "Sleep": "Sleep"
 }

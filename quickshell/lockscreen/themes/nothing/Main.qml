@@ -486,7 +486,7 @@ Rectangle {
                         anchors.fill: parent
                         hoverEnabled: true
                         cursorShape: Qt.PointingHandCursor
-                        onClicked: if (!root.isQuickshell) sddm.powerOff();
+                        onClicked: sddm.powerOff();
                     }
                 }
                 
@@ -580,7 +580,7 @@ Rectangle {
                         anchors.fill: parent
                         hoverEnabled: true
                         cursorShape: Qt.PointingHandCursor
-                        onClicked: if (!root.isQuickshell) sddm.reboot();
+                        onClicked: sddm.reboot();
                     }
                 }
 
@@ -621,7 +621,7 @@ Rectangle {
                         anchors.fill: parent
                         hoverEnabled: true
                         cursorShape: Qt.PointingHandCursor
-                        onClicked: if (!root.isQuickshell) sddm.suspend();
+                        onClicked: sddm.suspend();
                     }
                 }
             }

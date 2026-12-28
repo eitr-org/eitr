@@ -105,6 +105,10 @@ Item {
         id: bridge
         // Lets designs tell this bridge from SDDM (see LoginController.qml).
         readonly property bool quickshellLock: true
+        // True while PAM checks a password; `message` holds PAM's own explanation of the
+        // last failure (for example a temporary lock after too many attempts), else "".
+        readonly property bool busy: pam.active
+        property string message: ""
         signal loginFailed()
         signal loginSucceeded()
         function login(user, value, sessionIndex) {
@@ -117,6 +121,7 @@ Item {
             }
             auth.password = value;
             auth.supplied = false;
+            bridge.message = "";
             pam.start();
         }
         function reboot() { if (!auth.preview) Quickshell.execDetached(["systemctl", "reboot", "--no-wall"]); }
@@ -145,7 +150,10 @@ Item {
             if (result === PamResult.Success) {
                 bridge.loginSucceeded();
                 auth.authenticated();
-            } else bridge.loginFailed();
+            } else {
+                bridge.message = pam.messageIsError ? pam.message.trim() : "";
+                bridge.loginFailed();
+            }
         }
     }
 }

@@ -175,6 +175,8 @@ With several displays, the login screen appears only on the largest one; the oth
 
 The lockscreen shows the locked session’s real name when available and only accepts that account’s password. Switch user (Ctrl+Alt+U) opens SDDM’s login screen while keeping the original session locked. Back in the locked session, click the password field once before typing. It appears only when several eligible accounts exist and SDDM reports that switching is available.
 
+Every design offers Restart and Shut Down on the lockscreen as well as on the login screen; on the lockscreen the first click only arms the button and a second click acts. Each design shows the account's picture when one is set, and on the login screen with several accounts its user selector switches between them (Ctrl+Left / Ctrl+Right). The Eitr design shows the picture and name at the top of its password card; while the password is checked the field says so, a wrong password shakes the field and counts the attempts, and when too many attempts lock the account it shows the system's reason instead.
+
 Previews and the gallery use three fictional accounts and never authenticate.
 
 Every lock and login design includes an eye button inside the password field to show or hide the typed password (resetting to hidden on submit, failure or account switch), Ctrl+Backspace to delete the previous word and Ctrl+U to clear the field. When more than one keyboard layout is configured, the active layout appears beside the password field; click it or press Ctrl+Alt+Space to switch layouts.

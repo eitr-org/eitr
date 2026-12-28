@@ -4126,6 +4126,9 @@ msgstr "システム同梱または生成ファイルはバックアップ対象
 msgid "Short-lived cloud login cache rejected from backup: {path}"
 msgstr "短期クラウドロギンキャッシュをバックアップから拒否しました: {path}"
 
+msgid "Shortcuts follow ~/.config/freerdp/sdl-freerdp.json."
+msgstr "ショートカットは ~/.config/freerdp/sdl-freerdp.json に従います。"
+
 msgid "Show Windows installation and runtime status"
 msgstr "Windows のインストール状態と実行状態を表示"
 

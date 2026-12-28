@@ -116,6 +116,8 @@ Avec plusieurs écrans, l’écran de connexion n’apparaît que sur le plus gr
 
 L’écran verrouillé affiche le nom réel de la session si disponible et accepte uniquement le mot de passe de ce compte. Changer d’utilisateur (Ctrl+Alt+U) ouvre la connexion SDDM en gardant la session initiale verrouillée. De retour dans la session verrouillée, cliquez une fois dans le champ du mot de passe avant de taper.
 
+Chaque design propose Redémarrer et Éteindre sur l’écran de verrouillage comme sur l’écran de connexion ; sur l’écran de verrouillage, le premier clic arme seulement le bouton et un second clic agit. Chaque design affiche l’image du compte quand elle existe et, sur l’écran de connexion avec plusieurs comptes, son sélecteur d’utilisateur passe de l’un à l’autre (Ctrl+Left / Ctrl+Right). Le design Eitr affiche l’image et le nom en haut de sa carte de mot de passe ; pendant la vérification le champ l’indique, un mauvais mot de passe secoue le champ et compte les tentatives, et quand trop de tentatives verrouillent le compte il affiche plutôt la raison donnée par le système.
+
 Cette action apparaît seulement avec plusieurs comptes admissibles et si SDDM autorise le changement. Les aperçus et la galerie utilisent trois comptes fictifs sans authentification.
 
 Chaque modèle de verrouillage et de connexion inclut un bouton œil dans le champ du mot de passe pour afficher ou masquer la saisie (qui redevient masquée à l’envoi, en cas d’échec ou au changement de compte), Ctrl+Backspace pour supprimer le mot précédent et Ctrl+U pour vider le champ. Lorsqu’au moins deux dispositions de clavier sont configurées, la disposition active s’affiche à côté du champ du mot de passe ; cliquez dessus ou appuyez sur Ctrl+Alt+Space pour changer de disposition.

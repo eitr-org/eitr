@@ -161,7 +161,17 @@ sit below. Change Resources reviews memory, cores and a grow-only disk before sa
 restarts a running Windows only after confirmation. Walker > Install > Windows VM gains
 the same two actions. FreeRDP's shortcuts moved to Ctrl+Alt (G hands every key to
 Windows and back, Enter toggles fullscreen, D disconnects) because keyd turns Right Shift
-into Left Shift.
+into Left Shift. FreeRDP reads them only from `~/.config/freerdp/sdl-freerdp.json` and
+only with SDL3 names, so opening Windows writes that file when it is missing (an existing
+one is kept). Installs made before the launcher existed get it at the next login.
+
+## Lockscreen power and wrong-password feedback (unreleased)
+
+Every lockscreen design offers Restart and Shut Down on the lock as well as at login;
+on the lock a first click arms the button and a second acts. Clockwork gains Material-style
+power tiles. The Eitr design moves to a password card with the account's picture and name
+(and the user selector on a multi-account login screen), says when it is checking, shakes
+and counts wrong passwords, and shows PAM's reason when too many attempts lock the account.
 
 ## Walker follows the Settings app (unreleased)
 

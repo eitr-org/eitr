@@ -1269,6 +1269,7 @@
   "Shell": "Shell",
   "Shipped or generated system file rejected from backup: {path}": "已拒绝系统自带或派生的文件：{path}",
   "Short-lived cloud login cache rejected from backup: {path}": "已从备份中拒绝短期云登录缓存：{path}",
+  "Shortcuts follow ~/.config/freerdp/sdl-freerdp.json.": "快捷键遵循 ~/.config/freerdp/sdl-freerdp.json。",
   "Show above windows": "在窗口上方显示",
   "Show behind windows": "在窗口后方显示",
   "Show it with": "显示方式",

@@ -4126,6 +4126,9 @@ msgstr "Fichier système fourni ou généré rejeté : {path}"
 msgid "Short-lived cloud login cache rejected from backup: {path}"
 msgstr "Cache de connexion cloud éphémère rejeté de la sauvegarde : {path}"
 
+msgid "Shortcuts follow ~/.config/freerdp/sdl-freerdp.json."
+msgstr "Les raccourcis suivent ~/.config/freerdp/sdl-freerdp.json."
+
 msgid "Show Windows installation and runtime status"
 msgstr "Afficher l'état d'installation et d'exécution de Windows"
 

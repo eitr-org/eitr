@@ -4126,6 +4126,9 @@ msgstr "배포되었거나 생성된 시스템 파일은 백업에서 거부됨:
 msgid "Short-lived cloud login cache rejected from backup: {path}"
 msgstr "단기 클라우드 로그인 캐시가 백업에서 거부됨: {path}"
 
+msgid "Shortcuts follow ~/.config/freerdp/sdl-freerdp.json."
+msgstr "단축키는 ~/.config/freerdp/sdl-freerdp.json을 따릅니다."
+
 msgid "Show Windows installation and runtime status"
 msgstr "Windows 설치 및 실행 상태 표시"
 

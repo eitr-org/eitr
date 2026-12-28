@@ -41,6 +41,9 @@
     "%1 ms": [
       "quickshell/desktop-bar/panels/ControlCenterSpeedTest.qml"
     ],
+    "%1 of %2": [
+      "quickshell/lockscreen/themes/eitr/Main.qml"
+    ],
     "%1 updates": [
       "quickshell/desktop-bar/store/StoreUpdatesFooter.qml"
     ],
@@ -606,6 +609,9 @@
     "Calendar and weather": [
       "quickshell/desktop-bar/drop/DropRails.qml"
     ],
+    "Can't unlock yet": [
+      "quickshell/lockscreen/themes/eitr/Main.qml"
+    ],
     "Cancel": [
       "quickshell/desktop-bar/clock/AlarmEditor.qml",
       "quickshell/desktop-bar/clock/AlarmsPage.qml",
@@ -726,6 +732,7 @@
       "quickshell/desktop-bar/panels/RemoteAccessContent.qml"
     ],
     "Checking…": [
+      "quickshell/lockscreen/themes/eitr/Main.qml",
       "quickshell/windows-vm/WindowsVmView.qml"
     ],
     "Checkmate the opposing king.": [
@@ -872,6 +879,9 @@
     ],
     "Click a picture to preview it, then Apply or Cancel preview.": [
       "quickshell/desktop-bar/settings/SettingsAppearancePage.qml"
+    ],
+    "Click again": [
+      "quickshell/lockscreen/imports/LockscreenComponents/PowerTiles.qml"
     ],
     "Click again to delete": [
       "quickshell/desktop-bar/components/DayAgenda.qml"
@@ -2210,6 +2220,9 @@
     "Lock the screen automatically when you're away.": [
       "quickshell/desktop-bar/panels/ControlCenterConnectivity.qml"
     ],
+    "Locked": [
+      "quickshell/lockscreen/themes/eitr/Main.qml"
+    ],
     "Locked session · %1": [
       "quickshell/lockscreen/shell.qml"
     ],
@@ -2950,7 +2963,8 @@
       "quickshell/desktop-bar/components/SettingsWifiCredentials.qml",
       "quickshell/desktop-bar/panels/PolkitDialog.qml",
       "quickshell/desktop-bar/panels/WifiMenu.qml",
-      "quickshell/lockscreen/imports/LockscreenComponents/EitrClockworkDesign.qml"
+      "quickshell/lockscreen/imports/LockscreenComponents/EitrClockworkDesign.qml",
+      "quickshell/lockscreen/themes/eitr/Main.qml"
     ],
     "Password changed.": [
       "quickshell/desktop-bar/settings/SettingsPasswordSheet.qml"
@@ -3086,6 +3100,9 @@
     "Power Profile": [
       "quickshell/desktop-bar/panels/PowerProfileSection.qml"
     ],
+    "Power off": [
+      "quickshell/lockscreen/imports/LockscreenComponents/PowerTiles.qml"
+    ],
     "Power profiles unavailable on this hardware": [
       "quickshell/desktop-bar/components/PowerControls.qml"
     ],
@@ -3199,7 +3216,8 @@
       "quickshell/games/GameSidebar.qml"
     ],
     "Reboot": [
-      "quickshell/desktop-bar/panels/ControlCenterPower.qml"
+      "quickshell/desktop-bar/panels/ControlCenterPower.qml",
+      "quickshell/lockscreen/imports/LockscreenComponents/PowerTiles.qml"
     ],
     "Recommended for your desktop language (fcitx5)": [
       "quickshell/desktop-bar/components/SettingsInputMethodsCard.qml"
@@ -3377,6 +3395,7 @@
     "Restart": [
       "quickshell/desktop-bar/clock/TimersPage.qml",
       "quickshell/desktop-bar/services/ClockTimers.qml",
+      "quickshell/lockscreen/imports/LockscreenComponents/PowerTiles.qml",
       "quickshell/lockscreen/themes/theme-wallpaper/Main.qml"
     ],
     "Restore Original Network Configuration": [
@@ -3815,6 +3834,7 @@
       "quickshell/games/MahjongView.qml"
     ],
     "Shut Down": [
+      "quickshell/lockscreen/imports/LockscreenComponents/PowerTiles.qml",
       "quickshell/lockscreen/themes/theme-wallpaper/Main.qml"
     ],
     "Shutdown": [
@@ -3822,6 +3842,9 @@
     ],
     "Side style": [
       "quickshell/desktop-bar/settings/SettingsBarPage.qml"
+    ],
+    "Sign in": [
+      "quickshell/lockscreen/themes/eitr/Main.qml"
     ],
     "Sign-in": [
       "quickshell/desktop-bar/settings/SettingsSecurityPage.qml"
@@ -3848,6 +3871,9 @@
     ],
     "Skip this occurrence": [
       "quickshell/desktop-bar/panels/CalendarMenu.qml"
+    ],
+    "Sleep": [
+      "quickshell/lockscreen/imports/LockscreenComponents/PowerTiles.qml"
     ],
     "Small": [
       "tools/choice-lists.json"
@@ -4023,7 +4049,8 @@
     ],
     "Suspend": [
       "quickshell/desktop-bar/panels/ControlCenterPower.qml",
-      "quickshell/desktop-bar/settings/SettingsIdleSheet.qml"
+      "quickshell/desktop-bar/settings/SettingsIdleSheet.qml",
+      "quickshell/lockscreen/imports/LockscreenComponents/PowerTiles.qml"
     ],
     "Swap": [
       "quickshell/desktop-bar/settings/SettingsKeybindsPage.qml"
@@ -4333,8 +4360,7 @@
       "quickshell/lockscreen/themes/nothing/Main.qml"
     ],
     "Unable to unlock. Try again.": [
-      "quickshell/lockscreen/imports/LockscreenComponents/EitrClockworkDesign.qml",
-      "quickshell/lockscreen/themes/eitr/Main.qml"
+      "quickshell/lockscreen/imports/LockscreenComponents/EitrClockworkDesign.qml"
     ],
     "Unavailable": [
       "quickshell/desktop-bar/components/ChoiceDropdown.qml",
@@ -4350,7 +4376,8 @@
       "quickshell/desktop-bar/panels/ControlCenterWindowInfo.qml"
     ],
     "Unlock": [
-      "quickshell/lockscreen/shell.qml"
+      "quickshell/lockscreen/shell.qml",
+      "quickshell/lockscreen/themes/eitr/Main.qml"
     ],
     "Unmute": [
       "quickshell/desktop-bar/components/AudioLevelControl.qml",
@@ -4668,6 +4695,12 @@
     ],
     "Write speed": [
       "quickshell/desktop-bar/panels/ControlCenterSpeedTest.qml"
+    ],
+    "Wrong password · attempt %1": [
+      "quickshell/lockscreen/themes/eitr/Main.qml"
+    ],
+    "Wrong password. Try again.": [
+      "quickshell/lockscreen/themes/eitr/Main.qml"
     ],
     "YEAR": [
       "quickshell/desktop-bar/panels/CalendarMenu.qml"
@@ -12680,6 +12713,9 @@
     ],
     "Short-lived cloud login cache rejected from backup: {path}": [
       "distro/lib/eitr_backup/exclusions.py"
+    ],
+    "Shortcuts follow ~/.config/freerdp/sdl-freerdp.json.": [
+      "distro/lib/eitr_windows/rdp.py"
     ],
     "Show Windows installation and runtime status": [
       "distro/lib/eitr_windows/cli.py"

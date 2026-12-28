@@ -4126,6 +4126,9 @@ msgstr "Mitgelieferte oder erzeugte Systemdatei abgelehnt: {path}"
 msgid "Short-lived cloud login cache rejected from backup: {path}"
 msgstr "Kurzlebiger Cloud-Anmeldecache aus Sicherung abgelehnt: {path}"
 
+msgid "Shortcuts follow ~/.config/freerdp/sdl-freerdp.json."
+msgstr "Die Tastenkürzel folgen ~/.config/freerdp/sdl-freerdp.json."
+
 msgid "Show Windows installation and runtime status"
 msgstr "Windows-Installations- und Laufzeitstatus anzeigen"
 

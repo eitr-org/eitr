@@ -16,6 +16,14 @@ Item {
     signal loginSucceeded()
     signal loginSubmitted()
 
+    // Wrong passwords since the last success or account change, whether a password is
+    // being checked now, and the system's own reason for the last failure, when it gave
+    // one (the Quickshell bridge passes PAM's message; SDDM gives none).
+    property int failures: 0
+    property bool checking: false
+    readonly property string failureMessage: sddm && sddm.message ? sddm.message : ""
+    onUserIndexChanged: failures = 0
+
     // The Quickshell bridge marks itself; SDDM's object has no such property.
     readonly property bool isQuickshell: !sddm || sddm.quickshellLock === true
     property int userIndex: userModel && userModel.lastIndex >= 0 ? userModel.lastIndex : 0
@@ -92,8 +100,11 @@ Item {
     // Empty passwords are ignored; the bridge itself refuses logins in previews.
     function login(password) {
         loginSubmitted();
-        if (sddm && password !== "")
+        if (sddm && password !== "") {
+            checking = true;
+            checkLimit.restart();
             sddm.login(userLogin, password, sessionIndex);
+        }
     }
 
     // Quickshell locks only the current user and session.
@@ -109,8 +120,16 @@ Item {
 
     Connections {
         target: controller.sddm
-        function onLoginFailed() { controller.loginFailed(); }
-        function onLoginSucceeded() { controller.loginSucceeded(); }
+        function onLoginFailed() {
+            controller.checking = false;
+            controller.failures += 1;
+            controller.loginFailed();
+        }
+        function onLoginSucceeded() {
+            controller.checking = false;
+            controller.failures = 0;
+            controller.loginSucceeded();
+        }
     }
 
     // Model roles are read through delegates because SDDM's models are not
@@ -142,4 +161,6 @@ Item {
             property string sName: model.name || ""
         }
     }
+    // A login that never answers (a preview, a stuck backend) stops showing "Checking".
+    Timer { id: checkLimit; interval: 30000; onTriggered: controller.checking = false }
 }

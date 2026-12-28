@@ -114,6 +114,8 @@ Com várias telas, a tela de login aparece apenas na maior; as outras ficam pret
 
 Trocar usuário (Ctrl+Alt+U) abre o login do SDDM e mantém a sessão original bloqueada. Ao voltar para a sessão bloqueada, clique uma vez no campo de senha antes de digitar. A ação só aparece quando há várias contas elegíveis e o SDDM permite a troca. As prévias e a galeria usam três contas fictícias e nunca autenticam.
 
+Todos os designs oferecem Reiniciar e Desligar na tela de bloqueio e na tela de login; na tela de bloqueio o primeiro clique só arma o botão e um segundo clique executa. Cada design mostra a foto da conta quando há uma, e na tela de login com várias contas o seletor de usuário alterna entre elas (Ctrl+Left / Ctrl+Right). O design Eitr mostra a foto e o nome no topo do cartão de senha; enquanto a senha é verificada o campo avisa, uma senha errada faz o campo tremer e conta as tentativas, e quando tentativas demais bloqueiam a conta ele mostra o motivo dado pelo sistema.
+
 Todos os desenhos de bloqueio e login incluem um botão de olho dentro do campo de senha para mostrar ou ocultar a senha digitada (voltando a ficar oculta ao enviar, falhar ou trocar de conta), Ctrl+Backspace para apagar a palavra anterior e Ctrl+U para limpar o campo. Quando mais de um layout de teclado está configurado, o layout ativo aparece ao lado do campo de senha; clique nele ou pressione Ctrl+Alt+Space para alternar os layouts.
 
 ## Notas técnicas

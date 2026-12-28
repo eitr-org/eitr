@@ -4126,6 +4126,9 @@ msgstr "Shipped or generated system file rejected from backup: {path}"
 msgid "Short-lived cloud login cache rejected from backup: {path}"
 msgstr "Short-lived cloud login cache rejected from backup: {path}"
 
+msgid "Shortcuts follow ~/.config/freerdp/sdl-freerdp.json."
+msgstr "Shortcuts follow ~/.config/freerdp/sdl-freerdp.json."
+
 msgid "Show Windows installation and runtime status"
 msgstr "Show Windows installation and runtime status"
 

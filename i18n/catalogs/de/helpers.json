@@ -1269,6 +1269,7 @@
   "Shell": "Shell",
   "Shipped or generated system file rejected from backup: {path}": "Mitgelieferte oder erzeugte Systemdatei abgelehnt: {path}",
   "Short-lived cloud login cache rejected from backup: {path}": "Kurzlebiger Cloud-Anmeldecache aus Sicherung abgelehnt: {path}",
+  "Shortcuts follow ~/.config/freerdp/sdl-freerdp.json.": "Die Tastenkürzel folgen ~/.config/freerdp/sdl-freerdp.json.",
   "Show above windows": "Über Fenstern anzeigen",
   "Show behind windows": "Hinter Fenstern anzeigen",
   "Show it with": "Anzeigen bei",

@@ -4126,6 +4126,9 @@ msgstr "已拒绝系统自带或派生的文件：{path}"
 msgid "Short-lived cloud login cache rejected from backup: {path}"
 msgstr "已从备份中拒绝短期云登录缓存：{path}"
 
+msgid "Shortcuts follow ~/.config/freerdp/sdl-freerdp.json."
+msgstr "快捷键遵循 ~/.config/freerdp/sdl-freerdp.json。"
+
 msgid "Show Windows installation and runtime status"
 msgstr "显示 Windows 安装和运行状态"
 

@@ -1269,6 +1269,7 @@
   "Shell": "シェル",
   "Shipped or generated system file rejected from backup: {path}": "システム同梱または生成ファイルはバックアップ対象外のため拒否されました: {path}",
   "Short-lived cloud login cache rejected from backup: {path}": "短期クラウドロギンキャッシュをバックアップから拒否しました: {path}",
+  "Shortcuts follow ~/.config/freerdp/sdl-freerdp.json.": "ショートカットは ~/.config/freerdp/sdl-freerdp.json に従います。",
   "Show above windows": "ウィンドウの前面に表示",
   "Show behind windows": "ウィンドウの背面に表示",
   "Show it with": "表示方法",

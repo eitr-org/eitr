@@ -60,8 +60,22 @@ Rectangle {
     Text {
         anchors.right: parent.right; anchors.rightMargin: root.width * 0.08
         y: root.height * 0.12 - 34 * root.unit
+        visible: !composition.stacked
         text: root.variant === "tape" ? Eitr.I18n.tr("01 / TAPE") : Eitr.I18n.tr("02 / NEO ORBITAL")
         color: root.muted; font.family: root.family; font.pixelSize: 11 * root.unit
+    }
+    // Narrow screens have no room below the stacked form: the power tiles shrink to
+    // icons in the header instead.
+    PowerTiles {
+        visible: composition.stacked
+        anchors.right: parent.right; anchors.rightMargin: root.width * 0.08
+        y: root.height * 0.12 - height - 8 * root.unit
+        compact: true; unit: root.unit * 0.8
+        auth: root.auth; locked: login.isQuickshell; showSleep: false
+        tile: Qt.alpha(root.ink, 0.06); tileHover: Qt.alpha(root.ink, 0.12)
+        circle: Qt.alpha(root.accent, 0.22)
+        title: root.ink; caption: root.muted; alert: "#e5484d"
+        fontFamily: root.family
     }
 
     Item {
@@ -272,9 +286,22 @@ Rectangle {
                 Text { text: Eitr.I18n.tr("USER"); color: root.muted; font.family: root.family; font.pixelSize: 11 * root.unit; MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: login.cycleUser() } }
                 Text { text: login.sessionName || Eitr.I18n.tr("SESSION"); color: root.muted; font.family: root.family; font.pixelSize: 11 * root.unit; MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: login.cycleSession() } }
             }
+            PowerTiles {
+                visible: !composition.stacked
+                width: parent.width
+                unit: root.unit * 0.85
+                auth: root.auth
+                locked: login.isQuickshell
+                showSleep: false
+                tile: Qt.alpha(root.ink, 0.06); tileHover: Qt.alpha(root.ink, 0.12)
+                circle: Qt.alpha(root.accent, 0.22)
+                title: root.ink; caption: root.muted; alert: "#e5484d"
+                fontFamily: root.family
+            }
         }
     }
     Text {
+        visible: !composition.stacked
         anchors.horizontalCenter: parent.horizontalCenter; y: root.height * 0.89
         text: Eitr.I18n.tr("EITR  /  A MOMENT BETWEEN THINGS"); color: root.muted
         font.family: root.family; font.pixelSize: 10 * root.unit; font.letterSpacing: 2 * root.unit

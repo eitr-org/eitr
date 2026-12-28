@@ -323,7 +323,7 @@ Rectangle {
                         anchors.fill: parent
                         hoverEnabled: true
                         cursorShape: Qt.PointingHandCursor
-                        onClicked: if (!login.isQuickshell) root.auth.powerOff();
+                        onClicked: root.auth.powerOff();
                     }
                 }
 
@@ -463,7 +463,7 @@ Rectangle {
                         anchors.fill: parent
                         hoverEnabled: true
                         cursorShape: Qt.PointingHandCursor
-                        onClicked: if (!login.isQuickshell) root.auth.reboot();
+                        onClicked: root.auth.reboot();
                     }
                 }
 
@@ -531,7 +531,7 @@ Rectangle {
                         anchors.fill: parent
                         hoverEnabled: true
                         cursorShape: Qt.PointingHandCursor
-                        onClicked: if (!login.isQuickshell) root.auth.suspend();
+                        onClicked: root.auth.suspend();
                     }
                 }
             }

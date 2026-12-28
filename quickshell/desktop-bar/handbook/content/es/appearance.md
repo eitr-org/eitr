@@ -114,6 +114,8 @@ Con varias pantallas, la pantalla de inicio de sesión aparece solo en la más g
 
 La pantalla de bloqueo muestra el nombre real de la sesión bloqueada cuando está disponible y solo acepta la contraseña de esa cuenta. Cambiar de usuario (Ctrl+Alt+U) abre el inicio de SDDM y mantiene bloqueada la sesión original. Al volver a la sesión bloqueada, haz clic una vez en el campo de contraseña antes de escribir.
 
+Todos los diseños ofrecen Reiniciar y Apagar en la pantalla de bloqueo y en la de inicio de sesión; en la pantalla de bloqueo el primer clic solo arma el botón y un segundo clic lo ejecuta. Cada diseño muestra la imagen de la cuenta cuando tiene una, y en la pantalla de inicio de sesión con varias cuentas su selector de usuario cambia entre ellas (Ctrl+Left / Ctrl+Right). El diseño Eitr muestra la imagen y el nombre arriba de su tarjeta de contraseña; mientras se comprueba la contraseña el campo lo indica, una contraseña incorrecta sacude el campo y cuenta los intentos, y cuando demasiados intentos bloquean la cuenta muestra en su lugar el motivo del sistema.
+
 Solo aparece si hay varias cuentas elegibles y SDDM permite el cambio. Las vistas previas y la galería usan tres cuentas ficticias y nunca autentican.
 
 Todos los diseños de bloqueo e inicio de sesión incluyen un botón de ojo dentro del campo de contraseña para mostrar u ocultar la contraseña escrita (volviendo a ocultarse al enviar, fallar o cambiar de cuenta), Ctrl+Backspace para borrar la palabra anterior y Ctrl+U para vaciar el campo. Cuando hay más de una distribución de teclado configurada, la distribución activa aparece junto al campo de contraseña; haz clic en ella o pulsa Ctrl+Alt+Space para cambiarla.

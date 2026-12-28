@@ -1269,6 +1269,7 @@
   "Shell": "Shell",
   "Shipped or generated system file rejected from backup: {path}": "배포되었거나 생성된 시스템 파일은 백업에서 거부됨: {path}",
   "Short-lived cloud login cache rejected from backup: {path}": "단기 클라우드 로그인 캐시가 백업에서 거부됨: {path}",
+  "Shortcuts follow ~/.config/freerdp/sdl-freerdp.json.": "단축키는 ~/.config/freerdp/sdl-freerdp.json을 따릅니다.",
   "Show above windows": "창 위에 표시",
   "Show behind windows": "창 뒤에 표시",
   "Show it with": "다음으로 표시",

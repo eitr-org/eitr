@@ -1269,6 +1269,7 @@
   "Shell": "Shell",
   "Shipped or generated system file rejected from backup: {path}": "Fichier système fourni ou généré rejeté : {path}",
   "Short-lived cloud login cache rejected from backup: {path}": "Cache de connexion cloud éphémère rejeté de la sauvegarde : {path}",
+  "Shortcuts follow ~/.config/freerdp/sdl-freerdp.json.": "Les raccourcis suivent ~/.config/freerdp/sdl-freerdp.json.",
   "Show above windows": "Afficher au-dessus des fenêtres",
   "Show behind windows": "Afficher derrière les fenêtres",
   "Show it with": "Afficher avec",

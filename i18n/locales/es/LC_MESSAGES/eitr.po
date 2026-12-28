@@ -4126,6 +4126,9 @@ msgstr "Archivo del sistema incluido o generado rechazado: {path}"
 msgid "Short-lived cloud login cache rejected from backup: {path}"
 msgstr "Caché temporal de sesión en la nube rechazada de la copia de seguridad: {path}"
 
+msgid "Shortcuts follow ~/.config/freerdp/sdl-freerdp.json."
+msgstr "Los atajos siguen ~/.config/freerdp/sdl-freerdp.json."
+
 msgid "Show Windows installation and runtime status"
 msgstr "Mostrar el estado de instalación y ejecución de Windows"
 
