@@ -153,7 +153,11 @@ Item {
                     text: pile.index>=9 ? ["♠","♥","♣","♦"][pile.index-9] :
                         pile.index===7 && table.boardState && Game.canDraw(table.boardState) ? "↻" : ""
                 }
-                MouseArea { anchors.fill: parent; onClicked: table.pick(pile.index,-1) }
+                MouseArea {
+                    anchors.fill: parent
+                    cursorShape: table.dragging ? Qt.ClosedHandCursor : Qt.PointingHandCursor
+                    onClicked: table.pick(pile.index,-1)
+                }
             }
             Repeater {
                 model: pile.cards.length
@@ -176,6 +180,9 @@ Item {
                         (table.suggested===pile.index && !offset)
                     MouseArea {
                         anchors.fill: parent
+                        cursorShape: table.dragging ? Qt.ClosedHandCursor : pile.index===7 ? Qt.PointingHandCursor :
+                            !table.app.result && table.boardState && Game.source(table.boardState,pile.index,card.index) ?
+                            Qt.OpenHandCursor : Qt.ArrowCursor
                         onPressed: event => {
                             table.app.keyboard = false
                             table.origin = mapToItem(table,event.x,event.y)
@@ -211,7 +218,7 @@ Item {
     }
     property Component actions: Component {
         GameAction {
-            app: table.app; text: Eitr.I18n.tr("Hint")+"  H"; leadingIcon: ""
+            app: table.app; text: Eitr.I18n.tr("Hint"); shortcut: "H"; leadingIcon: ""
             available: !!table.boardState && !table.app.result
             onClicked: table.hint()
         }

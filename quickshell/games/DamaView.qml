@@ -10,6 +10,7 @@ Duel {
     message: boardState && boardState.moves.length && boardState.moves[0].taken.length ? Eitr.I18n.tr("Capture required") : ""
     targets: boardState && path.length ? Dama.options(boardState,path).map(move => move.path[path.length]) : []
     pieces: boardState ? Dama.preview(boardState,path) : []
+    grabbable: pos => !!boardState && path.length<2 && Dama.options(boardState,[pos]).length>0
     onSelected: pos => {
         if (targets.includes(pos)) {
             path = path.concat(pos)
@@ -26,6 +27,6 @@ Duel {
                 match.commit(Dama.play(match.boardState,response.move))
         }
     }
-    readonly property var counts: boardState ? [Eitr.I18n.tr("Pieces left"),
+    sideMetrics: boardState ? [Eitr.I18n.tr("Pieces left"),
         pieces.filter(piece => piece>0).length, pieces.filter(piece => piece<0).length] : []
 }

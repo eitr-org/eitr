@@ -1281,7 +1281,6 @@
   "Resign": "认输",
   "Solitaire": "纸牌",
   "Stalemate": "无子可动",
-  "Stockfish unavailable · Choose Two players": "Stockfish 不可用 · 请选择双人对弈",
   "Threefold repetition": "三次重复局面",
   "Two players": "双人对弈",
   "White": "白方",
@@ -1299,7 +1298,6 @@
   "Erase": "擦除",
   "Falling blocks": "下落方块",
   "Four in a Row": "四子连线",
-  "GNU Go unavailable · Choose Two players": "GNU Go 不可用 · 请选择双人对弈",
   "Go": "围棋",
   "Handicap": "让子",
   "Hold": "暂存",
@@ -1401,5 +1399,14 @@
   "Easy gives you 43 clues and 6 hints, Medium 35 clues and 4 hints, Hard 30 clues and 2 hints, and Expert 26 clues and 1 hint.": "简单有43个已知数和6次提示，中等有35个已知数和4次提示，困难有30个已知数和2次提示，专家有26个已知数和1次提示。",
   "You can shuffle 5 times on Easy, 3 on Medium, 2 on Hard and once on Expert. Only Easy and Medium always start with a board you can clear.": "简单可以洗牌5次，中等3次，困难2次，专家1次。只有简单和中等保证初始牌局有解。",
   "Capture a group by filling its last empty point along its sides. You cannot capture your own stones or immediately repeat the previous board. After two passes, mark dead groups and count territory. Add prisoners for Japanese scoring or live stones for Chinese scoring. White gets 6.5 or 7.5 extra points respectively, or 0.5 with a handicap.": "填上棋块上下左右相邻的最后一个空点就能提走它。不能提自己的子，也不能立即还原上一个局面。双方连续停着后，标出死子并计算领地。日本规则加上提子数，中国规则加上活子数。白方分别加6.5或7.5点，让子时加0.5点。",
-  "Stack cards from high to low, alternating red and black. Only a king can start an empty column. Turn over cards from the deck and play the top face-up card.": "按从大到小的顺序红黑交替叠牌。空列只能从国王开始。翻开牌堆中的牌，可以使用最上面那张明牌。"
+  "Stack cards from high to low, alternating red and black. Only a king can start an empty column. Turn over cards from the deck and play the top face-up card.": "按从大到小的顺序红黑交替叠牌。空列只能从国王开始。翻开牌堆中的牌，可以使用最上面那张明牌。",
+  "Choose Two players": "请选择双人对弈",
+  "Discs": "棋子",
+  "Filled": "已填",
+  "GNU Go unavailable": "GNU Go 不可用",
+  "Hints left": "剩余提示",
+  "Length": "长度",
+  "Level": "级别",
+  "Shuffles left": "剩余洗牌",
+  "Stockfish unavailable": "Stockfish 不可用"
 }

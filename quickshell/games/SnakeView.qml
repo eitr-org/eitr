@@ -1,9 +1,11 @@
 pragma ComponentBehavior: Bound
 import QtQuick
+import Eitr as Eitr
 import "Snake.js" as Snake
 
 Arcade {
     id: game
+    extraMetrics: boardState ? [Eitr.I18n.tr("Length"), boardState.body.length] : []
     onRestart: boardState = Snake.initial(app.level)
     onTick: updateGame(Snake.tick(boardState))
     function key(code) {
@@ -73,8 +75,9 @@ Arcade {
                 GameButton {
                     required property int index
                     required property string modelData
-                    app: game.app; width: (parent.width-12)/3; height: 48; text: modelData; textSize: 20
-                    opacity: modelData ? 1 : 0; enabled: !!modelData
+                    app: game.app; width: (parent.width-12)/3; height: game.app.compact ? 32 : 40; text: modelData; textSize: 18
+                    available: !!modelData && !game.app.result
+                    color: modelData ? fillColor : "transparent"
                     onClicked: game.key([0,Qt.Key_Up,0,Qt.Key_Left,Qt.Key_Down,Qt.Key_Right][index])
                 }
             }

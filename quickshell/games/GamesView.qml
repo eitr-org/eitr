@@ -41,6 +41,8 @@ Rectangle {
     property var records: ({})
     property bool saveError: false
     property bool keyboard: false
+    readonly property bool compact: height<700
+    readonly property int rowGap: compact ? 3 : Style.selectionRowGap
     readonly property bool arcade: ["snake","blocks"].includes(ids[page])
     readonly property var best: (records[ids[page]+"-"+level] || {})[arcade ? "high" : "best"]
     readonly property var game: board.item
@@ -185,7 +187,7 @@ Rectangle {
             GameButton {
                 app: windowView
                 visible: windowView.page>=0
-                text: "← " + Eitr.I18n.tr("Games")
+                text: Eitr.I18n.tr("Games"); leadingIcon: ""; shortcut: "Esc"
                 onClicked: windowView.backHome()
             }
             GameLabel {
@@ -195,7 +197,7 @@ Rectangle {
                 text: windowView.page<0 ? Eitr.I18n.tr("Eitr Games") : windowView.names[windowView.page]
                 Layout.fillWidth: true
             }
-            GameButton { app: windowView; text: "×"; textSize: 20; flat: true; onClicked: windowView.closeRequested() }
+            GameButton { app: windowView; text: "×"; shortcut: windowView.page<0 ? "Esc" : ""; textSize: 20; flat: true; onClicked: windowView.closeRequested() }
         }
         Rectangle { Layout.fillWidth: true; Layout.preferredHeight: 1; color: windowView.edge }
         RowLayout {

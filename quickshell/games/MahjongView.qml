@@ -10,8 +10,9 @@ Puzzle {
     property var marked: []
     readonly property var freeTiles: boardState ? Mahjong.available(boardState.tiles,boardState.board) : []
     readonly property var hintPair: boardState ? Mahjong.hint(boardState) : []
-    statusText: !boardState ? "" : !hintPair.length ? Eitr.I18n.tr("No pairs") :
-        Eitr.I18n.tr("Pairs left")+"  "+boardState.left/2
+    statusText: boardState && !hintPair.length ? Eitr.I18n.tr("No pairs") : ""
+    readonly property var metrics: boardState ? [Eitr.I18n.tr("Pairs left"), boardState.left/2,
+        Eitr.I18n.tr("Shuffles left"), boardState.shuffles] : []
     onRestart: { boardState = Mahjong.initial(kind,app.level); cursor = freeTiles[0] }
     onClearSelection: { selected = -1; marked = [] }
     function pick(pos) {
@@ -43,15 +44,15 @@ Puzzle {
     }
     property Component actions: Component {
         Column {
-            spacing: 6
+            spacing: puzzle.app.rowGap
             GameAction {
                 leadingIcon: ""
-                app: puzzle.app; text: Eitr.I18n.tr("Hint")+"  H"; available: !!puzzle.hintPair.length
+                app: puzzle.app; text: Eitr.I18n.tr("Hint"); shortcut: "H"; available: !!puzzle.hintPair.length
                 onClicked: puzzle.marked = puzzle.hintPair
             }
             GameAction {
                 leadingIcon: ""
-                app: puzzle.app; text: Eitr.I18n.tr("Shuffle")+"  "+(puzzle.boardState ? puzzle.boardState.shuffles : 0)
+                app: puzzle.app; text: Eitr.I18n.tr("Shuffle"); shortcut: "S"
                 available: !!puzzle.boardState && !!puzzle.boardState.shuffles && !puzzle.app.result
                 onClicked: puzzle.commit(Mahjong.shuffle(puzzle.boardState))
             }

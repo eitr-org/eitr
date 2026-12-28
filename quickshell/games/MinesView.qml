@@ -11,9 +11,7 @@ Item {
     property int cursor: 0
     readonly property bool canUndo: false
     readonly property bool modal: false
-    readonly property string statusText: {
-        return Eitr.I18n.tr("Mines left") + "  " + (boardState.mines-boardState.flags)
-    }
+    readonly property var metrics: [Eitr.I18n.tr("Mines left"), boardState.mines-boardState.flags]
     function reset() {
         boardState = Mines.initial(app.level)
         cursor = 0
@@ -73,6 +71,8 @@ Item {
                     anchors.fill: parent
                     hoverEnabled: true
                     acceptedButtons: Qt.LeftButton | Qt.RightButton
+                    cursorShape: !field.app.result && field.boardState && !field.boardState.open[cell.index] ?
+                        Qt.PointingHandCursor : Qt.ArrowCursor
                     onClicked: event => {
                         field.app.keyboard = false
                         field.cursor = cell.index

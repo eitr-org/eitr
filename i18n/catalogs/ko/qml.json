@@ -1281,7 +1281,6 @@
   "Resign": "기권",
   "Solitaire": "솔리테어",
   "Stalemate": "스테일메이트",
-  "Stockfish unavailable · Choose Two players": "Stockfish를 사용할 수 없습니다 · 2인 플레이를 선택하세요",
   "Threefold repetition": "동일 국면 3회 반복",
   "Two players": "2인 플레이",
   "White": "백",
@@ -1299,7 +1298,6 @@
   "Erase": "지우기",
   "Falling blocks": "떨어지는 블록",
   "Four in a Row": "사목",
-  "GNU Go unavailable · Choose Two players": "GNU Go 사용 불가 · 2인 플레이 선택",
   "Go": "바둑",
   "Handicap": "접바둑",
   "Hold": "보관",
@@ -1401,5 +1399,14 @@
   "Easy gives you 43 clues and 6 hints, Medium 35 clues and 4 hints, Hard 30 clues and 2 hints, and Expert 26 clues and 1 hint.": "처음 주어지는 숫자와 힌트는 쉬움 43개와 6회, 중간 35개와 4회, 어려움 30개와 2회, 전문가 26개와 1회입니다.",
   "You can shuffle 5 times on Easy, 3 on Medium, 2 on Hard and once on Expert. Only Easy and Medium always start with a board you can clear.": "쉬움은 5번, 중간은 3번, 어려움은 2번, 전문가는 1번 섞을 수 있습니다. 쉬움과 중간에서만 처음에 모든 패를 없앨 수 있는 배치가 보장됩니다.",
   "Capture a group by filling its last empty point along its sides. You cannot capture your own stones or immediately repeat the previous board. After two passes, mark dead groups and count territory. Add prisoners for Japanese scoring or live stones for Chinese scoring. White gets 6.5 or 7.5 extra points respectively, or 0.5 with a handicap.": "상대 돌 무리에 상하좌우로 붙은 마지막 빈 곳을 막으면 잡습니다. 자기 돌을 잡거나 직전 모양을 바로 되풀이할 수 없습니다. 두 번 연속 쉬면 죽은 돌을 표시하고 집을 셉니다. 일본식은 잡은 돌을, 중국식은 살아 있는 돌을 더합니다. 백은 각각 6.5집 또는 7.5집을 더 받고 접바둑에서는 0.5집을 받습니다.",
-  "Stack cards from high to low, alternating red and black. Only a king can start an empty column. Turn over cards from the deck and play the top face-up card.": "빨강과 검정을 번갈아 큰 수부터 쌓습니다. 빈 열에는 킹부터 놓습니다. 덱에서 카드를 뒤집고 맨 위에 보이는 카드를 사용하세요."
+  "Stack cards from high to low, alternating red and black. Only a king can start an empty column. Turn over cards from the deck and play the top face-up card.": "빨강과 검정을 번갈아 큰 수부터 쌓습니다. 빈 열에는 킹부터 놓습니다. 덱에서 카드를 뒤집고 맨 위에 보이는 카드를 사용하세요.",
+  "Choose Two players": "2인 플레이를 선택하세요",
+  "Discs": "돌",
+  "Filled": "채운 칸",
+  "GNU Go unavailable": "GNU Go 사용 불가",
+  "Hints left": "남은 힌트",
+  "Length": "길이",
+  "Level": "레벨",
+  "Shuffles left": "남은 섞기",
+  "Stockfish unavailable": "Stockfish를 사용할 수 없습니다"
 }

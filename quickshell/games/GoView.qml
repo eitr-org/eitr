@@ -15,7 +15,7 @@ Duel {
     discs: true
     autoFlip: false
     human: -1
-    missing: Eitr.I18n.tr("GNU Go unavailable · Choose Two players")
+    missing: Eitr.I18n.tr("GNU Go unavailable")
     review: !!boardState && !!boardState.review
     message: review ? Eitr.I18n.tr("Mark dead groups, then score") : errorText ||
         (boardState && boardState.passes ? Eitr.I18n.tr("Opponent passed") : "")
@@ -31,6 +31,7 @@ Duel {
     }
     function reconnect() { if (computer && !app.result) engine.sourceComponent = gtp }
     onRequestMove: if (engine.item) engine.item.search()
+    placeable: pos => !!boardState && (review ? boardState.board[pos]!==0 : boardState.board[pos]===0)
     onSelected: pos => {
         if (review) { boardState = Go.mark(boardState,pos); return }
         const next = Go.play(boardState,pos)
@@ -94,11 +95,11 @@ Duel {
             Component.onDestruction: if (running) write("quit\n")
         }
     }
-    stats: boardState ? Eitr.I18n.tr("Handicap")+"  "+boardState.setup.length+
-        "   ·   "+Eitr.I18n.tr("Komi")+"  "+boardState.komi : ""
-    readonly property var counts: !boardState ? [] : boardState.totals ?
-        [Eitr.I18n.tr("Score"), boardState.totals[1], boardState.totals[0]] :
-        [Eitr.I18n.tr("Captures"), boardState.captured[1], boardState.captured[0]]
+    metrics: boardState ? [Eitr.I18n.tr("Handicap"), boardState.setup.length,
+        Eitr.I18n.tr("Komi"), boardState.komi] : []
+    // The Go model stores Black first.
+    sideMetrics: !boardState ? [] : [Eitr.I18n.tr("Captures"), boardState.captured[1], boardState.captured[0]]
+        .concat(boardState.totals ? [Eitr.I18n.tr("Score"), boardState.totals[1], boardState.totals[0]] : [])
     actions: Component {
         GameAction {
             leadingIcon: ""

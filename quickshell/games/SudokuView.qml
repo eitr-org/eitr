@@ -7,8 +7,9 @@ import "Sudoku.js" as Sudoku
 Puzzle {
     id: puzzle
     property bool pencil: false
-    statusText: !boardState ? Eitr.I18n.tr("Thinking…") :
-        Eitr.I18n.tr("Hint")+"  "+boardState.hints+"    ·    "+boardState.board.filter(digit => !!digit).length+" / 81"
+    statusText: boardState ? "" : Eitr.I18n.tr("Thinking…")
+    readonly property var metrics: boardState ? [Eitr.I18n.tr("Hints left"), boardState.hints,
+        Eitr.I18n.tr("Filled"), boardState.board.filter(digit => !!digit).length+" / 81"] : []
     onRestart: {
         pencil = false
         boardState = null
@@ -28,7 +29,7 @@ Puzzle {
         app.forceActiveFocus()
     }
     function key(code) {
-        if (!boardState) return false
+        if (!boardState || app.result) return false
         if (code===Qt.Key_Left && cursor%9) cursor--
         else if (code===Qt.Key_Right && cursor%9<8) cursor++
         else if (code===Qt.Key_Up && cursor>=9) cursor-=9
@@ -90,6 +91,8 @@ Puzzle {
                     MouseArea {
                         id: mouse
                         anchors.fill: parent; hoverEnabled: true
+                        cursorShape: cell.puzzleState && !cell.puzzleState.givens[cell.index] && !puzzle.app.result ?
+                            Qt.PointingHandCursor : Qt.ArrowCursor
                         onClicked: { puzzle.cursor = cell.index; puzzle.app.forceActiveFocus() }
                     }
                 }
@@ -102,7 +105,7 @@ Puzzle {
     }
     property Component actions: Component {
         Column {
-            id: pad; spacing: 6
+            id: pad; spacing: puzzle.app.rowGap
             visible: !!puzzle.boardState
             Grid {
                 columns: 3; spacing: 6
@@ -110,18 +113,18 @@ Puzzle {
                     model: 9
                     GameButton {
                         required property int index
-                        app: puzzle.app; width: (pad.width-12)/3; height: 43; textSize: 21; text: index+1
+                        app: puzzle.app; width: (pad.width-12)/3; height: puzzle.app.compact ? 32 : 40; available: !puzzle.app.result; textSize: 18; text: index+1
                         onClicked: puzzle.enter(index+1)
                     }
                 }
             }
             GameAction {
-                leadingIcon: ""; app: puzzle.app; text: Eitr.I18n.tr("Pencil marks")+"  P"
-                selected: puzzle.pencil; onClicked: { puzzle.pencil = !puzzle.pencil; puzzle.app.forceActiveFocus() }
+                leadingIcon: ""; app: puzzle.app; text: Eitr.I18n.tr("Pencil marks"); shortcut: "P"
+                available: !puzzle.app.result; selected: puzzle.pencil; onClicked: { puzzle.pencil = !puzzle.pencil; puzzle.app.forceActiveFocus() }
             }
-            GameAction { leadingIcon: ""; app: puzzle.app; text: Eitr.I18n.tr("Erase"); onClicked: puzzle.enter(0) }
+            GameAction { leadingIcon: ""; app: puzzle.app; text: Eitr.I18n.tr("Erase"); shortcut: "0"; available: !puzzle.app.result; onClicked: puzzle.enter(0) }
             GameAction {
-                leadingIcon: ""; app: puzzle.app; text: Eitr.I18n.tr("Hint")+"  H"
+                leadingIcon: ""; app: puzzle.app; text: Eitr.I18n.tr("Hint"); shortcut: "H"
                 available: !!puzzle.boardState && puzzle.boardState.hints>0 && !puzzle.app.result
                 onClicked: puzzle.commit(Sudoku.hint(puzzle.boardState,puzzle.cursor))
             }

@@ -1281,7 +1281,6 @@
   "Resign": "投了",
   "Solitaire": "ソリティア",
   "Stalemate": "ステイルメイト",
-  "Stockfish unavailable · Choose Two players": "Stockfish が使えません · 2 人対戦を選択してください",
   "Threefold repetition": "同一局面が3回出現",
   "Two players": "2 人対戦",
   "White": "白",
@@ -1299,7 +1298,6 @@
   "Erase": "消す",
   "Falling blocks": "落下ブロック",
   "Four in a Row": "四目並べ",
-  "GNU Go unavailable · Choose Two players": "GNU Go がありません · 2 人対戦を選択",
   "Go": "囲碁",
   "Handicap": "置き石",
   "Hold": "ホールド",
@@ -1401,5 +1399,14 @@
   "Easy gives you 43 clues and 6 hints, Medium 35 clues and 4 hints, Hard 30 clues and 2 hints, and Expert 26 clues and 1 hint.": "初級は数字43個とヒント6回、中は35個と4回、上級は30個と2回、達人は26個と1回で始めます。",
   "You can shuffle 5 times on Easy, 3 on Medium, 2 on Hard and once on Expert. Only Easy and Medium always start with a board you can clear.": "シャッフルは初級で5回、中で3回、上級で2回、達人で1回です。最初の配置が必ず解けるのは初級と中だけです。",
   "Capture a group by filling its last empty point along its sides. You cannot capture your own stones or immediately repeat the previous board. After two passes, mark dead groups and count territory. Add prisoners for Japanese scoring or live stones for Chinese scoring. White gets 6.5 or 7.5 extra points respectively, or 0.5 with a handicap.": "石の一団に縦横で接する最後の空き点を埋めると取れます。自分の石を取る手や直前の盤面に戻す手は禁止です。双方が続けてパスしたら死に石を指定し、地を数えます。日本式では取った石、中国式では生きた石を加えます。白にはそれぞれ6.5目、7.5目、置き碁では0.5目を加えます。",
-  "Stack cards from high to low, alternating red and black. Only a king can start an empty column. Turn over cards from the deck and play the top face-up card.": "赤と黒を交互に、大きい順に重ねます。空の列にはキングから置きます。山札をめくり、表向きの一番上のカードを使います。"
+  "Stack cards from high to low, alternating red and black. Only a king can start an empty column. Turn over cards from the deck and play the top face-up card.": "赤と黒を交互に、大きい順に重ねます。空の列にはキングから置きます。山札をめくり、表向きの一番上のカードを使います。",
+  "Choose Two players": "2 人対戦を選択してください",
+  "Discs": "石",
+  "Filled": "埋めたマス",
+  "GNU Go unavailable": "GNU Go がありません",
+  "Hints left": "残りのヒント",
+  "Length": "長さ",
+  "Level": "レベル",
+  "Shuffles left": "残りのシャッフル",
+  "Stockfish unavailable": "Stockfish が使えません"
 }

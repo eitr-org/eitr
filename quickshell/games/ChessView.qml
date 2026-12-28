@@ -12,6 +12,7 @@ Duel {
     message: boardState && boardState.check ? Eitr.I18n.tr("Check") : ""
     targets: boardState && path.length ? boardState.moves.filter(move => move.from===path[0]).map(move => move.to) : []
     onRestart: boardState = Chess.initial()
+    grabbable: pos => !!boardState && Chess.side(boardState.board[pos])===boardState.turn
     onSelected: pos => {
         if (targets.includes(pos)) {
             const moves = boardState.moves.filter(move => move.from===path[0] && move.to===pos)
@@ -74,35 +75,27 @@ Duel {
             Component.onDestruction: if (running) write("quit\n")
         }
     }
-    details: Component {
+    // Each column belongs to the player who took the opposing pieces.
+    function takenBy(side) {
+        return boardState?.captured.filter(piece => Chess.side(piece)===-side) || []
+    }
+    sideMetrics: [Eitr.I18n.tr("Captured"), takenBy(1).length, takenBy(-1).length]
+    readonly property Component captures: Component {
         Item {
+            id: group
             objectName: "capturedRows"
-            height: 48
-            GameLabel {
-                id: caption
-                app: match.app; text: Eitr.I18n.tr("Captured"); opacity: Style.secondaryTextOpacity
-                height: 24
-            }
-            Column {
-                anchors.left: caption.right; anchors.leftMargin: 6; anchors.right: parent.right
-                Repeater {
-                    model: [1,-1]
-                    Row {
-                        id: group
-                        required property int modelData
-                        readonly property var taken: match.boardState?.captured.filter(piece => Chess.side(piece)===modelData) || []
-                        visible: taken.length>0
-                        height: 24
-                        spacing: Math.min(0,(parent.width-24*taken.length)/Math.max(1,taken.length-1))
-                        Repeater {
-                            model: group.taken
-                            ChessPiece {
-                                required property string modelData
-                                objectName: "capturedPiece"
-                                code: modelData; width: 24; height: 24
-                            }
-                        }
-                    }
+            readonly property var taken: match.takenBy(parent.side)
+            implicitHeight: 40
+            Repeater {
+                model: group.taken
+                ChessPiece {
+                    required property int index
+                    required property string modelData
+                    objectName: "capturedPiece"
+                    code: modelData; width: 20; height: width
+                    readonly property int rowSize: Math.min(8,group.taken.length-8*Math.floor(index/8))
+                    x: group.width-width-(rowSize-1-index%8)*Math.min(width,(group.width-width)/Math.max(1,rowSize-1))
+                    y: Math.floor(index/8)*height
                 }
             }
         }
@@ -126,10 +119,10 @@ Duel {
                     GameButton {
                         required property int index
                         required property var modelData
-                        app: match.app; width: 80; height: 80; text: ""
+                        app: match.app; width: 80; height: 80; text: ""; shortcut: modelData.promote.toUpperCase()
                         onClicked: match.promote(index)
                         ChessPiece {
-                            anchors.centerIn: parent; width: 68; height: width
+                            anchors.left: parent.left; anchors.verticalCenter: parent.verticalCenter; width: 49; height: width
                             code: match.boardState.turn>0 ? parent.modelData.promote.toUpperCase() : parent.modelData.promote
                         }
                     }

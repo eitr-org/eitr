@@ -15,7 +15,7 @@ Item {
     property int rows: columns
     property int startCell: 52
     property bool autoFlip: true
-    property string missing: Eitr.I18n.tr("Stockfish unavailable · Choose Two players")
+    property string missing: Eitr.I18n.tr("Stockfish unavailable")
     property var territory: []
     property var dead: []
     property int checkSquare: -1
@@ -34,17 +34,36 @@ Item {
     property var targets: []
     property var promotions: []
     property string message: ""
-    property Component details
     property Component actions
-    property string stats: ""
+    property var metrics: []
+    property var sideMetrics: []
     property var pieces: boardState ? boardState.board : []
+    // Pointer shapes: a piece the player can pick up, and an empty point they can play on.
+    property var grabbable: pos => false
+    property var placeable: pos => targets.includes(pos)
+    readonly property bool interactive: !!boardState && !app.result && !thinking && !modal && !(computer && unavailable)
+    // Drag and drop: pressing a piece selects it (showing its moves like a click),
+    // dropping it on a highlighted square plays there, anywhere else it goes back.
+    property int dragFrom: -1
+    property bool dragging: false
+    property point dragPoint: Qt.point(0,0)
+    readonly property int heldAt: path.length ? path[path.length-1] : -1
+    function draggable(pos) { return interactive && (grabbable(pos) || (path.length>1 && pos===heldAt)) }
+    function cursorAt(pos) {
+        if (dragging) return Qt.ClosedHandCursor
+        if (!interactive) return Qt.ArrowCursor
+        if (targets.includes(pos) || (!path.length && placeable(pos))) return Qt.PointingHandCursor
+        if (grabbable(pos)) return Qt.OpenHandCursor
+        return path.length ? Qt.ClosedHandCursor : Qt.ArrowCursor
+    }
     readonly property bool modal: promotions.length>0
     readonly property bool thinking: !!boardState && computer && boardState.turn!==human && !app.result && !review
     readonly property bool canUndo: undoIndex()>=0
     readonly property string statusText: unavailable && computer ? missing : review ? message :
         thinking ? Eitr.I18n.tr("Thinking…") : !boardState ? "" :
-        (boardState.turn>0 ? Eitr.I18n.tr("White to move") : Eitr.I18n.tr("Black to move")) +
-        (message ? "\n"+message : "")
+        boardState.turn>0 ? Eitr.I18n.tr("White to move") : Eitr.I18n.tr("Black to move")
+    readonly property string notice: unavailable && computer ? Eitr.I18n.tr("Choose Two players") :
+        review || thinking ? "" : message
     signal selected(int pos)
     signal promote(int index)
     signal requestMove()
@@ -121,10 +140,32 @@ Item {
         color: "transparent"
         border.width: 1
         border.color: Qt.alpha(duel.app.foreground, 0.24)
+        Item {
+            id: floating
+            z: 2
+            visible: duel.dragging && duel.dragFrom>=0
+            width: grid.unit; height: grid.unit
+            x: grid.x+duel.dragPoint.x-width/2; y: grid.y+duel.dragPoint.y-height/2
+            readonly property var piece: duel.dragFrom>=0 ? duel.pieces[duel.dragFrom] : undefined
+            ChessPiece {
+                anchors.centerIn: parent
+                width: parent.width*0.95; height: width
+                code: duel.chess && floating.visible ? floating.piece : ""
+            }
+            Stone {
+                anchors.centerIn: parent
+                width: parent.width*0.8; height: width
+                plain: duel.discs
+                visible: !duel.chess && floating.visible
+                piece: visible ? floating.piece : 0
+            }
+        }
         Grid {
             id: grid
+            objectName: "board"
             anchors.centerIn: parent
             columns: duel.columns
+            z: 0
             property int unit: Math.floor(Math.min((duel.height-2)/duel.rows,(duel.width-2)/duel.columns))
             Repeater {
                 model: duel.total
@@ -132,6 +173,7 @@ Item {
                     id: tile
                     required property int index
                     readonly property int pos: duel.flipped ? duel.total-1-index : index
+                    readonly property bool lifted: duel.dragging && duel.dragFrom===pos
                     readonly property bool dark: (index%duel.columns+Math.floor(index/duel.columns))%2===1
                     readonly property bool nearBackground: dark === duel.darkTheme
                     readonly property bool target: duel.targets.includes(pos)
@@ -168,13 +210,14 @@ Item {
                     ChessPiece {
                         anchors.centerIn: parent
                         width: parent.width*0.9; height: width
+                        opacity: tile.lifted ? 0.25 : 1
                         code: duel.chess && tile.occupied ? tile.piece : ""
                     }
                     Stone {
                         anchors.centerIn: parent
                         width: parent.width*(duel.intersections ? 0.94 : 0.77); height: width
                         plain: duel.discs
-                        opacity: duel.dead.includes(tile.pos) ? 0.3 : 1
+                        opacity: duel.dead.includes(tile.pos) || tile.lifted ? 0.3 : 1
                         visible: !duel.chess && tile.occupied
                         piece: visible ? tile.piece : 0
                     }
@@ -208,11 +251,45 @@ Item {
                     MouseArea {
                         id: mouse
                         anchors.fill: parent; hoverEnabled: true
-                        onClicked: {
+                        cursorShape: duel.cursorAt(tile.pos)
+                        property bool pickedOnPress: false
+                        property point origin
+                        onPressed: event => {
                             duel.app.keyboard = false
                             duel.cursor = tile.index
-                            duel.pick(tile.pos)
+                            pickedOnPress = false
+                            duel.dragFrom = duel.draggable(tile.pos) ? tile.pos : -1
+                            origin = Qt.point(event.x,event.y)
+                            if (duel.dragFrom>=0 && duel.heldAt!==tile.pos) {
+                                duel.pick(tile.pos)
+                                pickedOnPress = true
+                            }
                         }
+                        onPositionChanged: event => {
+                            if (!pressed || duel.dragFrom<0) return
+                            if (!duel.dragging && Math.abs(event.x-origin.x)+Math.abs(event.y-origin.y)<6) return
+                            duel.dragging = true
+                            duel.dragPoint = mapToItem(grid,event.x,event.y)
+                        }
+                        onReleased: event => {
+                            if (duel.dragging) {
+                                const point = mapToItem(grid,event.x,event.y)
+                                const column = Math.floor(point.x/grid.unit), row = Math.floor(point.y/grid.unit)
+                                duel.dragging = false
+                                duel.dragFrom = -1
+                                if (column<0 || row<0 || column>=duel.columns || row>=duel.rows) return
+                                const index = row*duel.columns+column
+                                const target = duel.flipped ? duel.total-1-index : index
+                                if (duel.targets.includes(target)) {
+                                    duel.cursor = index
+                                    duel.pick(target)
+                                }
+                            } else {
+                                duel.dragFrom = -1
+                                if (!pickedOnPress) duel.pick(tile.pos)
+                            }
+                        }
+                        onCanceled: { duel.dragging = false; duel.dragFrom = -1 }
                     }
                 }
             }

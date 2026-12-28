@@ -44,7 +44,7 @@ Rectangle {
                     app: dialog.app
                     font.bold: true; font.pixelSize: Style.headingSize
                     width: parent.width; wrapMode: Text.Wrap
-                    text: dialog.app.rulesOpen ? dialog.app.names[dialog.app.page]+"  ·  "+Eitr.I18n.tr("How to play") :
+                    text: dialog.app.rulesOpen ? dialog.app.names[dialog.app.page] :
                         Eitr.I18n.tr("Start a new game?")
                 }
                 GameLabel {
@@ -77,11 +77,13 @@ Rectangle {
             GameButton {
                 app: dialog.app
                 text: dialog.app.rulesOpen ? Eitr.I18n.tr("Close") : Eitr.I18n.tr("Cancel")
+                leadingIcon: ""; shortcut: "Esc"
                 onClicked: dialog.app.dismiss()
             }
             GameButton {
                 app: dialog.app; visible: !dialog.app.rulesOpen
                 text: Eitr.I18n.tr("New game"); selected: true
+                leadingIcon: ""; shortcut: "Enter"
                 onClicked: dialog.app.confirmChange()
             }
         }

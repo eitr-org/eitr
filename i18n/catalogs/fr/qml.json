@@ -1281,7 +1281,6 @@
   "Resign": "Abandonner",
   "Solitaire": "Solitaire",
   "Stalemate": "Pat",
-  "Stockfish unavailable · Choose Two players": "Stockfish indisponible · Choisissez Deux joueurs",
   "Threefold repetition": "Triple répétition",
   "Two players": "Deux joueurs",
   "White": "Blancs",
@@ -1299,7 +1298,6 @@
   "Erase": "Effacer",
   "Falling blocks": "Blocs en chute",
   "Four in a Row": "Quatre en ligne",
-  "GNU Go unavailable · Choose Two players": "GNU Go indisponible · Choisissez Deux joueurs",
   "Go": "Go",
   "Handicap": "Handicap",
   "Hold": "Réserve",
@@ -1401,5 +1399,14 @@
   "Easy gives you 43 clues and 6 hints, Medium 35 clues and 4 hints, Hard 30 clues and 2 hints, and Expert 26 clues and 1 hint.": "En Facile, vous avez 43 chiffres et 6 indices, en Moyen 35 chiffres et 4 indices, en Difficile 30 chiffres et 2 indices et en Expert 26 chiffres et 1 indice.",
   "You can shuffle 5 times on Easy, 3 on Medium, 2 on Hard and once on Expert. Only Easy and Medium always start with a board you can clear.": "Vous pouvez mélanger 5 fois en Facile, 3 en Moyen, 2 en Difficile et une fois en Expert. Seuls les niveaux Facile et Moyen garantissent une position de départ jouable jusqu’au bout.",
   "Capture a group by filling its last empty point along its sides. You cannot capture your own stones or immediately repeat the previous board. After two passes, mark dead groups and count territory. Add prisoners for Japanese scoring or live stones for Chinese scoring. White gets 6.5 or 7.5 extra points respectively, or 0.5 with a handicap.": "Pour prendre un groupe, occupez son dernier point libre adjacent. Vous ne pouvez ni prendre vos propres pierres ni recréer immédiatement la position précédente. Après deux passes, marquez les groupes morts et comptez le territoire. Ajoutez les prisonniers en décompte japonais ou les pierres vivantes en décompte chinois. Les Blancs reçoivent respectivement 6,5 ou 7,5 points de plus, ou 0,5 avec handicap.",
-  "Stack cards from high to low, alternating red and black. Only a king can start an empty column. Turn over cards from the deck and play the top face-up card.": "Empilez les cartes par ordre décroissant en alternant rouge et noir. Seul un roi peut commencer une colonne vide. Retournez des cartes de la pioche et jouez celle du dessus, face visible."
+  "Stack cards from high to low, alternating red and black. Only a king can start an empty column. Turn over cards from the deck and play the top face-up card.": "Empilez les cartes par ordre décroissant en alternant rouge et noir. Seul un roi peut commencer une colonne vide. Retournez des cartes de la pioche et jouez celle du dessus, face visible.",
+  "Choose Two players": "Choisissez Deux joueurs",
+  "Discs": "Pions",
+  "Filled": "Remplies",
+  "GNU Go unavailable": "GNU Go indisponible",
+  "Hints left": "Indices restants",
+  "Length": "Longueur",
+  "Level": "Niveau",
+  "Shuffles left": "Mélanges restants",
+  "Stockfish unavailable": "Stockfish indisponible"
 }

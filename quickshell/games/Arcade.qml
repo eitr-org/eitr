@@ -9,11 +9,12 @@ Item {
     property bool playing: false
     property Component playfield
     property Component actions
-    property string stats: ""
+    property var extraMetrics: []
+    readonly property var metrics: [Eitr.I18n.tr("Score"), points].concat(extraMetrics)
     readonly property int points: boardState ? boardState.score : 0
     readonly property bool canUndo: false
     readonly property bool modal: false
-    readonly property string statusText: Eitr.I18n.tr("Score")+"  "+points
+    readonly property string statusText: !playing && app.progress ? Eitr.I18n.tr("Paused") : ""
     signal tick()
     signal restart()
     function reset() { playing = false; restart() }

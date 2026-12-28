@@ -1280,7 +1280,6 @@
   "Resign": "Resign",
   "Solitaire": "Solitaire",
   "Stalemate": "Stalemate",
-  "Stockfish unavailable · Choose Two players": "Stockfish unavailable · Choose Two players",
   "Threefold repetition": "Threefold repetition",
   "Two players": "Two players",
   "White": "White",
@@ -1299,7 +1298,6 @@
   "Erase": "Erase",
   "Falling blocks": "Falling blocks",
   "Four in a Row": "Four in a Row",
-  "GNU Go unavailable · Choose Two players": "GNU Go unavailable · Choose Two players",
   "Go": "Go",
   "Handicap": "Handicap",
   "Hold": "Hold",
@@ -1401,5 +1399,14 @@
   "Easy gives you 43 clues and 6 hints, Medium 35 clues and 4 hints, Hard 30 clues and 2 hints, and Expert 26 clues and 1 hint.": "Easy gives you 43 clues and 6 hints, Medium 35 clues and 4 hints, Hard 30 clues and 2 hints, and Expert 26 clues and 1 hint.",
   "You can shuffle 5 times on Easy, 3 on Medium, 2 on Hard and once on Expert. Only Easy and Medium always start with a board you can clear.": "You can shuffle 5 times on Easy, 3 on Medium, 2 on Hard and once on Expert. Only Easy and Medium always start with a board you can clear.",
   "Capture a group by filling its last empty point along its sides. You cannot capture your own stones or immediately repeat the previous board. After two passes, mark dead groups and count territory. Add prisoners for Japanese scoring or live stones for Chinese scoring. White gets 6.5 or 7.5 extra points respectively, or 0.5 with a handicap.": "Capture a group by filling its last empty point along its sides. You cannot capture your own stones or immediately repeat the previous board. After two passes, mark dead groups and count territory. Add prisoners for Japanese scoring or live stones for Chinese scoring. White gets 6.5 or 7.5 extra points respectively, or 0.5 with a handicap.",
-  "Stack cards from high to low, alternating red and black. Only a king can start an empty column. Turn over cards from the deck and play the top face-up card.": "Stack cards from high to low, alternating red and black. Only a king can start an empty column. Turn over cards from the deck and play the top face-up card."
+  "Stack cards from high to low, alternating red and black. Only a king can start an empty column. Turn over cards from the deck and play the top face-up card.": "Stack cards from high to low, alternating red and black. Only a king can start an empty column. Turn over cards from the deck and play the top face-up card.",
+  "Choose Two players": "Choose Two players",
+  "Discs": "Discs",
+  "Filled": "Filled",
+  "GNU Go unavailable": "GNU Go unavailable",
+  "Hints left": "Hints left",
+  "Length": "Length",
+  "Level": "Level",
+  "Shuffles left": "Shuffles left",
+  "Stockfish unavailable": "Stockfish unavailable"
 }

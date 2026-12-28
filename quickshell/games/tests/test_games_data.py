@@ -2,6 +2,7 @@
 import hashlib
 import json
 import os
+import re
 from pathlib import Path
 import shutil
 import subprocess
@@ -69,3 +70,18 @@ class GameDataTest(unittest.TestCase):
                 self.assertEqual(catalog['Games'], label)
         self.assertIn('Categories=Game;', text)
         self.assertIn('distro/applications/eitr-games.desktop', (ROOT / 'distro/pkg/eitr-desktop/PKGBUILD').read_text())
+
+
+class SidebarTextTest(unittest.TestCase):
+    """Shortcuts are key caps and numbers are metric rows, never text glued onto a label."""
+
+    def test_no_glued_shortcuts_or_dotted_status(self):
+        sources = sorted((ROOT / 'quickshell/games').glob('*.qml'))
+        self.assertTrue(sources)
+        glued = re.compile(r'tr\("[^"]+"\)\s*\+\s*"\s+[A-Z0-9]{1,5}"')
+        for path in sources:
+            text = path.read_text()
+            with self.subTest(path=path.name):
+                match = glued.search(text)
+                self.assertIsNone(match, match and f'shortcut glued onto a label: {match.group(0)}')
+                self.assertFalse('·' in text, 'status joined with a middle dot')

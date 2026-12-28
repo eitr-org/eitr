@@ -491,9 +491,7 @@
       "quickshell/games/GameSidebar.qml"
     ],
     "Black": [
-      "quickshell/games/BackgammonView.qml",
-      "quickshell/games/GameSidebar.qml",
-      "quickshell/games/ReversiView.qml"
+      "quickshell/games/GameSidebar.qml"
     ],
     "Black starts. Trap an unbroken line of opposing discs between your discs horizontally, vertically or diagonally. All trapped lines flip. Passes are automatic. Play ends when neither side can move.": [
       "quickshell/games/rules.json"
@@ -730,6 +728,9 @@
     ],
     "Chinese scoring": [
       "quickshell/games/GameSidebar.qml"
+    ],
+    "Choose Two players": [
+      "quickshell/games/Duel.qml"
     ],
     "Choose a file…": [
       "quickshell/desktop-bar/clock/AlarmEditor.qml",
@@ -1333,6 +1334,9 @@
     "Discover official and community themes.": [
       "distro/store-kinds.json"
     ],
+    "Discs": [
+      "quickshell/games/ReversiView.qml"
+    ],
     "Disk": [
       "quickshell/desktop-bar/panels/ControlCenterSpeedTest.qml"
     ],
@@ -1385,6 +1389,7 @@
       "quickshell/games/BackgammonView.qml"
     ],
     "Doubling cube": [
+      "quickshell/games/BackgammonView.qml",
       "quickshell/games/GameSidebar.qml"
     ],
     "Down": [
@@ -1608,6 +1613,9 @@
     "Fill every row, column and 3×3 box with 1–9 once each.": [
       "quickshell/games/rules.json"
     ],
+    "Filled": [
+      "quickshell/games/SudokuView.qml"
+    ],
     "Filters": [
       "quickshell/desktop-bar/store/StoreFilterMenu.qml"
     ],
@@ -1728,7 +1736,7 @@
       "quickshell/desktop-bar/settings/SettingsCatalog.js",
       "quickshell/desktop-bar/settings/SettingsWindowsPage.qml"
     ],
-    "GNU Go unavailable · Choose Two players": [
+    "GNU Go unavailable": [
       "quickshell/games/GoView.qml"
     ],
     "Game Mode": [
@@ -1833,6 +1841,9 @@
       "quickshell/games/SolitaireView.qml",
       "quickshell/games/SudokuView.qml"
     ],
+    "Hints left": [
+      "quickshell/games/SudokuView.qml"
+    ],
     "Hold": [
       "quickshell/games/BlocksView.qml"
     ],
@@ -1840,7 +1851,6 @@
       "quickshell/desktop-bar/components/SettingsPointerCard.qml"
     ],
     "How to play": [
-      "quickshell/games/GameDialog.qml",
       "quickshell/games/GameSidebar.qml",
       "quickshell/games/rules.json"
     ],
@@ -1889,6 +1899,7 @@
       "quickshell/desktop-bar/settings/SettingsAppearanceModel.qml"
     ],
     "In progress": [
+      "quickshell/games/GameSidebar.qml",
       "quickshell/games/Home.qml"
     ],
     "Input": [
@@ -2115,12 +2126,18 @@
       "quickshell/desktop-bar/components/SettingsPointerCard.qml",
       "quickshell/desktop-bar/settings/SettingsCatalog.js"
     ],
+    "Length": [
+      "quickshell/games/SnakeView.qml"
+    ],
     "Lengths follow Settings › Focus.": [
       "quickshell/desktop-bar/clock/FocusPage.qml"
     ],
     "Let assistants work together": [
       "quickshell/desktop-bar/settings/SettingsAssistantPage.qml",
       "quickshell/desktop-bar/settings/SettingsCatalog.js"
+    ],
+    "Level": [
+      "quickshell/games/BlocksView.qml"
     ],
     "Licence": [
       "quickshell/desktop-bar/settings/SettingsCatalog.js"
@@ -2935,7 +2952,8 @@
       "quickshell/desktop-bar/clock/StopwatchPage.qml",
       "quickshell/desktop-bar/clock/TimerRow.qml",
       "quickshell/desktop-bar/components/FocusTimerControls.qml",
-      "quickshell/desktop-bar/drop/DropObsPage.qml"
+      "quickshell/desktop-bar/drop/DropObsPage.qml",
+      "quickshell/games/Arcade.qml"
     ],
     "Pencil marks": [
       "quickshell/games/SudokuView.qml"
@@ -3145,7 +3163,8 @@
       "distro/plugins/example/HelloTile.qml",
       "quickshell/desktop-bar/clock/FocusPage.qml",
       "quickshell/desktop-bar/clock/StopwatchPage.qml",
-      "quickshell/desktop-bar/drop/DropObsPage.qml"
+      "quickshell/desktop-bar/drop/DropObsPage.qml",
+      "quickshell/games/GameSidebar.qml"
     ],
     "Reboot": [
       "quickshell/desktop-bar/panels/ControlCenterPower.qml"
@@ -3747,6 +3766,9 @@
     "Shuffle": [
       "quickshell/games/MahjongView.qml"
     ],
+    "Shuffles left": [
+      "quickshell/games/MahjongView.qml"
+    ],
     "Shut Down": [
       "quickshell/lockscreen/themes/theme-wallpaper/Main.qml"
     ],
@@ -3891,7 +3913,7 @@
     "Step %1": [
       "quickshell/desktop-bar/welcome/WelcomeTour.qml"
     ],
-    "Stockfish unavailable · Choose Two players": [
+    "Stockfish unavailable": [
       "quickshell/games/Duel.qml"
     ],
     "Stop": [
@@ -4466,9 +4488,7 @@
       "quickshell/desktop-bar/settings/SettingsWindowRulesPage.qml"
     ],
     "White": [
-      "quickshell/games/BackgammonView.qml",
-      "quickshell/games/GameSidebar.qml",
-      "quickshell/games/ReversiView.qml"
+      "quickshell/games/GameSidebar.qml"
     ],
     "White starts. Choose a piece and a legal square. Escape check immediately. Castling and en passant are allowed. Stalemate, insufficient material, threefold repetition and 50 moves each without pawn moves or captures draw automatically.": [
       "quickshell/games/rules.json"

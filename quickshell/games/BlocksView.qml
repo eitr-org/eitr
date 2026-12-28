@@ -5,12 +5,13 @@ import "Blocks.js" as Blocks
 
 Arcade {
     id: game
-    stats: Eitr.I18n.tr("Lines")+"  "+(boardState ? boardState.lines : 0)
+    extraMetrics: boardState ? [Eitr.I18n.tr("Lines"), boardState.lines,
+        Eitr.I18n.tr("Level"), Math.floor(boardState.lines/10)+1] : []
     readonly property var frame: boardState ? Blocks.frame(boardState) : []
     onRestart: boardState = Blocks.initial(app.level)
     onTick: updateGame(Blocks.move(boardState,"tick"))
     function action(name) {
-        if (app.result) return
+        if (app.result || (name==="hold" && boardState.held)) return
         if (!playing) toggle()
         updateGame(Blocks.move(boardState,name))
         app.forceActiveFocus()
@@ -38,14 +39,14 @@ Arcade {
     actions: Component {
         Column {
             id: panel
-            spacing: 11
+            spacing: game.app.rowGap
             Repeater {
                 model: [Eitr.I18n.tr("Hold"),Eitr.I18n.tr("Next")]
                 Column {
                     id: group
                     required property int index
                     required property string modelData
-                    spacing: 7
+                    spacing: game.app.rowGap
                     GameLabel { app: game.app; text: group.modelData; opacity: 0.8 }
                     Row {
                         spacing: 6
@@ -73,16 +74,18 @@ Arcade {
             Grid {
                 columns: 3; spacing: 6
                 Repeater {
-                    model: ["←","↑ ↻","→","Z ↺","↓","C"]
+                    model: ["←","↻","→","↺","↓",""]
                     GameButton {
                         required property int index
                         required property string modelData
-                        app: game.app; width: (panel.width-12)/3; height: 36; text: modelData; textSize: 16
+                        app: game.app; width: (panel.width-12)/3; height: game.app.compact ? 32 : 40; text: modelData; textSize: 18
+                        shortcut: ["","↑","","Z","","C"][index]
+                        available: !game.app.result && (index!==5 || !game.boardState?.held)
                         onClicked: game.action(["left","rotate","right","reverse","down","hold"][index])
                     }
                 }
             }
-            GameAction { leadingIcon: ""; app: game.app; width: panel.width; text: Eitr.I18n.tr("Drop")+"  ␣"; onClicked: game.action("drop") }
+            GameAction { leadingIcon: ""; app: game.app; width: panel.width; text: Eitr.I18n.tr("Drop"); shortcut: "Space"; available: !game.app.result; onClicked: game.action("drop") }
         }
     }
 }

@@ -21,7 +21,7 @@ Item {
     readonly property var targets: moves.filter(move => move.from===selected).map(move => move.to)
     readonly property var options: selected<0 ? moves.map(move => move.from) : targets
     readonly property string statusText: !boardState ? "" : thinking ? Eitr.I18n.tr("Thinking…") :
-        boardState.offer ? Eitr.I18n.tr("Double") + " ×"+boardState.value*2 :
+        boardState.offer ? Eitr.I18n.tr("Double") :
         boardState.passed ? Eitr.I18n.tr("Opponent passed") : Eitr.I18n.tr("White to move")
     function resumeGame(state) {
         generation++
@@ -142,7 +142,14 @@ Item {
                     border.color: game.app.accent
                     border.width: stack.highlighted || (game.app.keyboard && game.options[game.cursor]===stack.index) ? 3 : 0
                 }
-                MouseArea { anchors.fill: parent; onClicked: { game.app.keyboard = false; game.pick(stack.index) } }
+                MouseArea {
+                    anchors.fill: parent
+                    cursorShape: game.thinking || game.app.result ? Qt.ArrowCursor :
+                        game.targets.includes(stack.index) ? Qt.PointingHandCursor :
+                        game.moves.some(move => move.from===stack.index) ? Qt.OpenHandCursor :
+                        game.selected>=0 ? Qt.ClosedHandCursor : Qt.ArrowCursor
+                    onClicked: { game.app.keyboard = false; game.pick(stack.index) }
+                }
             }
         }
         Row {
@@ -160,42 +167,46 @@ Item {
             }
         }
     }
-    readonly property string stats: boardState && app.result ? Eitr.I18n.tr("Score")+"  "+boardState.points : ""
-    readonly property var metrics: !boardState || app.result ? [] : [
-        "", Eitr.I18n.tr("White"), Eitr.I18n.tr("Black"),
+    readonly property var metrics: !boardState ? [] : app.result ?
+        [Eitr.I18n.tr("Score"), boardState.points || boardState.value] : cube ?
+        [Eitr.I18n.tr("Doubling cube"), "×"+(boardState.offer ? boardState.value*2 : boardState.value)] : []
+    readonly property var sideMetrics: !boardState ? [] : [
         Eitr.I18n.tr("Bear off"), Rules.borne(boardState.board,1), Rules.borne(boardState.board,-1),
         Eitr.I18n.tr("Pips"), Rules.pips(boardState.board,1), Rules.pips(boardState.board,-1)
     ]
     property Component actions: Component {
         Column {
-            spacing: 6
+            spacing: game.app.rowGap
             GameAction {
                 leadingIcon: ""
                 app: game.app; width: parent.width
                 text: game.boardState && game.boardState.dice.length && !game.moves.length ? Eitr.I18n.tr("Pass") : Eitr.I18n.tr("Roll")
                 available: !!game.boardState && !game.thinking && !game.app.result && !game.moves.length && !game.boardState.offer
+                shortcut: available ? "Enter" : ""
                 onClicked: game.roll()
             }
             GameAction {
                 leadingIcon: ""
                 app: game.app; width: parent.width; text: Eitr.I18n.tr("Bear off")
-                available: game.targets.includes(-1); selected: available
+                available: !game.app.result && game.targets.includes(-1); selected: available
+                shortcut: available && game.options[game.cursor]===-1 ? "Enter" : ""
                 onClicked: game.pick(-1)
             }
             GameAction {
                 leadingIcon: ""
                 app: game.app; width: parent.width; visible: game.cube
-                text: Eitr.I18n.tr("Double")+"  ×"+(game.boardState ? game.boardState.value : 1)
-                available: !!game.boardState && !game.thinking && Rules.canDouble(game.boardState)
+                text: Eitr.I18n.tr("Double")
+                available: !!game.boardState && !game.thinking && !game.app.result && Rules.canDouble(game.boardState)
                 onClicked: game.commit(Rules.doubleOffer(game.boardState))
             }
             Repeater {
-                model: game.boardState && game.boardState.offer<0 ? [Eitr.I18n.tr("Accept"),Eitr.I18n.tr("Decline")] : []
+                model: !game.app.result && game.boardState && game.boardState.offer<0 ? [Eitr.I18n.tr("Accept"),Eitr.I18n.tr("Decline")] : []
                 GameAction {
                     leadingIcon: index===0 ? "" : ""
                     required property int index
                     required property string modelData
                     app: game.app; width: parent.width; text: modelData
+                    shortcut: index===0 ? "Enter" : ""
                     onClicked: game.commit(Rules.respond(game.boardState,index===0))
                 }
             }

@@ -12,7 +12,7 @@ Flickable {
     required property var game
     readonly property string name: app.gameId
     readonly property bool duel: game.computer !== undefined
-    readonly property bool compact: height<600
+    readonly property bool compact: app.compact
     clip: true
     contentWidth: width
     contentHeight: body.height
@@ -35,6 +35,49 @@ Flickable {
         app: panel.app
         font.pixelSize: Style.captionSize
         opacity: Style.secondaryTextOpacity
+    }
+    // Scalar rows are label/value pairs. Side rows add one value per player.
+    component Metrics: GridLayout {
+        id: metrics
+        required property var values
+        property bool paired: false
+        width: parent.width
+        visible: values.length>0
+        columns: paired ? 3 : 2
+        columnSpacing: 8
+        rowSpacing: panel.compact ? 2 : 4
+        Repeater {
+            model: metrics.paired && metrics.visible ?
+                ["", Eitr.I18n.tr("White"), Eitr.I18n.tr("Black")].concat(metrics.values) : metrics.values
+            GameLabel {
+                required property int index
+                required property var modelData
+                readonly property bool label: index%metrics.columns===0
+                readonly property bool heading: metrics.paired && index<metrics.columns
+                app: panel.app
+                Layout.fillWidth: label
+                Layout.alignment: label ? Qt.AlignLeft : Qt.AlignRight
+                Layout.minimumWidth: !label && metrics.paired && panel.game.captures ? 65 : 0
+                horizontalAlignment: label ? Text.AlignLeft : Text.AlignRight
+                wrapMode: label ? Text.Wrap : Text.NoWrap
+                font.pixelSize: heading ? Style.captionSize : Style.bodySize
+                opacity: heading ? Style.secondaryTextOpacity : 1
+                font.bold: !label && !heading
+                text: modelData
+            }
+        }
+        Repeater {
+            model: metrics.paired && panel.game.captures ? [1,-1] : []
+            Loader {
+                required property int index
+                required property int modelData
+                readonly property int side: modelData
+                Layout.column: index+1
+                Layout.row: 2
+                Layout.fillWidth: true
+                sourceComponent: panel.game.captures
+            }
+        }
     }
     component Section: Row {
         required property string title
@@ -73,7 +116,7 @@ Flickable {
     Column {
         id: body
         width: panel.width
-        spacing: panel.compact ? 3 : panel.name==="go" && panel.game.computer ? 4 : 7
+        spacing: panel.app.rowGap
         Rectangle {
             width: parent.width
             height: status.height+(panel.compact ? 10 : 22)
@@ -93,56 +136,18 @@ Flickable {
                     visible: !!text
                     font.pixelSize: Style.headingSize
                     color: panel.app.result ? panel.app.accent : panel.app.foreground
-                    text: panel.app.results[panel.app.result] || panel.game.statusText || ""
+                    text: panel.app.results[panel.app.result] || panel.game.statusText ||
+                        (panel.app.progress ? Eitr.I18n.tr("In progress") : Eitr.I18n.tr("Ready"))
                 }
                 GameLabel {
-                    app: panel.app; width: parent.width; wrapMode: Text.Wrap
+                    app: panel.app
+                    width: parent.width
+                    wrapMode: Text.Wrap
+                    text: panel.app.result ? "" : panel.game.notice || ""
                     visible: !!text
-                    text: [panel.app.result && panel.app.arcade ? panel.game.statusText : "", panel.game.stats]
-                        .filter(value => !!value).join("   ")
                 }
-                RowLayout {
-                    id: sides
-                    readonly property var counts: panel.game.counts || []
-                    visible: counts.length>0
-                    width: parent.width
-                    spacing: 6
-                    Caption {
-                        Layout.fillWidth: true
-                        wrapMode: Text.Wrap
-                        text: sides.counts[0] || ""
-                    }
-                    GameLabel {
-                        app: panel.app
-                        font.pixelSize: Style.captionSize
-                        text: !sides.visible ? "" : Eitr.I18n.tr("White")+" "+sides.counts[1]+
-                            " · "+Eitr.I18n.tr("Black")+" "+sides.counts[2]
-                    }
-                }
-                GridLayout {
-                    id: metrics
-                    width: parent.width
-                    visible: cells.count>0
-                    columns: panel.name==="backgammon" ? 3 : 2
-                    columnSpacing: 10
-                    rowSpacing: 4
-                    Repeater {
-                        id: cells
-                        model: panel.game.metrics || []
-                        GameLabel {
-                            required property int index
-                            required property var modelData
-                            app: panel.app
-                            readonly property bool label: index%metrics.columns===0
-                            Layout.fillWidth: label
-                            Layout.alignment: label ? Qt.AlignLeft : Qt.AlignRight
-                            wrapMode: Text.Wrap
-                            font.bold: !label && (metrics.columns===2 || index>=metrics.columns)
-                            text: modelData
-                        }
-                    }
-                }
-                Loader { width: parent.width; visible: !!sourceComponent; sourceComponent: panel.game.details || null }
+                Metrics { values: panel.game.metrics || [] }
+                Metrics { paired: true; values: panel.game.sideMetrics || [] }
                 Rectangle { width: parent.width; height: 1; color: panel.app.edge }
                 Item {
                     width: parent.width; height: 22
@@ -231,13 +236,13 @@ Flickable {
             app: panel.app; visible: panel.app.arcade
             available: !panel.app.result
             leadingIcon: panel.game.playing ? "" : ""
-            text: (panel.game.playing ? Eitr.I18n.tr("Pause") : panel.app.progress ? Eitr.I18n.tr("Resume") : Eitr.I18n.tr("Start"))+"  P"
+            text: (panel.game.playing ? Eitr.I18n.tr("Pause") : panel.app.progress ? Eitr.I18n.tr("Resume") : Eitr.I18n.tr("Start")); shortcut: "P"
             onClicked: panel.game.toggle()
         }
         GameAction {
             app: panel.app
             visible: panel.name!=="mines" && !panel.app.arcade
-            text: Eitr.I18n.tr("Undo"); leadingIcon: ""
+            text: Eitr.I18n.tr("Undo"); shortcut: "U"; leadingIcon: ""
             available: !!panel.game.canUndo && !panel.app.result
             onClicked: { panel.game.undo(); panel.app.forceActiveFocus() }
         }
@@ -253,14 +258,14 @@ Flickable {
         GameAction {
             app: panel.app; visible: panel.duel || panel.name==="backgammon"
             text: Eitr.I18n.tr("Resign"); leadingIcon: ""
-            available: !!panel.game.boardState && !panel.app.result && !panel.game.unavailable && !panel.game.review
+            available: !!panel.game.boardState && !panel.app.result && !panel.game.unavailable && !panel.game.review && !panel.game.modal
             onClicked: {
                 if (panel.duel) panel.game.end((panel.game.computer ? panel.game.human : panel.game.boardState.turn)>0 ? "black" : "white")
                 else panel.app.finish("black","lost")
             }
         }
         GameAction {
-            app: panel.app; text: Eitr.I18n.tr("New game"); leadingIcon: ""
+            app: panel.app; text: Eitr.I18n.tr("New game"); shortcut: panel.game.modal ? "" : "N"; leadingIcon: ""
             onClicked: panel.app.requestChange("",null)
         }
         GameAction {
