@@ -55,12 +55,11 @@ item says what decides the next step. Remove an item when it ships;
     Hyprland's exact version, so Eitr has to rebuild it with every Hyprland update or the
     bars vanish) or drawn by Quickshell. Check how hyprbars can ship on Arch first; Omarchy
     4.5's floating mode is the reference for behaviour.
-- **Windows desktop: owner's checks.** On testing since 2026-12-18 (dockur/windows +
-  FreeRDP 3, installed and used on the owner's PC: clipboard, sound, shared folder and idle
-  stop work). Still to confirm there: Ctrl+Shift+G hands every key to Windows and back, the time zone
-  on a fresh install, the Install menu and launcher row from the package, and the Windows
-  window (SUPER+Space > Windows): Change Resources on the real VM (memory, cores, a disk
-  grown then extended in Disk Management) and Reinstall.
+- **Windows desktop: owner's checks.** On stable since 2026-12-28 (dockur/windows +
+  FreeRDP 3, used on the owner's PC: clipboard, sound, shared folder, idle stop, Ctrl+Shift
+  shortcuts and the Windows window work). Still to confirm: the time zone on a fresh install,
+  and Change Resources on the real VM (memory, cores, a disk grown then extended in Disk
+  Management) and Reinstall.
 - **Several Windows installs.** Named installs ("Work", "Games"), searched and opened from
   the Windows window, each with its own container, ports, folder and password, one running at a
   time and `~/Windows` shared by default; the current install moves in as "Windows".
