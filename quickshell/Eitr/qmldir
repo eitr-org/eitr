@@ -7,3 +7,4 @@ GamesView 1.0 ../games/GamesView.qml
 GameAction 1.0 ../games/GameAction.qml
 GameDialog 1.0 ../games/GameDialog.qml
 GameSidebar 1.0 ../games/GameSidebar.qml
+GameSounds 1.0 ../games/GameSounds.qml

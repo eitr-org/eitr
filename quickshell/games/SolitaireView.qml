@@ -50,6 +50,7 @@ Item {
             if (!response.deal) { table.request(); return }
             table.boardState = response.deal.state
             table.solution = response.deal.solution
+            table.app.sound("deal")
         }
     }
     function clear() {
@@ -69,6 +70,7 @@ Item {
         app.begin()
         solution = Game.continuation(solution,move)
         boardState = Game.finish(Game.apply(boardState,move))
+        if (!boardState.result) app.sound("card")
         clear()
         app.finish(boardState.result)
     }

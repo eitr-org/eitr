@@ -53,7 +53,7 @@ Le premier usage télécharge une fois le modèle vocal (148 Mo, vérifié avec 
 
 ## Jeux
 
-Ouvrez **Jeux** avec SUPER+Espace ou choisissez un jeu dans **Principal > Jeux**. Les règles apparaissent au premier lancement et via **Comment jouer**. Échap ferme la fiche, revient à la grille puis ferme la fenêtre. Parties, résultats et records restent sur cet ordinateur. Choisissez une partie en cours pour reprendre. Serpent et les blocs restent en pause au retour. Le volet présente état, configuration et actions. Confirmez le remplacement avec Entrée ou annulez avec Échap.
+Ouvrez **Jeux** avec SUPER+Espace ou choisissez un jeu dans **Principal > Jeux**. Les règles apparaissent au premier lancement et via **Comment jouer**. Échap ferme la fiche, revient à la grille puis ferme la fenêtre. Parties, résultats et records restent sur cet ordinateur. Choisissez une partie en cours pour reprendre. Serpent et les blocs restent en pause au retour. Le volet présente état, configuration et actions. Confirmez le remplacement avec Entrée ou annulez avec Échap. Les coups, cartes, dés et résultats émettent de courts sons au volume du système. Le bouton haut-parleur ou M les coupe, et ils restent muets en Ne pas déranger et en Mode jeu.
 
 <!-- game-rules -->
 

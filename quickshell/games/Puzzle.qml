@@ -18,8 +18,10 @@ Item {
         clearSelection()
         restart()
     }
+    property var soundFor: (previous,next) => "tick"
     function commit(next) {
         if (!next || next===boardState || app.result) return
+        if (!next.result) app.sound(soundFor(boardState,next))
         history = history.concat([boardState])
         app.begin()
         boardState = next

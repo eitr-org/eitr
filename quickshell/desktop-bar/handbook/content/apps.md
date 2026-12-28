@@ -87,7 +87,7 @@ while the computer was off appear at the next login. From a terminal:
 
 ## Games
 
-Open **Games** with SUPER+Space or choose a game from **Main > Games**. Each game shows its rules on first use. Choose **How to play** to see them again. Esc closes the card, returns to the grid, then closes the window. Games, results and best times stay on this computer. Select an in-progress game to resume it. Snake and Falling blocks return paused. The sidebar shows status, setup and actions. Confirm with Enter before replacing a game or cancel with Esc.
+Open **Games** with SUPER+Space or choose a game from **Main > Games**. Each game shows its rules on first use. Choose **How to play** to see them again. Esc closes the card, returns to the grid, then closes the window. Games, results and best times stay on this computer. Select an in-progress game to resume it. Snake and Falling blocks return paused. The sidebar shows status, setup and actions. Confirm with Enter before replacing a game or cancel with Esc. Moves, cards, dice and results make short sounds at the system volume. The speaker button or M turns them off, and they stay quiet during Do Not Disturb and Game Mode.
 
 <!-- game-rules -->
 

@@ -47,7 +47,7 @@ O primeiro uso baixa uma única vez o modelo de voz (148 MB, conferido pelo chec
 
 ## Jogos
 
-Abra **Jogos** com SUPER+Espaço ou escolha um em **Principal > Jogos**. As regras aparecem na primeira vez e em **Como jogar**. Esc fecha o cartão, volta à grade e depois fecha a janela. Partidas, resultados e melhores tempos ficam neste computador. Selecione a partida em andamento para continuar. Cobra e Blocos voltam em pausa. A lateral mostra estado, configuração e ações. Confirme a troca de partida com Enter ou cancele com Esc.
+Abra **Jogos** com SUPER+Espaço ou escolha um em **Principal > Jogos**. As regras aparecem na primeira vez e em **Como jogar**. Esc fecha o cartão, volta à grade e depois fecha a janela. Partidas, resultados e melhores tempos ficam neste computador. Selecione a partida em andamento para continuar. Cobra e Blocos voltam em pausa. A lateral mostra estado, configuração e ações. Confirme a troca de partida com Enter ou cancele com Esc. Jogadas, cartas, dados e resultados fazem sons curtos no volume do sistema. O botão de alto-falante ou M os desliga, e eles ficam em silêncio durante Não perturbe e Modo de jogo.
 
 <!-- game-rules -->
 

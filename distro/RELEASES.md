@@ -149,7 +149,9 @@ Search for Games with SUPER+Space to open the grid. Each game shows its
 rules on first use and keeps them in the sidebar alongside the timer,
 difficulty, setup and actions. The Handbook has the same rules. Unfinished
 games resume locally with their settings and elapsed time. Snake and Falling
-blocks return paused. Starting over asks before discarding progress.
+blocks return paused. Starting over asks before discarding progress. Moves,
+cards, dice and results make short sounds at the system volume; the speaker
+button or M turns them off, and Do Not Disturb or Game Mode keeps them quiet.
 
 ## Walker follows the Settings app (unreleased)
 

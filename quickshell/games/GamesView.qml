@@ -64,6 +64,8 @@ Rectangle {
     readonly property string gameId: ids[page] || ""
     readonly property bool ticking: timing && !covered && !result && (!arcade || !!game?.playing)
     signal save(string name,string data)
+    readonly property alias sounds: player
+    GameSounds { id: player }
 
     function duration() { return elapsed+(started ? Math.max(0,Date.now()-started) : 0) }
     onTickingChanged: {
@@ -74,9 +76,12 @@ Rectangle {
         progress = true
         timing = true
     }
+    function sound(name) { sounds.play(name) }
     function finish(outcome,score) {
         if (!outcome || result) return
         result = outcome
+        const verdict = score || outcome
+        sound(verdict==="lost" ? (gameId==="mines" ? "boom" : "lose") : verdict==="draw" ? "draw" : "win")
         seconds = Math.floor(duration()/1000)
         flush()
         record(gameId,level,score || outcome,seconds,arcade ? game.points : 0)
@@ -166,6 +171,7 @@ Rectangle {
             else if (pendingChange && activate(event.key)) confirmChange()
             else if (rulesOpen) dialog.scrollRules(event.key)
         } else if (event.key===Qt.Key_Escape) backHome()
+        else if (event.key===Qt.Key_M && !(game && game.modal)) sounds.toggle()
         else if (page>=0 && event.key===Qt.Key_N && !game.modal) requestChange("",null)
         else if (page>=0 && event.key===Qt.Key_U && game.canUndo && !result) game.undo()
         else if (page>=0 && event.key>=Qt.Key_1 && event.key<=Qt.Key_4 && !game.modal && gameId!=="sudoku")
@@ -196,6 +202,12 @@ Rectangle {
                 font.bold: true
                 text: windowView.page<0 ? Eitr.I18n.tr("Eitr Games") : windowView.names[windowView.page]
                 Layout.fillWidth: true
+            }
+            GameButton {
+                app: windowView; flat: true; textSize: 18; shortcut: "M"
+                Accessible.name: windowView.sounds.enabled ? Eitr.I18n.tr("Turn sound off") : Eitr.I18n.tr("Turn sound on")
+                text: windowView.sounds.enabled ? "\u{F057E}" : "\u{F0581}"
+                onClicked: { windowView.sounds.toggle(); windowView.forceActiveFocus() }
             }
             GameButton { app: windowView; text: "×"; shortcut: windowView.page<0 ? "Esc" : ""; textSize: 20; flat: true; onClicked: windowView.closeRequested() }
         }

@@ -72,6 +72,37 @@ class GameDataTest(unittest.TestCase):
         self.assertIn('distro/applications/eitr-games.desktop', (ROOT / 'distro/pkg/eitr-desktop/PKGBUILD').read_text())
 
 
+class GameSoundTest(unittest.TestCase):
+    """Every sound a game asks for is one GameSounds loads, and every file it loads ships."""
+
+    def declared(self):
+        text = (GAMES_DIR / 'GameSounds.qml').read_text()
+        names = re.search(r'names:\s*\[([^\]]*)\]', text, re.S)
+        return set(re.findall(r'"([a-z]+)"', names.group(1)))
+
+    def test_requested_sounds_exist(self):
+        declared = self.declared()
+        choice = re.compile(r'(?:\?|:|=>|\()\s*"([a-z]+)"')
+        requested = set()
+        for path in sorted(GAMES_DIR.glob('*.qml')):
+            if path.name == 'GameSounds.qml':
+                continue
+            lines = path.read_text().splitlines()
+            for index, line in enumerate(lines):
+                if re.search(r'soundFor|\bsound\(', line):
+                    window = line + ' ' + (lines[index + 1] if index + 1 < len(lines) else '')
+                    requested.update(choice.findall(window))
+        self.assertGreaterEqual(len(requested), 15)
+        self.assertEqual(requested - declared, set())
+
+    def test_declared_sounds_ship(self):
+        files = {path.stem for path in (GAMES_DIR / 'sounds').glob('*.wav')}
+        self.assertEqual(self.declared(), files)
+        result = subprocess.run([sys.executable, str(ROOT / 'tools/game-sounds.py'), '--check'],
+                                capture_output=True, text=True)
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+
+
 class SidebarTextTest(unittest.TestCase):
     """Shortcuts are key caps and numbers are metric rows, never text glued onto a label."""
 

@@ -9,6 +9,7 @@ Arcade {
         Eitr.I18n.tr("Level"), Math.floor(boardState.lines/10)+1] : []
     readonly property var frame: boardState ? Blocks.frame(boardState) : []
     onRestart: boardState = Blocks.initial(app.level)
+    soundFor: (previous,next) => next.lines>previous.lines ? "line" : next.board!==previous.board ? "lock" : ""
     onTick: updateGame(Blocks.move(boardState,"tick"))
     function action(name) {
         if (app.result || (name==="hold" && boardState.held)) return

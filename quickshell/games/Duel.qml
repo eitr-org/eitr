@@ -85,8 +85,11 @@ Item {
         generation++
         if (thinking) requestMove()
     }
+    // The sound of a committed move, from the position before and after it.
+    property var soundFor: (previous,next) => discs ? "disc" : "move"
     function commit(next) {
         app.begin()
+        if (!next.result) app.sound(soundFor(boardState,next))
         history = history.concat([boardState])
         path = []
         promotions = []

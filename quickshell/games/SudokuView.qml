@@ -24,6 +24,7 @@ Puzzle {
             puzzle.cursor = response.state.board.indexOf(0)
         }
     }
+    soundFor: (previous,next) => next.hints<previous.hints ? "flag" : "tick"
     function enter(digit) {
         if (boardState) commit(Sudoku.enter(boardState,cursor,digit,pencil,false))
         app.forceActiveFocus()

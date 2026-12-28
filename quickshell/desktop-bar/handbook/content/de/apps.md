@@ -47,7 +47,7 @@ Beim ersten Einsatz wird einmalig das Sprachmodell heruntergeladen (148 MB, mit 
 
 ## Spiele
 
-Öffne **Spiele** mit SUPER+Leertaste oder wähle ein Spiel unter **Hauptmenü > Spiele**. Die Regeln erscheinen beim ersten Start und über **Spielanleitung**. Esc schließt die Karte, kehrt zur Übersicht zurück und schließt dann das Fenster. Spielstände, Ergebnisse und Bestzeiten bleiben lokal. Wähle ein laufendes Spiel zum Fortsetzen. Schlange und fallende Blöcke bleiben zunächst pausiert. Die Seitenleiste zeigt Status, Einstellungen und Aktionen. Bestätige das Ersetzen mit Eingabe oder brich mit Esc ab.
+Öffne **Spiele** mit SUPER+Leertaste oder wähle ein Spiel unter **Hauptmenü > Spiele**. Die Regeln erscheinen beim ersten Start und über **Spielanleitung**. Esc schließt die Karte, kehrt zur Übersicht zurück und schließt dann das Fenster. Spielstände, Ergebnisse und Bestzeiten bleiben lokal. Wähle ein laufendes Spiel zum Fortsetzen. Schlange und fallende Blöcke bleiben zunächst pausiert. Die Seitenleiste zeigt Status, Einstellungen und Aktionen. Bestätige das Ersetzen mit Eingabe oder brich mit Esc ab. Züge, Karten, Würfel und Ergebnisse spielen kurze Töne in der Systemlautstärke. Die Lautsprecher-Schaltfläche oder M schaltet sie aus; bei Nicht stören und im Spielmodus bleiben sie stumm.
 
 <!-- game-rules -->
 

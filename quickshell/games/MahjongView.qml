@@ -15,6 +15,7 @@ Puzzle {
         Eitr.I18n.tr("Shuffles left"), boardState.shuffles] : []
     onRestart: { boardState = Mahjong.initial(kind,app.level); cursor = freeTiles[0] }
     onClearSelection: { selected = -1; marked = [] }
+    soundFor: (previous,next) => next.left<previous.left ? "tile" : "deal"
     function pick(pos) {
         if (!freeTiles.includes(pos) || app.result) return
         marked = []

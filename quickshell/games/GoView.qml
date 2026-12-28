@@ -31,6 +31,8 @@ Duel {
     }
     function reconnect() { if (computer && !app.result) engine.sourceComponent = gtp }
     onRequestMove: if (engine.item) engine.item.search()
+    soundFor: (previous,next) => next.captured[0]+next.captured[1]>previous.captured[0]+previous.captured[1] ?
+        "capture" : "stone"
     placeable: pos => !!boardState && (review ? boardState.board[pos]!==0 : boardState.board[pos]===0)
     onSelected: pos => {
         if (review) { boardState = Go.mark(boardState,pos); return }

@@ -12,6 +12,8 @@ Duel {
     message: boardState && boardState.check ? Eitr.I18n.tr("Check") : ""
     targets: boardState && path.length ? boardState.moves.filter(move => move.from===path[0]).map(move => move.to) : []
     onRestart: boardState = Chess.initial()
+    soundFor: (previous,next) => next.check ? "check" :
+        next.captured.length>previous.captured.length ? "capture" : "move"
     grabbable: pos => !!boardState && Chess.side(boardState.board[pos])===boardState.turn
     onSelected: pos => {
         if (targets.includes(pos)) {

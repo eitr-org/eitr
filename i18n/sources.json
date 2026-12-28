@@ -4227,6 +4227,12 @@
     "Turn right": [
       "quickshell/desktop-bar/plugins/PluginWidgetControls.qml"
     ],
+    "Turn sound off": [
+      "quickshell/games/GamesView.qml"
+    ],
+    "Turn sound on": [
+      "quickshell/games/GamesView.qml"
+    ],
     "Turned left": [
       "quickshell/desktop-bar/panels/DisplaySettingsEditor.qml"
     ],

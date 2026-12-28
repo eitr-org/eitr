@@ -49,7 +49,7 @@ El primer uso descarga una sola vez el modelo de voz (148 MB, comprobado con su 
 
 ## Juegos
 
-Abre **Juegos** con SUPER+Espacio o elige uno en **Principal > Juegos**. Las reglas aparecen la primera vez y en **Cómo jugar**. Esc cierra la tarjeta, vuelve a la cuadrícula y después cierra la ventana. Partidas, resultados y mejores tiempos se guardan en el equipo. Elige una partida en curso para continuar. Serpiente y Bloques vuelven en pausa. La barra lateral muestra estado, configuración y acciones. Confirma con Intro antes de sustituir una partida o cancela con Esc.
+Abre **Juegos** con SUPER+Espacio o elige uno en **Principal > Juegos**. Las reglas aparecen la primera vez y en **Cómo jugar**. Esc cierra la tarjeta, vuelve a la cuadrícula y después cierra la ventana. Partidas, resultados y mejores tiempos se guardan en el equipo. Elige una partida en curso para continuar. Serpiente y Bloques vuelven en pausa. La barra lateral muestra estado, configuración y acciones. Confirma con Intro antes de sustituir una partida o cancela con Esc. Las jugadas, cartas, dados y resultados emiten sonidos breves al volumen del sistema. El botón de altavoz o M los desactiva, y se silencian con No molestar y el Modo de juego.
 
 <!-- game-rules -->
 

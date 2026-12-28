@@ -24,7 +24,10 @@ Item {
         playing = !playing
         app.forceActiveFocus()
     }
+    property var soundFor: (previous,next) => ""
     function updateGame(next) {
+        const sound = boardState && !next.result ? soundFor(boardState,next) : ""
+        if (sound) app.sound(sound)
         boardState = next
         if (next.result) {
             playing = false

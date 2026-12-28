@@ -19,6 +19,8 @@ Item {
     function click(pos,flag) {
         const next = Object.assign({},boardState)
         Mines.click(next,pos,flag)
+        if (!next.result && (next.flags!==boardState.flags || next.remaining!==boardState.remaining))
+            app.sound(next.flags!==boardState.flags ? "flag" : "tick")
         boardState = next
         if (boardState.ready) app.begin()
         else app.progress = boardState.flags>0

@@ -44,6 +44,8 @@ Item {
     function commit(next) {
         if (app.result || thinking || next===boardState) return
         app.begin()
+        if (!next.result) app.sound(Math.abs(next.board[24])+Math.abs(next.board[25])>
+            Math.abs(boardState.board[24])+Math.abs(boardState.board[25]) ? "capture" : "move")
         history = history.concat([boardState])
         updateState(next)
         app.forceActiveFocus()
@@ -68,6 +70,7 @@ Item {
         if (boardState.dice.length) commit(Rules.pass(boardState))
         else {
             app.begin()
+            app.sound("dice")
             updateState(Rules.roll(boardState))
         }
     }

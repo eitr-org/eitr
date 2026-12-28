@@ -7,6 +7,7 @@ Arcade {
     id: game
     extraMetrics: boardState ? [Eitr.I18n.tr("Length"), boardState.body.length] : []
     onRestart: boardState = Snake.initial(app.level)
+    soundFor: (previous,next) => next.score>previous.score ? "eat" : ""
     onTick: updateGame(Snake.tick(boardState))
     function key(code) {
         if (app.result) return false

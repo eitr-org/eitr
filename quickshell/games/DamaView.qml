@@ -10,6 +10,8 @@ Duel {
     message: boardState && boardState.moves.length && boardState.moves[0].taken.length ? Eitr.I18n.tr("Capture required") : ""
     targets: boardState && path.length ? Dama.options(boardState,path).map(move => move.path[path.length]) : []
     pieces: boardState ? Dama.preview(boardState,path) : []
+    soundFor: (previous,next) => next.board.filter(piece => !!piece).length<previous.board.filter(piece => !!piece).length ?
+        "capture" : "move"
     grabbable: pos => !!boardState && path.length<2 && Dama.options(boardState,[pos]).length>0
     onSelected: pos => {
         if (targets.includes(pos)) {
