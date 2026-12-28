@@ -226,7 +226,7 @@ Eitr では、`dockur/windows` の QEMU/KVM コンテナー上でローカルの
 
 **Walker > インストール > Windows VM > Windows をセットアップ** または `eitr-windows install` でセットアップを開始します。ウィザードは PC を確認し、Microsoft から Windows（数 GB）をダウンロードしてバックグラウンドでインストールします（通常 20～40 分）。進行状況は `eitr-windows status` または `http://127.0.0.1:8006` で確認できます。インストールが始まると `SUPER+Space` に Windows が表示され、**Windows を削除** で項目が消えます。
 
-- Windows にフォーカスがある間も、Eitr のショートカットはそのまま使えます。FreeRDP の SDL クライアントでは、`Right Shift+G` で SUPER を含むすべてのキーを Windows に送り、もう一度押すと Eitr に戻します。`Right Shift+Enter` で全画面表示の切り替え、`Right Shift+D` で切断ができます。
+- Windows にフォーカスがある間も、Eitr のショートカットはそのまま使えます。FreeRDP の SDL クライアントでは、`Ctrl+Alt+G` で SUPER を含むすべてのキーを Windows に送り、もう一度押すと Eitr に戻します。`Ctrl+Alt+Enter` で全画面表示の切り替え、`Ctrl+Alt+D` で切断ができます。
 - 新規インストール時は、Eitr のタイムゾーンを認識できればその設定を使います。既存の環境や認識できない場合は、Windows の「設定 > 時刻と言語 > 日付と時刻」でタイムゾーンの自動設定をオフにし、タイムゾーンを選びます。
 - FreeRDP のログは `$XDG_STATE_HOME/eitr/windows-rdp.log`（既定では `~/.local/state/eitr/windows-rdp.log`）に保存されます。
 

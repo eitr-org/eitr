@@ -2002,7 +2002,7 @@
   "{size} GB": "{size} GB",
   "Windows desktop": "Windows 데스크톱",
   "Close the window to disconnect.": "연결을 끊으려면 창을 닫으세요.",
-  "Windows · Hold Right Shift": "Windows · 오른쪽 Shift를 누른 채",
+  "Windows · Hold Ctrl+Alt": "Windows · Ctrl+Alt 누른 채로",
   "G Windows keys on/off · Enter fullscreen · D disconnect": "G 모든 키를 Windows로 전환 · Enter 전체 화면 · D 연결 끊기",
   "Windows · Close window to disconnect": "Windows · 창을 닫으면 연결 끊김",
   "Right Ctrl release · Ctrl+Alt+Enter fullscreen": "오른쪽 Ctrl 입력 해제 · Ctrl+Alt+Enter 전체 화면"

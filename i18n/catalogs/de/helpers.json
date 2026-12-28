@@ -2002,7 +2002,7 @@
   "{size} GB": "{size} GB",
   "Windows desktop": "Windows-Desktop",
   "Close the window to disconnect.": "Schließen Sie das Fenster, um die Verbindung zu trennen.",
-  "Windows · Hold Right Shift": "Windows · Rechte Umschalttaste halten",
+  "Windows · Hold Ctrl+Alt": "Windows · Strg+Alt halten",
   "G Windows keys on/off · Enter fullscreen · D disconnect": "G Tasten an Windows ein/aus · Enter Vollbild · D trennen",
   "Windows · Close window to disconnect": "Windows · Schließen zum Trennen",
   "Right Ctrl release · Ctrl+Alt+Enter fullscreen": "Strg rechts freigeben · Strg+Alt+Enter Vollbild"

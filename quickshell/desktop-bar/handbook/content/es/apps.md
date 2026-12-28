@@ -236,7 +236,7 @@ Eitr puede ejecutar una máquina virtual local de Windows dentro de un contenedo
 
 Inicia la configuración desde **Walker > Instalar > VM de Windows > Configurar Windows** o ejecuta `eitr-windows install`. Tras comprobar el equipo, el asistente descarga Windows de Microsoft (varios GB) y lo instala en segundo plano (normalmente de 20 a 40 minutos). Sigue el progreso con `eitr-windows status` o en `http://127.0.0.1:8006`. Windows aparece en `SUPER+Space` al empezar la instalación. **Eliminar Windows** quita la entrada.
 
-- Cuando Windows tiene el foco, los atajos de Eitr siguen funcionando. En el cliente SDL de FreeRDP, `Right Shift+G` envía todas las teclas a Windows, SUPER incluida, y al pulsarlo de nuevo las devuelve a Eitr; `Right Shift+Enter` alterna la pantalla completa y `Right Shift+D` desconecta.
+- Cuando Windows tiene el foco, los atajos de Eitr siguen funcionando. En el cliente SDL de FreeRDP, `Ctrl+Alt+G` envía todas las teclas a Windows, SUPER incluida, y al pulsarlo de nuevo las devuelve a Eitr; `Ctrl+Alt+Enter` alterna la pantalla completa y `Ctrl+Alt+D` desconecta.
 - Las instalaciones nuevas usan la zona horaria de Eitr si se reconoce. En instalaciones existentes o si no se reconoce la zona, abre Configuración > Hora e idioma > Fecha y hora en Windows, desactiva la selección automática de zona horaria y elige la tuya.
 - FreeRDP guarda el registro en `$XDG_STATE_HOME/eitr/windows-rdp.log` (por defecto, `~/.local/state/eitr/windows-rdp.log`).
 

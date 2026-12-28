@@ -5536,8 +5536,8 @@ msgstr "Se eliminó Windows. Tu carpeta compartida ({shared}) se conservó."
 msgid "Windows · Close window to disconnect"
 msgstr "Windows · Cierra para desconectar"
 
-msgid "Windows · Hold Right Shift"
-msgstr "Windows · Mantén pulsada Mayús derecha"
+msgid "Windows · Hold Ctrl+Alt"
+msgstr "Windows · Mantén Ctrl+Alt"
 
 msgid "Workspace details"
 msgstr "Detalles del espacio de trabajo"

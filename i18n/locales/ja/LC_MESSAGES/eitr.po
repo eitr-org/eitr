@@ -5536,8 +5536,8 @@ msgstr "Windows を削除しました。共有フォルダー（{shared}）は�
 msgid "Windows · Close window to disconnect"
 msgstr "Windows · ウィンドウを閉じて切断"
 
-msgid "Windows · Hold Right Shift"
-msgstr "Windows · 右 Shift を押しながら"
+msgid "Windows · Hold Ctrl+Alt"
+msgstr "Windows · Ctrl+Alt を押したまま"
 
 msgid "Workspace details"
 msgstr "ワークスペースの詳細"

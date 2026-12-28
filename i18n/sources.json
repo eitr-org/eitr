@@ -14037,7 +14037,7 @@
     "Windows · Close window to disconnect": [
       "distro/lib/eitr_windows/rdp.py"
     ],
-    "Windows · Hold Right Shift": [
+    "Windows · Hold Ctrl+Alt": [
       "distro/lib/eitr_windows/rdp.py"
     ],
     "Workspace details": [

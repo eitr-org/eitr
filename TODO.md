@@ -57,7 +57,7 @@ item says what decides the next step. Remove an item when it ships;
     4.5's floating mode is the reference for behaviour.
 - **Windows desktop: owner's checks.** On testing since 2026-12-18 (dockur/windows +
   FreeRDP 3, installed and used on the owner's PC: clipboard, sound, shared folder and idle
-  stop work). Still to confirm there: Right Shift+G hands every key to Windows and back, the time zone
+  stop work). Still to confirm there: Ctrl+Alt+G hands every key to Windows and back, the time zone
   on a fresh install, and the Install menu and launcher row from the package.
 - **Faster installation.** The guided install
   takes 138.5 s in the 4-vCPU release VM (0.7.6): 52 s base system, 78 s desktop (817 packages),

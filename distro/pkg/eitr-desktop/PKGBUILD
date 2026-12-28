@@ -126,6 +126,7 @@ package() {
   install -Dm755 distro/bin/eitr-config "$pkgdir/usr/bin/eitr-config"
   install -Dm755 distro/bin/eitr-launch "$pkgdir/usr/bin/eitr-launch"
   install -Dm644 distro/assistant-path.sh "$pkgdir/etc/profile.d/eitr-assistants.sh"
+  install -Dm644 distro/system/freerdp-sdl.json "$pkgdir/etc/FreeRDP/sdl-freerdp.json"
   install -Dm755 distro/bin/eitr-session "$pkgdir/usr/bin/eitr-session"
   install -Dm755 distro/bin/eitr-git "$pkgdir/usr/bin/eitr-git"
   install -Dm755 distro/bin/eitr-windows "$pkgdir/usr/bin/eitr-windows"

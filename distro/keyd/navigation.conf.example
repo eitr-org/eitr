@@ -3,9 +3,6 @@
 
 [main]
 capslock = overload(navigation, esc)
-# keyd sends Left Shift for both Shift keys by default; keep Right Shift itself so
-# shortcuts that need it (Right Shift+G/Enter/D in the Windows desktop) still work.
-rightshift = rightshift
 
 [navigation]
 h = left

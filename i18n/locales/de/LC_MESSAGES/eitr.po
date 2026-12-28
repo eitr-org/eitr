@@ -5536,8 +5536,8 @@ msgstr "Windows wurde entfernt. Ihr freigegebener Ordner ({shared}) wurde behalt
 msgid "Windows · Close window to disconnect"
 msgstr "Windows · Schließen zum Trennen"
 
-msgid "Windows · Hold Right Shift"
-msgstr "Windows · Rechte Umschalttaste halten"
+msgid "Windows · Hold Ctrl+Alt"
+msgstr "Windows · Strg+Alt halten"
 
 msgid "Workspace details"
 msgstr "Arbeitsbereichdetails"

@@ -475,7 +475,7 @@ class WindowsRdpAndWizardTests(unittest.TestCase):
             self.assertEqual(outcome, "launched")
             self.assertEqual(notices[0][0], "Starting Windows...")
             self.assertEqual(notices[1:], [
-                ("Windows · Hold Right Shift", "G Windows keys on/off · Enter fullscreen · D disconnect"),
+                ("Windows · Hold Ctrl+Alt", "G Windows keys on/off · Enter fullscreen · D disconnect"),
             ])
             self.assertEqual(len(launched), 1)
             self.assertEqual(launched[0][0], "sdl-freerdp3")

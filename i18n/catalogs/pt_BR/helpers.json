@@ -2002,7 +2002,7 @@
   "{size} GB": "{size} GB",
   "Windows desktop": "Área de trabalho do Windows",
   "Close the window to disconnect.": "Feche a janela para desconectar.",
-  "Windows · Hold Right Shift": "Windows · Segure o Shift direito",
+  "Windows · Hold Ctrl+Alt": "Windows · Segure Ctrl+Alt",
   "G Windows keys on/off · Enter fullscreen · D disconnect": "G teclas para o Windows sim/não · Enter tela cheia · D desconectar",
   "Windows · Close window to disconnect": "Windows · Feche para desconectar",
   "Right Ctrl release · Ctrl+Alt+Enter fullscreen": "Ctrl direito libera · Ctrl+Alt+Enter tela cheia"
