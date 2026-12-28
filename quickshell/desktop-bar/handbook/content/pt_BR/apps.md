@@ -235,7 +235,7 @@ Inicie a configuração em **Walker > Instalar > VM do Windows > Configurar Wind
 
 Escolha Windows no `SUPER+Space` para abrir a janela do Windows. Ela mostra se o Windows está em execução e a memória, os núcleos de CPU e o disco que ele usa. Enter abre o Windows, S o para e Esc fecha a janela. **Alterar recursos** (R ou `eitr-windows resources`) muda memória, núcleos e disco após uma revisão; o disco só pode crescer e depois você estende a unidade `C:` no Gerenciamento de Disco do Windows. Um Windows em execução só reinicia depois que você confirma. **Reinstalar Windows** (`eitr-windows reinstall`) remove o Windows com os mesmos avisos de Remover e depois inicia a configuração de novo. Walker > Instalar > VM do Windows oferece as mesmas ações.
 
-- Com a janela do Windows em foco, os atalhos do Eitr continuam funcionando. No cliente SDL do FreeRDP, `Ctrl+Alt+G` envia todas as teclas ao Windows, inclusive SUPER, e as devolve ao Eitr ao pressionar de novo; `Ctrl+Alt+Enter` alterna a tela cheia e `Ctrl+Alt+D` desconecta.
+- Com a janela do Windows em foco, os atalhos do Eitr continuam funcionando. No cliente SDL do FreeRDP, `Ctrl+Shift+G` envia todas as teclas ao Windows, inclusive SUPER, e as devolve ao Eitr ao pressionar de novo; `Ctrl+Shift+Enter` alterna a tela cheia e `Ctrl+Shift+D` desconecta.
 - Novas instalações usam o fuso horário do Eitr quando ele é reconhecido. Em instalações existentes ou se o fuso não for reconhecido, abra Configurações > Hora e idioma > Data e hora no Windows, desative a seleção automática de fuso horário e escolha o seu.
 - O FreeRDP grava o log em `$XDG_STATE_HOME/eitr/windows-rdp.log` (por padrão, `~/.local/state/eitr/windows-rdp.log`).
 

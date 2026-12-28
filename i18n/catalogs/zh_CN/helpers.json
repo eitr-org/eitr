@@ -2018,8 +2018,8 @@
   "{size} GB": "{size} GB",
   "Windows desktop": "Windows 桌面",
   "Close the window to disconnect.": "关闭窗口即可断开连接。",
-  "Windows · Hold Ctrl+Alt": "Windows · 按住 Ctrl+Alt",
   "G Windows keys on/off · Enter fullscreen · D disconnect": "G 切换按键全部发给 Windows · Enter 切换全屏 · D 断开连接",
   "Windows · Close window to disconnect": "Windows · 关闭窗口即可断开连接",
+  "Windows · Hold Ctrl+Shift": "Windows · 按住 Ctrl+Shift",
   "Right Ctrl release · Ctrl+Alt+Enter fullscreen": "右 Ctrl 释放键鼠 · Ctrl+Alt+Enter 切换全屏"
 }

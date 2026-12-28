@@ -5584,8 +5584,8 @@ msgstr "Windows가 제거되었습니다. 공유 폴더({shared})는 유지되�
 msgid "Windows · Close window to disconnect"
 msgstr "Windows · 창을 닫으면 연결 끊김"
 
-msgid "Windows · Hold Ctrl+Alt"
-msgstr "Windows · Ctrl+Alt 누른 채로"
+msgid "Windows · Hold Ctrl+Shift"
+msgstr "Windows · Ctrl+Shift 누른 채로"
 
 msgid "Workspace details"
 msgstr "작업 공간 세부 정보"

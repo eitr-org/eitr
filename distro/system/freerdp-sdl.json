@@ -1,3 +1,6 @@
 {
-  "SDL_KeyModMask": ["SDL_KMOD_LCTRL", "SDL_KMOD_LALT"]
+  "SDL_KeyModMask": ["SDL_KMOD_LCTRL", "SDL_KMOD_LSHIFT"],
+  "SDL_Resizeable": "SDL_SCANCODE_F13",
+  "SDL_Minimize": "SDL_SCANCODE_F14",
+  "SDL_Info": "SDL_SCANCODE_F15"
 }

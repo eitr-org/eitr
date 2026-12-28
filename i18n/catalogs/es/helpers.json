@@ -2018,8 +2018,8 @@
   "{size} GB": "{size} GB",
   "Windows desktop": "Escritorio de Windows",
   "Close the window to disconnect.": "Cierra la ventana para desconectar.",
-  "Windows · Hold Ctrl+Alt": "Windows · Mantén Ctrl+Alt",
   "G Windows keys on/off · Enter fullscreen · D disconnect": "G teclas a Windows sí/no · Intro pant. completa · D desconectar",
   "Windows · Close window to disconnect": "Windows · Cierra para desconectar",
+  "Windows · Hold Ctrl+Shift": "Windows · Mantén Ctrl+Mayús",
   "Right Ctrl release · Ctrl+Alt+Enter fullscreen": "Ctrl der. soltar · Ctrl+Alt+Intro pant. completa"
 }

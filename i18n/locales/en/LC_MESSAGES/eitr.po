@@ -5584,8 +5584,8 @@ msgstr "Windows was removed. Your shared folder ({shared}) was kept."
 msgid "Windows · Close window to disconnect"
 msgstr "Windows · Close window to disconnect"
 
-msgid "Windows · Hold Ctrl+Alt"
-msgstr "Windows · Hold Ctrl+Alt"
+msgid "Windows · Hold Ctrl+Shift"
+msgstr "Windows · Hold Ctrl+Shift"
 
 msgid "Workspace details"
 msgstr "Workspace details"

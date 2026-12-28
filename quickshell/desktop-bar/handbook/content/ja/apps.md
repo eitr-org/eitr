@@ -228,7 +228,7 @@ Eitr では、`dockur/windows` の QEMU/KVM コンテナー上でローカルの
 
 `SUPER+Space` で Windows を選ぶと Windows ウィンドウが開きます。Windows が実行中かどうかと、使用中のメモリ、CPU コア、ディスクを表示します。Enter で Windows を開き、S で停止し、Esc でウィンドウを閉じます。**リソースを変更**（R、または `eitr-windows resources`）では確認画面のあとでメモリ、コア、ディスクを変更できます。ディスクは拡張のみで、そのあと Windows のディスクの管理でドライブ `C:` を拡張します。実行中の Windows は確認した場合にだけ再起動します。**Windows を再インストール**（`eitr-windows reinstall`）は削除と同じ警告で Windows を削除し、セットアップをやり直します。Walker > インストール > Windows VM でも同じ操作ができます。
 
-- Windows にフォーカスがある間も、Eitr のショートカットはそのまま使えます。FreeRDP の SDL クライアントでは、`Ctrl+Alt+G` で SUPER を含むすべてのキーを Windows に送り、もう一度押すと Eitr に戻します。`Ctrl+Alt+Enter` で全画面表示の切り替え、`Ctrl+Alt+D` で切断ができます。
+- Windows にフォーカスがある間も、Eitr のショートカットはそのまま使えます。FreeRDP の SDL クライアントでは、`Ctrl+Shift+G` で SUPER を含むすべてのキーを Windows に送り、もう一度押すと Eitr に戻します。`Ctrl+Shift+Enter` で全画面表示の切り替え、`Ctrl+Shift+D` で切断ができます。
 - 新規インストール時は、Eitr のタイムゾーンを認識できればその設定を使います。既存の環境や認識できない場合は、Windows の「設定 > 時刻と言語 > 日付と時刻」でタイムゾーンの自動設定をオフにし、タイムゾーンを選びます。
 - FreeRDP のログは `$XDG_STATE_HOME/eitr/windows-rdp.log`（既定では `~/.local/state/eitr/windows-rdp.log`）に保存されます。
 

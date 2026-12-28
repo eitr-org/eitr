@@ -475,7 +475,7 @@ class WindowsRdpAndWizardTests(unittest.TestCase):
             self.assertEqual(outcome, "launched")
             self.assertEqual(notices[0][0], "Starting Windows...")
             self.assertEqual(notices[1:], [
-                ("Windows · Hold Ctrl+Alt", "G Windows keys on/off · Enter fullscreen · D disconnect"),
+                ("Windows · Hold Ctrl+Shift", "G Windows keys on/off · Enter fullscreen · D disconnect"),
             ])
             self.assertEqual(len(launched), 1)
             self.assertEqual(launched[0][0], "sdl-freerdp3")
@@ -658,8 +658,21 @@ class FreeRdpShortcutTests(unittest.TestCase):
 
     def test_template_uses_sdl3_modifier_names(self):
         # sdl-freerdp3 rejects SDL2 names such as KMOD_LCTRL and then disables every hotkey.
-        mask = json.loads(self.TEMPLATE.read_text())["SDL_KeyModMask"]
-        self.assertEqual(mask, ["SDL_KMOD_LCTRL", "SDL_KMOD_LALT"])
+        template = json.loads(self.TEMPLATE.read_text())
+        self.assertEqual(template["SDL_KeyModMask"], ["SDL_KMOD_LCTRL", "SDL_KMOD_LSHIFT"])
+        # FreeRDP requires every listed modifier, so SDL_KMOD_ALT would need both Alt keys.
+        for name in template["SDL_KeyModMask"]:
+            self.assertRegex(name, r"^SDL_KMOD_L")
+        # Ctrl+Shift+R, M and I stay with Windows apps; their FreeRDP actions move to F13-F15.
+        self.assertEqual({template[key] for key in ("SDL_Resizeable", "SDL_Minimize", "SDL_Info")},
+                         {"SDL_SCANCODE_F13", "SDL_SCANCODE_F14", "SDL_SCANCODE_F15"})
+
+    def test_file_written_by_an_earlier_eitr_is_replaced(self):
+        with tempfile.TemporaryDirectory() as directory:
+            target = Path(directory) / "sdl-freerdp.json"
+            target.write_text('{\n  "SDL_KeyModMask": [\n    "SDL_KMOD_LCTRL",\n    "SDL_KMOD_LALT"\n  ]\n}\n')
+            self.assertTrue(rdp.ensure_sdl_shortcuts(target, self.TEMPLATE))
+            self.assertEqual(json.loads(target.read_text()), json.loads(self.TEMPLATE.read_text()))
 
     def test_missing_user_file_gets_eitr_shortcuts(self):
         with tempfile.TemporaryDirectory() as directory:

@@ -159,11 +159,13 @@ SUPER+Space > Windows opens a small window with Windows' state and the memory, C
 cores and disk it uses. Enter opens Windows; Stop, Change Resources, Reinstall and Remove
 sit below. Change Resources reviews memory, cores and a grow-only disk before saving and
 restarts a running Windows only after confirmation. Walker > Install > Windows VM gains
-the same two actions. FreeRDP's shortcuts moved to Ctrl+Alt (G hands every key to
+the same two actions. FreeRDP's shortcuts moved to Ctrl+Shift (G hands every key to
 Windows and back, Enter toggles fullscreen, D disconnects) because keyd turns Right Shift
-into Left Shift. FreeRDP reads them only from `~/.config/freerdp/sdl-freerdp.json` and
-only with SDL3 names, so opening Windows writes that file when it is missing (an existing
-one is kept). Installs made before the launcher existed get it at the next login.
+into Left Shift and some keyboards have no Left Alt; FreeRDP needs every listed modifier,
+so "either Alt" cannot be set. Its resize, minimize and info shortcuts move to F13-F15 so
+Ctrl+Shift+R, M and I stay with Windows apps. FreeRDP reads them only from
+`~/.config/freerdp/sdl-freerdp.json` and only with SDL3 names, so opening Windows writes
+that file when it is missing or was written by an earlier Eitr (the user's own is kept). Installs made before the launcher existed get it at the next login.
 
 ## Lockscreen power and wrong-password feedback (unreleased)
 

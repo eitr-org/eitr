@@ -5584,8 +5584,8 @@ msgstr "O Windows foi removido. Sua pasta compartilhada ({shared}) foi mantida."
 msgid "Windows · Close window to disconnect"
 msgstr "Windows · Feche para desconectar"
 
-msgid "Windows · Hold Ctrl+Alt"
-msgstr "Windows · Segure Ctrl+Alt"
+msgid "Windows · Hold Ctrl+Shift"
+msgstr "Windows · Segure Ctrl+Shift"
 
 msgid "Workspace details"
 msgstr "Detalhes do espaço de trabalho"

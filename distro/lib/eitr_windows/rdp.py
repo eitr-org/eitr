@@ -30,6 +30,8 @@ from .runtime import (
 
 FREERDP_CLIENTS = ("sdl-freerdp3", "xfreerdp3", "wlfreerdp3")
 SDL_SHORTCUTS_TEMPLATE = "distro/system/freerdp-sdl.json"
+# Files earlier Eitr versions wrote; they are replaced, never a file the user wrote.
+PREVIOUS_SDL_SHORTCUTS = ({"SDL_KeyModMask": ["SDL_KMOD_LCTRL", "SDL_KMOD_LALT"]},)
 
 
 def sdl_shortcut_config():
@@ -38,16 +40,18 @@ def sdl_shortcut_config():
 
 
 def ensure_sdl_shortcuts(target=None, template=None):
-    """Give FreeRDP's SDL client Eitr's Ctrl+Alt shortcuts unless the user already has
-    their own file, which is kept. True when Eitr's modifiers are the ones in effect."""
+    """Give FreeRDP's SDL client Eitr's Ctrl+Shift shortcuts unless the user already has
+    their own file, which is kept; a file an earlier Eitr wrote is replaced. True when
+    Eitr's modifiers are the ones in effect."""
     target = Path(target) if target else sdl_shortcut_config()
     template = Path(template) if template else code_path(SDL_SHORTCUTS_TEMPLATE)
     try:
         wanted = json.loads(template.read_text(encoding="utf-8"))
-        if not target.exists():
+        current = json.loads(target.read_text(encoding="utf-8")) if target.exists() else None
+        if current is None or current in PREVIOUS_SDL_SHORTCUTS:
             target.parent.mkdir(mode=0o700, parents=True, exist_ok=True)
             target.write_text(json.dumps(wanted, indent=2) + "\n", encoding="utf-8")
-        current = json.loads(target.read_text(encoding="utf-8"))
+            current = wanted
     except (OSError, ValueError):
         return False
     return isinstance(current, dict) and current.get("SDL_KeyModMask") == wanted.get("SDL_KeyModMask")
@@ -106,7 +110,7 @@ def desktop_shortcuts(client, eitr_shortcuts=True):
     if client == "sdl-freerdp3" and not eitr_shortcuts:
         return tr("Windows desktop"), tr("Shortcuts follow ~/.config/freerdp/sdl-freerdp.json.")
     if client == "sdl-freerdp3":
-        return tr("Windows · Hold Ctrl+Alt"), tr("G Windows keys on/off · Enter fullscreen · D disconnect")
+        return tr("Windows · Hold Ctrl+Shift"), tr("G Windows keys on/off · Enter fullscreen · D disconnect")
     if client == "xfreerdp3":
         return tr("Windows · Close window to disconnect"), tr("Right Ctrl release · Ctrl+Alt+Enter fullscreen")
     return tr("Windows desktop"), tr("Close the window to disconnect.")

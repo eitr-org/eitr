@@ -5584,8 +5584,8 @@ msgstr "Windows 已移除。您的共享文件夹（{shared}）已保留。"
 msgid "Windows · Close window to disconnect"
 msgstr "Windows · 关闭窗口即可断开连接"
 
-msgid "Windows · Hold Ctrl+Alt"
-msgstr "Windows · 按住 Ctrl+Alt"
+msgid "Windows · Hold Ctrl+Shift"
+msgstr "Windows · 按住 Ctrl+Shift"
 
 msgid "Workspace details"
 msgstr "工作区详情"

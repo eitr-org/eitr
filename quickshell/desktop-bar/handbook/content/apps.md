@@ -318,7 +318,7 @@ Start setup from **Walker > Install > Windows VM > Set Up Windows** or run `eitr
 
 Choose Windows in `SUPER+Space` to open the Windows window. It shows whether Windows is running and the memory, CPU cores and disk it uses. Enter opens Windows, S stops it and Esc closes the window. **Change Resources** (R, or `eitr-windows resources`) changes memory, cores and disk with a review first; the disk can only grow, and afterwards you extend drive `C:` in Windows Disk Management. A running Windows restarts only after you confirm. **Reinstall Windows** (`eitr-windows reinstall`) removes Windows with the same warnings as Remove and then starts setup again. Walker > Install > Windows VM offers the same actions.
 
-- While Windows has focus, Eitr shortcuts keep working. In FreeRDP’s SDL client, `Ctrl+Alt+G` hands every key to Windows, SUPER included, and gives them back to Eitr when pressed again; `Ctrl+Alt+Enter` toggles fullscreen and `Ctrl+Alt+D` disconnects.
+- While Windows has focus, Eitr shortcuts keep working. In FreeRDP’s SDL client, `Ctrl+Shift+G` hands every key to Windows, SUPER included, and gives them back to Eitr when pressed again; `Ctrl+Shift+Enter` toggles fullscreen and `Ctrl+Shift+D` disconnects.
 - New installs use Eitr’s time zone when recognized. For existing installs or unknown zones, open Windows Settings > Time & language > Date & time, turn off automatic time zone selection and choose your time zone.
 - FreeRDP logs to `$XDG_STATE_HOME/eitr/windows-rdp.log` (default `~/.local/state/eitr/windows-rdp.log`).
 

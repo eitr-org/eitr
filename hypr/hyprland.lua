@@ -571,7 +571,7 @@ hl.window_rule({
 })
 
 -- Windows desktop via FreeRDP 3: keep opaque, unblurred and native color. Eitr shortcuts keep
--- working while focused; Ctrl+Alt+G (distro/system/freerdp-sdl.json) gives Windows every key.
+-- working while focused; Ctrl+Shift+G (distro/system/freerdp-sdl.json) gives Windows every key.
 hl.window_rule({
 	name = "eitr-windows-desktop",
 	match = { class = "^(eitr-windows|com\\.freerdp\\.client\\..*|xfreerdp3?|sdl-freerdp3|wlfreerdp3)$", title = "^(Windows)$" },

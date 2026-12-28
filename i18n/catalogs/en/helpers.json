@@ -2005,7 +2005,6 @@
   "Right Ctrl release · Ctrl+Alt+Enter fullscreen": "Right Ctrl release · Ctrl+Alt+Enter fullscreen",
   "Windows · Close window to disconnect": "Windows · Close window to disconnect",
   "G Windows keys on/off · Enter fullscreen · D disconnect": "G Windows keys on/off · Enter fullscreen · D disconnect",
-  "Windows · Hold Ctrl+Alt": "Windows · Hold Ctrl+Alt",
   "After Windows starts, open Disk Management and choose Extend Volume on drive C: to use the added space.": "After Windows starts, open Disk Management and choose Extend Volume on drive C: to use the added space.",
   "Change the memory, CPU cores and disk Windows uses": "Change the memory, CPU cores and disk Windows uses",
   "How large should the Windows disk be?": "How large should the Windows disk be?",
@@ -2021,5 +2020,6 @@
   "Windows is still installing. Change its resources after the installation finishes.": "Windows is still installing. Change its resources after the installation finishes.",
   "Windows changed while you were choosing. Nothing was saved; open Change Resources again.": "Windows changed while you were choosing. Nothing was saved; open Change Resources again.",
   "Windows was not removed because its container could not be stopped: {detail}": "Windows was not removed because its container could not be stopped: {detail}",
-  "Shortcuts follow ~/.config/freerdp/sdl-freerdp.json.": "Shortcuts follow ~/.config/freerdp/sdl-freerdp.json."
+  "Shortcuts follow ~/.config/freerdp/sdl-freerdp.json.": "Shortcuts follow ~/.config/freerdp/sdl-freerdp.json.",
+  "Windows · Hold Ctrl+Shift": "Windows · Hold Ctrl+Shift"
 }

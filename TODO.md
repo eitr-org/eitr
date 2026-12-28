@@ -57,7 +57,7 @@ item says what decides the next step. Remove an item when it ships;
     4.5's floating mode is the reference for behaviour.
 - **Windows desktop: owner's checks.** On testing since 2026-12-18 (dockur/windows +
   FreeRDP 3, installed and used on the owner's PC: clipboard, sound, shared folder and idle
-  stop work). Still to confirm there: Ctrl+Alt+G hands every key to Windows and back, the time zone
+  stop work). Still to confirm there: Ctrl+Shift+G hands every key to Windows and back, the time zone
   on a fresh install, the Install menu and launcher row from the package, and the Windows
   window (SUPER+Space > Windows): Change Resources on the real VM (memory, cores, a disk
   grown then extended in Disk Management) and Reinstall.
