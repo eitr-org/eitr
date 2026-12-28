@@ -160,17 +160,21 @@ class ReinstallTests(unittest.TestCase):
 
 
 class LauncherMigrationTests(unittest.TestCase):
-    def run_migration(self, directory, existing):
+    def run_migration(self, directory, existing, installed=False):
         system = Path(directory) / "system"
         (system / "applications").mkdir(parents=True)
         (system / "applications" / config.LAUNCHER_ID).write_text(
             "[Desktop Entry]\nName=Windows\nExec=new-window\nNoDisplay=true\n")
         environment = {"XDG_DATA_DIRS": str(system), "XDG_DATA_HOME": str(Path(directory) / "home")}
         with patch.dict(os.environ, environment):
+            if installed:
+                config.data_dir().mkdir(parents=True)
+                config.compose_path().write_text("services: {}\n")
+                config.config_path().write_text("{}\n")
             if existing:
                 config.launcher_path().parent.mkdir(parents=True)
                 config.launcher_path().write_text(existing)
-            runpy.run_path(str(ROOT / "distro/migrations/20261228180000-windows-launcher.py"))
+            runpy.run_path(str(ROOT / "distro/migrations/20261228213000-windows-launcher.py"))
             return config.launcher_path().read_text() if config.launcher_path().exists() else None
 
     def test_existing_launcher_opens_the_window(self):
@@ -182,6 +186,12 @@ class LauncherMigrationTests(unittest.TestCase):
     def test_homes_without_windows_get_no_launcher(self):
         with tempfile.TemporaryDirectory() as directory:
             self.assertIsNone(self.run_migration(directory, existing=None))
+
+    def test_installed_windows_without_a_launcher_gets_one(self):
+        with tempfile.TemporaryDirectory() as directory:
+            text = self.run_migration(directory, existing=None, installed=True)
+        self.assertIn("Exec=new-window", text)
+        self.assertNotIn("NoDisplay", text)
 
     def test_hidden_or_custom_launchers_are_kept(self):
         for entry in ("[Desktop Entry]\nName=Windows\nExec=eitr-windows desktop\nHidden=true\n",

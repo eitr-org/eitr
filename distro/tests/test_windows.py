@@ -653,6 +653,36 @@ class WindowsRdpAndWizardTests(unittest.TestCase):
             self.assertTrue(any(call[:3] == ["systemctl", "--user", "disable"] and runtime.IDLE_TIMER in call for call in calls))
 
 
+class FreeRdpShortcutTests(unittest.TestCase):
+    TEMPLATE = ROOT / "distro/system/freerdp-sdl.json"
+
+    def test_template_uses_sdl3_modifier_names(self):
+        # sdl-freerdp3 rejects SDL2 names such as KMOD_LCTRL and then disables every hotkey.
+        mask = json.loads(self.TEMPLATE.read_text())["SDL_KeyModMask"]
+        self.assertEqual(mask, ["SDL_KMOD_LCTRL", "SDL_KMOD_LALT"])
+
+    def test_missing_user_file_gets_eitr_shortcuts(self):
+        with tempfile.TemporaryDirectory() as directory:
+            target = Path(directory) / "freerdp/sdl-freerdp.json"
+            self.assertTrue(rdp.ensure_sdl_shortcuts(target, self.TEMPLATE))
+            self.assertEqual(json.loads(target.read_text()), json.loads(self.TEMPLATE.read_text()))
+
+    def test_own_user_file_is_kept_and_reported(self):
+        with tempfile.TemporaryDirectory() as directory:
+            target = Path(directory) / "sdl-freerdp.json"
+            own = '{"SDL_KeyModMask": ["SDL_KMOD_RGUI"]}\n'
+            target.write_text(own)
+            self.assertFalse(rdp.ensure_sdl_shortcuts(target, self.TEMPLATE))
+            self.assertEqual(target.read_text(), own)
+            self.assertEqual(rdp.desktop_shortcuts("sdl-freerdp3", eitr_shortcuts=False),
+                             ("Windows desktop", "Shortcuts follow ~/.config/freerdp/sdl-freerdp.json."))
+
+    def test_launch_writes_the_per_user_file_freerdp_reads(self):
+        rdp.launch_freerdp({"username": "alice", "shared_dir": "/tmp/Windows"}, "secret", client="sdl-freerdp3",
+                           popen=Mock(), notifier=Mock())
+        self.assertTrue((Path(os.environ["HOME"]) / ".config/freerdp/sdl-freerdp.json").is_file())
+
+
 class WindowsIntegrationInvariantTests(unittest.TestCase):
     def test_packaging_hyprland_launcher_and_systemd_wiring(self):
         packages = (ROOT / "distro/packages.txt").read_text().splitlines()

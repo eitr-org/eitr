@@ -1,4 +1,5 @@
 """FreeRDP 3 desktop launch, RDP readiness wait and active-session detection."""
+import json
 import os
 from pathlib import Path
 import shutil
@@ -8,7 +9,7 @@ import subprocess
 import time
 
 from eitr_i18n import tr
-from eitr_paths import code as code_path, state
+from eitr_paths import code as code_path, config as config_path, state
 from .config import (
     RDP_HOST,
     RDP_PORT,
@@ -28,6 +29,28 @@ from .runtime import (
 )
 
 FREERDP_CLIENTS = ("sdl-freerdp3", "xfreerdp3", "wlfreerdp3")
+SDL_SHORTCUTS_TEMPLATE = "distro/system/freerdp-sdl.json"
+
+
+def sdl_shortcut_config():
+    """FreeRDP's SDL client reads its shortcuts only from this per-user file."""
+    return config_path("freerdp/sdl-freerdp.json")
+
+
+def ensure_sdl_shortcuts(target=None, template=None):
+    """Give FreeRDP's SDL client Eitr's Ctrl+Alt shortcuts unless the user already has
+    their own file, which is kept. True when Eitr's modifiers are the ones in effect."""
+    target = Path(target) if target else sdl_shortcut_config()
+    template = Path(template) if template else code_path(SDL_SHORTCUTS_TEMPLATE)
+    try:
+        wanted = json.loads(template.read_text(encoding="utf-8"))
+        if not target.exists():
+            target.parent.mkdir(mode=0o700, parents=True, exist_ok=True)
+            target.write_text(json.dumps(wanted, indent=2) + "\n", encoding="utf-8")
+        current = json.loads(target.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return False
+    return isinstance(current, dict) and current.get("SDL_KeyModMask") == wanted.get("SDL_KeyModMask")
 
 
 def wait_for_rdp(base=None, timeout=120, interval=1.0, rdp_probe=None, runner=subprocess.run, sleeper=time.sleep):
@@ -79,7 +102,9 @@ def freerdp_command(settings, client="sdl-freerdp3"):
     return argv
 
 
-def desktop_shortcuts(client):
+def desktop_shortcuts(client, eitr_shortcuts=True):
+    if client == "sdl-freerdp3" and not eitr_shortcuts:
+        return tr("Windows desktop"), tr("Shortcuts follow ~/.config/freerdp/sdl-freerdp.json.")
     if client == "sdl-freerdp3":
         return tr("Windows · Hold Ctrl+Alt"), tr("G Windows keys on/off · Enter fullscreen · D disconnect")
     if client == "xfreerdp3":
@@ -92,6 +117,7 @@ def launch_freerdp(settings, password, client=None, popen=subprocess.Popen, whic
     if not selected:
         raise RuntimeError(tr("FreeRDP 3 is not installed. Install the freerdp package and try again."))
     argv = freerdp_command(settings, client=selected)
+    eitr_shortcuts = ensure_sdl_shortcuts() if selected == "sdl-freerdp3" else True
     read_fd, write_fd = os.pipe()
     try:
         os.write(write_fd, (password + "\n").encode("utf-8"))
@@ -107,7 +133,7 @@ def launch_freerdp(settings, password, client=None, popen=subprocess.Popen, whic
         os.close(read_fd)
         os.close(log_fd)
     if notifier is not None:
-        notifier(*desktop_shortcuts(selected))
+        notifier(*desktop_shortcuts(selected, eitr_shortcuts))
     return process
 
 
