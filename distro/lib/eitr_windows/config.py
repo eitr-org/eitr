@@ -150,6 +150,15 @@ def idle_path(base=None):
     return (Path(base) if base else data_dir()) / "idle.json"
 
 
+def pending_marker(base=None):
+    """Saved resources a running Windows has not picked up yet; the next start clears it."""
+    return (Path(base) if base else data_dir()) / "resources-pending"
+
+
+def disk_image(base=None):
+    return storage_dir(base) / "data.img"
+
+
 def installing_marker(base=None):
     return (Path(base) if base else data_dir()) / "installing"
 
@@ -328,19 +337,12 @@ def time_zone_script():
     return f'tzutil /s "{name}"\r\n' if name else ""
 
 
-def write_installation(settings, password, base=None):
-    """Persist machine-local config, password, env and compose files with 0600 permissions."""
+def write_settings(settings, base=None):
+    """Validate and save config.json and compose.yml; the container reads them at its next start."""
     root = Path(base) if base else data_dir()
-    root.mkdir(mode=0o700, parents=True, exist_ok=True)
-    os.chmod(root, 0o700)
-    storage_dir(root).mkdir(mode=0o700, parents=True, exist_ok=True)
-    disable_copy_on_write(storage_dir(root))
-    Path(settings["shared_dir"]).mkdir(parents=True, exist_ok=True)
-
     edition = str(settings["edition"])
     if edition not in VALID_EDITIONS:
         raise ValueError(f"Unsupported Windows edition: {edition}")
-
     safe_settings = {
         "version": 1,
         "edition": edition,
@@ -354,12 +356,27 @@ def write_installation(settings, password, base=None):
         "shared_dir": str(settings["shared_dir"]),
         "idle_minutes": int(settings.get("idle_minutes", DEFAULT_IDLE_MINUTES)),
     }
-    write_private(root / "oem/install.bat", time_zone_script())
+    # Compose first: config.json is what every reader trusts, so it changes only once
+    # the container definition already matches it.
+    write_private(compose_path(root), render_compose(safe_settings))
     write_private(config_path(root), json.dumps(safe_settings, ensure_ascii=False, indent=2) + "\n")
+    return safe_settings
+
+
+def write_installation(settings, password, base=None):
+    """Persist machine-local config, password, env and compose files with 0600 permissions."""
+    root = Path(base) if base else data_dir()
+    root.mkdir(mode=0o700, parents=True, exist_ok=True)
+    os.chmod(root, 0o700)
+    storage_dir(root).mkdir(mode=0o700, parents=True, exist_ok=True)
+    disable_copy_on_write(storage_dir(root))
+    Path(settings["shared_dir"]).mkdir(parents=True, exist_ok=True)
+    if str(settings["edition"]) not in VALID_EDITIONS:
+        raise ValueError(f"Unsupported Windows edition: {settings['edition']}")
+    write_private(root / "oem/install.bat", time_zone_script())
     write_private(password_path(root), password + "\n")
     write_private(env_path(root), f"PASSWORD={password}\n")
-    write_private(compose_path(root), render_compose(safe_settings))
-    return safe_settings
+    return write_settings(settings, root)
 
 
 def load_config(base=None):

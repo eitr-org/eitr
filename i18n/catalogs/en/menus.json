@@ -852,5 +852,9 @@
   "Start Windows and open the desktop": "Start Windows and open the desktop",
   "Stop Windows": "Stop Windows",
   "Windows Status": "Windows Status",
-  "Windows VM": "Windows VM"
+  "Windows VM": "Windows VM",
+  "Change Resources": "Change Resources",
+  "Change the memory, CPU cores and disk Windows uses": "Change the memory, CPU cores and disk Windows uses",
+  "Reinstall Windows": "Reinstall Windows",
+  "Remove Windows and set it up again": "Remove Windows and set it up again"
 }

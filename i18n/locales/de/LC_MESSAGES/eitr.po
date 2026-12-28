@@ -346,6 +346,9 @@ msgstr "Administrator"
 msgid "Administrators can use sudo. Standard accounts cannot."
 msgstr "Administratoren können sudo verwenden. Standardkonten können dies nicht."
 
+msgid "After Windows starts, open Disk Management and choose Extend Volume on drive C: to use the added space."
+msgstr "Öffne nach dem Start von Windows die Datenträgerverwaltung und wähle bei Laufwerk C: „Volume erweitern“, um den zusätzlichen Platz zu nutzen."
+
 msgid "Alarm"
 msgstr "Wecker"
 
@@ -801,6 +804,9 @@ msgstr "Kategorien: {list}"
 
 msgid "Center"
 msgstr "Zentrieren"
+
+msgid "Change the memory, CPU cores and disk Windows uses"
+msgstr "Arbeitsspeicher, CPU-Kerne und Festplatte für Windows ändern"
 
 msgid "Change this visual placement"
 msgstr "Platzierung dieser Komponente ändern"
@@ -2043,6 +2049,9 @@ msgstr "Gehostete Zonen"
 
 msgid "Hostname"
 msgstr "Rechnername"
+
+msgid "How large should the Windows disk be?"
+msgstr "Wie groß soll die Windows-Festplatte sein?"
 
 msgid "How many CPU cores should Windows use?"
 msgstr "Wie viele CPU-Kerne soll Windows nutzen?"
@@ -3520,6 +3529,9 @@ msgstr "Unsichere Berechtigungen des Netzwerkhilfsprogramms abgelehnt: {path}"
 msgid "Region"
 msgstr "Region"
 
+msgid "Reinstalling removes the current Windows first, then starts a new setup."
+msgstr "Bei der Neuinstallation wird das aktuelle Windows zuerst entfernt, dann beginnt eine neue Einrichtung."
+
 msgid "Relayed"
 msgstr "Weitergeleitet"
 
@@ -3585,6 +3597,9 @@ msgstr "Lokalen Assistenten entfernen?"
 
 msgid "Remove Windows and its disk image (keeps ~/Windows)"
 msgstr "Windows und sein Disk-Abbild entfernen (behält ~/Windows)"
+
+msgid "Remove Windows and set it up again (keeps ~/Windows)"
+msgstr "Windows entfernen und neu einrichten (behält ~/Windows)"
 
 msgid "Remove bar item"
 msgstr "Leistenelement entfernen"
@@ -3690,6 +3705,9 @@ msgstr "Ressourcengruppen"
 
 msgid "Resources: {ram} GB RAM, {cores} CPU cores, {disk} GB disk"
 msgstr "Ressourcen: {ram} GB RAM, {cores} CPU-Kerne, {disk} GB Speicher"
+
+msgid "Restart Windows now?"
+msgstr "Windows jetzt neu starten?"
 
 msgid "Restart now"
 msgstr "Jetzt neu starten"
@@ -3903,6 +3921,9 @@ msgstr "Gespeicherte Profile bleiben getrennt erhalten; nach dem ersten Wechsel 
 
 msgid "Saved."
 msgstr "Gespeichert."
+
+msgid "Saved. Windows uses the new resources the next time it starts."
+msgstr "Gespeichert. Windows nutzt die neuen Ressourcen beim nächsten Start."
 
 msgid "Saving the factory reset point"
 msgstr "Ausgangszustand für das Zurücksetzen speichern"
@@ -4537,6 +4558,9 @@ msgstr "Der Pacman-Hook für die Systemaktualisierung fehlt."
 msgid "The URL must not contain spaces, control characters or backslashes."
 msgstr "Die URL darf keine Leerzeichen, Steuerzeichen oder Rückwärtsschrägstriche enthalten."
 
+msgid "The Windows disk cannot shrink."
+msgstr "Die Windows-Festplatte kann nicht verkleinert werden."
+
 msgid "The address redirected away from https."
 msgstr "Die Adresse leitete von https weg."
 
@@ -4590,6 +4614,9 @@ msgstr "Das aktuelle Passwort ist nicht korrekt."
 
 msgid "The default assistant changed. Start a new chat."
 msgstr "Der Standardassistent wurde geändert. Beginne einen neuen Chat."
+
+msgid "The disk can only grow. Windows shows the added space as unallocated: extend drive C: in Disk Management afterwards. {free} GB free here."
+msgstr "Die Festplatte kann nur wachsen. Windows zeigt den zusätzlichen Platz als nicht zugeordnet an: Erweitere danach Laufwerk C: in der Datenträgerverwaltung. Hier sind {free} GB frei."
 
 msgid "The eitr-sharing group must contain only the sharing account"
 msgstr "Die Gruppe eitr-sharing darf nur das Freigabekonto enthalten"
@@ -5476,6 +5503,9 @@ msgstr "Windows 11 Pro (nicht aktiviert) läuft ohne Zeitlimit, mit Wasserzeiche
 msgid "Windows 11 Pro, not activated (default)"
 msgstr "Windows 11 Pro, nicht aktiviert (Standard)"
 
+msgid "Windows Resources"
+msgstr "Windows-Ressourcen"
+
 msgid "Windows Setup"
 msgstr "Windows-Einrichtung"
 
@@ -5484,6 +5514,9 @@ msgstr "Windows-Kontoname"
 
 msgid "Windows cannot be set up on this computer yet:"
 msgstr "Windows kann auf diesem Computer noch nicht eingerichtet werden:"
+
+msgid "Windows changed while you were choosing. Nothing was saved; open Change Resources again."
+msgstr "Windows hat sich während der Auswahl geändert. Nichts wurde gespeichert; öffne „Ressourcen ändern“ erneut."
 
 msgid "Windows desktop"
 msgstr "Windows-Desktop"
@@ -5512,8 +5545,17 @@ msgstr "Windows ist noch nicht eingerichtet. Führen Sie 'eitr-windows install' 
 msgid "Windows is not set up yet. Run eitr-windows install first."
 msgstr "Windows ist noch nicht eingerichtet. Führen Sie zuerst eitr-windows install aus."
 
+msgid "Windows is restarting with the new resources."
+msgstr "Windows startet mit den neuen Ressourcen neu."
+
+msgid "Windows is running. It needs a restart to use the new resources; save your work in Windows first."
+msgstr "Windows läuft. Für die neuen Ressourcen ist ein Neustart nötig; speichere zuerst deine Arbeit in Windows."
+
 msgid "Windows is still installing"
 msgstr "Windows wird noch installiert"
+
+msgid "Windows is still installing. Change its resources after the installation finishes."
+msgstr "Windows wird noch installiert. Ändere die Ressourcen nach Abschluss der Installation."
 
 msgid "Windows keyboard layout"
 msgstr "Windows-Tastaturlayout"
@@ -5529,6 +5571,9 @@ msgstr "Windows wurde beim Start beendet (Code {code}): {detail}"
 
 msgid "Windows stopped."
 msgstr "Windows gestoppt."
+
+msgid "Windows was not removed because its container could not be stopped: {detail}"
+msgstr "Windows wurde nicht entfernt, weil sein Container nicht gestoppt werden konnte: {detail}"
 
 msgid "Windows was removed. Your shared folder ({shared}) was kept."
 msgstr "Windows wurde entfernt. Ihr freigegebener Ordner ({shared}) wurde behalten."

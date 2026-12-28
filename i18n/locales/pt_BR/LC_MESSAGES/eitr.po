@@ -346,6 +346,9 @@ msgstr "Administrador"
 msgid "Administrators can use sudo. Standard accounts cannot."
 msgstr "Administradores podem usar sudo. Contas padrão não podem."
 
+msgid "After Windows starts, open Disk Management and choose Extend Volume on drive C: to use the added space."
+msgstr "Depois que o Windows iniciar, abra o Gerenciamento de Disco e escolha Estender Volume na unidade C: para usar o espaço adicionado."
+
 msgid "Alarm"
 msgstr "Alarme"
 
@@ -801,6 +804,9 @@ msgstr "Categorias: {list}"
 
 msgid "Center"
 msgstr "Centralizar"
+
+msgid "Change the memory, CPU cores and disk Windows uses"
+msgstr "Altere a memória, os núcleos de CPU e o disco que o Windows usa"
 
 msgid "Change this visual placement"
 msgstr "Alterar a posição deste elemento"
@@ -2043,6 +2049,9 @@ msgstr "Zonas hospedadas"
 
 msgid "Hostname"
 msgstr "Nome do computador"
+
+msgid "How large should the Windows disk be?"
+msgstr "Qual deve ser o tamanho do disco do Windows?"
 
 msgid "How many CPU cores should Windows use?"
 msgstr "Quantos núcleos de CPU o Windows deve usar?"
@@ -3520,6 +3529,9 @@ msgstr "Recusando permissões inseguras do auxiliar de rede: {path}"
 msgid "Region"
 msgstr "Região"
 
+msgid "Reinstalling removes the current Windows first, then starts a new setup."
+msgstr "Reinstalar remove primeiro o Windows atual e depois inicia uma nova configuração."
+
 msgid "Relayed"
 msgstr "Retransmitida"
 
@@ -3585,6 +3597,9 @@ msgstr "Remover Ollama?"
 
 msgid "Remove Windows and its disk image (keeps ~/Windows)"
 msgstr "Remover o Windows e seu disco virtual (mantém ~/Windows)"
+
+msgid "Remove Windows and set it up again (keeps ~/Windows)"
+msgstr "Remova o Windows e configure-o de novo (mantém ~/Windows)"
 
 msgid "Remove bar item"
 msgstr "Remover item da barra"
@@ -3690,6 +3705,9 @@ msgstr "Grupos de recursos"
 
 msgid "Resources: {ram} GB RAM, {cores} CPU cores, {disk} GB disk"
 msgstr "Recursos: {ram} GB RAM, {cores} núcleos de CPU, {disk} GB de disco"
+
+msgid "Restart Windows now?"
+msgstr "Reiniciar o Windows agora?"
 
 msgid "Restart now"
 msgstr "Reiniciar agora"
@@ -3903,6 +3921,9 @@ msgstr "Os perfis salvos são mantidos separadamente; talvez seja necessário re
 
 msgid "Saved."
 msgstr "Salvo."
+
+msgid "Saved. Windows uses the new resources the next time it starts."
+msgstr "Salvo. O Windows usará os novos recursos na próxima vez que iniciar."
 
 msgid "Saving the factory reset point"
 msgstr "Salvando o ponto de restauração de fábrica"
@@ -4537,6 +4558,9 @@ msgstr "O hook do Pacman para a Atualização do Sistema está ausente."
 msgid "The URL must not contain spaces, control characters or backslashes."
 msgstr "A URL não pode conter espaços, caracteres de controle ou barras invertidas."
 
+msgid "The Windows disk cannot shrink."
+msgstr "O disco do Windows não pode diminuir."
+
 msgid "The address redirected away from https."
 msgstr "O endereço redirecionou para fora do https."
 
@@ -4590,6 +4614,9 @@ msgstr "A senha atual não está correta."
 
 msgid "The default assistant changed. Start a new chat."
 msgstr "O assistente padrão mudou. Inicie uma nova conversa."
+
+msgid "The disk can only grow. Windows shows the added space as unallocated: extend drive C: in Disk Management afterwards. {free} GB free here."
+msgstr "O disco só pode crescer. O Windows mostra o espaço adicionado como não alocado: depois, estenda a unidade C: no Gerenciamento de Disco. {free} GB livres aqui."
 
 msgid "The eitr-sharing group must contain only the sharing account"
 msgstr "O grupo eitr-sharing deve conter apenas a conta de compartilhamento"
@@ -5476,6 +5503,9 @@ msgstr "O Windows 11 Pro (não ativado) funciona sem limite de tempo, com marca 
 msgid "Windows 11 Pro, not activated (default)"
 msgstr "Windows 11 Pro, não ativado (padrão)"
 
+msgid "Windows Resources"
+msgstr "Recursos do Windows"
+
 msgid "Windows Setup"
 msgstr "Configuração do Windows"
 
@@ -5484,6 +5514,9 @@ msgstr "Nome de usuário da conta Windows"
 
 msgid "Windows cannot be set up on this computer yet:"
 msgstr "O Windows ainda não pode ser configurado neste computador:"
+
+msgid "Windows changed while you were choosing. Nothing was saved; open Change Resources again."
+msgstr "O Windows mudou enquanto você escolhia. Nada foi salvo; abra Alterar recursos de novo."
 
 msgid "Windows desktop"
 msgstr "Área de trabalho do Windows"
@@ -5512,8 +5545,17 @@ msgstr "O Windows ainda não está configurado. Execute 'eitr-windows install' e
 msgid "Windows is not set up yet. Run eitr-windows install first."
 msgstr "O Windows ainda não está configurado. Execute eitr-windows install primeiro."
 
+msgid "Windows is restarting with the new resources."
+msgstr "O Windows está reiniciando com os novos recursos."
+
+msgid "Windows is running. It needs a restart to use the new resources; save your work in Windows first."
+msgstr "O Windows está em execução. Ele precisa reiniciar para usar os novos recursos; salve antes seu trabalho no Windows."
+
 msgid "Windows is still installing"
 msgstr "O Windows ainda está sendo instalado"
+
+msgid "Windows is still installing. Change its resources after the installation finishes."
+msgstr "O Windows ainda está instalando. Altere os recursos depois que a instalação terminar."
 
 msgid "Windows keyboard layout"
 msgstr "Layout de teclado do Windows"
@@ -5529,6 +5571,9 @@ msgstr "O Windows parou durante a inicialização (código {code}): {detail}"
 
 msgid "Windows stopped."
 msgstr "Windows parado."
+
+msgid "Windows was not removed because its container could not be stopped: {detail}"
+msgstr "O Windows não foi removido porque não foi possível parar o contêiner: {detail}"
 
 msgid "Windows was removed. Your shared folder ({shared}) was kept."
 msgstr "O Windows foi removido. Sua pasta compartilhada ({shared}) foi mantida."

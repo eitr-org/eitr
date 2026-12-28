@@ -346,6 +346,9 @@ msgstr "管理者"
 msgid "Administrators can use sudo. Standard accounts cannot."
 msgstr "管理者はsudoを使用できます。標準アカウントは使用できません。"
 
+msgid "After Windows starts, open Disk Management and choose Extend Volume on drive C: to use the added space."
+msgstr "Windows の起動後、ディスクの管理を開き、ドライブ C: で「ボリュームの拡張」を選ぶと追加した容量を使えます。"
+
 msgid "Alarm"
 msgstr "アラーム"
 
@@ -801,6 +804,9 @@ msgstr "カテゴリ: {list}"
 
 msgid "Center"
 msgstr "中央"
+
+msgid "Change the memory, CPU cores and disk Windows uses"
+msgstr "Windows が使うメモリ、CPU コア、ディスクを変更"
 
 msgid "Change this visual placement"
 msgstr "この視覚的な配置を変更"
@@ -2043,6 +2049,9 @@ msgstr "ホストゾーン"
 
 msgid "Hostname"
 msgstr "ホスト名"
+
+msgid "How large should the Windows disk be?"
+msgstr "Windows のディスクの大きさは？"
 
 msgid "How many CPU cores should Windows use?"
 msgstr "Windows に割り当てる CPU コア数を選択してください"
@@ -3520,6 +3529,9 @@ msgstr "安全でないネットワークヘルパーの権限を拒否しまし
 msgid "Region"
 msgstr "リージョン"
 
+msgid "Reinstalling removes the current Windows first, then starts a new setup."
+msgstr "再インストールでは、まず現在の Windows を削除してから新しいセットアップを始めます。"
+
 msgid "Relayed"
 msgstr "リレー"
 
@@ -3585,6 +3597,9 @@ msgstr "Ollamaを削除しますか？"
 
 msgid "Remove Windows and its disk image (keeps ~/Windows)"
 msgstr "Windows とディスクイメージを削除（~/Windows は保持）"
+
+msgid "Remove Windows and set it up again (keeps ~/Windows)"
+msgstr "Windows を削除して再セットアップ（~/Windows は残す）"
 
 msgid "Remove bar item"
 msgstr "バーの項目を削除"
@@ -3690,6 +3705,9 @@ msgstr "リソースグループ"
 
 msgid "Resources: {ram} GB RAM, {cores} CPU cores, {disk} GB disk"
 msgstr "リソース: RAM {ram} GB、CPU {cores} コア、ディスク {disk} GB"
+
+msgid "Restart Windows now?"
+msgstr "今すぐ Windows を再起動しますか？"
 
 msgid "Restart now"
 msgstr "今すぐ再起動"
@@ -3903,6 +3921,9 @@ msgstr "保存されたプロファイルは個別に保持されます。最初
 
 msgid "Saved."
 msgstr "保存しました。"
+
+msgid "Saved. Windows uses the new resources the next time it starts."
+msgstr "保存しました。次回の起動時から新しいリソースを使います。"
 
 msgid "Saving the factory reset point"
 msgstr "初期状態への復元ポイントを保存しています"
@@ -4537,6 +4558,9 @@ msgstr "システムアップデート用の Pacman フックがありません�
 msgid "The URL must not contain spaces, control characters or backslashes."
 msgstr "URLにスペース、制御文字、バックスラッシュを含めることはできません。"
 
+msgid "The Windows disk cannot shrink."
+msgstr "Windows のディスクは縮小できません。"
+
 msgid "The address redirected away from https."
 msgstr "アドレスがhttps以外にリダイレクトされました。"
 
@@ -4590,6 +4614,9 @@ msgstr "現在のパスワードが正しくありません。"
 
 msgid "The default assistant changed. Start a new chat."
 msgstr "デフォルトのアシスタントが変更されました。新しいチャットを開始してください。"
+
+msgid "The disk can only grow. Windows shows the added space as unallocated: extend drive C: in Disk Management afterwards. {free} GB free here."
+msgstr "ディスクは拡張のみできます。追加分は Windows で未割り当てと表示されるので、あとでディスクの管理でドライブ C: を拡張してください。ここの空き容量は {free} GB です。"
 
 msgid "The eitr-sharing group must contain only the sharing account"
 msgstr "eitr-sharing グループには共有アカウントのみを含める必要があります"
@@ -5476,6 +5503,9 @@ msgstr "Windows 11 Pro（未認証）は利用期限なしで動作しますが�
 msgid "Windows 11 Pro, not activated (default)"
 msgstr "Windows 11 Pro（未認証・既定）"
 
+msgid "Windows Resources"
+msgstr "Windows のリソース"
+
 msgid "Windows Setup"
 msgstr "Windows セットアップ"
 
@@ -5484,6 +5514,9 @@ msgstr "Windows アカウントのユーザー名"
 
 msgid "Windows cannot be set up on this computer yet:"
 msgstr "この PC ではまだ Windows をセットアップできません:"
+
+msgid "Windows changed while you were choosing. Nothing was saved; open Change Resources again."
+msgstr "選択中に Windows が変更されました。何も保存されていません。もう一度「リソースを変更」を開いてください。"
 
 msgid "Windows desktop"
 msgstr "Windows デスクトップ"
@@ -5512,8 +5545,17 @@ msgstr "Windows はまだセットアップされていません。端末で 'ei
 msgid "Windows is not set up yet. Run eitr-windows install first."
 msgstr "Windows はまだセットアップされていません。先に eitr-windows install を実行してください。"
 
+msgid "Windows is restarting with the new resources."
+msgstr "新しいリソースで Windows を再起動しています。"
+
+msgid "Windows is running. It needs a restart to use the new resources; save your work in Windows first."
+msgstr "Windows は実行中です。新しいリソースを使うには再起動が必要です。先に Windows で作業を保存してください。"
+
 msgid "Windows is still installing"
 msgstr "Windows をインストール中です"
+
+msgid "Windows is still installing. Change its resources after the installation finishes."
+msgstr "Windows はまだインストール中です。インストール完了後にリソースを変更してください。"
 
 msgid "Windows keyboard layout"
 msgstr "Windows のキーボードレイアウト"
@@ -5529,6 +5571,9 @@ msgstr "起動中に Windows が停止しました（終了コード {code}）: 
 
 msgid "Windows stopped."
 msgstr "Windows を停止しました。"
+
+msgid "Windows was not removed because its container could not be stopped: {detail}"
+msgstr "コンテナーを停止できなかったため、Windows は削除されませんでした: {detail}"
 
 msgid "Windows was removed. Your shared folder ({shared}) was kept."
 msgstr "Windows を削除しました。共有フォルダー（{shared}）は保持されています。"

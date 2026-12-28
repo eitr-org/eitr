@@ -346,6 +346,9 @@ msgstr "Administrator"
 msgid "Administrators can use sudo. Standard accounts cannot."
 msgstr "Administrators can use sudo. Standard accounts cannot."
 
+msgid "After Windows starts, open Disk Management and choose Extend Volume on drive C: to use the added space."
+msgstr "After Windows starts, open Disk Management and choose Extend Volume on drive C: to use the added space."
+
 msgid "Alarm"
 msgstr "Alarm"
 
@@ -801,6 +804,9 @@ msgstr "Categories: {list}"
 
 msgid "Center"
 msgstr "Center"
+
+msgid "Change the memory, CPU cores and disk Windows uses"
+msgstr "Change the memory, CPU cores and disk Windows uses"
 
 msgid "Change this visual placement"
 msgstr "Change this visual placement"
@@ -2043,6 +2049,9 @@ msgstr "Hosted zones"
 
 msgid "Hostname"
 msgstr "Hostname"
+
+msgid "How large should the Windows disk be?"
+msgstr "How large should the Windows disk be?"
 
 msgid "How many CPU cores should Windows use?"
 msgstr "How many CPU cores should Windows use?"
@@ -3520,6 +3529,9 @@ msgstr "Refusing unsafe network helper permissions: {path}"
 msgid "Region"
 msgstr "Region"
 
+msgid "Reinstalling removes the current Windows first, then starts a new setup."
+msgstr "Reinstalling removes the current Windows first, then starts a new setup."
+
 msgid "Relayed"
 msgstr "Relayed"
 
@@ -3585,6 +3597,9 @@ msgstr "Remove Ollama?"
 
 msgid "Remove Windows and its disk image (keeps ~/Windows)"
 msgstr "Remove Windows and its disk image (keeps ~/Windows)"
+
+msgid "Remove Windows and set it up again (keeps ~/Windows)"
+msgstr "Remove Windows and set it up again (keeps ~/Windows)"
 
 msgid "Remove bar item"
 msgstr "Remove bar item"
@@ -3690,6 +3705,9 @@ msgstr "Resource groups"
 
 msgid "Resources: {ram} GB RAM, {cores} CPU cores, {disk} GB disk"
 msgstr "Resources: {ram} GB RAM, {cores} CPU cores, {disk} GB disk"
+
+msgid "Restart Windows now?"
+msgstr "Restart Windows now?"
 
 msgid "Restart now"
 msgstr "Restart now"
@@ -3903,6 +3921,9 @@ msgstr "Saved profiles are kept separately; you may need to reconnect after the 
 
 msgid "Saved."
 msgstr "Saved."
+
+msgid "Saved. Windows uses the new resources the next time it starts."
+msgstr "Saved. Windows uses the new resources the next time it starts."
 
 msgid "Saving the factory reset point"
 msgstr "Saving the factory reset point"
@@ -4537,6 +4558,9 @@ msgstr "The System Update package hook is missing."
 msgid "The URL must not contain spaces, control characters or backslashes."
 msgstr "The URL must not contain spaces, control characters or backslashes."
 
+msgid "The Windows disk cannot shrink."
+msgstr "The Windows disk cannot shrink."
+
 msgid "The address redirected away from https."
 msgstr "The address redirected away from https."
 
@@ -4590,6 +4614,9 @@ msgstr "The current password is not correct."
 
 msgid "The default assistant changed. Start a new chat."
 msgstr "The default assistant changed. Start a new chat."
+
+msgid "The disk can only grow. Windows shows the added space as unallocated: extend drive C: in Disk Management afterwards. {free} GB free here."
+msgstr "The disk can only grow. Windows shows the added space as unallocated: extend drive C: in Disk Management afterwards. {free} GB free here."
 
 msgid "The eitr-sharing group must contain only the sharing account"
 msgstr "The eitr-sharing group must contain only the sharing account"
@@ -5476,6 +5503,9 @@ msgstr "Windows 11 Pro (not activated) runs without a time limit, with a waterma
 msgid "Windows 11 Pro, not activated (default)"
 msgstr "Windows 11 Pro, not activated (default)"
 
+msgid "Windows Resources"
+msgstr "Windows Resources"
+
 msgid "Windows Setup"
 msgstr "Windows Setup"
 
@@ -5484,6 +5514,9 @@ msgstr "Windows account username"
 
 msgid "Windows cannot be set up on this computer yet:"
 msgstr "Windows cannot be set up on this computer yet:"
+
+msgid "Windows changed while you were choosing. Nothing was saved; open Change Resources again."
+msgstr "Windows changed while you were choosing. Nothing was saved; open Change Resources again."
 
 msgid "Windows desktop"
 msgstr "Windows desktop"
@@ -5512,8 +5545,17 @@ msgstr "Windows is not set up yet. Run 'eitr-windows install' in a terminal."
 msgid "Windows is not set up yet. Run eitr-windows install first."
 msgstr "Windows is not set up yet. Run eitr-windows install first."
 
+msgid "Windows is restarting with the new resources."
+msgstr "Windows is restarting with the new resources."
+
+msgid "Windows is running. It needs a restart to use the new resources; save your work in Windows first."
+msgstr "Windows is running. It needs a restart to use the new resources; save your work in Windows first."
+
 msgid "Windows is still installing"
 msgstr "Windows is still installing"
+
+msgid "Windows is still installing. Change its resources after the installation finishes."
+msgstr "Windows is still installing. Change its resources after the installation finishes."
 
 msgid "Windows keyboard layout"
 msgstr "Windows keyboard layout"
@@ -5529,6 +5571,9 @@ msgstr "Windows stopped while starting (exit code {code}): {detail}"
 
 msgid "Windows stopped."
 msgstr "Windows stopped."
+
+msgid "Windows was not removed because its container could not be stopped: {detail}"
+msgstr "Windows was not removed because its container could not be stopped: {detail}"
 
 msgid "Windows was removed. Your shared folder ({shared}) was kept."
 msgstr "Windows was removed. Your shared folder ({shared}) was kept."

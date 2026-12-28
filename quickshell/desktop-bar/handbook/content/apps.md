@@ -316,6 +316,8 @@ Eitr can run a local Windows virtual machine inside a `dockur/windows` QEMU/KVM 
 
 Start setup from **Walker > Install > Windows VM > Set Up Windows** or run `eitr-windows install`. After checking your PC, the wizard downloads Windows from Microsoft (several GB) and installs it in the background (usually 20–40 minutes). Track progress with `eitr-windows status` or at `http://127.0.0.1:8006`. Windows appears in `SUPER+Space` when installation starts. **Remove Windows** removes the entry.
 
+Choose Windows in `SUPER+Space` to open the Windows window. It shows whether Windows is running and the memory, CPU cores and disk it uses. Enter opens Windows, S stops it and Esc closes the window. **Change Resources** (R, or `eitr-windows resources`) changes memory, cores and disk with a review first; the disk can only grow, and afterwards you extend drive `C:` in Windows Disk Management. A running Windows restarts only after you confirm. **Reinstall Windows** (`eitr-windows reinstall`) removes Windows with the same warnings as Remove and then starts setup again. Walker > Install > Windows VM offers the same actions.
+
 - While Windows has focus, Eitr shortcuts keep working. In FreeRDP’s SDL client, `Ctrl+Alt+G` hands every key to Windows, SUPER included, and gives them back to Eitr when pressed again; `Ctrl+Alt+Enter` toggles fullscreen and `Ctrl+Alt+D` disconnects.
 - New installs use Eitr’s time zone when recognized. For existing installs or unknown zones, open Windows Settings > Time & language > Date & time, turn off automatic time zone selection and choose your time zone.
 - FreeRDP logs to `$XDG_STATE_HOME/eitr/windows-rdp.log` (default `~/.local/state/eitr/windows-rdp.log`).

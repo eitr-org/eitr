@@ -1,5 +1,22 @@
 [
   {
+    "text": "Change Resources",
+    "subtext": "Change the memory, CPU cores and disk Windows uses",
+    "keywords": [
+      "windows",
+      "ram",
+      "memory",
+      "cpu",
+      "cores",
+      "disk",
+      "resources"
+    ],
+    "icon": "󰍛",
+    "actions": {
+      "open": "kitty --class eitr-software -e python3 /usr/share/eitr/walker/scripts/actions/task-terminal.py eitr-windows resources"
+    }
+  },
+  {
     "text": "Open Windows",
     "subtext": "Start Windows and open the desktop",
     "keywords": [
@@ -11,6 +28,20 @@
     "icon": "󰖳",
     "actions": {
       "open": "eitr-windows desktop"
+    }
+  },
+  {
+    "text": "Reinstall Windows",
+    "subtext": "Remove Windows and set it up again",
+    "keywords": [
+      "windows",
+      "reinstall",
+      "reset",
+      "fresh"
+    ],
+    "icon": "󰑓",
+    "actions": {
+      "open": "kitty --class eitr-software -e python3 /usr/share/eitr/walker/scripts/actions/task-terminal.py eitr-windows reinstall"
     }
   },
   {

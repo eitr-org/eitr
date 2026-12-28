@@ -662,7 +662,7 @@ class WindowsIntegrationInvariantTests(unittest.TestCase):
 
         desktop = (ROOT / "distro/applications/eitr-windows.desktop").read_text()
         self.assertIn("Name=Windows", desktop)
-        self.assertIn("Exec=eitr-windows desktop", desktop)
+        self.assertIn("Exec=/usr/share/eitr/walker/bin/app-launch eitr-shell windows-vm --daemonize", desktop)
 
         hypr = (ROOT / "hypr/hyprland.lua").read_text()
         self.assertIn('name = "eitr-windows-desktop"', hypr)

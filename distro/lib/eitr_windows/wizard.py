@@ -31,7 +31,7 @@ from .config import (
     write_private,
 )
 from .preflight import core_choices, ram_choices, run_preflight
-from .runtime import compose_command, disable_idle_timer, enable_idle_timer, notify
+from .runtime import compose_command, container_state, disable_idle_timer, enable_idle_timer, notify
 
 REMOVE_CONFIRMATION = "REMOVE WINDOWS"
 
@@ -233,7 +233,13 @@ def run_remove(base=None, runner=subprocess.run, confirm_fn=confirm, prompt_fn=r
         return 130
 
     if is_installed(root):
-        runner(compose_command(["down", "--remove-orphans"], root), capture_output=True, text=True, timeout=150)
+        result = runner(compose_command(["down", "--remove-orphans"], root), capture_output=True, text=True, timeout=150)
+        # Deleting the disk while the container still exists would leave it running on
+        # files that are gone; keep everything unless Docker confirms the container is gone.
+        if result.returncode != 0 and container_state(runner=runner)[0] != "absent":
+            detail = (result.stderr or result.stdout or "").strip()
+            print(tr("Windows was not removed because its container could not be stopped: {detail}", detail=detail), file=sys.stderr)
+            return 1
     disable_idle_timer(runner=runner)
     show_launcher(False)
     if root.exists():

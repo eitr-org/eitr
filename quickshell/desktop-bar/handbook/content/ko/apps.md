@@ -226,6 +226,8 @@ Eitr는 `dockur/windows` QEMU/KVM 컨테이너 안에서 로컬 Windows 가상 �
 
 **Walker > 설치 > Windows VM > Windows 설정**을 선택하거나 `eitr-windows install`을 실행하세요. 마법사가 PC를 확인한 후 Microsoft에서 Windows(수 GB)를 내려받아 백그라운드에서 설치합니다(보통 20~40분). 진행 상황은 `eitr-windows status` 또는 `http://127.0.0.1:8006`에서 확인할 수 있습니다. 설치가 시작되면 `SUPER+Space`에 Windows가 표시되고 **Windows 제거**를 선택하면 항목이 사라집니다.
 
+`SUPER+Space`에서 Windows를 선택하면 Windows 창이 열립니다. Windows가 실행 중인지와 사용하는 메모리, CPU 코어, 디스크를 보여 줍니다. Enter는 Windows를 열고, S는 중지하며, Esc는 창을 닫습니다. **리소스 변경**(R 또는 `eitr-windows resources`)은 검토 후 메모리, 코어, 디스크를 바꿉니다. 디스크는 늘릴 수만 있으며, 그 뒤 Windows 디스크 관리에서 `C:` 드라이브를 확장합니다. 실행 중인 Windows는 확인한 경우에만 다시 시작합니다. **Windows 다시 설치**(`eitr-windows reinstall`)는 제거와 같은 경고를 거쳐 Windows를 제거한 뒤 설정을 다시 시작합니다. Walker > 설치 > Windows VM에서도 같은 작업을 할 수 있습니다.
+
 - Windows 창에 포커스가 있어도 Eitr 단축키는 계속 작동합니다. FreeRDP SDL 클라이언트에서 `Ctrl+Alt+G`를 누르면 SUPER를 포함한 모든 키가 Windows로 가고, 다시 누르면 Eitr로 돌아옵니다. `Ctrl+Alt+Enter`로 전체 화면을 전환하며, `Ctrl+Alt+D`로 연결을 끊습니다.
 - 새로 설치할 때는 Eitr의 표준 시간대를 인식하면 그대로 사용합니다. 기존 설치이거나 시간대를 인식하지 못한 경우 Windows 설정 > 시간 및 언어 > 날짜 및 시간에서 자동 표준 시간대 설정을 끄고 원하는 시간대를 선택하세요.
 - FreeRDP 로그는 `$XDG_STATE_HOME/eitr/windows-rdp.log`에 저장됩니다(기본값 `~/.local/state/eitr/windows-rdp.log`).

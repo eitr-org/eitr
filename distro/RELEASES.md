@@ -153,6 +153,16 @@ blocks return paused. Starting over asks before discarding progress. Moves,
 cards, dice and results make short sounds at the system volume; the speaker
 button or M turns them off, and Do Not Disturb or Game Mode keeps them quiet.
 
+## Windows window (unreleased)
+
+SUPER+Space > Windows opens a small window with Windows' state and the memory, CPU
+cores and disk it uses. Enter opens Windows; Stop, Change Resources, Reinstall and Remove
+sit below. Change Resources reviews memory, cores and a grow-only disk before saving and
+restarts a running Windows only after confirmation. Walker > Install > Windows VM gains
+the same two actions. FreeRDP's shortcuts moved to Ctrl+Alt (G hands every key to
+Windows and back, Enter toggles fullscreen, D disconnects) because keyd turns Right Shift
+into Left Shift.
+
 ## Walker follows the Settings app (unreleased)
 
 Walker's Main menu reads Apps, Development, Tools, Quick Actions, Install, Gaming,

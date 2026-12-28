@@ -346,6 +346,9 @@ msgstr "Administrateur"
 msgid "Administrators can use sudo. Standard accounts cannot."
 msgstr "Les administrateurs peuvent utiliser sudo. Les comptes standard ne le peuvent pas."
 
+msgid "After Windows starts, open Disk Management and choose Extend Volume on drive C: to use the added space."
+msgstr "Une fois Windows démarré, ouvrez la Gestion des disques et choisissez Étendre le volume sur le lecteur C: pour utiliser l’espace ajouté."
+
 msgid "Alarm"
 msgstr "Alarme"
 
@@ -801,6 +804,9 @@ msgstr "Catégories : {list}"
 
 msgid "Center"
 msgstr "Centrer"
+
+msgid "Change the memory, CPU cores and disk Windows uses"
+msgstr "Modifier la mémoire, les cœurs de processeur et le disque utilisés par Windows"
 
 msgid "Change this visual placement"
 msgstr "Changer l’emplacement de cet élément"
@@ -2043,6 +2049,9 @@ msgstr "Zones hébergées"
 
 msgid "Hostname"
 msgstr "Nom de l’ordinateur"
+
+msgid "How large should the Windows disk be?"
+msgstr "Quelle taille pour le disque de Windows ?"
 
 msgid "How many CPU cores should Windows use?"
 msgstr "Combien de cœurs CPU Windows doit-il utiliser ?"
@@ -3520,6 +3529,9 @@ msgstr "Refus des permissions non sécurisées de l’utilitaire réseau : {path
 msgid "Region"
 msgstr "Région"
 
+msgid "Reinstalling removes the current Windows first, then starts a new setup."
+msgstr "La réinstallation supprime d’abord le Windows actuel, puis lance une nouvelle configuration."
+
 msgid "Relayed"
 msgstr "Relayée"
 
@@ -3585,6 +3597,9 @@ msgstr "Supprimer Ollama ?"
 
 msgid "Remove Windows and its disk image (keeps ~/Windows)"
 msgstr "Supprimer Windows et son image disque (conserve ~/Windows)"
+
+msgid "Remove Windows and set it up again (keeps ~/Windows)"
+msgstr "Supprimer Windows et le reconfigurer (conserve ~/Windows)"
 
 msgid "Remove bar item"
 msgstr "Retirer l’élément de barre"
@@ -3690,6 +3705,9 @@ msgstr "Groupes de ressources"
 
 msgid "Resources: {ram} GB RAM, {cores} CPU cores, {disk} GB disk"
 msgstr "Ressources : {ram} Go RAM, {cores} cœurs CPU, {disk} Go disque"
+
+msgid "Restart Windows now?"
+msgstr "Redémarrer Windows maintenant ?"
 
 msgid "Restart now"
 msgstr "Redémarrer maintenant"
@@ -3903,6 +3921,9 @@ msgstr "Les profils enregistrés sont conservés séparément ; une reconnexion 
 
 msgid "Saved."
 msgstr "Enregistré."
+
+msgid "Saved. Windows uses the new resources the next time it starts."
+msgstr "Enregistré. Windows utilisera les nouvelles ressources au prochain démarrage."
 
 msgid "Saving the factory reset point"
 msgstr "Enregistrement du point de réinitialisation d’usine"
@@ -4537,6 +4558,9 @@ msgstr "Le hook Pacman de mise à jour du système est manquant."
 msgid "The URL must not contain spaces, control characters or backslashes."
 msgstr "L’URL ne doit contenir ni espaces, ni caractères de contrôle, ni barres obliques inverses."
 
+msgid "The Windows disk cannot shrink."
+msgstr "Le disque de Windows ne peut pas être réduit."
+
 msgid "The address redirected away from https."
 msgstr "L’adresse a redirigé hors de https."
 
@@ -4590,6 +4614,9 @@ msgstr "Le mot de passe actuel est incorrect."
 
 msgid "The default assistant changed. Start a new chat."
 msgstr "L’assistant par défaut a changé. Ouvrez une nouvelle discussion."
+
+msgid "The disk can only grow. Windows shows the added space as unallocated: extend drive C: in Disk Management afterwards. {free} GB free here."
+msgstr "Le disque ne peut que grandir. Windows affiche l’espace ajouté comme non alloué : étendez ensuite le lecteur C: dans la Gestion des disques. {free} Go libres ici."
 
 msgid "The eitr-sharing group must contain only the sharing account"
 msgstr "Le groupe eitr-sharing doit contenir uniquement le compte de partage"
@@ -5476,6 +5503,9 @@ msgstr "Windows 11 Pro (non activé) fonctionne sans limite de durée, avec un f
 msgid "Windows 11 Pro, not activated (default)"
 msgstr "Windows 11 Pro, non activé (par défaut)"
 
+msgid "Windows Resources"
+msgstr "Ressources de Windows"
+
 msgid "Windows Setup"
 msgstr "Configuration de Windows"
 
@@ -5484,6 +5514,9 @@ msgstr "Nom d'utilisateur du compte Windows"
 
 msgid "Windows cannot be set up on this computer yet:"
 msgstr "Windows ne peut pas encore être configuré sur cet ordinateur :"
+
+msgid "Windows changed while you were choosing. Nothing was saved; open Change Resources again."
+msgstr "Windows a changé pendant votre choix. Rien n’a été enregistré ; rouvrez Modifier les ressources."
 
 msgid "Windows desktop"
 msgstr "Bureau Windows"
@@ -5512,8 +5545,17 @@ msgstr "Windows n'est pas encore configuré. Exécutez 'eitr-windows install' da
 msgid "Windows is not set up yet. Run eitr-windows install first."
 msgstr "Windows n'est pas encore configuré. Exécutez d'abord eitr-windows install."
 
+msgid "Windows is restarting with the new resources."
+msgstr "Windows redémarre avec les nouvelles ressources."
+
+msgid "Windows is running. It needs a restart to use the new resources; save your work in Windows first."
+msgstr "Windows est en cours d’exécution. Il doit redémarrer pour utiliser les nouvelles ressources ; enregistrez d’abord votre travail dans Windows."
+
 msgid "Windows is still installing"
 msgstr "Windows est toujours en cours d'installation"
+
+msgid "Windows is still installing. Change its resources after the installation finishes."
+msgstr "Windows est encore en cours d’installation. Modifiez ses ressources une fois l’installation terminée."
 
 msgid "Windows keyboard layout"
 msgstr "Disposition du clavier Windows"
@@ -5529,6 +5571,9 @@ msgstr "Windows s'est arrêté pendant le démarrage (code {code}) : {detail}"
 
 msgid "Windows stopped."
 msgstr "Windows arrêté."
+
+msgid "Windows was not removed because its container could not be stopped: {detail}"
+msgstr "Windows n’a pas été supprimé car son conteneur n’a pas pu être arrêté : {detail}"
 
 msgid "Windows was removed. Your shared folder ({shared}) was kept."
 msgstr "Windows a été supprimé. Votre dossier partagé ({shared}) a été conservé."

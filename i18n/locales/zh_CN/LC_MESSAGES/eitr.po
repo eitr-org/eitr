@@ -346,6 +346,9 @@ msgstr "管理员"
 msgid "Administrators can use sudo. Standard accounts cannot."
 msgstr "管理员可以使用 sudo。标准账户则不能。"
 
+msgid "After Windows starts, open Disk Management and choose Extend Volume on drive C: to use the added space."
+msgstr "Windows 启动后，打开“磁盘管理”，对 C: 盘选择“扩展卷”即可使用新增空间。"
+
 msgid "Alarm"
 msgstr "闹钟"
 
@@ -801,6 +804,9 @@ msgstr "类别：{list}"
 
 msgid "Center"
 msgstr "居中"
+
+msgid "Change the memory, CPU cores and disk Windows uses"
+msgstr "更改 Windows 使用的内存、CPU 核心和磁盘"
 
 msgid "Change this visual placement"
 msgstr "更改此视觉位置"
@@ -2043,6 +2049,9 @@ msgstr "托管区域"
 
 msgid "Hostname"
 msgstr "主机名"
+
+msgid "How large should the Windows disk be?"
+msgstr "Windows 磁盘应设为多大？"
 
 msgid "How many CPU cores should Windows use?"
 msgstr "要为 Windows 分配多少个 CPU 核心？"
@@ -3520,6 +3529,9 @@ msgstr "拒绝不安全的网络辅助程序权限：{path}"
 msgid "Region"
 msgstr "区域"
 
+msgid "Reinstalling removes the current Windows first, then starts a new setup."
+msgstr "重新安装会先删除当前的 Windows，然后开始新的设置。"
+
 msgid "Relayed"
 msgstr "中继"
 
@@ -3585,6 +3597,9 @@ msgstr "移除 Ollama？"
 
 msgid "Remove Windows and its disk image (keeps ~/Windows)"
 msgstr "移除 Windows 及其虚拟磁盘镜像（保留 ~/Windows）"
+
+msgid "Remove Windows and set it up again (keeps ~/Windows)"
+msgstr "删除 Windows 并重新设置（保留 ~/Windows）"
 
 msgid "Remove bar item"
 msgstr "移除状态栏项"
@@ -3690,6 +3705,9 @@ msgstr "资源组"
 
 msgid "Resources: {ram} GB RAM, {cores} CPU cores, {disk} GB disk"
 msgstr "资源：{ram} GB 内存、{cores} 核 CPU、{disk} GB 磁盘"
+
+msgid "Restart Windows now?"
+msgstr "现在重启 Windows 吗？"
 
 msgid "Restart now"
 msgstr "立即重启"
@@ -3903,6 +3921,9 @@ msgstr "已保存的配置文件分开保留；首次切换后您可能需要重
 
 msgid "Saved."
 msgstr "已保存。"
+
+msgid "Saved. Windows uses the new resources the next time it starts."
+msgstr "已保存。Windows 下次启动时使用新资源。"
 
 msgid "Saving the factory reset point"
 msgstr "正在保存出厂恢复点"
@@ -4537,6 +4558,9 @@ msgstr "缺少系统更新所需的 Pacman 钩子。"
 msgid "The URL must not contain spaces, control characters or backslashes."
 msgstr "URL 不能包含空格、控制字符或反斜杠。"
 
+msgid "The Windows disk cannot shrink."
+msgstr "Windows 磁盘无法缩小。"
+
 msgid "The address redirected away from https."
 msgstr "该地址已重定向离开 https。"
 
@@ -4590,6 +4614,9 @@ msgstr "当前密码不正确。"
 
 msgid "The default assistant changed. Start a new chat."
 msgstr "默认助手已更改。请开始新会话。"
+
+msgid "The disk can only grow. Windows shows the added space as unallocated: extend drive C: in Disk Management afterwards. {free} GB free here."
+msgstr "磁盘只能扩大。新增空间在 Windows 中显示为未分配：之后请在“磁盘管理”中扩展 C: 盘。此处可用 {free} GB。"
 
 msgid "The eitr-sharing group must contain only the sharing account"
 msgstr "eitr-sharing 组必须仅包含共享账户"
@@ -5476,6 +5503,9 @@ msgstr "Windows 11 Pro（未激活）无使用时间限制，但在购买并输�
 msgid "Windows 11 Pro, not activated (default)"
 msgstr "Windows 11 Pro，未激活（默认）"
 
+msgid "Windows Resources"
+msgstr "Windows 资源"
+
 msgid "Windows Setup"
 msgstr "Windows 设置"
 
@@ -5484,6 +5514,9 @@ msgstr "Windows 账户用户名"
 
 msgid "Windows cannot be set up on this computer yet:"
 msgstr "当前尚无法在此电脑上设置 Windows："
+
+msgid "Windows changed while you were choosing. Nothing was saved; open Change Resources again."
+msgstr "你选择期间 Windows 发生了变化。未保存任何内容；请重新打开“更改资源”。"
 
 msgid "Windows desktop"
 msgstr "Windows 桌面"
@@ -5512,8 +5545,17 @@ msgstr "Windows 尚未设置。请在终端中运行 'eitr-windows install'。"
 msgid "Windows is not set up yet. Run eitr-windows install first."
 msgstr "Windows 尚未设置。请先运行 eitr-windows install。"
 
+msgid "Windows is restarting with the new resources."
+msgstr "Windows 正在使用新资源重启。"
+
+msgid "Windows is running. It needs a restart to use the new resources; save your work in Windows first."
+msgstr "Windows 正在运行。需要重启才能使用新资源；请先在 Windows 中保存工作。"
+
 msgid "Windows is still installing"
 msgstr "Windows 仍在安装中"
+
+msgid "Windows is still installing. Change its resources after the installation finishes."
+msgstr "Windows 仍在安装。请在安装完成后再更改资源。"
 
 msgid "Windows keyboard layout"
 msgstr "Windows 键盘布局"
@@ -5529,6 +5571,9 @@ msgstr "Windows 在启动时停止（退出码 {code}）：{detail}"
 
 msgid "Windows stopped."
 msgstr "Windows 已停止。"
+
+msgid "Windows was not removed because its container could not be stopped: {detail}"
+msgstr "无法停止其容器，因此未删除 Windows：{detail}"
 
 msgid "Windows was removed. Your shared folder ({shared}) was kept."
 msgstr "Windows 已移除。您的共享文件夹（{shared}）已保留。"

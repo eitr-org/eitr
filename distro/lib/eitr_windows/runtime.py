@@ -21,6 +21,7 @@ from .config import (
     installing_marker,
     is_installed,
     load_config,
+    pending_marker,
     write_private,
 )
 from .preflight import check_docker, check_kvm
@@ -166,6 +167,7 @@ def get_status(base=None, runner=subprocess.run, rdp_probe=None, which=shutil.wh
         "username": settings["username"],
         "shared_dir": settings["shared_dir"],
         "idle_minutes": settings.get("idle_minutes", DEFAULT_IDLE_MINUTES),
+        "pending": pending_marker(root).exists(),
     })
 
     docker_state, exit_code, error_text = container_state(runner=runner)
@@ -260,6 +262,7 @@ def start_vm(base=None, runner=subprocess.run, which=shutil.which, kvm_device=Pa
     if result.returncode != 0:
         detail = (result.stderr or result.stdout or "").strip()
         raise RuntimeError(tr("Could not start Windows: {detail}", detail=detail))
+    pending_marker(root).unlink(missing_ok=True)
     enable_idle_timer(runner=runner)
     record_active(root, now=now)
 

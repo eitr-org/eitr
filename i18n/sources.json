@@ -597,6 +597,9 @@
       "quickshell/desktop-bar/panels/BluetoothMenu.qml",
       "quickshell/desktop-bar/panels/WifiMenu.qml"
     ],
+    "CPU cores": [
+      "quickshell/windows-vm/WindowsVmView.qml"
+    ],
     "Calculator": [
       "quickshell/calculator/CalculatorView.qml"
     ],
@@ -657,6 +660,9 @@
     "Centred right after the time.": [
       "quickshell/desktop-bar/settings/SettingsBarIconsPage.qml"
     ],
+    "Change Resources": [
+      "quickshell/windows-vm/WindowsVmView.qml"
+    ],
     "Change password": [
       "quickshell/desktop-bar/settings/SettingsCatalog.js",
       "quickshell/desktop-bar/settings/SettingsPasswordSheet.qml",
@@ -694,6 +700,9 @@
     "Check": [
       "quickshell/games/ChessView.qml"
     ],
+    "Check Again": [
+      "quickshell/windows-vm/WindowsVmView.qml"
+    ],
     "Check This PC": [
       "quickshell/desktop-bar/settings/SettingsCatalog.js",
       "quickshell/desktop-bar/settings/SettingsCheckPage.qml",
@@ -715,6 +724,9 @@
     ],
     "Checking status…": [
       "quickshell/desktop-bar/panels/RemoteAccessContent.qml"
+    ],
+    "Checking…": [
+      "quickshell/windows-vm/WindowsVmView.qml"
     ],
     "Checkmate the opposing king.": [
       "quickshell/games/rules.json"
@@ -1105,6 +1117,9 @@
     "Could not load or apply idle timings.": [
       "quickshell/desktop-bar/settings/SettingsIdleSheet.qml"
     ],
+    "Could not read the Windows status.": [
+      "quickshell/windows-vm/shell.qml"
+    ],
     "Could not read window information.": [
       "quickshell/desktop-bar/panels/ControlCenterWindowInfo.qml"
     ],
@@ -1338,7 +1353,8 @@
       "quickshell/games/ReversiView.qml"
     ],
     "Disk": [
-      "quickshell/desktop-bar/panels/ControlCenterSpeedTest.qml"
+      "quickshell/desktop-bar/panels/ControlCenterSpeedTest.qml",
+      "quickshell/windows-vm/WindowsVmView.qml"
     ],
     "Disk test failed.": [
       "quickshell/desktop-bar/panels/ControlCenterSpeedTest.qml"
@@ -1580,6 +1596,9 @@
     ],
     "Erase": [
       "quickshell/games/SudokuView.qml"
+    ],
+    "Error": [
+      "quickshell/windows-vm/WindowsVmView.qml"
     ],
     "Event sounds": [
       "quickshell/desktop-bar/figures/SettingsWindowFigure.qml",
@@ -1955,6 +1974,9 @@
     "Installed · Ctrl + Space switches input method": [
       "quickshell/desktop-bar/components/SettingsInputMethodsCard.qml"
     ],
+    "Installing": [
+      "quickshell/windows-vm/WindowsVmView.qml"
+    ],
     "Installs packages": [
       "distro/store-kinds.json"
     ],
@@ -2288,6 +2310,9 @@
     "Meet the screen edge with slopes or straight sides.": [
       "quickshell/desktop-bar/settings/SettingsBarPage.qml"
     ],
+    "Memory": [
+      "quickshell/windows-vm/WindowsVmView.qml"
+    ],
     "Message chime": [
       "tools/choice-lists.json"
     ],
@@ -2433,6 +2458,9 @@
     ],
     "New password": [
       "quickshell/desktop-bar/settings/SettingsPasswordSheet.qml"
+    ],
+    "New resources are saved and apply when Windows next starts.": [
+      "quickshell/windows-vm/WindowsVmView.qml"
     ],
     "New system packages: %1": [
       "quickshell/desktop-bar/store/StoreUpdateRow.qml"
@@ -2599,7 +2627,8 @@
       "quickshell/desktop-bar/store/StoreRatingStars.qml"
     ],
     "Not installed": [
-      "quickshell/desktop-bar/settings/SettingsStreamingPage.qml"
+      "quickshell/desktop-bar/settings/SettingsStreamingPage.qml",
+      "quickshell/windows-vm/WindowsVmView.qml"
     ],
     "Not now": [
       "quickshell/desktop-bar/media/MediaPage.qml"
@@ -2781,6 +2810,9 @@
     ],
     "Open System Monitor": [
       "quickshell/desktop-bar/panels/SystemMonitorMenu.qml"
+    ],
+    "Open Windows": [
+      "quickshell/windows-vm/WindowsVmView.qml"
     ],
     "Open every safe square.": [
       "quickshell/games/rules.json"
@@ -3211,6 +3243,9 @@
       "quickshell/desktop-bar/panels/DisplaySettingsEditor.qml",
       "quickshell/desktop-bar/settings/SettingsCatalog.js"
     ],
+    "Reinstall Windows": [
+      "quickshell/windows-vm/WindowsVmView.qml"
+    ],
     "Remind me…": [
       "quickshell/desktop-bar/components/DayAgenda.qml"
     ],
@@ -3238,6 +3273,9 @@
     ],
     "Remove TPM Unlock": [
       "quickshell/desktop-bar/settings/SettingsCatalog.js"
+    ],
+    "Remove Windows": [
+      "quickshell/windows-vm/WindowsVmView.qml"
     ],
     "Remove all tiles in matching pairs.": [
       "quickshell/games/rules.json"
@@ -3453,7 +3491,8 @@
       "tools/choice-lists.json"
     ],
     "Running": [
-      "quickshell/desktop-bar/clock/StopwatchPage.qml"
+      "quickshell/desktop-bar/clock/StopwatchPage.qml",
+      "quickshell/windows-vm/WindowsVmView.qml"
     ],
     "Runs a background service": [
       "distro/store-kinds.json"
@@ -3638,6 +3677,9 @@
     "Set Up Sharing": [
       "quickshell/desktop-bar/settings/SettingsCatalog.js"
     ],
+    "Set Up Windows": [
+      "quickshell/windows-vm/WindowsVmView.qml"
+    ],
     "Set a size": [
       "quickshell/desktop-bar/settings/SettingsWindowRulesPage.qml"
     ],
@@ -3688,6 +3730,9 @@
     ],
     "Share this PC with Sunshine or connect with Moonlight.": [
       "quickshell/desktop-bar/settings/SettingsIndex.js"
+    ],
+    "Shared folder": [
+      "quickshell/windows-vm/WindowsVmView.qml"
     ],
     "Shared numbers": [
       "tools/choice-lists.json"
@@ -3894,6 +3939,9 @@
     "Start the screensaver now.": [
       "quickshell/desktop-bar/panels/ControlCenterConnectivity.qml"
     ],
+    "Starting": [
+      "quickshell/windows-vm/WindowsVmView.qml"
+    ],
     "Starts on first use": [
       "quickshell/desktop-bar/panels/AiUsageMenu.qml"
     ],
@@ -3927,6 +3975,9 @@
     "Stop Recording": [
       "quickshell/desktop-bar/panels/ControlCenterTools.qml"
     ],
+    "Stop Windows": [
+      "quickshell/windows-vm/WindowsVmView.qml"
+    ],
     "Stop recording": [
       "quickshell/desktop-bar/panels/ObsMenu.qml",
       "quickshell/desktop-bar/panels/RecordingMenu.qml"
@@ -3938,6 +3989,12 @@
     "Stop streaming": [
       "quickshell/desktop-bar/panels/ObsMenu.qml",
       "quickshell/desktop-bar/panels/RecordingMenu.qml"
+    ],
+    "Stopped": [
+      "quickshell/windows-vm/WindowsVmView.qml"
+    ],
+    "Stopping…": [
+      "quickshell/windows-vm/WindowsVmView.qml"
     ],
     "Stopwatch": [
       "quickshell/desktop-bar/clock/ClockContent.qml",
@@ -4578,6 +4635,12 @@
     "Windows": [
       "quickshell/desktop-bar/settings/SettingsIndex.js"
     ],
+    "Windows did not stop. Try again, or shut it down from inside Windows.": [
+      "quickshell/windows-vm/WindowsVmView.qml"
+    ],
+    "Windows runs in a virtual machine on this computer. Setup asks a few questions, then downloads and installs it in the background (20–40 minutes).": [
+      "quickshell/windows-vm/WindowsVmView.qml"
+    ],
     "Wired": [
       "quickshell/desktop-bar/panels/SystemMonitorMenu.qml"
     ],
@@ -5144,6 +5207,12 @@
     ],
     "Centered": [
       "tools/choice-lists.json"
+    ],
+    "Change Resources": [
+      "elephant/menu-rows/windows-vm.json"
+    ],
+    "Change the memory, CPU cores and disk Windows uses": [
+      "elephant/menu-rows/windows-vm.json"
     ],
     "Change your account's password": [
       "elephant/menu-rows/users.json"
@@ -6597,6 +6666,9 @@
     "Refresh": [
       "elephant/cloud-context-entries.lua"
     ],
+    "Reinstall Windows": [
+      "elephant/menu-rows/windows-vm.json"
+    ],
     "Reminders": [
       "elephant/menu-rows/tools.json",
       "elephant/menus/reminders.lua"
@@ -6620,6 +6692,9 @@
       "elephant/menu-rows/tpm-unlock.json"
     ],
     "Remove Windows": [
+      "elephant/menu-rows/windows-vm.json"
+    ],
+    "Remove Windows and set it up again": [
       "elephant/menu-rows/windows-vm.json"
     ],
     "Remove this account and its local configuration": [
@@ -8725,6 +8800,9 @@
     "Administrators can use sudo. Standard accounts cannot.": [
       "walker/scripts/actions/system/users.py"
     ],
+    "After Windows starts, open Disk Management and choose Extend Volume on drive C: to use the added space.": [
+      "distro/lib/eitr_windows/resources.py"
+    ],
     "Alarm": [
       "walker/scripts/actions/tools/alarm_commands.py"
     ],
@@ -9067,6 +9145,7 @@
       "walker/scripts/menus/cloud/providers.py"
     ],
     "CPU cores": [
+      "distro/lib/eitr_windows/resources.py",
       "distro/lib/eitr_windows/wizard.py"
     ],
     "Cache Sizes": [
@@ -9115,6 +9194,7 @@
       "distro/lib/eitr_profile_apply.py"
     ],
     "Cancelled; nothing was changed.": [
+      "distro/lib/eitr_windows/resources.py",
       "distro/lib/eitr_windows/wizard.py",
       "walker/scripts/actions/system/factory-reset.py"
     ],
@@ -9188,6 +9268,9 @@
     ],
     "Center": [
       "tools/choice-lists.json"
+    ],
+    "Change the memory, CPU cores and disk Windows uses": [
+      "distro/lib/eitr_windows/cli.py"
     ],
     "Change this visual placement": [
       "walker/scripts/actions/install/plugins.py"
@@ -9855,6 +9938,7 @@
     ],
     "Disk": [
       "distro/archinstall/installer-ui.py",
+      "distro/lib/eitr_windows/resources.py",
       "fastfetch/eitr.py"
     ],
     "Disk Usage After Cleanup": [
@@ -10441,9 +10525,11 @@
       "quickshell/desktop-bar/scripts/remote-status.py"
     ],
     "Host has {total} GB RAM (capped at {maximum} GB so Linux stays responsive).": [
+      "distro/lib/eitr_windows/resources.py",
       "distro/lib/eitr_windows/wizard.py"
     ],
     "Host has {total} cores (capped at {maximum} cores, half of the machine).": [
+      "distro/lib/eitr_windows/resources.py",
       "distro/lib/eitr_windows/wizard.py"
     ],
     "Hosted zones": [
@@ -10453,10 +10539,15 @@
       "distro/archinstall/installer-ui.py",
       "walker/scripts/actions/development/git-accounts.py"
     ],
+    "How large should the Windows disk be?": [
+      "distro/lib/eitr_windows/resources.py"
+    ],
     "How many CPU cores should Windows use?": [
+      "distro/lib/eitr_windows/resources.py",
       "distro/lib/eitr_windows/wizard.py"
     ],
     "How much RAM should Windows use?": [
+      "distro/lib/eitr_windows/resources.py",
       "distro/lib/eitr_windows/wizard.py"
     ],
     "How should Eitr use {disk}?": [
@@ -11102,6 +11193,7 @@
       "fastfetch/eitr.py"
     ],
     "Memory (RAM)": [
+      "distro/lib/eitr_windows/resources.py",
       "distro/lib/eitr_windows/wizard.py"
     ],
     "Message queues": [
@@ -11372,6 +11464,7 @@
     ],
     "Nothing changed.": [
       "distro/lib/eitr_local_assistant.py",
+      "distro/lib/eitr_windows/resources.py",
       "walker/scripts/actions/tools/voice-command.py"
     ],
     "Nothing changed: {reason}": [
@@ -11980,6 +12073,9 @@
     "Region": [
       "walker/scripts/menus/cloud/providers.py"
     ],
+    "Reinstalling removes the current Windows first, then starts a new setup.": [
+      "distro/lib/eitr_windows/resources.py"
+    ],
     "Relayed": [
       "walker/scripts/actions/system/remote-access.py"
     ],
@@ -12046,6 +12142,9 @@
       "distro/lib/eitr_local_assistant.py"
     ],
     "Remove Windows and its disk image (keeps ~/Windows)": [
+      "distro/lib/eitr_windows/cli.py"
+    ],
+    "Remove Windows and set it up again (keeps ~/Windows)": [
       "distro/lib/eitr_windows/cli.py"
     ],
     "Remove bar item": [
@@ -12153,6 +12252,9 @@
     ],
     "Resources: {ram} GB RAM, {cores} CPU cores, {disk} GB disk": [
       "distro/lib/eitr_windows/cli.py"
+    ],
+    "Restart Windows now?": [
+      "distro/lib/eitr_windows/resources.py"
     ],
     "Restart now": [
       "walker/scripts/actions/system/restart-check.py"
@@ -12370,6 +12472,9 @@
     ],
     "Saved.": [
       "walker/scripts/actions/development/git-accounts.py"
+    ],
+    "Saved. Windows uses the new resources the next time it starts.": [
+      "distro/lib/eitr_windows/resources.py"
     ],
     "Saving the factory reset point": [
       "distro/archinstall/eitr-guided-install"
@@ -13014,6 +13119,9 @@
     "The URL must not contain spaces, control characters or backslashes.": [
       "walker/scripts/actions/install/webapps.py"
     ],
+    "The Windows disk cannot shrink.": [
+      "distro/lib/eitr_windows/resources.py"
+    ],
     "The address redirected away from https.": [
       "distro/lib/eitr_own_pictures.py"
     ],
@@ -13071,6 +13179,9 @@
     ],
     "The default assistant changed. Start a new chat.": [
       "quickshell/desktop-bar/scripts/assistant-chat.py"
+    ],
+    "The disk can only grow. Windows shows the added space as unallocated: extend drive C: in Disk Management afterwards. {free} GB free here.": [
+      "distro/lib/eitr_windows/resources.py"
     ],
     "The eitr-sharing group must contain only the sharing account": [
       "distro/system/eitr_remote.py"
@@ -13977,6 +14088,9 @@
     "Windows 11 Pro, not activated (default)": [
       "distro/lib/eitr_windows/config.py"
     ],
+    "Windows Resources": [
+      "distro/lib/eitr_windows/resources.py"
+    ],
     "Windows Setup": [
       "distro/lib/eitr_windows/wizard.py"
     ],
@@ -13985,6 +14099,9 @@
     ],
     "Windows cannot be set up on this computer yet:": [
       "distro/lib/eitr_windows/wizard.py"
+    ],
+    "Windows changed while you were choosing. Nothing was saved; open Change Resources again.": [
+      "distro/lib/eitr_windows/resources.py"
     ],
     "Windows desktop": [
       "distro/lib/eitr_windows/rdp.py"
@@ -14005,6 +14122,7 @@
       "distro/lib/eitr_windows/rdp.py"
     ],
     "Windows is not installed.": [
+      "distro/lib/eitr_windows/resources.py",
       "distro/lib/eitr_windows/wizard.py"
     ],
     "Windows is not set up yet. Run 'eitr-windows install' in a terminal.": [
@@ -14013,8 +14131,17 @@
     "Windows is not set up yet. Run eitr-windows install first.": [
       "distro/lib/eitr_windows/runtime.py"
     ],
+    "Windows is restarting with the new resources.": [
+      "distro/lib/eitr_windows/resources.py"
+    ],
+    "Windows is running. It needs a restart to use the new resources; save your work in Windows first.": [
+      "distro/lib/eitr_windows/resources.py"
+    ],
     "Windows is still installing": [
       "distro/lib/eitr_windows/rdp.py"
+    ],
+    "Windows is still installing. Change its resources after the installation finishes.": [
+      "distro/lib/eitr_windows/resources.py"
     ],
     "Windows keyboard layout": [
       "distro/lib/eitr_windows/wizard.py"
@@ -14030,6 +14157,9 @@
     ],
     "Windows stopped.": [
       "distro/lib/eitr_windows/cli.py"
+    ],
+    "Windows was not removed because its container could not be stopped: {detail}": [
+      "distro/lib/eitr_windows/wizard.py"
     ],
     "Windows was removed. Your shared folder ({shared}) was kept.": [
       "distro/lib/eitr_windows/wizard.py"
@@ -14319,6 +14449,7 @@
       "distro/system/eitr-system.py"
     ],
     "{count} cores": [
+      "distro/lib/eitr_windows/resources.py",
       "distro/lib/eitr_windows/wizard.py"
     ],
     "{count} events from the last week to the next 60 days.": [
@@ -14509,6 +14640,7 @@
       "walker/scripts/actions/system/restart-check.py"
     ],
     "{size} GB": [
+      "distro/lib/eitr_windows/resources.py",
       "distro/lib/eitr_windows/wizard.py"
     ],
     "{staging} or {old} is left over from an earlier attempt; check and remove it": [

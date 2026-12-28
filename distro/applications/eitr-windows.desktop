@@ -2,9 +2,9 @@
 Type=Application
 Name=Windows
 GenericName=Windows Desktop
-Comment=Open the Windows desktop
+Comment=Open Windows, or change, reinstall or remove it
 Icon=eitr-windows
-Exec=eitr-windows desktop
+Exec=/usr/share/eitr/walker/bin/app-launch eitr-shell windows-vm --daemonize
 Keywords=Windows;VM;RDP;desktop;Microsoft;Office;
 Categories=System;Emulator;
 Terminal=false

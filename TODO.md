@@ -58,7 +58,12 @@ item says what decides the next step. Remove an item when it ships;
 - **Windows desktop: owner's checks.** On testing since 2026-12-18 (dockur/windows +
   FreeRDP 3, installed and used on the owner's PC: clipboard, sound, shared folder and idle
   stop work). Still to confirm there: Ctrl+Alt+G hands every key to Windows and back, the time zone
-  on a fresh install, and the Install menu and launcher row from the package.
+  on a fresh install, the Install menu and launcher row from the package, and the Windows
+  window (SUPER+Space > Windows): Change Resources on the real VM (memory, cores, a disk
+  grown then extended in Disk Management) and Reinstall.
+- **Several Windows installs.** Named installs ("Work", "Games"), searched and opened from
+  the Windows window, each with its own container, ports, folder and password, one running at a
+  time and `~/Windows` shared by default; the current install moves in as "Windows".
 - **Faster installation.** The guided install
   takes 138.5 s in the 4-vCPU release VM (0.7.6): 52 s base system, 78 s desktop (817 packages),
   8 s for the rest. Packages are already offline, so the time is package extraction and pacman

@@ -41,9 +41,10 @@ def start_once(component, command, environment):
     runtime.mkdir(parents=True, exist_ok=True)
     with open(runtime / f'shell-{component}.lock', 'w') as lock:
         fcntl.flock(lock, fcntl.LOCK_EX)
-        if component == 'games':
+        if component in SHOW_RUNNING:
             selected = command[command.index('-p') + 1]
-            ipc = ['quickshell', 'ipc', '-p', selected, 'call', '--', 'games', 'show', environment.get('EITR_GAME', 'home')]
+            show = SHOW_RUNNING[component](environment)
+            ipc = ['quickshell', 'ipc', '-p', selected, 'call', '--', *show]
             if subprocess.run(ipc, env=environment, capture_output=True).returncode == 0:
                 return 0
         status = subprocess.run(command, env=environment).returncode
@@ -51,6 +52,12 @@ def start_once(component, command, environment):
         watch_exit(component, command[command.index('-p') + 1], environment)
     return status
 
+
+# Windows that raise the running copy instead of starting a second one.
+SHOW_RUNNING = {
+    'games': lambda environment: ['games', 'show', environment.get('EITR_GAME', 'home')],
+    'windows-vm': lambda environment: ['windowsvm', 'show'],
+}
 
 # Shells that should run for the whole session: an end leaves a record (eitr_shell_exits).
 WATCHED = {'desktop-bar'}

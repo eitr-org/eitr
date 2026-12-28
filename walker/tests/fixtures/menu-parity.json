@@ -3450,6 +3450,23 @@
     ],
     "windows-vm": [
       {
+        "text": "Change Resources",
+        "subtext": "Change the memory, CPU cores and disk Windows uses",
+        "keywords": [
+          "windows",
+          "ram",
+          "memory",
+          "cpu",
+          "cores",
+          "disk",
+          "resources"
+        ],
+        "icon": "󰍛",
+        "actions": {
+          "open": "kitty --class eitr-software -e python3 /usr/share/eitr/walker/scripts/actions/task-terminal.py eitr-windows resources"
+        }
+      },
+      {
         "text": "Open Windows",
         "subtext": "Start Windows and open the desktop",
         "keywords": [
@@ -3461,6 +3478,20 @@
         "icon": "󰖳",
         "actions": {
           "open": "eitr-windows desktop"
+        }
+      },
+      {
+        "text": "Reinstall Windows",
+        "subtext": "Remove Windows and set it up again",
+        "keywords": [
+          "windows",
+          "reinstall",
+          "reset",
+          "fresh"
+        ],
+        "icon": "󰑓",
+        "actions": {
+          "open": "kitty --class eitr-software -e python3 /usr/share/eitr/walker/scripts/actions/task-terminal.py eitr-windows reinstall"
         }
       },
       {
@@ -11462,6 +11493,33 @@
       "key": "78d54a8e1a7b77670cf5f605668ebebf6a4e27f94a050768fcd90800e017d320",
       "provider": "menus:windows-vm",
       "identifier": "windows-vm:0",
+      "text": "Change Resources",
+      "subtext": "Change the memory, CPU cores and disk Windows uses",
+      "icon": "󰍛",
+      "actions": [
+        "open"
+      ],
+      "keywords": [
+        "windows",
+        "ram",
+        "memory",
+        "cpu",
+        "cores",
+        "disk",
+        "resources",
+        "Change Resources",
+        "Change Resources",
+        "Change the memory, CPU cores and disk Windows uses"
+      ],
+      "menus": [
+        "install",
+        "main"
+      ]
+    },
+    {
+      "key": "dd5bac499bb7cdaca1b654292905709609b9c620905aa8f2232b1cffa7d4d5dd",
+      "provider": "menus:windows-vm",
+      "identifier": "windows-vm:1",
       "text": "Open Windows",
       "subtext": "Start Windows and open the desktop",
       "icon": "󰖳",
@@ -11483,9 +11541,33 @@
       ]
     },
     {
-      "key": "dd5bac499bb7cdaca1b654292905709609b9c620905aa8f2232b1cffa7d4d5dd",
+      "key": "1bf8904cd441a7e0898bcb2f5bc0affb9378c0f4f60a49d5d822a8a3ceb5b8fe",
       "provider": "menus:windows-vm",
-      "identifier": "windows-vm:1",
+      "identifier": "windows-vm:2",
+      "text": "Reinstall Windows",
+      "subtext": "Remove Windows and set it up again",
+      "icon": "󰑓",
+      "actions": [
+        "open"
+      ],
+      "keywords": [
+        "windows",
+        "reinstall",
+        "reset",
+        "fresh",
+        "Reinstall Windows",
+        "Reinstall Windows",
+        "Remove Windows and set it up again"
+      ],
+      "menus": [
+        "install",
+        "main"
+      ]
+    },
+    {
+      "key": "7c5e08c2b9502e6af6a2d6b0bca1ae3b97dd24f006589712b83a39864b1a4a64",
+      "provider": "menus:windows-vm",
+      "identifier": "windows-vm:3",
       "text": "Remove Windows",
       "subtext": "Delete the Windows container and disk image",
       "icon": "󰩹",
@@ -11507,9 +11589,9 @@
       ]
     },
     {
-      "key": "1bf8904cd441a7e0898bcb2f5bc0affb9378c0f4f60a49d5d822a8a3ceb5b8fe",
+      "key": "72b202612bfe8b535f7cf5f31048e60990d0fec69b0cab1c4e4b98ede4726f57",
       "provider": "menus:windows-vm",
-      "identifier": "windows-vm:2",
+      "identifier": "windows-vm:4",
       "text": "Set Up Windows",
       "subtext": "Configure and install Windows in a container",
       "icon": "󰏖",
@@ -11532,9 +11614,9 @@
       ]
     },
     {
-      "key": "7c5e08c2b9502e6af6a2d6b0bca1ae3b97dd24f006589712b83a39864b1a4a64",
+      "key": "f13eb5d30df6313d69a68013467ba110b1173f51ca17182de943454ce7cb8b54",
       "provider": "menus:windows-vm",
-      "identifier": "windows-vm:3",
+      "identifier": "windows-vm:5",
       "text": "Stop Windows",
       "subtext": "Shut down the running Windows VM",
       "icon": "󰓛",
@@ -11555,9 +11637,9 @@
       ]
     },
     {
-      "key": "72b202612bfe8b535f7cf5f31048e60990d0fec69b0cab1c4e4b98ede4726f57",
+      "key": "b812fc5f878ebea854983227afba31309848eeb1e47b81a4b3e494de5d02d883",
       "provider": "menus:windows-vm",
-      "identifier": "windows-vm:4",
+      "identifier": "windows-vm:6",
       "text": "Windows Status",
       "subtext": "Show Windows state, progress and resources",
       "icon": "󰋼",

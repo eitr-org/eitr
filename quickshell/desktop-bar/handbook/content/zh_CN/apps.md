@@ -225,6 +225,8 @@ Eitr 可以在 `dockur/windows` QEMU/KVM 容器中运行本地 Windows 虚拟机
 
 通过 **Walker > 安装 > Windows 虚拟机 > 设置 Windows** 或运行 `eitr-windows install` 开始设置。向导会检查电脑，从 Microsoft 下载 Windows（数 GB）并在后台安装（通常需要 20–40 分钟）。可通过 `eitr-windows status` 或 `http://127.0.0.1:8006` 查看进度。安装开始后，Windows 就会出现在 `SUPER+Space` 中。选择 **移除 Windows** 后，该条目会消失。
 
+在 `SUPER+Space` 中选择 Windows 可打开 Windows 窗口。它显示 Windows 是否正在运行，以及所用的内存、CPU 核心和磁盘。Enter 打开 Windows，S 停止它，Esc 关闭窗口。**更改资源**（R 或 `eitr-windows resources`）会在确认后更改内存、核心和磁盘；磁盘只能扩大，之后请在 Windows 的“磁盘管理”中扩展 `C:` 盘。正在运行的 Windows 只有在你确认后才会重启。**重新安装 Windows**（`eitr-windows reinstall`）会以与删除相同的警告删除 Windows，然后重新开始设置。Walker > 安装 > Windows 虚拟机 提供相同的操作。
+
 - Windows 窗口获得焦点时，Eitr 快捷键仍然可用。在 FreeRDP 的 SDL 客户端中，按 `Ctrl+Alt+G` 将包括 SUPER 在内的所有按键发给 Windows，再按一次交还给 Eitr；按 `Ctrl+Alt+Enter` 切换全屏，按 `Ctrl+Alt+D` 断开连接。
 - 新安装的 Windows 会使用可识别的 Eitr 时区。如果已安装 Windows 或时区无法识别，请打开 Windows 设置 > 时间和语言 > 日期和时间，关闭自动设置时区，然后选择所在时区。
 - FreeRDP 日志保存在 `$XDG_STATE_HOME/eitr/windows-rdp.log`（默认为 `~/.local/state/eitr/windows-rdp.log`）。
