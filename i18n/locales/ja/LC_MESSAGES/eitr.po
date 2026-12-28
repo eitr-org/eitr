@@ -1930,8 +1930,8 @@ msgstr "関数の設定"
 msgid "Functions"
 msgstr "関数"
 
-msgid "G grab/release · Enter fullscreen · D disconnect"
-msgstr "G 入力の取得・解放 · Enter 全画面 · D 切断"
+msgid "G Windows keys on/off · Enter fullscreen · D disconnect"
+msgstr "G 全キーを Windows へ切替 · Enter 全画面 · D 切断"
 
 msgid "GKE Clusters"
 msgstr "GKEクラスター"

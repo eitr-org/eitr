@@ -1930,8 +1930,8 @@ msgstr "函数配置"
 msgid "Functions"
 msgstr "函数"
 
-msgid "G grab/release · Enter fullscreen · D disconnect"
-msgstr "G 捕获或释放键鼠 · Enter 切换全屏 · D 断开连接"
+msgid "G Windows keys on/off · Enter fullscreen · D disconnect"
+msgstr "G 切换按键全部发给 Windows · Enter 切换全屏 · D 断开连接"
 
 msgid "GKE Clusters"
 msgstr "GKE 集群"

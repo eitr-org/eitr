@@ -569,8 +569,8 @@ hl.window_rule({
 	no_blur = true,
 })
 
--- Windows desktop via FreeRDP 3: keep opaque, unblurred and native color. Windows gets
--- every key while focused; Right Shift+G releases the keyboard back to Eitr.
+-- Windows desktop via FreeRDP 3: keep opaque, unblurred and native color. Eitr shortcuts
+-- keep working while it is focused; Right Shift+G hands every key to Windows and back.
 hl.window_rule({
 	name = "eitr-windows-desktop",
 	match = { class = "^(eitr-windows|com\\.freerdp\\.client\\..*|xfreerdp3?|sdl-freerdp3|wlfreerdp3)$", title = "^(Windows)$" },

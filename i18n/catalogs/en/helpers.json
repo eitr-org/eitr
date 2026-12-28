@@ -2002,8 +2002,8 @@
   "Windows 11 Pro, not activated (default)": "Windows 11 Pro, not activated (default)",
   "Close the window to disconnect.": "Close the window to disconnect.",
   "Windows desktop": "Windows desktop",
-  "G grab/release · Enter fullscreen · D disconnect": "G grab/release · Enter fullscreen · D disconnect",
   "Right Ctrl release · Ctrl+Alt+Enter fullscreen": "Right Ctrl release · Ctrl+Alt+Enter fullscreen",
   "Windows · Close window to disconnect": "Windows · Close window to disconnect",
-  "Windows · Hold Right Shift": "Windows · Hold Right Shift"
+  "Windows · Hold Right Shift": "Windows · Hold Right Shift",
+  "G Windows keys on/off · Enter fullscreen · D disconnect": "G Windows keys on/off · Enter fullscreen · D disconnect"
 }

@@ -2003,7 +2003,7 @@
   "Windows desktop": "Windows 桌面",
   "Close the window to disconnect.": "关闭窗口即可断开连接。",
   "Windows · Hold Right Shift": "Windows · 按住右 Shift",
-  "G grab/release · Enter fullscreen · D disconnect": "G 捕获或释放键鼠 · Enter 切换全屏 · D 断开连接",
+  "G Windows keys on/off · Enter fullscreen · D disconnect": "G 切换按键全部发给 Windows · Enter 切换全屏 · D 断开连接",
   "Windows · Close window to disconnect": "Windows · 关闭窗口即可断开连接",
   "Right Ctrl release · Ctrl+Alt+Enter fullscreen": "右 Ctrl 释放键鼠 · Ctrl+Alt+Enter 切换全屏"
 }

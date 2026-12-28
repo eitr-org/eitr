@@ -1930,8 +1930,8 @@ msgstr "함수 구성"
 msgid "Functions"
 msgstr "함수"
 
-msgid "G grab/release · Enter fullscreen · D disconnect"
-msgstr "G 입력 캡처/해제 · Enter 전체 화면 · D 연결 끊기"
+msgid "G Windows keys on/off · Enter fullscreen · D disconnect"
+msgstr "G 모든 키를 Windows로 전환 · Enter 전체 화면 · D 연결 끊기"
 
 msgid "GKE Clusters"
 msgstr "GKE 클러스터"

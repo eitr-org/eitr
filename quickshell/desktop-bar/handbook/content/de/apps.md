@@ -221,7 +221,7 @@ Eitr kann eine lokale Windows-VM in einem `dockur/windows`-QEMU/KVM-Container au
 
 Starten Sie die Einrichtung über **Walker > Installieren > Windows-VM > Windows einrichten** oder mit `eitr-windows install`. Nach der Prüfung Ihres PCs lädt der Assistent Windows von Microsoft herunter (mehrere GB) und installiert es im Hintergrund (meist 20–40 Minuten). Den Fortschritt sehen Sie mit `eitr-windows status` oder unter `http://127.0.0.1:8006`. Windows erscheint bei Installationsbeginn in `SUPER+Space`. **Windows entfernen** löscht den Eintrag.
 
-- Hat Windows den Fokus, erhält es auch die Eitr-Tastenkürzel. Im SDL-Client von FreeRDP gibt `Right Shift+G` Tastatur und Maus frei oder fängt sie ein, `Right Shift+Enter` schaltet den Vollbildmodus um und `Right Shift+D` trennt die Verbindung.
+- Hat Windows den Fokus, funktionieren die Eitr-Tastenkürzel weiter. Im SDL-Client von FreeRDP gibt `Right Shift+G` alle Tasten an Windows weiter, auch SUPER, und beim nächsten Drücken wieder an Eitr; `Right Shift+Enter` schaltet den Vollbildmodus um und `Right Shift+D` trennt die Verbindung.
 - Neue Installationen übernehmen die Zeitzone von Eitr, wenn sie erkannt wird. Bei bestehenden Installationen oder unbekannten Zeitzonen öffnen Sie in Windows Einstellungen > Zeit und Sprache > Datum und Uhrzeit, deaktivieren die automatische Zeitzonenauswahl und wählen Ihre Zeitzone.
 - FreeRDP schreibt sein Protokoll nach `$XDG_STATE_HOME/eitr/windows-rdp.log` (standardmäßig `~/.local/state/eitr/windows-rdp.log`).
 

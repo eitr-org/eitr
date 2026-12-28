@@ -1930,8 +1930,8 @@ msgstr "Function config"
 msgid "Functions"
 msgstr "Functions"
 
-msgid "G grab/release · Enter fullscreen · D disconnect"
-msgstr "G grab/release · Enter fullscreen · D disconnect"
+msgid "G Windows keys on/off · Enter fullscreen · D disconnect"
+msgstr "G Windows keys on/off · Enter fullscreen · D disconnect"
 
 msgid "GKE Clusters"
 msgstr "GKE Clusters"

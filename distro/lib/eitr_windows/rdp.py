@@ -81,7 +81,7 @@ def freerdp_command(settings, client="sdl-freerdp3"):
 
 def desktop_shortcuts(client):
     if client == "sdl-freerdp3":
-        return tr("Windows · Hold Right Shift"), tr("G grab/release · Enter fullscreen · D disconnect")
+        return tr("Windows · Hold Right Shift"), tr("G Windows keys on/off · Enter fullscreen · D disconnect")
     if client == "xfreerdp3":
         return tr("Windows · Close window to disconnect"), tr("Right Ctrl release · Ctrl+Alt+Enter fullscreen")
     return tr("Windows desktop"), tr("Close the window to disconnect.")
