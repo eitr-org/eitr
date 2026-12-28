@@ -75,18 +75,33 @@ Duel {
         }
     }
     details: Component {
-        Column {
-            spacing: 8
-            GameLabel { app: match.app; text: Eitr.I18n.tr("Captured"); opacity: Style.secondaryTextOpacity }
-            Repeater {
-                model: [1,-1]
-                Flow {
-                    id: group
-                    required property int modelData
-                    width: parent.width; height: Math.max(28,implicitHeight)
-                    Repeater {
-                        model: match.boardState ? match.boardState.captured.filter(piece => Chess.side(piece)===group.modelData) : []
-                        ChessPiece { required property string modelData; code: modelData; width: 28; height: 28 }
+        Item {
+            objectName: "capturedRows"
+            height: 48
+            GameLabel {
+                id: caption
+                app: match.app; text: Eitr.I18n.tr("Captured"); opacity: Style.secondaryTextOpacity
+                height: 24
+            }
+            Column {
+                anchors.left: caption.right; anchors.leftMargin: 6; anchors.right: parent.right
+                Repeater {
+                    model: [1,-1]
+                    Row {
+                        id: group
+                        required property int modelData
+                        readonly property var taken: match.boardState?.captured.filter(piece => Chess.side(piece)===modelData) || []
+                        visible: taken.length>0
+                        height: 24
+                        spacing: Math.min(0,(parent.width-24*taken.length)/Math.max(1,taken.length-1))
+                        Repeater {
+                            model: group.taken
+                            ChessPiece {
+                                required property string modelData
+                                objectName: "capturedPiece"
+                                code: modelData; width: 24; height: 24
+                            }
+                        }
                     }
                 }
             }

@@ -256,6 +256,18 @@ def translation_source_problems(locale):
     return problems
 
 
+def game_rules(locale):
+    messages = table("qml", locale, ROOT)
+    rules = json.loads((ROOT / "quickshell/games/rules.json").read_text())
+    blocks = []
+    for game in rules.values():
+        title = game["title"]
+        blocks.append("### " + messages.get(title, title))
+        for section, paragraph in game["sections"].items():
+            blocks.append(f"**{messages.get(section, section)}** — {messages.get(paragraph, paragraph)}")
+    return "\n\n".join(blocks)
+
+
 def build(locale="en"):
     if locale not in languages(ROOT):
         raise ValueError("Unsupported handbook locale")
@@ -274,6 +286,8 @@ def build(locale="en"):
             text = localized.read_text()
         else:
             text = (ROOT / chapter["source"]).read_text()
+        if chapter["id"] == "apps":
+            text = text.replace("<!-- game-rules -->", game_rules(locale))
         for filename, chapter_id in links.items():
             text = text.replace("](" + filename + ")", "](handbook:" + chapter_id + ")")
         for target in re.findall(r"\]\(handbook:([^)#]+)", text):

@@ -196,3 +196,7 @@ if (typeof WorkerScript!=="undefined")
     WorkerScript.onMessage = function(request) {
         WorkerScript.sendMessage({id:request.id,state:computer(request.state,request.level)})
     }
+
+function pips(board,side) {
+    return board.reduce((total,count,pos) => total+Math.max(0,count*side)*distance(pos,side),0)
+}

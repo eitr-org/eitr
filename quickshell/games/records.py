@@ -1,4 +1,4 @@
-"""Store completed games only. All clients serialize their read-modify-write."""
+"""Serialize local records and in-progress games through the Games window queue."""
 import fcntl
 import json
 import sys
@@ -52,4 +52,12 @@ def scores(args):
 
 
 if __name__ == '__main__':
-    print(json.dumps(scores(sys.argv[1:])))
+    import saves
+
+    args = sys.argv[1:]
+    if args == ['load']:
+        print(json.dumps({'records': scores([]), 'games': saves.load()}))
+    elif args[:1] == ['save']:
+        saves.save(args[1], json.loads(sys.stdin.buffer.read(saves.LIMIT + 1)))
+    else:
+        print(json.dumps(scores(args)))

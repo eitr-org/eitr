@@ -1,5 +1,6 @@
 pragma ComponentBehavior: Bound
 import QtQuick
+import Eitr as Eitr
 import "../desktop-bar/PanelStyle.js" as Style
 
 Item {
@@ -60,6 +61,17 @@ Item {
                     text: "→"
                     color: home.app.accent
                     font.pixelSize: Style.figureSize
+                }
+                GameLabel {
+                    app: home.app
+                    anchors.left: parent.left
+                    anchors.bottom: parent.bottom
+                    anchors.leftMargin: 14
+                    anchors.bottomMargin: 38
+                    font.pixelSize: Style.captionSize
+                    color: home.app.accent
+                    visible: !!home.app.saves[home.app.ids[tile.index]]?.progress
+                    text: "● " + Eitr.I18n.tr("In progress")
                 }
                 MouseArea {
                     anchors.fill: parent

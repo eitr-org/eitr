@@ -45,19 +45,11 @@ O primeiro uso baixa uma única vez o modelo de voz (148 MB, conferido pelo chec
 
 **Principal > Ferramentas > Lembretes > Novo lembrete** pede quando (intervalo como `10m` ou `1h30m`, ou horário como `18:30`) e sobre o quê, e exibe nesse momento uma notificação com botões para adiar ou dispensar. **Próximos lembretes** lista os pendentes; escolha um para cancelar. Eles sobrevivem a reinicializações; os vencidos com o computador desligado aparecem no próximo login. No terminal, use `eitr remind 25m Take the tea out`; `eitr remind` sozinho lista os lembretes.
 
-## Jogos locais
+## Jogos
 
-**Principal > Jogos locais** reúne doze jogos offline: Gamão, Xadrez, Damas, Blocos em queda, Quatro em linha, Go, Paciência Mahjong, Campo minado, Reversi, Cobrinha, Paciência e Sudoku. Jogue offline em quatro níveis. Os resultados e recordes ficam neste computador. Esc volta à seleção de jogos e, na segunda vez, fecha a janela. Mudar de nível inicia outra partida.
+Abra **Jogos** com SUPER+Espaço ou escolha um em **Principal > Jogos**. As regras aparecem na primeira vez e em **Como jogar**. Esc fecha o cartão, volta à grade e depois fecha a janela. Partidas, resultados e melhores tempos ficam neste computador. Selecione a partida em andamento para continuar. Cobra e Blocos voltam em pausa. A lateral mostra estado, configuração e ações. Confirme a troca de partida com Enter ou cancele com Esc.
 
-Clique ou use as setas e Enter. N recomeça e U desfaz a jogada quando possível. No Xadrez, escolha a cor contra o Stockfish ou jogue com outra pessoa. Damas começa com as regras brasileiras. Siga os saltos destacados para capturar o maior número de peças ou mude para Damas inglesas.
-
-No Campo minado, marque com o botão direito ou F. Clique no número quando houver a quantidade certa de bandeiras ao redor. Na Paciência, arraste as cartas ou clique na origem e no destino. Um clique duplo envia a carta à base. Use ↑ e ↓ para escolher a pilha, D para comprar, F para enviar à base e H para uma dica. Nos níveis Fácil e Médio, a solução é verificada antes da partida.
-
-No Sudoku, use 1–9 para preencher, P para anotações e H para uma dica. Na Paciência Mahjong, combine peças iguais descobertas com um lado livre à esquerda ou à direita. H mostra um par e S embaralha. Fácil e Médio têm solução.
-
-Reversi e Quatro em linha permitem jogar contra o computador ou com outra pessoa. No Gamão, escolha a origem e o destino das brancas. O cubo de dobra começa desligado. No Go, escolha 9×9, 13×13 ou 19×19 e a contagem japonesa ou chinesa. Após dois passes, marque os grupos mortos e conte. É possível jogar a dois sem o GNU Go.
-
-Use as setas para guiar a Cobrinha. Em Blocos em queda, ↑ ou Z gira, ↓ desce, Espaço solta e C reserva a peça. P pausa os dois jogos. Cada nível guarda seu recorde de pontos.
+<!-- game-rules -->
 
 ## Jogos
 

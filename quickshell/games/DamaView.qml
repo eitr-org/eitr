@@ -26,19 +26,6 @@ Duel {
                 match.commit(Dama.play(match.boardState,response.move))
         }
     }
-    details: Component {
-        Column {
-            spacing: 10
-            GameButton {
-                app: match.app; width: parent.width; selected: !match.english
-                text: Eitr.I18n.tr("Brazilian Dama")
-                onClicked: { match.english = false; match.app.reset() }
-            }
-            GameButton {
-                app: match.app; width: parent.width; selected: match.english
-                text: Eitr.I18n.tr("English Checkers")
-                onClicked: { match.english = true; match.app.reset() }
-            }
-        }
-    }
+    readonly property var counts: boardState ? [Eitr.I18n.tr("Pieces left"),
+        pieces.filter(piece => piece>0).length, pieces.filter(piece => piece<0).length] : []
 }

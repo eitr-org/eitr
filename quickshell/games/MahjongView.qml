@@ -34,31 +34,31 @@ Puzzle {
         else return false
         return true
     }
-    Row {
-        anchors.horizontalCenter: parent.horizontalCenter
-        spacing: 7
-        Repeater {
-            model: [Eitr.I18n.tr("Turtle"),Eitr.I18n.tr("Island"),Eitr.I18n.tr("Bridge")]
-            GameButton {
-                required property int index
-                required property string modelData
-                app: puzzle.app; text: modelData; selected: puzzle.kind===index
-                onClicked: { puzzle.kind = index; puzzle.app.reset() }
+    function resumeGame(state) {
+        const tiles = Mahjong.layout(kind)
+        for (const previous of history) previous.tiles = tiles
+        state.tiles = tiles
+        boardState = state
+        cursor = freeTiles[0] || 0
+    }
+    property Component actions: Component {
+        Column {
+            spacing: 6
+            GameAction {
+                leadingIcon: ""
+                app: puzzle.app; text: Eitr.I18n.tr("Hint")+"  H"; available: !!puzzle.hintPair.length
+                onClicked: puzzle.marked = puzzle.hintPair
             }
-        }
-        Item { width: 18; height: 1 }
-        GameButton {
-            app: puzzle.app; text: Eitr.I18n.tr("Hint")+"  H"; available: !!puzzle.hintPair.length
-            onClicked: puzzle.marked = puzzle.hintPair
-        }
-        GameButton {
-            app: puzzle.app; text: Eitr.I18n.tr("Shuffle")+"  "+(puzzle.boardState ? puzzle.boardState.shuffles : 0)
-            available: !!puzzle.boardState && !!puzzle.boardState.shuffles && !puzzle.app.result
-            onClicked: puzzle.commit(Mahjong.shuffle(puzzle.boardState))
+            GameAction {
+                leadingIcon: ""
+                app: puzzle.app; text: Eitr.I18n.tr("Shuffle")+"  "+(puzzle.boardState ? puzzle.boardState.shuffles : 0)
+                available: !!puzzle.boardState && !!puzzle.boardState.shuffles && !puzzle.app.result
+                onClicked: puzzle.commit(Mahjong.shuffle(puzzle.boardState))
+            }
         }
     }
     Item {
-        anchors.fill: parent; anchors.topMargin: 50
+        anchors.fill: parent
         readonly property real unit: Math.floor(Math.min(width/[15.5,11,9][puzzle.kind],height/[10,8,6][puzzle.kind]))
         id: grid
         Repeater {

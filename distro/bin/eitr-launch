@@ -41,9 +41,9 @@ def start_once(component, command, environment):
     runtime.mkdir(parents=True, exist_ok=True)
     with open(runtime / f'shell-{component}.lock', 'w') as lock:
         fcntl.flock(lock, fcntl.LOCK_EX)
-        if component == 'games' and environment.get('EITR_GAME'):
+        if component == 'games':
             selected = command[command.index('-p') + 1]
-            ipc = ['quickshell', 'ipc', '-p', selected, 'call', '--', 'games', 'show', environment['EITR_GAME']]
+            ipc = ['quickshell', 'ipc', '-p', selected, 'call', '--', 'games', 'show', environment.get('EITR_GAME', 'home')]
             if subprocess.run(ipc, env=environment, capture_output=True).returncode == 0:
                 return 0
         status = subprocess.run(command, env=environment).returncode
@@ -116,6 +116,8 @@ def main(argv=None, executable=None):
             elif rest[target_index:target_index + 2] == ['clock', 'show']:
                 supplied = len(rest) - target_index - 2
                 rest += [''] * max(0, 1 - supplied)
+        if component == 'games':
+            environment.pop('EITR_GAME', None)
         if component == 'games' and rest and rest[0] in GAMES:
             environment['EITR_GAME'] = rest.pop(0)
         selected = str(shell_path(component, root))

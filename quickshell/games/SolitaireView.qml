@@ -3,7 +3,6 @@ import QtQuick
 import QtQml.WorkerScript
 import Eitr as Eitr
 import "Solitaire.js" as Game
-import "../desktop-bar/PanelStyle.js" as Style
 
 Item {
     id: table
@@ -24,9 +23,11 @@ Item {
     readonly property bool modal: false
     readonly property bool canUndo: !!history.length
     readonly property string statusText: !boardState ? Eitr.I18n.tr("Finding a solvable deal…") :
-        stuck ? Eitr.I18n.tr("No moves left") :
-        Eitr.I18n.tr("Moves")+"  "+boardState.moves+"    "+Eitr.I18n.tr("Pass")+"  "+boardState.pass+
-        " / "+(boardState.passes || "∞")+"    "+Eitr.I18n.tr("Draw cards")+"  "+boardState.draw
+        stuck ? Eitr.I18n.tr("No moves left") : ""
+    readonly property var metrics: !boardState ? [] : [
+        Eitr.I18n.tr("Moves"), boardState.moves,
+        Eitr.I18n.tr("Pass"), boardState.pass+" / "+(boardState.passes || "∞")
+    ]
     readonly property real step: Math.min(width/7,(height-58)/3.75)
     readonly property real cardWidth: step*0.83
     readonly property real cardHeight: cardWidth*1.36
@@ -116,7 +117,7 @@ Item {
     }
     function xpos(col) { return inset+step*(col<7 ? col : col===7 ? 0 : col===8 ? 1 : col-6) }
     function drop(point) {
-        if (point.y<0 || point.y>height-36) return -1
+        if (point.y<0 || point.y>height) return -1
         const col = Math.floor((point.x-inset+step*0.085)/step)
         if (col<0 || col>6) return -1
         return point.y>=topRow-9 ? col : col>=3 ? col+6 : -1
@@ -130,7 +131,7 @@ Item {
             readonly property int hidden: table.boardState && index<7 ? table.boardState.hidden[index] : 0
             readonly property real cover: Math.min(17,table.cardWidth*0.14)
             readonly property real gap: Math.min(table.cardWidth*0.27,
-                (table.height-table.topRow-table.cardHeight-52-hidden*cover)/Math.max(1,cards.length-hidden-1))
+                (table.height-table.topRow-table.cardHeight-4-hidden*cover)/Math.max(1,cards.length-hidden-1))
             x: table.xpos(index)
             y: index<7 ? table.topRow : 0
             z: index===table.selected ? 2 : 0
@@ -208,15 +209,11 @@ Item {
             }
         }
     }
-    Row {
-        anchors.bottom: parent.bottom
-        anchors.horizontalCenter: parent.horizontalCenter
-        spacing: 16
-        GameLabel {
-            app: table.app; anchors.verticalCenter: parent.verticalCenter
-            opacity: Style.secondaryTextOpacity
-            text: Eitr.I18n.tr("D to draw · F to send to foundation · H for a hint")
+    property Component actions: Component {
+        GameAction {
+            app: table.app; text: Eitr.I18n.tr("Hint")+"  H"; leadingIcon: ""
+            available: !!table.boardState && !table.app.result
+            onClicked: table.hint()
         }
-        GameButton { app: table.app; text: Eitr.I18n.tr("Hint"); available: !!table.boardState && !table.app.result; onClicked: table.hint() }
     }
 }

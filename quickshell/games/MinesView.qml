@@ -23,6 +23,7 @@ Item {
         Mines.click(next,pos,flag)
         boardState = next
         if (boardState.ready) app.begin()
+        else app.progress = boardState.flags>0
         app.finish(boardState.result)
     }
     function key(code) {
@@ -36,9 +37,8 @@ Item {
     }
     Grid {
         id: grid
-        property int cell: Math.floor(Math.min(48,field.width/field.boardState.cols,(field.height-33)/field.boardState.rows))
+        property int cell: Math.floor(Math.min(48,field.width/field.boardState.cols,field.height/field.boardState.rows))
         anchors.centerIn: parent
-        anchors.verticalCenterOffset: -16
         columns: field.boardState.cols
         Repeater {
             model: field.boardState.cells.length
@@ -81,10 +81,5 @@ Item {
                 }
             }
         }
-    }
-    GameLabel {
-        app: field.app; anchors.horizontalCenter: parent.horizontalCenter; anchors.bottom: parent.bottom
-        text: Eitr.I18n.tr("Right-click or F to flag · Click a satisfied number to clear its neighbours")
-        opacity: Style.secondaryTextOpacity
     }
 }

@@ -51,19 +51,11 @@ Le premier usage télécharge une fois le modèle vocal (148 Mo, vérifié avec 
 
 **Principal > Outils > Rappels > Nouveau rappel** demande quand (durée comme `10m` ou `1h30m`, heure comme `18:30`) et quoi, puis affiche à cet instant une notification avec des boutons pour reporter ou fermer. **Rappels à venir** liste ceux en attente ; choisissez-en un pour l’annuler. Ils survivent au redémarrage ; ceux échus pendant l’arrêt apparaissent à la prochaine connexion. Dans un terminal : `eitr remind 25m Take the tea out` ; `eitr remind` seul les liste.
 
-## Jeux locaux
+## Jeux
 
-**Principal > Jeux locaux** réunit douze jeux hors ligne : Backgammon, Échecs, Dames, Blocs en chute, Quatre en ligne, Go, Mah-jong solitaire, Démineur, Reversi, Serpent, Solitaire et Sudoku. Quatre niveaux sont disponibles hors ligne. Les résultats et records restent sur cet ordinateur. Échap revient au choix du jeu puis ferme la fenêtre. Changer de niveau lance une nouvelle partie.
+Ouvrez **Jeux** avec SUPER+Espace ou choisissez un jeu dans **Principal > Jeux**. Les règles apparaissent au premier lancement et via **Comment jouer**. Échap ferme la fiche, revient à la grille puis ferme la fenêtre. Parties, résultats et records restent sur cet ordinateur. Choisissez une partie en cours pour reprendre. Serpent et les blocs restent en pause au retour. Le volet présente état, configuration et actions. Confirmez le remplacement avec Entrée ou annulez avec Échap.
 
-Cliquez ou utilisez les flèches et Entrée. N recommence la partie et U annule un coup si possible. Aux échecs, choisissez votre couleur contre Stockfish ou jouez à deux. Les dames suivent les règles brésiliennes par défaut. Suivez les sauts indiqués pour prendre le plus de pièces possible ou passez aux dames anglaises.
-
-Au démineur, posez un drapeau avec un clic droit ou F. Cliquez sur un chiffre quand le compte de drapeaux est bon. Au solitaire, faites glisser les cartes ou cliquez sur le départ et la destination. Un double-clic envoie la carte sur sa fondation. ↑ et ↓ sélectionnent une pile, D pioche, F envoie à la fondation et H donne un indice. Les donnes des niveaux facile et moyen ont une solution vérifiée.
-
-Dans Sudoku, saisissez les chiffres avec 1–9, activez les candidats avec P et demandez un indice avec H. Dans Mah-jong solitaire, associez les tuiles découvertes libres à gauche ou à droite. H indique une paire et S mélange. Les parties faciles et moyennes ont une solution.
-
-Reversi et Quatre en ligne se jouent contre l’ordinateur ou à deux. Au Backgammon, choisissez le départ et l’arrivée des blancs. Le videau est désactivé au départ. Au Go, choisissez 9×9, 13×13 ou 19×19 et le décompte japonais ou chinois. Après deux passes, marquez les groupes morts puis comptez. Le jeu à deux fonctionne sans GNU Go.
-
-Dirigez le Serpent avec les flèches. Dans Blocs en chute, ↑ ou Z fait tourner la pièce, ↓ la descend, Espace la lâche et C la réserve. P suspend les deux jeux. Chaque niveau conserve son record.
+<!-- game-rules -->
 
 ## Jeux
 

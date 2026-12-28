@@ -15,7 +15,6 @@ Duel {
     discs: true
     autoFlip: false
     human: -1
-    engineName: "GNU Go"
     missing: Eitr.I18n.tr("GNU Go unavailable · Choose Two players")
     review: !!boardState && !!boardState.review
     message: review ? Eitr.I18n.tr("Mark dead groups, then score") : errorText ||
@@ -95,52 +94,22 @@ Duel {
             Component.onDestruction: if (running) write("quit\n")
         }
     }
-    details: Component {
-        Column {
-            id: panel
-            spacing: 9
-            Row {
-                spacing: 6
-                Repeater {
-                    model: [9,13,19]
-                    GameButton {
-                        required property int modelData
-                        width: (panel.width-12)/3
-                        app: match.app; text: modelData+"×"+modelData
-                        selected: match.columns===modelData
-                        onClicked: { match.sizeChoice = modelData; match.app.reset() }
-                    }
-                }
-            }
-            Repeater {
-                model: [Eitr.I18n.tr("Japanese scoring"),Eitr.I18n.tr("Chinese scoring")]
-                GameButton {
-                    required property int index
-                    required property string modelData
-                    app: match.app; width: panel.width; text: modelData; selected: match.chinese===(index===1)
-                    onClicked: { match.chinese = index===1; match.app.reset() }
-                }
-            }
-            GameLabel {
-                app: match.app; width: parent.width; wrapMode: Text.Wrap
-                text: match.boardState ? Eitr.I18n.tr("Handicap")+"  "+match.boardState.setup.length+
-                    "   ·   "+Eitr.I18n.tr("Komi")+"  "+match.boardState.komi : ""
-            }
-            GameLabel {
-                app: match.app; font.bold: true; width: parent.width; wrapMode: Text.Wrap
-                text: !match.boardState ? "" : (match.boardState.totals ? Eitr.I18n.tr("Score") : Eitr.I18n.tr("Captured"))+
-                    "   ● "+(match.boardState.totals || match.boardState.captured).join("   ○ ")
-            }
-            GameButton {
-                app: match.app; width: parent.width
-                text: match.review ? Eitr.I18n.tr("Score") : Eitr.I18n.tr("Pass")
-                available: !match.thinking && !match.app.result && !match.unavailable
-                onClicked: {
-                    if (match.review) {
-                        match.boardState = Go.finish(match.boardState)
-                        match.end(match.boardState.result)
-                    } else match.pick(-1)
-                }
+    stats: boardState ? Eitr.I18n.tr("Handicap")+"  "+boardState.setup.length+
+        "   ·   "+Eitr.I18n.tr("Komi")+"  "+boardState.komi : ""
+    readonly property var counts: !boardState ? [] : boardState.totals ?
+        [Eitr.I18n.tr("Score"), boardState.totals[1], boardState.totals[0]] :
+        [Eitr.I18n.tr("Captures"), boardState.captured[1], boardState.captured[0]]
+    actions: Component {
+        GameAction {
+            leadingIcon: ""
+            app: match.app; width: parent.width
+            text: match.review ? Eitr.I18n.tr("Score") : Eitr.I18n.tr("Pass")
+            available: !match.thinking && !match.app.result && !match.unavailable
+            onClicked: {
+                if (match.review) {
+                    match.boardState = Go.finish(match.boardState)
+                    match.end(match.boardState.result)
+                } else match.pick(-1)
             }
         }
     }

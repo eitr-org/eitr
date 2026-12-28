@@ -40,65 +40,69 @@ Puzzle {
         else return false
         return true
     }
-    Row {
-        anchors.centerIn: parent; spacing: 36
-        Rectangle {
-            width: grid.width; height: grid.height
-            color: Qt.alpha(puzzle.app.foreground,0.22)
-            Grid {
-                id: grid
-                columns: 9
-                readonly property int unit: Math.floor(Math.min(puzzle.height,puzzle.width-255)/9)
-                Repeater {
-                    model: puzzle.boardState ? 81 : 0
-                    Item {
-                        id: cell
-                        required property int index
-                        readonly property var puzzleState: puzzle.boardState
-                        readonly property int digit: puzzleState ? puzzleState.board[index] : 0
-                        readonly property bool current: puzzle.cursor===index
-                        readonly property bool conflict: !!puzzleState && Sudoku.conflict(puzzleState.board,index)
-                        width: grid.unit; height: width
-                        Rectangle {
-                            anchors.fill: parent
-                            anchors.leftMargin: cell.index%3===0 ? 2 : 0.5
-                            anchors.topMargin: Math.floor(cell.index/9)%3===0 ? 2 : 0.5
-                            anchors.rightMargin: cell.index%3===2 ? 2 : 0.5
-                            anchors.bottomMargin: Math.floor(cell.index/9)%3===2 ? 2 : 0.5
-                            color: cell.conflict ? Qt.alpha(puzzle.app.alert,0.24) : cell.current ? puzzle.app.back :
-                                cell.digit && cell.puzzleState.board[puzzle.cursor]===cell.digit ? Qt.alpha(puzzle.app.accent,0.13) :
-                                mouse.containsMouse ? puzzle.app.edge : puzzle.app.surface
-                            border.width: cell.current ? 2 : 0; border.color: puzzle.app.accent
-                        }
-                        GameLabel {
-                            app: puzzle.app; anchors.centerIn: parent; font.pixelSize: grid.unit*0.49
-                            font.bold: !!cell.puzzleState && !!cell.puzzleState.givens[cell.index]
-                            color: cell.conflict ? puzzle.app.alert : font.bold ? puzzle.app.foreground : puzzle.app.accent
-                            text: cell.digit || ""
-                        }
-                        Grid {
-                            anchors.centerIn: parent; columns: 3
-                            Repeater {
-                                model: cell.puzzleState && cell.puzzleState.notes[cell.index] ? 9 : 0
-                                GameLabel {
-                                    required property int index
-                                    app: puzzle.app; width: grid.unit*0.27; height: width
-                                    horizontalAlignment: Text.AlignHCenter; font.pixelSize: grid.unit*0.21
-                                    text: cell.puzzleState && (cell.puzzleState.notes[cell.index] & (2<<index)) ? index+1 : ""
-                                }
+    Rectangle {
+        anchors.centerIn: parent
+        width: grid.width; height: grid.height
+        color: Qt.alpha(puzzle.app.foreground,0.22)
+        Grid {
+            id: grid
+            columns: 9
+            readonly property int unit: Math.floor(Math.min(puzzle.height,puzzle.width)/9)
+            Repeater {
+                model: puzzle.boardState ? 81 : 0
+                Item {
+                    id: cell
+                    required property int index
+                    readonly property var puzzleState: puzzle.boardState
+                    readonly property int digit: puzzleState ? puzzleState.board[index] : 0
+                    readonly property bool current: puzzle.cursor===index
+                    readonly property bool conflict: !!puzzleState && Sudoku.conflict(puzzleState.board,index)
+                    width: grid.unit; height: width
+                    Rectangle {
+                        anchors.fill: parent
+                        anchors.leftMargin: cell.index%3===0 ? 2 : 0.5
+                        anchors.topMargin: Math.floor(cell.index/9)%3===0 ? 2 : 0.5
+                        anchors.rightMargin: cell.index%3===2 ? 2 : 0.5
+                        anchors.bottomMargin: Math.floor(cell.index/9)%3===2 ? 2 : 0.5
+                        color: cell.conflict ? Qt.alpha(puzzle.app.alert,0.24) : cell.current ? puzzle.app.back :
+                            cell.digit && cell.puzzleState.board[puzzle.cursor]===cell.digit ? Qt.alpha(puzzle.app.accent,0.13) :
+                            mouse.containsMouse ? puzzle.app.edge : puzzle.app.surface
+                        border.width: cell.current ? 2 : 0; border.color: puzzle.app.accent
+                    }
+                    GameLabel {
+                        app: puzzle.app; anchors.centerIn: parent; font.pixelSize: grid.unit*0.49
+                        font.bold: !!cell.puzzleState && !!cell.puzzleState.givens[cell.index]
+                        color: cell.conflict ? puzzle.app.alert : font.bold ? puzzle.app.foreground : puzzle.app.accent
+                        text: cell.digit || ""
+                    }
+                    Grid {
+                        anchors.centerIn: parent; columns: 3
+                        Repeater {
+                            model: cell.puzzleState && cell.puzzleState.notes[cell.index] ? 9 : 0
+                            GameLabel {
+                                required property int index
+                                app: puzzle.app; width: grid.unit*0.27; height: width
+                                horizontalAlignment: Text.AlignHCenter; font.pixelSize: grid.unit*0.21
+                                text: cell.puzzleState && (cell.puzzleState.notes[cell.index] & (2<<index)) ? index+1 : ""
                             }
                         }
-                        MouseArea {
-                            id: mouse
-                            anchors.fill: parent; hoverEnabled: true
-                            onClicked: { puzzle.cursor = cell.index; puzzle.app.forceActiveFocus() }
-                        }
+                    }
+                    MouseArea {
+                        id: mouse
+                        anchors.fill: parent; hoverEnabled: true
+                        onClicked: { puzzle.cursor = cell.index; puzzle.app.forceActiveFocus() }
                     }
                 }
             }
         }
+    }
+    function resumeGame(state) {
+        boardState = state
+        cursor = Math.max(0,state.board.indexOf(0))
+    }
+    property Component actions: Component {
         Column {
-            anchors.verticalCenter: parent.verticalCenter; spacing: 10; width: 210
+            id: pad; spacing: 6
             visible: !!puzzle.boardState
             Grid {
                 columns: 3; spacing: 6
@@ -106,18 +110,18 @@ Puzzle {
                     model: 9
                     GameButton {
                         required property int index
-                        app: puzzle.app; width: 66; height: 58; textSize: 21; text: index+1
+                        app: puzzle.app; width: (pad.width-12)/3; height: 43; textSize: 21; text: index+1
                         onClicked: puzzle.enter(index+1)
                     }
                 }
             }
-            GameButton {
-                app: puzzle.app; width: parent.width; text: Eitr.I18n.tr("Pencil marks")+"  P"
+            GameAction {
+                leadingIcon: ""; app: puzzle.app; text: Eitr.I18n.tr("Pencil marks")+"  P"
                 selected: puzzle.pencil; onClicked: { puzzle.pencil = !puzzle.pencil; puzzle.app.forceActiveFocus() }
             }
-            GameButton { app: puzzle.app; width: parent.width; text: Eitr.I18n.tr("Erase"); onClicked: puzzle.enter(0) }
-            GameButton {
-                app: puzzle.app; width: parent.width; text: Eitr.I18n.tr("Hint")+"  H"
+            GameAction { leadingIcon: ""; app: puzzle.app; text: Eitr.I18n.tr("Erase"); onClicked: puzzle.enter(0) }
+            GameAction {
+                leadingIcon: ""; app: puzzle.app; text: Eitr.I18n.tr("Hint")+"  H"
                 available: !!puzzle.boardState && puzzle.boardState.hints>0 && !puzzle.app.result
                 onClicked: puzzle.commit(Sudoku.hint(puzzle.boardState,puzzle.cursor))
             }

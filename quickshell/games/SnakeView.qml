@@ -19,7 +19,7 @@ Arcade {
     playfield: Component {
         Rectangle {
             id: field
-            readonly property int unit: Math.floor(Math.min((game.width-248)/24,game.height/20))
+            readonly property int unit: Math.floor(Math.min(game.width/24,game.height/20))
             width: unit*24; height: unit*20
             color: game.app.surface; radius: game.app.radius
             border.color: game.boardState && game.boardState.wrap ? game.app.edge : game.app.accent
@@ -65,7 +65,7 @@ Arcade {
             }
         }
     }
-    details: Component {
+    actions: Component {
         Grid {
             columns: 3; spacing: 6
             Repeater {
@@ -73,7 +73,7 @@ Arcade {
                 GameButton {
                     required property int index
                     required property string modelData
-                    app: game.app; width: 64; height: 48; text: modelData; textSize: 20
+                    app: game.app; width: (parent.width-12)/3; height: 48; text: modelData; textSize: 20
                     opacity: modelData ? 1 : 0; enabled: !!modelData
                     onClicked: game.key([0,Qt.Key_Up,0,Qt.Key_Left,Qt.Key_Down,Qt.Key_Right][index])
                 }

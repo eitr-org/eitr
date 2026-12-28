@@ -1,0 +1,16 @@
+[Desktop Entry]
+Type=Application
+Name=Games
+Name[de]=Spiele
+Name[es]=Juegos
+Name[fr]=Jeux
+Name[ja]=ゲーム
+Name[ko]=게임
+Name[pt_BR]=Jogos
+Name[zh_CN]=游戏
+Icon=applications-games
+Exec=/usr/share/eitr/walker/bin/app-launch eitr-shell games --daemonize
+Keywords=chess;dama;checkers;minesweeper;solitaire;sudoku;reversi;four in a row;mahjong;snake;falling blocks;backgammon;go;
+Categories=Game;
+Terminal=false
+StartupNotify=false

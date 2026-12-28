@@ -16,10 +16,5 @@ DiscDuel {
         const next = Four.play(boardState,pos)
         if (next!==boardState) commit(next)
     }
-    details: Component {
-        GameLabel {
-            app: match.app; text: Eitr.I18n.tr("Choose a column")
-            wrapMode: Text.Wrap; horizontalAlignment: Text.AlignHCenter
-        }
-    }
+    stats: boardState ? Eitr.I18n.tr("Moves")+"  "+boardState.count+" / 42" : ""
 }

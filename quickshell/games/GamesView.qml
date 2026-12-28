@@ -2,6 +2,7 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import QtQuick.Layouts
 import Eitr as Eitr
+import "Snapshot.js" as Snapshot
 import "../desktop-bar/PanelStyle.js" as Style
 
 Rectangle {
@@ -51,48 +52,130 @@ Rectangle {
         return String(Math.floor(value/60)).padStart(2,"0")+":"+String(value%60).padStart(2,"0")
     }
     function activate(code) { return [Qt.Key_Return,Qt.Key_Enter,Qt.Key_Space].includes(code) }
-    function begin() { if (!started && !result) started = Date.now() }
+    property var saves: ({})
+    property bool progress: false
+    property double elapsed: 0
+    property bool timing: false
+    property bool rulesOpen: false
+    property var pendingChange: null
+    readonly property bool covered: rulesOpen || pendingChange!==null
+    readonly property string gameId: ids[page] || ""
+    readonly property bool ticking: timing && !covered && !result && (!arcade || !!game?.playing)
+    signal save(string name,string data)
+
+    function duration() { return elapsed+(started ? Math.max(0,Date.now()-started) : 0) }
+    onTickingChanged: {
+        elapsed = duration()
+        started = ticking ? Date.now() : 0
+    }
+    function begin() {
+        progress = true
+        timing = true
+    }
     function finish(outcome,score) {
         if (!outcome || result) return
         result = outcome
-        if (started) seconds = Math.floor((Date.now()-started)/1000)
-        record(ids[page],level,score || outcome,seconds,arcade ? game.points : 0)
+        seconds = Math.floor(duration()/1000)
+        flush()
+        record(gameId,level,score || outcome,seconds,arcade ? game.points : 0)
+    }
+    function flush() {
+        delay.stop()
+        if (page<0 || !game) return
+        const data = result ? null : Snapshot.pack(game,level,duration(),progress)
+        const body = JSON.stringify(data)
+        saves[gameId] = JSON.parse(body)
+        save(gameId,body)
     }
     function clear() {
-        started = 0
+        timing = false
+        progress = false
+        elapsed = 0
         result = ""
         seconds = 0
+        rulesOpen = false
+        pendingChange = null
         keyboard = false
         forceActiveFocus()
     }
     function show(index) {
         if (index===page) { forceActiveFocus(); return }
+        flush()
         clear()
         page = index
+    }
+    function openGame() {
+        const data = saves[gameId]
+        if (data) {
+            level = data.level
+            progress = data.progress
+            elapsed = data.elapsed
+            seconds = Math.floor(elapsed/1000)
+            Snapshot.restore(game,data)
+            timing = progress && (gameId!=="mines" || game.boardState.ready)
+        } else {
+            rulesOpen = data===undefined
+            game.reset()
+            if (rulesOpen) flush()
+        }
+    }
+    function requestChange(key,value) {
+        if (key && (key==="level" ? level : game[key])===value) return
+        pendingChange = {key,value}
+        forceActiveFocus()
+        if (!progress || result) confirmChange()
+    }
+    function confirmChange() {
+        const change = pendingChange
+        if (change.key==="level") level = change.value
+        else if (change.key) game[change.key] = change.value
+        reset()
     }
     function reset() {
         clear()
         game.reset()
+        flush()
+    }
+    function dismiss() {
+        rulesOpen = false
+        pendingChange = null
+        forceActiveFocus()
     }
     function backHome() { if (page<0) closeRequested(); else show(-1) }
+    Connections {
+        target: windowView.page>=0 ? board.item : null
+        ignoreUnknownSignals: true
+        function onBoardStateChanged() {
+            if (!windowView.result && !delay.running) delay.start()
+        }
+    }
     Timer {
-        interval: 250; repeat: true; running: windowView.started>0 && !windowView.result
-        onTriggered: windowView.seconds = Math.floor((Date.now()-windowView.started)/1000)
+        id: delay
+        interval: 1800
+        onTriggered: windowView.flush()
+    }
+    Timer {
+        interval: 250; repeat: true; running: windowView.ticking
+        onTriggered: windowView.seconds = Math.floor(windowView.duration()/1000)
     }
     Keys.onPressed: event => {
-        if (event.key===Qt.Key_Escape) backHome()
-        else if (page>=0 && event.key===Qt.Key_N && !game.modal) reset()
+        if (covered) {
+            if (event.key===Qt.Key_Escape) dismiss()
+            else if (pendingChange && activate(event.key)) confirmChange()
+            else if (rulesOpen) dialog.scrollRules(event.key)
+        } else if (event.key===Qt.Key_Escape) backHome()
+        else if (page>=0 && event.key===Qt.Key_N && !game.modal) requestChange("",null)
         else if (page>=0 && event.key===Qt.Key_U && game.canUndo && !result) game.undo()
-        else if (page>=0 && event.key>=Qt.Key_1 && event.key<=Qt.Key_4 && !game.modal && ids[page]!=="sudoku") {
-            level = event.key-Qt.Key_1
-            reset()
-        } else if (game && game.key(event.key)) {
+        else if (page>=0 && event.key>=Qt.Key_1 && event.key<=Qt.Key_4 && !game.modal && gameId!=="sudoku")
+            requestChange("level",event.key-Qt.Key_1)
+        else if (game && game.key(event.key)) {
             keyboard = true
             forceActiveFocus()
         } else return
         event.accepted = true
     }
     ColumnLayout {
+        enabled: !windowView.covered
         anchors.fill: parent
         anchors.margins: Style.padding
         spacing: 14
@@ -112,67 +195,36 @@ Rectangle {
                 text: windowView.page<0 ? Eitr.I18n.tr("Eitr Games") : windowView.names[windowView.page]
                 Layout.fillWidth: true
             }
-            GameLabel {
-                app: windowView
-                visible: windowView.page>=0
-                text: Eitr.I18n.tr("Best") + "  " + (windowView.best===undefined ? "—" : windowView.arcade ? windowView.best : windowView.time(windowView.best))
-                opacity: Style.secondaryTextOpacity
-                Layout.rightMargin: 10
-            }
-            GameLabel {
-                app: windowView
-                visible: windowView.page>=0
-                text: windowView.time(windowView.seconds)
-                font.pixelSize: Style.headingSize
-                font.bold: true
-                Layout.rightMargin: 10
-            }
-            GameButton {
-                app: windowView
-                visible: windowView.page>=0 && windowView.ids[windowView.page]!=="mines" && !windowView.arcade
-                text: Eitr.I18n.tr("Undo")
-                available: !!windowView.game && !!windowView.game.canUndo && !windowView.result
-                onClicked: { windowView.game.undo(); windowView.forceActiveFocus() }
-            }
-            GameButton {
-                app: windowView; visible: windowView.page>=0
-                text: Eitr.I18n.tr("New game")
-                onClicked: windowView.reset()
-            }
             GameButton { app: windowView; text: "×"; textSize: 20; flat: true; onClicked: windowView.closeRequested() }
         }
         Rectangle { Layout.fillWidth: true; Layout.preferredHeight: 1; color: windowView.edge }
         RowLayout {
-            visible: windowView.page>=0
-            spacing: 6
-            Repeater {
-                model: windowView.levels
-                GameButton {
-                    required property int index
-                    required property string modelData
-                    app: windowView; text: modelData; selected: windowView.level===index
-                    onClicked: { windowView.level = index; windowView.reset() }
-                }
-            }
-            GameLabel {
-                app: windowView
-                color: windowView.result ? windowView.accent : windowView.foreground
-                font.bold: !!windowView.result
-                Layout.fillWidth: true
-                horizontalAlignment: Text.AlignRight
-                wrapMode: Text.Wrap
-                text: windowView.saveError ? Eitr.I18n.tr("Could not save results") :
-                    windowView.results[windowView.result] || (windowView.game && windowView.game.statusText || "")
-            }
-        }
-        Loader {
-            id: board
             Layout.fillWidth: true
             Layout.fillHeight: true
-            sourceComponent: [home,chess,dama,mines,solitaire,sudoku,reversi,four,mahjong,snake,blocks,backgammon,go][windowView.page+1]
-            onLoaded: { if (windowView.page>=0) item.reset(); windowView.forceActiveFocus() }
+            spacing: Style.padding
+            Loader {
+                id: board
+                Layout.fillWidth: true
+                Layout.fillHeight: true
+                Layout.minimumWidth: 0
+                Layout.minimumHeight: 0
+                clip: true
+                sourceComponent: [home,chess,dama,mines,solitaire,sudoku,reversi,four,mahjong,snake,blocks,backgammon,go][windowView.page+1]
+                onLoaded: {
+                    if (windowView.page>=0) windowView.openGame()
+                    windowView.forceActiveFocus()
+                }
+            }
+            Loader {
+                Layout.preferredWidth: 256
+                Layout.fillHeight: true
+                active: windowView.page>=0 && !!board.item?.reset
+                visible: active
+                sourceComponent: GameSidebar { app: windowView; game: board.item }
+            }
         }
     }
+    GameDialog { id: dialog; app: windowView; anchors.fill: parent; visible: windowView.covered }
     Component { id: sudoku; SudokuView { app: windowView } }
     Component { id: reversi; ReversiView { app: windowView } }
     Component { id: four; FourView { app: windowView } }

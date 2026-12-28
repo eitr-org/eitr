@@ -1,0 +1,71 @@
+"""Disk boundary, rule catalog and desktop integration checks."""
+import hashlib
+import json
+import os
+from pathlib import Path
+import shutil
+import subprocess
+import sys
+import tempfile
+import unittest
+
+from eitr_paths import GAMES
+
+ROOT = Path(__file__).resolve().parents[3]
+GAMES_DIR = ROOT / 'quickshell/games'
+
+
+class GameDataTest(unittest.TestCase):
+    def test_bad_save_does_not_hide_other_games(self):
+        with tempfile.TemporaryDirectory() as directory:
+            env = dict(os.environ, HOME=directory, XDG_STATE_HOME=directory)
+            command = [sys.executable, str(GAMES_DIR / 'records.py')]
+            subprocess.run(command + ['save', 'go'], input=b'null', env=env, check=True)
+            path = Path(directory) / 'eitr/games/blocks.json'
+
+            def envelope(version, snapshot):
+                data = {'game': 'blocks', 'version': version, 'snapshot': snapshot}
+                data['checksum'] = hashlib.sha256(json.dumps(data, sort_keys=True).encode()).hexdigest()
+                return json.dumps(data).encode()
+
+            invalid = {'level': 1, 'progress': True, 'elapsed': 50, 'settings': {}, 'history': [],
+                       'state': {'result': '', 'board': [0] * 200, 'active': {'kind': 1, 'rotation': 10**12}}}
+            for broken in (b'{', b'null', b'[]', b'\xff', b'[' * 5000, b' ' * 600000 + envelope(1, None),
+                           envelope(2, None), envelope(1, invalid), envelope(1, None).replace(b'blocks', b'mines')):
+                with self.subTest(size=len(broken)):
+                    path.write_bytes(broken)
+                    loaded = json.loads(subprocess.check_output(command + ['load'], env=env))
+                    self.assertEqual(loaded['games'], {'go': None})
+
+    def test_rules_and_handbook_match_in_every_language(self):
+        book = ROOT / 'quickshell/desktop-bar/handbook'
+        rules = json.loads((GAMES_DIR / 'rules.json').read_text())
+        self.assertEqual(set(rules), set(GAMES))
+        for locale in json.loads((ROOT / 'i18n/languages.json').read_text())['languages']:
+            catalog = json.loads((ROOT / 'i18n/catalogs' / locale / 'qml.json').read_text())
+            path = book / 'catalog.json' if locale == 'en' else book / 'catalogs' / (locale + '.json')
+            apps = next(item['markdown'] for item in json.loads(path.read_text())['chapters'] if item['id'] == 'apps')
+            for game in rules.values():
+                self.assertNotRegex(game['sections']['Difficulty'], r'(?i)\b(elo|plies|ms|depth|milliseconds)\b')
+                self.assertEqual(list(game['sections']), ['Goal', 'How to play', 'Controls', 'Difficulty', 'Tips'])
+                self.assertIn('### ' + catalog[game['title']], apps)
+                for key, message in game['sections'].items():
+                    self.assertTrue(catalog[message].strip())
+                    self.assertIn(f"**{catalog[key]}** — {catalog[message]}", apps)
+                    if locale != 'en':
+                        self.assertNotEqual(message, catalog[message])
+
+    def test_home_launcher(self):
+        desktop = ROOT / 'distro/applications/eitr-games.desktop'
+        if shutil.which('desktop-file-validate'):
+            subprocess.run(['desktop-file-validate', str(desktop)], check=True)
+        text = desktop.read_text()
+        self.assertIn('Exec=/usr/share/eitr/walker/bin/app-launch eitr-shell games --daemonize\n', text)
+        for locale, label in zip(('de', 'es', 'fr', 'ja', 'ko', 'pt_BR', 'zh_CN'),
+                                 ('Spiele', 'Juegos', 'Jeux', 'ゲーム', '게임', 'Jogos', '游戏'), strict=True):
+            self.assertIn(f'Name[{locale}]={label}\n', text)
+            for name in ('menus.json', 'qml.json'):
+                catalog = json.loads((ROOT / 'i18n/catalogs' / locale / name).read_text())
+                self.assertEqual(catalog['Games'], label)
+        self.assertIn('Categories=Game;', text)
+        self.assertIn('distro/applications/eitr-games.desktop', (ROOT / 'distro/pkg/eitr-desktop/PKGBUILD').read_text())

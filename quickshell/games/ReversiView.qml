@@ -18,11 +18,13 @@ DiscDuel {
     }
     details: Component {
         Row {
-            spacing: 12
+            spacing: 6
             anchors.horizontalCenter: parent.horizontalCenter
-            Stone { piece: -1; width: 32; height: width; plain: true }
+            GameLabel { app: match.app; height: 32; text: Eitr.I18n.tr("Black") }
+            Stone { piece: -1; width: 24; height: width; anchors.verticalCenter: parent.verticalCenter; plain: true }
             GameLabel { app: match.app; height: 32; font.pixelSize: 20; text: match.boardState ? match.boardState.black : 0 }
-            Stone { piece: 1; width: 32; height: width; plain: true }
+            GameLabel { app: match.app; height: 32; text: Eitr.I18n.tr("White") }
+            Stone { piece: 1; width: 24; height: width; anchors.verticalCenter: parent.verticalCenter; plain: true }
             GameLabel { app: match.app; height: 32; font.pixelSize: 20; text: match.boardState ? match.boardState.white : 0 }
         }
     }

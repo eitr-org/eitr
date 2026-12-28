@@ -145,6 +145,12 @@ GNU Go provides offline computer play on three board sizes. Each game has
 four levels and saves results locally. Chess includes Stockfish and a shared
 board for two players. Dama also supports English checkers.
 
+Search for Games with SUPER+Space to open the grid. Each game shows its
+rules on first use and keeps them in the sidebar alongside the timer,
+difficulty, setup and actions. The Handbook has the same rules. Unfinished
+games resume locally with their settings and elapsed time. Snake and Falling
+blocks return paused. Starting over asks before discarding progress.
+
 ## Walker follows the Settings app (unreleased)
 
 Walker's Main menu reads Apps, Development, Tools, Quick Actions, Install, Gaming,

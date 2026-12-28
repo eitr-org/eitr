@@ -46,6 +46,13 @@ def extract(root=ROOT):
             continue
         for match in re.finditer(r"\bI18n\.tr\(\s*(" + LITERAL + ")", path.read_text()):
             add("qml", ast.literal_eval(match[1]), path)
+    rules = root / "quickshell/games/rules.json"
+    if rules.is_file():
+        for game in json.loads(rules.read_text()).values():
+            add("qml", game["title"], rules)
+            for section, paragraph in game["sections"].items():
+                add("qml", section, rules)
+                add("qml", paragraph, rules)
     store_registry = root / "distro/store-kinds.json"
     if store_registry.is_file():
         for kind in json.loads(store_registry.read_text()):

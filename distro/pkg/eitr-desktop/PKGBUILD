@@ -118,7 +118,7 @@ package() {
     "$pkgdir/usr/lib/systemd/system/systemd-networkd-wait-online.service.d/eitr.conf"
   install -Dm644 -t "$pkgdir/usr/share/applications" distro/applications/eitr-calculator.desktop \
     distro/applications/eitr-store.desktop distro/applications/eitr-settings.desktop distro/applications/eitr-handbook.desktop \
-    distro/applications/eitr-clock.desktop distro/applications/eitr-windows.desktop
+    distro/applications/eitr-clock.desktop distro/applications/eitr-games.desktop distro/applications/eitr-windows.desktop
   install -Dm644 -t "$pkgdir/usr/share/icons/hicolor/scalable/apps" \
     distro/icons/eitr-settings.svg distro/icons/eitr-store.svg distro/icons/eitr-handbook.svg distro/icons/eitr-clock.svg distro/icons/eitr-windows.svg
   install -Dm755 distro/bin/eitr "$pkgdir/usr/bin/eitr"
