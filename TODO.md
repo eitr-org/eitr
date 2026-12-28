@@ -39,6 +39,22 @@ item says what decides the next step. Remove an item when it ships;
   through RDP RemoteApp on the Windows VM that `eitr-windows` already runs (plan in the
   owner's working notes): app discovery inside Windows, "Windows ·" launcher rows, opening
   Linux files through the shared folder, and a Settings page choosing which apps show.
+- **Windowed layout (requested 2026-12-28).** A Mac/Windows-style alternative to tiling:
+  windows open centred at a sensible size, move and resize freely, and are never rearranged
+  when another opens. Agreed with the owner:
+  - Scope: whole desktop or per workspace, chosen and changed in the Settings app and
+    Walker (Settings > Desktop), plus a shortcut; tiling stays the default.
+  - Title bars in the theme colours with close, minimize, maximize and tile (back to tiling for
+    that window); double-click maximizes. Button side and order are a user setting, Mac (left)
+    or Windows (right), changeable at any time.
+  - Minimize goes to the existing dock (`quickshell/desktop-bar/dock/`). In Windowed mode
+    the dock is always on (no option to turn it off) and shows open and minimized apps; it
+    gets its own auto-hide behaviour like the bar's, so the dock can hide while the bar
+    stays.
+  - Open question before building: title bars through the hyprbars plugin (must match
+    Hyprland's exact version, so Eitr has to rebuild it with every Hyprland update or the
+    bars vanish) or drawn by Quickshell. Check how hyprbars can ship on Arch first; Omarchy
+    4.5's floating mode is the reference for behaviour.
 - **Windows desktop: owner's checks.** On testing since 2026-12-18 (dockur/windows +
   FreeRDP 3, installed and used on the owner's PC: clipboard, sound, shared folder and idle
   stop work). Still to confirm there: Right Shift+G hands Eitr's shortcuts back, the time zone
