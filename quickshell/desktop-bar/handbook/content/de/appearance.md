@@ -6,7 +6,9 @@ Bei einer oberen oder unteren Leiste im Layout Tropfen öffnen sich die Karussel
 
 ## Fensterlayout
 
-Wähle **Kacheln** (Standard, Hyprland dwindle) oder **Scrollen** unter **Einstellungen > Fenster > Fensterlayout** oder **Walker > Einstellungen > Desktop > Fenster > Fensterlayout**. Scrollen ordnet Fenster in Spalten auf einem beweglichen Band an. Die Auswahl wird lokal gespeichert und bleibt bei Themenwechseln, Konfigurationsneuladen und Neustarts erhalten. Änderungen laden die Compositor-Konfiguration ohne Sitzungsneustart neu.
+**Einstellungen > Desktop > Fenster > Fensterlayout** — Kacheln · Scrollen · [Fenstermodus](handbook:windowed)
+
+Kacheln (Hyprland dwindle) ist die Standardeinstellung. Scrollen ordnet Fenster in Spalten auf einem beweglichen Band an. Die Auswahl wird lokal gespeichert und bleibt bei Themenwechseln, Konfigurationsneuladen und Neustarts erhalten. Änderungen laden die Compositor-Konfiguration ohne Sitzungsneustart neu.
 
 Scrollen zeigt Richtung (Rechts, Links, Unten, Oben), Standard-Spaltenbreite (Ein Drittel, Hälfte, Zwei Drittel, Voll) und Fokusanpassung. Zentrieren zentriert die fokussierte Spalte; Einpassen bringt sie mit möglichst wenig Bewegung ins Blickfeld. Fokus folgen erlaubt dem Band, Fokuswechseln einschließlich Klicks zu folgen. Vollbild bei einer Spalte lässt eine einzelne Spalte den Bildschirm füllen, ohne die Anwendung in den Vollbildmodus zu versetzen. Standard: Rechts, Hälfte, Einpassen und beide Schalter an. Die Optionen bleiben beim Wechsel zu Kacheln gespeichert. Walkers Fensterlayout-Menü bietet jede dieser Optionen als Untermenü.
 

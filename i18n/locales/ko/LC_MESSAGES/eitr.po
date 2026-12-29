@@ -5500,6 +5500,9 @@ msgstr "WiFi 프로필은 일반 파일이어야 합니다: {path}"
 msgid "WiFi profiles changed during restore."
 msgstr "복원 중 Wi-Fi 프로필이 변경되었습니다."
 
+msgid "Windowed"
+msgstr "창 모드"
+
 msgid "Windows 10 Pro (out of support since October 2025)"
 msgstr "Windows 10 Pro (2025년 10월 지원 종료)"
 

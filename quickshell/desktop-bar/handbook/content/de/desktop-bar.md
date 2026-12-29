@@ -12,7 +12,9 @@ KI-Nutzung und Hardware sind ebenfalls vorinstallierte integrierte Plugins. Beim
 
 In den Nutzungslimits zeigen ↗, → und ↘ das Tempo im Vergleich zu einer gleichmäßigen Nutzung. Bei höherem Tempo wird geschätzt, wann das Limit erreicht wird. Dafür müssen Fensterdauer und Rücksetzzeit bekannt und mindestens 5 % des Fensters verstrichen sein.
 
-Unter Einstellungen > Fenster verwenden Fensterlayout und Monitore jeweils zwei Schaltflächen. Arbeitsflächenanzahl und Immer anzeigen verwenden Auswahllisten; Immer anzeigen bietet 2 bis zur aktuellen Anzahl an. Beschreibungen unter den Einstellungen erklären ihre Wirkung, auch für das gewählte Fensterlayout und die Scrolloptionen.
+**Einstellungen > Desktop > Fenster > Fensterlayout** — Kacheln · Scrollen · [Fenstermodus](handbook:windowed)
+
+Monitore bietet zwei Optionen. Arbeitsflächenanzahl und Immer anzeigen verwenden Auswahllisten; Immer anzeigen bietet 2 bis zur aktuellen Anzahl an. Beschreibungen unter den Einstellungen erklären ihre Wirkung, auch für das gewählte Fensterlayout und die Scrolloptionen.
 
 ## Aktualisierungen
 

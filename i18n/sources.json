@@ -349,6 +349,9 @@
     "Archive not found at that location (external drive may be disconnected or moved).": [
       "quickshell/desktop-bar/settings/SettingsBackupPage.qml"
     ],
+    "Arrange windows in scrolling columns": [
+      "tools/choice-lists.json"
+    ],
     "Ask anything…": [
       "quickshell/desktop-bar/panels/AssistantChat.qml"
     ],
@@ -411,7 +414,7 @@
     ],
     "Auto-hide dock": [
       "quickshell/desktop-bar/settings/SettingsCatalog.js",
-      "quickshell/desktop-bar/settings/SettingsWindowedPage.qml"
+      "quickshell/desktop-bar/settings/SettingsWindowedOptions.qml"
     ],
     "Automatic · {start} - {end}": [
       "quickshell/desktop-bar/panels/NightLightSection.qml"
@@ -952,7 +955,7 @@
       "quickshell/desktop-bar/drop/DropWeatherDetail.qml"
     ],
     "Close, minimize, maximize and tile, starting at the outer edge.": [
-      "quickshell/desktop-bar/settings/SettingsWindowedPage.qml"
+      "quickshell/desktop-bar/settings/SettingsWindowedOptions.qml"
     ],
     "Codename": [
       "quickshell/desktop-bar/settings/SettingsCatalog.js"
@@ -2058,6 +2061,10 @@
     "Keep these settings? Reverting in {seconds} seconds": [
       "quickshell/desktop-bar/panels/BrightnessMenu.qml"
     ],
+    "Keep these workspaces tiled": [
+      "quickshell/desktop-bar/settings/SettingsCatalog.js",
+      "quickshell/desktop-bar/settings/SettingsWindowedOptions.qml"
+    ],
     "Keep this many workspace markers visible.": [
       "quickshell/desktop-bar/settings/SettingsWorkspacesCard.qml"
     ],
@@ -2274,7 +2281,7 @@
       "quickshell/desktop-bar/settings/SettingsWifiPage.qml"
     ],
     "Mac (left)": [
-      "quickshell/desktop-bar/settings/SettingsWindowedPage.qml"
+      "quickshell/desktop-bar/settings/SettingsWindowedOptions.qml"
     ],
     "Mahjong Solitaire": [
       "quickshell/games/GamesView.qml",
@@ -2388,8 +2395,8 @@
     "Mouse & Touchpad": [
       "quickshell/desktop-bar/components/SettingsPointerCard.qml"
     ],
-    "Move and resize windows freely.": [
-      "quickshell/desktop-bar/settings/SettingsIndex.js"
+    "Move and resize windows freely, with title bars": [
+      "tools/choice-lists.json"
     ],
     "Move diagonally forward on dark squares. Jumps are mandatory. In Brazilian Dama, White starts, men can jump backwards, kings slide and you must take the most pieces. In English Checkers, Black starts, men jump forward, kings step and any complete capture works. Finish on the far row to crown.": [
       "quickshell/games/rules.json"
@@ -3453,7 +3460,7 @@
       "quickshell/desktop-bar/settings/SettingsCatalog.js"
     ],
     "Reveal the dock at the opposite edge without changing the bar.": [
-      "quickshell/desktop-bar/settings/SettingsWindowedPage.qml"
+      "quickshell/desktop-bar/settings/SettingsWindowedOptions.qml"
     ],
     "Reversi": [
       "quickshell/games/GamesView.qml",
@@ -3718,9 +3725,6 @@
     "Set a size": [
       "quickshell/desktop-bar/settings/SettingsWindowRulesPage.qml"
     ],
-    "Set all workspaces at once, then adjust individual ones below.": [
-      "quickshell/desktop-bar/settings/SettingsWindowedPage.qml"
-    ],
     "Set password": [
       "quickshell/desktop-bar/settings/SettingsAccountSheet.qml",
       "quickshell/desktop-bar/settings/SettingsCatalog.js",
@@ -3933,6 +3937,9 @@
       "quickshell/desktop-bar/panels/ControlCenterTools.qml"
     ],
     "Split across monitors": [
+      "tools/choice-lists.json"
+    ],
+    "Split windows into tiles": [
       "tools/choice-lists.json"
     ],
     "Stable": [
@@ -4284,10 +4291,7 @@
     ],
     "Title bar buttons": [
       "quickshell/desktop-bar/settings/SettingsCatalog.js",
-      "quickshell/desktop-bar/settings/SettingsWindowedPage.qml"
-    ],
-    "Title bars and dock": [
-      "quickshell/desktop-bar/settings/SettingsWindowedPage.qml"
+      "quickshell/desktop-bar/settings/SettingsWindowedOptions.qml"
     ],
     "Today": [
       "quickshell/desktop-bar/panels/CalendarMenu.qml"
@@ -4619,10 +4623,6 @@
     "White wins": [
       "quickshell/games/GamesView.qml"
     ],
-    "Whole desktop": [
-      "quickshell/desktop-bar/settings/SettingsCatalog.js",
-      "quickshell/desktop-bar/settings/SettingsWindowedPage.qml"
-    ],
     "Wi-Fi": [
       "quickshell/desktop-bar/settings/SettingsCatalog.js",
       "quickshell/desktop-bar/settings/SettingsDevicesPage.qml",
@@ -4690,17 +4690,16 @@
       "quickshell/desktop-bar/settings/SettingsWindowRulesPage.qml"
     ],
     "Windowed": [
-      "quickshell/desktop-bar/settings/SettingsIndex.js",
-      "quickshell/desktop-bar/settings/SettingsWindowedPage.qml"
+      "tools/choice-lists.json"
     ],
-    "Windowed workspaces": [
-      "quickshell/desktop-bar/settings/SettingsCatalog.js"
+    "Windowed on workspaces %1": [
+      "quickshell/desktop-bar/settings/SettingsWindowsPage.qml"
     ],
     "Windows": [
       "quickshell/desktop-bar/settings/SettingsIndex.js"
     ],
     "Windows (right)": [
-      "quickshell/desktop-bar/settings/SettingsWindowedPage.qml"
+      "quickshell/desktop-bar/settings/SettingsWindowedOptions.qml"
     ],
     "Windows did not stop. Try again, or shut it down from inside Windows.": [
       "quickshell/windows-vm/WindowsVmView.qml"
@@ -4731,7 +4730,6 @@
     ],
     "Workspaces": [
       "quickshell/desktop-bar/figures/BarAnatomyFigure.qml",
-      "quickshell/desktop-bar/settings/SettingsWindowedPage.qml",
       "quickshell/desktop-bar/settings/SettingsWorkspacesCard.qml"
     ],
     "Write speed": [
@@ -4825,10 +4823,7 @@
     "fingerprint fido tpm firewall authentication": [
       "quickshell/desktop-bar/settings/SettingsIndex.js"
     ],
-    "floating title bars minimize maximize dock": [
-      "quickshell/desktop-bar/settings/SettingsIndex.js"
-    ],
-    "gaps corners rounded square shape animations effects tiling scrolling columns direction focus width": [
+    "gaps corners rounded square shape animations effects tiling scrolling windowed floating title bars minimize maximize dock columns direction focus width": [
       "quickshell/desktop-bar/settings/SettingsIndex.js"
     ],
     "good afternoon": [
@@ -6122,6 +6117,9 @@
     "Keep the view still when focus moves": [
       "elephant/menus/scrolling-follow-focus.lua"
     ],
+    "Keep this workspace tiled": [
+      "elephant/menus/windowed.lua"
+    ],
     "Keybinds": [
       "elephant/menu-rows/apps-keys.json"
     ],
@@ -6336,6 +6334,9 @@
     "Mouse Gestures": [
       "elephant/menu-rows/learn.json"
     ],
+    "Move and resize windows freely, with title bars": [
+      "tools/choice-lists.json"
+    ],
     "Move column left (scrolling only)": [
       "elephant/menu-rows/shortcuts.json"
     ],
@@ -6465,8 +6466,7 @@
       "elephant/menus/sound-charger.lua",
       "elephant/menus/sound-notifications.lua",
       "elephant/menus/terminal-blur.lua",
-      "elephant/menus/wallpaper-per-display.lua",
-      "elephant/menus/windowed.lua"
+      "elephant/menus/wallpaper-per-display.lua"
     ],
     "Official Eitr plugin": [
       "elephant/menus/plugin-actions.lua"
@@ -6879,9 +6879,6 @@
     ],
     "RetroArch": [
       "elephant/menu-rows/gaming.json"
-    ],
-    "Return all workspaces to tiling": [
-      "elephant/menus/windowed.lua"
     ],
     "Return pane to a tab": [
       "distro/lib/eitr_focus.py"
@@ -7592,9 +7589,6 @@
     "Toggle Windowed": [
       "elephant/menu-rows/shortcuts.json"
     ],
-    "Toggle Windowed on this workspace": [
-      "elephant/menus/windowed.lua"
-    ],
     "Toggle edge reveal for the dock": [
       "elephant/menus/windowed.lua"
     ],
@@ -7661,9 +7655,6 @@
     ],
     "Use Kitty’s built-in blazing cursor trail": [
       "elephant/menus/terminal-cursor-fire.lua"
-    ],
-    "Use Windowed on all workspaces": [
-      "elephant/menus/windowed.lua"
     ],
     "Use a blurred transparent bar": [
       "tools/choice-lists.json"
@@ -7784,9 +7775,6 @@
     "Which ways can unlock the encrypted disk": [
       "elephant/menu-rows/tpm-unlock.json"
     ],
-    "Whole desktop": [
-      "elephant/menus/windowed.lua"
-    ],
     "WiFi": [
       "elephant/menu-rows/system-connectivity.json"
     ],
@@ -7817,7 +7805,10 @@
       "elephant/menu-rows/screenshot.json"
     ],
     "Windowed": [
-      "elephant/menu-rows/style.json",
+      "tools/choice-lists.json"
+    ],
+    "Windowed options": [
+      "elephant/menu-rows/window-layout.json",
       "elephant/menus/windowed.lua"
     ],
     "Windows": [
@@ -14226,6 +14217,9 @@
     ],
     "WiFi profiles changed during restore.": [
       "distro/system/network-backend.py"
+    ],
+    "Windowed": [
+      "tools/choice-lists.json"
     ],
     "Windows 10 Pro (out of support since October 2025)": [
       "distro/lib/eitr_windows/config.py"

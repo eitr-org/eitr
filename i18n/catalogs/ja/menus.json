@@ -863,15 +863,14 @@
   "Place title bar buttons on the left": "ボタンを左側に配置",
   "Place title bar buttons on the right": "ボタンを右側に配置",
   "Required by Windowed": "ウィンドウモードで必要です",
-  "Return all workspaces to tiling": "すべてのワークスペースをタイル配置に戻す",
   "SUPER + Ctrl + M": "SUPER + Ctrl + M",
   "SUPER + Ctrl + Shift + W": "SUPER + Ctrl + Shift + W",
   "Toggle Windowed": "ウィンドウモードを切り替え",
-  "Toggle Windowed on this workspace": "このワークスペースのウィンドウモードを切り替え",
   "Toggle edge reveal for the dock": "画面端でのドック表示を切り替え",
-  "Use Windowed on all workspaces": "全ワークスペースでウィンドウモードを使用",
-  "Whole desktop": "デスクトップ全体",
   "Windowed": "ウィンドウモード",
   "Windows (right)": "Windows（右）",
-  "Workspace {number}": "ワークスペース {number}"
+  "Workspace {number}": "ワークスペース {number}",
+  "Keep this workspace tiled": "このワークスペースをタイル配置のままにする",
+  "Move and resize windows freely, with title bars": "タイトルバー付きのウィンドウを自由に移動・サイズ変更",
+  "Windowed options": "ウィンドウモードのオプション"
 }

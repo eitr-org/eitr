@@ -28,11 +28,10 @@ Verwende die folgenden Seitennamen. Anleitungen stehen in den verlinkten Kapitel
 | Eingabe | [Eingabe](handbook:devices) |
 | Erscheinungsbild — Design und Hintergrundbild, Schriften & Zeiger, Terminal | [Erscheinungsbild](handbook:appearance) |
 | Desktopleiste | [Desktopleiste](handbook:desktop-bar) |
-| Fenster | [Fenster](handbook:appearance) |
+| Fenster > Fensterlayout | [Fenster](handbook:appearance) · [Fenstermodus](handbook:windowed) |
 | Sperrbildschirm | [Sperrbildschirm](handbook:appearance) |
 | Benachrichtigungen | [Benachrichtigungen](handbook:information) |
 | Focus | [Focus](handbook:focus) |
-| Fenstermodus | [Fenstermodus](handbook:windowed) |
 | KI-Assistent | [KI-Assistent](handbook:development) |
 | Tastenbelegungen | [Tastenbelegungen](handbook:shortcuts) |
 | Fensterregeln | [Fensterregeln](handbook:apps) |

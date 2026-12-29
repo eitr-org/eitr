@@ -1074,7 +1074,6 @@
   "dddd, d MMMM": "dddd, d 'de' MMMM",
   "ddd MMM dd hh:mm AP": "ddd MMM dd hh:mm AP",
   "fingerprint fido tpm firewall authentication": "huella fido tpm cortafuegos autenticación",
-  "gaps corners rounded square shape animations effects tiling scrolling columns direction focus width": "separación esquinas redondeadas cuadradas forma animaciones efectos mosaico desplazamiento columnas dirección foco anchura",
   "good afternoon": "buenas tardes",
   "good evening": "buenas noches",
   "good morning": "buenos días",
@@ -1443,14 +1442,14 @@
   "Auto-hide dock": "Ocultar el dock automáticamente",
   "Close, minimize, maximize and tile, starting at the outer edge.": "Desde el borde exterior, cerrar, minimizar, maximizar y colocar en mosaico.",
   "Mac (left)": "Mac (izquierda)",
-  "Move and resize windows freely.": "Mueve y redimensiona las ventanas libremente.",
   "Reveal the dock at the opposite edge without changing the bar.": "Muestra el dock en el borde opuesto sin cambiar la barra.",
-  "Set all workspaces at once, then adjust individual ones below.": "Configura todos los espacios de trabajo y ajusta cada uno abajo.",
   "Title bar buttons": "Botones de la barra de título",
-  "Title bars and dock": "Barras de título y dock",
-  "Whole desktop": "Todo el escritorio",
   "Windowed": "Modo ventana",
-  "Windowed workspaces": "Espacios en modo ventana",
   "Windows (right)": "Windows (derecha)",
-  "floating title bars minimize maximize dock": "flotante barras de título minimizar maximizar dock"
+  "Keep these workspaces tiled": "Mantener estos espacios en mosaico",
+  "Windowed on workspaces %1": "Modo ventana en los espacios %1",
+  "gaps corners rounded square shape animations effects tiling scrolling windowed floating title bars minimize maximize dock columns direction focus width": "separación esquinas redondeadas cuadradas forma animaciones efectos mosaico desplazamiento columnas dirección foco anchura Modo ventana flotante barras de título minimizar maximizar dock",
+  "Arrange windows in scrolling columns": "Organizar ventanas en columnas desplazables",
+  "Move and resize windows freely, with title bars": "Mover y redimensionar ventanas libremente con barras de título",
+  "Split windows into tiles": "Organizar ventanas en mosaico"
 }

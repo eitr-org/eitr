@@ -47,7 +47,8 @@ var aboutLogos = [
 ];
 var windowLayouts = [
     {"id": "dwindle", "label": "Tiling", "description": "Split windows into tiles"},
-    {"id": "scrolling", "label": "Scrolling", "description": "Arrange windows in scrolling columns"}
+    {"id": "scrolling", "label": "Scrolling", "description": "Arrange windows in scrolling columns"},
+    {"id": "windowed", "label": "Windowed", "description": "Move and resize windows freely, with title bars"}
 ];
 var scrollingDirections = [
     {"id": "right", "label": "Right", "description": "New columns grow right"},

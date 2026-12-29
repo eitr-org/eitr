@@ -12,7 +12,9 @@ AI Usage and Hardware are also built-in plugins installed by default. Removing A
 
 In the usage panel and Drop, ↗, → and ↘ compare consumption with an even pace. When usage is ahead, the panel estimates when the limit will fill. Pace appears when the window duration and reset time are known and at least 5% of the window has elapsed.
 
-In Settings > Windows, Window layout and Monitors use two-button choices. Number of workspaces and Always show use dropdown lists; Always show offers 2 up to the current workspace count. Descriptions below each setting explain its effect, including the selected window layout and scrolling options.
+**Settings > Desktop > Windows > Window layout** — Tiling · Scrolling · [Windowed](handbook:windowed)
+
+Monitors has two choices. Number of workspaces and Always show use dropdown lists; Always show offers 2 up to the current workspace count. Descriptions below each setting explain its effect, including the selected window layout and scrolling options.
 
 ## Updates
 

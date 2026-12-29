@@ -28,11 +28,10 @@ Usa los siguientes nombres de página. Los capítulos enlazados explican los pas
 | Entrada | [Entrada](handbook:devices) |
 | Apariencia — Tema y fondo de pantalla, Fuentes y cursor, Terminal | [Apariencia](handbook:appearance) |
 | Barra del escritorio | [Barra del escritorio](handbook:desktop-bar) |
-| Ventanas | [Ventanas](handbook:appearance) |
+| Ventanas > Distribución de ventanas | [Ventanas](handbook:appearance) · [Modo ventana](handbook:windowed) |
 | Pantalla de bloqueo | [Pantalla de bloqueo](handbook:appearance) |
 | Notificaciones | [Notificaciones](handbook:information) |
 | Focus | [Focus](handbook:focus) |
-| Modo ventana | [Modo ventana](handbook:windowed) |
 | Asistente de IA | [Asistente de IA](handbook:development) |
 | Atajos de teclado | [Atajos de teclado](handbook:shortcuts) |
 | Reglas de ventanas | [Reglas de ventanas](handbook:apps) |

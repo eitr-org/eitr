@@ -39,7 +39,10 @@ Rectangle {
         page = route.page;
         tab = route.tab;
         query = "";
-        reveal.setting = route.setting;
+        // Controls the chosen window layout hides lead to the layout choice instead.
+        const hidden = route.setting.startsWith("windows-windowed-") ? !WindowedMode.desktop
+            : route.setting === "windows-window-gaps" && WindowedMode.desktop && !WindowedMode.exceptions.length;
+        reveal.setting = hidden ? "windows-layout" : route.setting;
         reveal.attempts = 0;
         reveal.restart();
     }
@@ -111,7 +114,7 @@ Rectangle {
         SettingsDesktopHost {
             id: desktopHost
             anchors.fill: parent
-            visible: ["appearance", "bar", "windows", "lockscreen", "notifications", "focus", "windowed"].includes(settings.page)
+            visible: ["appearance", "bar", "windows", "lockscreen", "notifications", "focus"].includes(settings.page)
             page: settings.page; title: settings.current.title; tab: settings.tab
             onTabRequested: value => { reveal.stop(); settings.tab = value; }
             active: settings.opened && visible

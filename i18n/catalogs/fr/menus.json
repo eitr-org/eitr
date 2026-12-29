@@ -863,15 +863,14 @@
   "Place title bar buttons on the left": "Placer les boutons à gauche",
   "Place title bar buttons on the right": "Placer les boutons à droite",
   "Required by Windowed": "Requis en mode fenêtré",
-  "Return all workspaces to tiling": "Revenir à la mosaïque partout",
   "SUPER + Ctrl + M": "SUPER + Ctrl + M",
   "SUPER + Ctrl + Shift + W": "SUPER + Ctrl + Shift + W",
   "Toggle Windowed": "Basculer le mode fenêtré",
-  "Toggle Windowed on this workspace": "Basculer le mode fenêtré sur cet espace",
   "Toggle edge reveal for the dock": "Basculer l’affichage du dock au bord de l’écran",
-  "Use Windowed on all workspaces": "Activer le mode fenêtré sur tous les espaces",
-  "Whole desktop": "Tout le bureau",
   "Windowed": "Mode fenêtré",
   "Windows (right)": "Windows (droite)",
-  "Workspace {number}": "Espace de travail {number}"
+  "Workspace {number}": "Espace de travail {number}",
+  "Keep this workspace tiled": "Garder cet espace en mosaïque",
+  "Move and resize windows freely, with title bars": "Déplacer et redimensionner librement les fenêtres avec des barres de titre",
+  "Windowed options": "Options du mode fenêtré"
 }

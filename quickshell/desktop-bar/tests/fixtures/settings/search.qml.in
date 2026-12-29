@@ -50,6 +50,15 @@ ShellRoot {
   const target = find(content, "setting-appearance-cursor-size");
   const position = target.mapToItem(host, 0, 0).y;
   check(position >= 0 && position + target.parent.height <= host.height);
+  for (const desktop of [false, true]) {
+   Bar.WindowedMode.saved = {desktop: desktop, exceptions: []};
+   content.query = "title bar";
+   content.navigate(content.results[0].destinationId); wait(150);
+   equal(content.page, "windows");
+   const highlight = desktop ? "setting-windows-windowed-buttons" : "setting-windows-layout";
+   check(find(content, highlight).opacity > 0);
+   equal(Bar.WindowedMode.desktop, desktop);
+  }
   console.log("SEARCH_RENDER_OK"); Qt.quit();
  }
  }

@@ -863,15 +863,14 @@
   "Place title bar buttons on the left": "将按钮放在左侧",
   "Place title bar buttons on the right": "将按钮放在右侧",
   "Required by Windowed": "窗口模式需要快捷栏",
-  "Return all workspaces to tiling": "所有工作区恢复平铺",
   "SUPER + Ctrl + M": "SUPER + Ctrl + M",
   "SUPER + Ctrl + Shift + W": "SUPER + Ctrl + Shift + W",
   "Toggle Windowed": "切换窗口模式",
-  "Toggle Windowed on this workspace": "切换此工作区的窗口模式",
   "Toggle edge reveal for the dock": "切换边缘唤出快捷栏",
-  "Use Windowed on all workspaces": "所有工作区使用窗口模式",
-  "Whole desktop": "整个桌面",
   "Windowed": "窗口模式",
   "Windows (right)": "Windows（右侧）",
-  "Workspace {number}": "工作区 {number}"
+  "Workspace {number}": "工作区 {number}",
+  "Keep this workspace tiled": "此工作区保持平铺",
+  "Move and resize windows freely, with title bars": "自由移动带标题栏的窗口并调整大小",
+  "Windowed options": "窗口模式选项"
 }

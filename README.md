@@ -161,8 +161,8 @@ docker run --rm --platform linux/amd64 -v "$PWD":/repo:ro archlinux:latest bash 
 
 ## Windowed layout
 
-Tiling is the default. Settings and Walker offer Desktop > Windowed for the
-whole desktop or individual numbered workspaces. SUPER + Ctrl + Shift + W
+Tiling is the default. Settings and Walker offer Desktop > Windows > Window layout > Windowed
+for the whole desktop. Select workspace numbers to keep them tiled. SUPER + Ctrl + Shift + W
 toggles the current workspace. See the [Windowed Handbook chapter](quickshell/desktop-bar/handbook/content/windowed.md)
 for title bars, dock restore and `eitr windowed` commands.
 

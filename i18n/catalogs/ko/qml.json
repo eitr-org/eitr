@@ -1074,7 +1074,6 @@
   "dddd, d MMMM": "MMMM d일 dddd",
   "ddd MMM dd hh:mm AP": "ddd MMM dd hh:mm AP",
   "fingerprint fido tpm firewall authentication": "지문 fido tpm 방화벽 인증",
-  "gaps corners rounded square shape animations effects tiling scrolling columns direction focus width": "간격 모서리 둥근 사각형 모양 애니메이션 효과 타일링 스크롤 열 방향 포커스 너비",
   "good afternoon": "좋은 오후입니다",
   "good evening": "좋은 저녁입니다",
   "good morning": "좋은 아침입니다",
@@ -1443,14 +1442,14 @@
   "Auto-hide dock": "독 자동 숨김",
   "Close, minimize, maximize and tile, starting at the outer edge.": "바깥쪽부터 닫기, 최소화, 최대화, 타일 배치 순입니다.",
   "Mac (left)": "Mac(왼쪽)",
-  "Move and resize windows freely.": "창 위치와 크기를 자유롭게 조절합니다.",
   "Reveal the dock at the opposite edge without changing the bar.": "바를 그대로 두고 반대쪽 가장자리에서 독을 표시합니다.",
-  "Set all workspaces at once, then adjust individual ones below.": "모든 작업 공간을 한 번에 설정한 뒤 아래에서 개별 조정합니다.",
   "Title bar buttons": "제목 표시줄 버튼",
-  "Title bars and dock": "제목 표시줄과 독",
-  "Whole desktop": "전체 데스크톱",
   "Windowed": "창 모드",
-  "Windowed workspaces": "창 모드 작업 공간",
   "Windows (right)": "Windows(오른쪽)",
-  "floating title bars minimize maximize dock": "플로팅 제목 표시줄 최소화 최대화 독"
+  "Keep these workspaces tiled": "타일 배치를 유지할 작업 공간",
+  "Windowed on workspaces %1": "창 모드인 작업 공간 %1",
+  "gaps corners rounded square shape animations effects tiling scrolling windowed floating title bars minimize maximize dock columns direction focus width": "간격 모서리 둥근 사각형 모양 애니메이션 효과 타일링 스크롤 열 방향 포커스 너비 창 모드 플로팅 제목 표시줄 최소화 최대화 독",
+  "Arrange windows in scrolling columns": "스크롤 열에 창 정렬",
+  "Move and resize windows freely, with title bars": "제목 표시줄이 있는 창을 자유롭게 이동하고 크기 조절",
+  "Split windows into tiles": "창을 타일로 분할"
 }

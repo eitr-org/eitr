@@ -8,7 +8,9 @@ Avec Goutte en haut ou en bas, les carrousels de thèmes et de fonds d’écran 
 
 ## Disposition des fenêtres
 
-Choisis **Mosaïque** (par défaut, dwindle de Hyprland) ou **Défilement** dans **Paramètres > Fenêtres > Disposition des fenêtres** ou **Walker > Paramètres > Bureau > Fenêtres > Disposition des fenêtres**. Défilement place les fenêtres en colonnes sur un ruban mobile. Le choix est enregistré localement et persiste après les changements de thème, rechargements et redémarrages ; il recharge la configuration du compositeur sans redémarrer la session.
+**Paramètres > Bureau > Fenêtres > Disposition des fenêtres** — Mosaïque · Défilement · [Mode fenêtré](handbook:windowed)
+
+Mosaïque (dwindle de Hyprland) est le choix par défaut. Défilement place les fenêtres en colonnes sur un ruban mobile. Le choix est enregistré localement et persiste après les changements de thème, rechargements et redémarrages ; il recharge la configuration du compositeur sans redémarrer la session.
 
 Défilement affiche Direction (Droite, Gauche, Bas, Haut), Largeur de colonne par défaut (Un tiers, Moitié, Deux tiers, Pleine) et Ajustement du focus. Centrer centre la colonne active ; Ajuster la rend visible avec un déplacement minimal. Suivre le focus autorise le ruban à suivre les changements de focus, y compris les clics. Plein écran avec une seule colonne permet à une colonne unique de remplir l’écran sans activer le plein écran de l’application. Valeurs par défaut : Droite, Moitié, Ajuster et les deux interrupteurs activés. Les options restent enregistrées en revenant à Mosaïque. Le menu Disposition des fenêtres de Walker propose chacune en sous-menu.
 

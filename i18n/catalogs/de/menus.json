@@ -863,15 +863,14 @@
   "Place title bar buttons on the left": "Schaltflächen links anordnen",
   "Place title bar buttons on the right": "Schaltflächen rechts anordnen",
   "Required by Windowed": "Im Fenstermodus erforderlich",
-  "Return all workspaces to tiling": "Alle Arbeitsflächen wieder kacheln",
   "SUPER + Ctrl + M": "SUPER + Ctrl + M",
   "SUPER + Ctrl + Shift + W": "SUPER + Ctrl + Shift + W",
   "Toggle Windowed": "Fenstermodus umschalten",
-  "Toggle Windowed on this workspace": "Fenstermodus auf dieser Arbeitsfläche umschalten",
   "Toggle edge reveal for the dock": "Dock am Bildschirmrand ein- oder ausblenden",
-  "Use Windowed on all workspaces": "Fenstermodus auf allen Arbeitsflächen verwenden",
-  "Whole desktop": "Gesamter Desktop",
   "Windowed": "Fenstermodus",
   "Windows (right)": "Windows (rechts)",
-  "Workspace {number}": "Arbeitsfläche {number}"
+  "Workspace {number}": "Arbeitsfläche {number}",
+  "Keep this workspace tiled": "Diese Arbeitsfläche gekachelt lassen",
+  "Move and resize windows freely, with title bars": "Fenster mit Titelleisten frei verschieben und ihre Größe ändern",
+  "Windowed options": "Optionen für den Fenstermodus"
 }

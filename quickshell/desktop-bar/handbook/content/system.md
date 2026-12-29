@@ -28,11 +28,10 @@ Use the page names below. See the linked chapters for instructions.
 | Input | [Input](handbook:devices) |
 | Appearance — Theme & Wallpaper, Fonts & Cursor, Terminal | [Appearance](handbook:appearance) |
 | Desktop Bar | [Desktop Bar](handbook:desktop-bar) |
-| Windows | [Windows](handbook:appearance) |
+| Windows > Window layout | [Windows](handbook:appearance) · [Windowed](handbook:windowed) |
 | Lockscreen | [Lockscreen](handbook:appearance) |
 | Notifications | [Notifications](handbook:information) |
 | Focus | [Focus](handbook:focus) |
-| Windowed | [Windowed](handbook:windowed) |
 | AI Assistant | [AI Assistant](handbook:development) |
 | Keybinds | [Keybinds](handbook:shortcuts) |
 | Window Rules | [Window Rules](handbook:apps) |

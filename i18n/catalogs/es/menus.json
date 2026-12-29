@@ -863,15 +863,14 @@
   "Place title bar buttons on the left": "Colocar los botones a la izquierda",
   "Place title bar buttons on the right": "Colocar los botones a la derecha",
   "Required by Windowed": "Necesario en modo ventana",
-  "Return all workspaces to tiling": "Volver al mosaico en todos los espacios",
   "SUPER + Ctrl + M": "SUPER + Ctrl + M",
   "SUPER + Ctrl + Shift + W": "SUPER + Ctrl + Shift + W",
   "Toggle Windowed": "Alternar modo ventana",
-  "Toggle Windowed on this workspace": "Alternar modo ventana en este espacio",
   "Toggle edge reveal for the dock": "Alternar la aparición del dock en el borde",
-  "Use Windowed on all workspaces": "Usar el modo ventana en todos los espacios",
-  "Whole desktop": "Todo el escritorio",
   "Windowed": "Modo ventana",
   "Windows (right)": "Windows (derecha)",
-  "Workspace {number}": "Espacio de trabajo {number}"
+  "Workspace {number}": "Espacio de trabajo {number}",
+  "Keep this workspace tiled": "Mantener este espacio en mosaico",
+  "Move and resize windows freely, with title bars": "Mover y redimensionar ventanas libremente con barras de título",
+  "Windowed options": "Opciones del modo ventana"
 }

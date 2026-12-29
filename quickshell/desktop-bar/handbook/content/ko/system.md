@@ -28,11 +28,10 @@
 | 입력 | [입력](handbook:devices) |
 | 모양 — 테마 및 배경화면, 글꼴 및 커서, 터미널 | [모양](handbook:appearance) |
 | 데스크톱 바 | [데스크톱 바](handbook:desktop-bar) |
-| 창 | [창](handbook:appearance) |
+| 창 > 창 레이아웃 | [창](handbook:appearance) · [창 모드](handbook:windowed) |
 | 잠금 화면 | [잠금 화면](handbook:appearance) |
 | 알림 | [알림](handbook:information) |
 | Focus | [Focus](handbook:focus) |
-| 창 모드 | [창 모드](handbook:windowed) |
 | AI 어시스턴트 | [AI 어시스턴트](handbook:development) |
 | 키 바인딩 | [키 바인딩](handbook:shortcuts) |
 | 창 규칙 | [창 규칙](handbook:apps) |

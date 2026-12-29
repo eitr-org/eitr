@@ -52,7 +52,9 @@ return function(scope)
     local battery_state = dofile(paths.code("elephant/battery-state.lua"))
     local battery = index.battery ~= nil and {available = index.battery} or battery_state()
     for _, row in ipairs(index.rows) do
-        if in_scope(row, scope) and (battery.available or (not battery_state.menus[row.submenu or ""]
+        if in_scope(row, scope)
+                and (row.submenu ~= "windowed" or dofile(paths.code("elephant/windowed-state.lua"))().desktop)
+                and (battery.available or (not battery_state.menus[row.submenu or ""]
                 and not battery_state.menus[row.provider:gsub("^menus:", "")])) then
             local entry = row_entry(row)
             if row.subtext ~= ">" then entry.Subtext = live_description(row, scope) end

@@ -1074,7 +1074,6 @@
   "dddd, d MMMM": "dddd, d. MMMM",
   "ddd MMM dd hh:mm AP": "ddd MMM dd hh:mm AP",
   "fingerprint fido tpm firewall authentication": "fingerabdruck fido tpm firewall authentifizierung",
-  "gaps corners rounded square shape animations effects tiling scrolling columns direction focus width": "Abstände Ecken abgerundet eckig Form Animationen Effekte Kacheln Scrollen Spalten Richtung Fokus Breite",
   "good afternoon": "guten Tag",
   "good evening": "guten Abend",
   "good morning": "guten Morgen",
@@ -1443,14 +1442,14 @@
   "Auto-hide dock": "Dock automatisch ausblenden",
   "Close, minimize, maximize and tile, starting at the outer edge.": "Vom äußeren Rand aus schließen, minimieren, maximieren und kacheln.",
   "Mac (left)": "Mac (links)",
-  "Move and resize windows freely.": "Fenster frei verschieben und ihre Größe ändern.",
   "Reveal the dock at the opposite edge without changing the bar.": "Dock am gegenüberliegenden Rand einblenden, ohne die Leiste zu ändern.",
-  "Set all workspaces at once, then adjust individual ones below.": "Alle Arbeitsflächen gemeinsam einstellen und unten einzeln anpassen.",
   "Title bar buttons": "Titelleistenschaltflächen",
-  "Title bars and dock": "Titelleisten und Dock",
-  "Whole desktop": "Gesamter Desktop",
   "Windowed": "Fenstermodus",
-  "Windowed workspaces": "Arbeitsflächen im Fenstermodus",
   "Windows (right)": "Windows (rechts)",
-  "floating title bars minimize maximize dock": "schwebend Titelleisten minimieren maximieren Dock"
+  "Keep these workspaces tiled": "Diese Arbeitsflächen gekachelt lassen",
+  "Windowed on workspaces %1": "Fenstermodus auf Arbeitsflächen %1",
+  "gaps corners rounded square shape animations effects tiling scrolling windowed floating title bars minimize maximize dock columns direction focus width": "Abstände Ecken abgerundet eckig Form Animationen Effekte Kacheln Scrollen Spalten Richtung Fokus Breite Fenstermodus schwebend Titelleisten minimieren maximieren Dock",
+  "Arrange windows in scrolling columns": "Fenster in scrollbaren Spalten anordnen",
+  "Move and resize windows freely, with title bars": "Fenster mit Titelleisten frei verschieben und ihre Größe ändern",
+  "Split windows into tiles": "Fenster als Kacheln anordnen"
 }

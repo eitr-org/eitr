@@ -2022,5 +2022,6 @@
   "Windows was not removed because its container could not be stopped: {detail}": "Windows was not removed because its container could not be stopped: {detail}",
   "Shortcuts follow ~/.config/freerdp/sdl-freerdp.json.": "Shortcuts follow ~/.config/freerdp/sdl-freerdp.json.",
   "Windows · Hold Ctrl+Shift": "Windows · Hold Ctrl+Shift",
-  "Title bars will return after the next Eitr update. You can still move, resize and minimize windows.": "Title bars will return after the next Eitr update. You can still move, resize and minimize windows."
+  "Title bars will return after the next Eitr update. You can still move, resize and minimize windows.": "Title bars will return after the next Eitr update. You can still move, resize and minimize windows.",
+  "Windowed": "Windowed"
 }

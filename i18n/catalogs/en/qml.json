@@ -1049,7 +1049,6 @@
   "ddd MMM dd HH:mm": "ddd MMM dd HH:mm",
   "ddd MMM dd hh:mm AP": "ddd MMM dd hh:mm AP",
   "fingerprint fido tpm firewall authentication": "fingerprint fido tpm firewall authentication",
-  "gaps corners rounded square shape animations effects tiling scrolling columns direction focus width": "gaps corners rounded square shape animations effects tiling scrolling columns direction focus width",
   "good afternoon": "good afternoon",
   "good evening": "good evening",
   "good morning": "good morning",
@@ -1443,14 +1442,14 @@
   "Auto-hide dock": "Auto-hide dock",
   "Close, minimize, maximize and tile, starting at the outer edge.": "Close, minimize, maximize and tile, starting at the outer edge.",
   "Mac (left)": "Mac (left)",
-  "Move and resize windows freely.": "Move and resize windows freely.",
   "Reveal the dock at the opposite edge without changing the bar.": "Reveal the dock at the opposite edge without changing the bar.",
-  "Set all workspaces at once, then adjust individual ones below.": "Set all workspaces at once, then adjust individual ones below.",
   "Title bar buttons": "Title bar buttons",
-  "Title bars and dock": "Title bars and dock",
-  "Whole desktop": "Whole desktop",
   "Windowed": "Windowed",
-  "Windowed workspaces": "Windowed workspaces",
   "Windows (right)": "Windows (right)",
-  "floating title bars minimize maximize dock": "floating title bars minimize maximize dock"
+  "Keep these workspaces tiled": "Keep these workspaces tiled",
+  "Windowed on workspaces %1": "Windowed on workspaces %1",
+  "gaps corners rounded square shape animations effects tiling scrolling windowed floating title bars minimize maximize dock columns direction focus width": "gaps corners rounded square shape animations effects tiling scrolling windowed floating title bars minimize maximize dock columns direction focus width",
+  "Arrange windows in scrolling columns": "Arrange windows in scrolling columns",
+  "Move and resize windows freely, with title bars": "Move and resize windows freely, with title bars",
+  "Split windows into tiles": "Split windows into tiles"
 }

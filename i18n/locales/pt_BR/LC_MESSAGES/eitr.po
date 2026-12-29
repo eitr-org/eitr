@@ -5500,6 +5500,9 @@ msgstr "O perfil WiFi deve ser um arquivo regular: {path}"
 msgid "WiFi profiles changed during restore."
 msgstr "Os perfis de Wi-Fi foram alterados durante a restauração."
 
+msgid "Windowed"
+msgstr "Modo janela"
+
 msgid "Windows 10 Pro (out of support since October 2025)"
 msgstr "Windows 10 Pro (sem suporte desde outubro de 2025)"
 

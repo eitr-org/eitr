@@ -4,8 +4,8 @@ local quote = dofile(paths.code("elephant/shell-quote.lua"))
 
 -- Rows for a setting with a few choices, the current one checked. SCRIPT answers
 -- "get KEY" with the current value and applies "set KEY VALUE".
-return function(script, key, choices)
-    local current = setting_value(script, key)
+return function(script, key, choices, current)
+    current = current or setting_value(script, key)
     if current == nil then
         local reader = io.popen("python3 " .. quote(script) .. " get " .. key)
         if reader then current = reader:read("*l") or ""; reader:close() end

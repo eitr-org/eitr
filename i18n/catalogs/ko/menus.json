@@ -863,15 +863,14 @@
   "Place title bar buttons on the left": "버튼을 왼쪽에 배치",
   "Place title bar buttons on the right": "버튼을 오른쪽에 배치",
   "Required by Windowed": "창 모드에서 필요함",
-  "Return all workspaces to tiling": "모든 작업 공간을 타일 배치로 복원",
   "SUPER + Ctrl + M": "SUPER + Ctrl + M",
   "SUPER + Ctrl + Shift + W": "SUPER + Ctrl + Shift + W",
   "Toggle Windowed": "창 모드 전환",
-  "Toggle Windowed on this workspace": "이 작업 공간의 창 모드 전환",
   "Toggle edge reveal for the dock": "가장자리에서 독 표시 전환",
-  "Use Windowed on all workspaces": "모든 작업 공간에 창 모드 사용",
-  "Whole desktop": "전체 데스크톱",
   "Windowed": "창 모드",
   "Windows (right)": "Windows(오른쪽)",
-  "Workspace {number}": "작업 공간 {number}"
+  "Workspace {number}": "작업 공간 {number}",
+  "Keep this workspace tiled": "이 작업 공간의 타일 배치 유지",
+  "Move and resize windows freely, with title bars": "제목 표시줄이 있는 창을 자유롭게 이동하고 크기 조절",
+  "Windowed options": "창 모드 옵션"
 }

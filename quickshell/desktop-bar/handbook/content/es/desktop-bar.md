@@ -20,7 +20,9 @@ Los huecos dejan pasar los clics. El espacio vacío de cada superficie admite lo
 
 Los iconos de estado conservan el botón manual para mostrar u ocultar.
 
-En Configuración > Ventanas, la disposición y los monitores usan dos botones. El número de espacios y Siempre mostrar usan listas desplegables; Siempre mostrar ofrece de 2 al número actual de espacios. Las descripciones explican el efecto de cada ajuste, incluida la disposición elegida y las opciones de desplazamiento.
+**Configuración > Escritorio > Ventanas > Distribución de ventanas** — Mosaico · Desplazamiento · [Modo ventana](handbook:windowed)
+
+Monitores ofrece dos opciones. El número de espacios y Siempre mostrar usan listas desplegables; Siempre mostrar ofrece de 2 al número actual de espacios. Las descripciones explican el efecto de cada ajuste, incluida la disposición elegida y las opciones de desplazamiento.
 
 ## Actualizaciones
 

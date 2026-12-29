@@ -22,7 +22,9 @@ Les intervalles laissent passer les clics. Les zones vides acceptent les gestes 
 
 Les icônes d’état gardent leur bouton manuel d’affichage/masquage.
 
-Dans Paramètres > Fenêtres, la disposition et les moniteurs se choisissent avec deux boutons. Le nombre d’espaces et Toujours afficher utilisent des listes déroulantes ; Toujours afficher propose de 2 au nombre actuel d’espaces. Les descriptions expliquent chaque réglage, y compris la disposition choisie et les options de défilement.
+**Paramètres > Bureau > Fenêtres > Disposition des fenêtres** — Mosaïque · Défilement · [Mode fenêtré](handbook:windowed)
+
+Moniteurs propose deux options. Le nombre d’espaces et Toujours afficher utilisent des listes déroulantes ; Toujours afficher propose de 2 au nombre actuel d’espaces. Les descriptions expliquent chaque réglage, y compris la disposition choisie et les options de défilement.
 
 ## Mises à jour
 

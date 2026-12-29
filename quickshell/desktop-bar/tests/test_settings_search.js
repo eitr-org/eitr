@@ -14,8 +14,10 @@ assert.equal(context.filter('Cursor size', translate)[0].settingId, 'appearance-
 assert.equal(context.filter('Cursor size', translate)[0].location, 'Appearance › Fonts & Cursor');
 assert.equal(context.resolve('appearance/fonts#appearance-cursor-size').setting, 'appearance-cursor-size');
 assert.equal(context.resolve('network/bluetooth').tab, 'bluetooth');
-assert.equal(context.filter('Title bar buttons', translate)[0].settingId, 'windowed-buttons');
-assert.equal(context.filter('Auto-hide dock', translate)[0].id, 'windowed');
+assert.equal(context.filter('Title bar buttons', translate)[0].settingId, 'windows-windowed-buttons');
+assert.equal(context.filter('Auto-hide dock', translate)[0].id, 'windows');
+for (const term of ['windowed', 'title bar', 'minimize'])
+    assert.equal(context.filter(term, translate)[0].id, 'windows');
 assert(context.filter('Open AI Usage', translate).some(result => result.settingId === 'assistant-open-ai-usage'));
 assert(!context.filter('Open AI Usage', translate, false).some(result => result.settingId === 'assistant-open-ai-usage'));
 assert.equal(context.resolve('assistant/usage', false).tab, 'general');
@@ -24,7 +26,7 @@ const cursorResults = context.filter('cursor', translate);
 assert(cursorResults.some(result => result.settingId));
 assert(cursorResults.some(result => !result.settingId && result.id === 'appearance'));
 assert(cursorResults.every((result, index) => index === 0 || cursorResults[index - 1].score >= result.score));
-assert.equal(context.filter(' ', translate).length, 23);
+assert.equal(context.filter(' ', translate).length, 22);
 assert.equal(context.filter('unmatched words', translate).length, 0);
 assert(context.score('Cursor size', '', 'cursor size') > context.score('Cursor size', '', 'cursor'));
 assert(context.score('Cursor size', '', 'cursor') > context.score('Large cursor size', '', 'cursor'));

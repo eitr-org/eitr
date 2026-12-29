@@ -28,11 +28,10 @@
 | 入力 | [入力](handbook:devices) |
 | 外観 — テーマと壁紙、フォントとカーソル、ターミナル | [外観](handbook:appearance) |
 | デスクトップバー | [デスクトップバー](handbook:desktop-bar) |
-| ウィンドウ | [ウィンドウ](handbook:appearance) |
+| ウィンドウ > ウィンドウレイアウト | [ウィンドウ](handbook:appearance) · [ウィンドウモード](handbook:windowed) |
 | ロック画面 | [ロック画面](handbook:appearance) |
 | 通知 | [通知](handbook:information) |
 | フォーカス | [フォーカス](handbook:focus) |
-| ウィンドウモード | [ウィンドウモード](handbook:windowed) |
 | AIアシスタント | [AIアシスタント](handbook:development) |
 | キーバインド | [キーバインド](handbook:shortcuts) |
 | ウィンドウルール | [ウィンドウルール](handbook:apps) |

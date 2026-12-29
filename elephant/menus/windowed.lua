@@ -5,8 +5,8 @@ local quote = dofile(paths.code("elephant/shell-quote.lua"))
 local settings = dofile(paths.code("elephant/windowed-state.lua"))
 local helper = "python3 " .. quote(library .. "/eitr_windowed.py") .. " "
 Name = "windowed"
-NamePretty = i18n.tr("Windowed")
-Parent = "style"
+NamePretty = i18n.tr("Windowed options")
+Parent = "window-layout"
 Icon = "󰖲"
 FixedOrder = true
 local function load_entries()
@@ -16,17 +16,15 @@ local function load_entries()
             Icon = checked and "\239\128\140" or Icon, State = checked and {"current"} or {},
             Actions = {open = action}})
     end
-    row(i18n.mark("Whole desktop"), i18n.mark("Use Windowed on all workspaces"),
-        current.desktop and not next(current.exceptions), "eitr windowed on --desktop")
-    row(i18n.mark("Off"), i18n.mark("Return all workspaces to tiling"), not current.enabled, "eitr windowed off --desktop")
+    if not current.desktop then return {} end
     row(i18n.mark("Auto-hide dock"), i18n.mark("Toggle edge reveal for the dock"), current.autoHide,
         helper .. "autohide " .. (current.autoHide and "off" or "on"))
     row(i18n.mark("Mac (left)"), i18n.mark("Place title bar buttons on the left"), current.mac, helper .. "buttons mac")
     row(i18n.mark("Windows (right)"), i18n.mark("Place title bar buttons on the right"), not current.mac, helper .. "buttons windows")
     for number in pairs(current.numbers) do
         if type(number) == "number" and number > 0 and number % 1 == 0 then
-            row(i18n.tr("Workspace {number}", {number = number}), i18n.mark("Toggle Windowed on this workspace"),
-                current.desktop ~= (current.exceptions[number] == true), "eitr windowed toggle --workspace " .. number)
+            row(i18n.tr("Workspace {number}", {number = number}), i18n.mark("Keep this workspace tiled"),
+                current.exceptions[number] == true, "eitr windowed toggle --workspace " .. number)
         end
     end
     return i18n.entries(entries, false)

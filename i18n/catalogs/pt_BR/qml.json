@@ -1074,7 +1074,6 @@
   "dddd, d MMMM": "dddd, d 'de' MMMM",
   "ddd MMM dd hh:mm AP": "ddd MMM dd hh:mm AP",
   "fingerprint fido tpm firewall authentication": "impressão digital fido tpm firewall autenticação",
-  "gaps corners rounded square shape animations effects tiling scrolling columns direction focus width": "espaços cantos arredondados quadrados forma animações efeitos ladrilhos rolagem colunas direção foco largura",
   "good afternoon": "boa tarde",
   "good evening": "boa noite",
   "good morning": "bom dia",
@@ -1443,14 +1442,14 @@
   "Auto-hide dock": "Ocultar dock automaticamente",
   "Close, minimize, maximize and tile, starting at the outer edge.": "Da borda para dentro, fechar, minimizar, maximizar e colocar em mosaico.",
   "Mac (left)": "Mac (esquerda)",
-  "Move and resize windows freely.": "Mova e redimensione as janelas livremente.",
   "Reveal the dock at the opposite edge without changing the bar.": "Mostre o dock na borda oposta sem alterar a barra.",
-  "Set all workspaces at once, then adjust individual ones below.": "Configure todas as áreas de trabalho de uma vez e ajuste cada uma abaixo.",
   "Title bar buttons": "Botões da barra de título",
-  "Title bars and dock": "Barras de título e dock",
-  "Whole desktop": "Área de trabalho inteira",
   "Windowed": "Modo janela",
-  "Windowed workspaces": "Áreas em modo janela",
   "Windows (right)": "Windows (direita)",
-  "floating title bars minimize maximize dock": "flutuante barras de título minimizar maximizar dock"
+  "Keep these workspaces tiled": "Manter estas áreas em ladrilhos",
+  "Windowed on workspaces %1": "Modo janela nas áreas %1",
+  "gaps corners rounded square shape animations effects tiling scrolling windowed floating title bars minimize maximize dock columns direction focus width": "espaços cantos arredondados quadrados forma animações efeitos ladrilhos rolagem colunas direção foco largura Modo janela flutuante barras de título minimizar maximizar dock",
+  "Arrange windows in scrolling columns": "Organizar janelas em colunas com rolagem",
+  "Move and resize windows freely, with title bars": "Mova e redimensione janelas livremente, com barras de título",
+  "Split windows into tiles": "Organizar janelas em ladrilhos"
 }

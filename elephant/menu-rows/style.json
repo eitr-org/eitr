@@ -50,17 +50,6 @@
     "submenu": "lockscreen"
   },
   {
-    "text": "Windowed",
-    "subtext": ">",
-    "keywords": [
-      "floating",
-      "title bars",
-      "dock"
-    ],
-    "icon": "󰖲",
-    "submenu": "windowed"
-  },
-  {
     "text": "Windows",
     "subtext": ">",
     "keywords": [
@@ -68,7 +57,11 @@
       "gaps",
       "workspaces",
       "tiling",
-      "scrolling"
+      "scrolling",
+      "windowed",
+      "floating",
+      "title bars",
+      "dock"
     ],
     "icon": "󰍹",
     "submenu": "windows"

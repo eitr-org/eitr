@@ -7,7 +7,9 @@ On a top or bottom Drop bar, theme and wallpaper carousels unfold from the time 
 
 ## Window layout
 
-Choose **Tiling** (the default, Hyprland dwindle) or **Scrolling** in **Settings > Windows > Window layout** or **Walker > Settings > Desktop > Windows > Window layout**. Scrolling places windows in columns on a moving tape. Choices are saved locally and survive theme changes, config reloads and reboots; selection reloads the compositor configuration without restarting the session.
+**Settings > Desktop > Windows > Window layout** — Tiling · Scrolling · [Windowed](handbook:windowed)
+
+Tiling (Hyprland dwindle) is the default. Scrolling places windows in columns on a moving tape. Choices are saved locally and survive theme changes, config reloads and reboots; selection reloads the compositor configuration without restarting the session.
 
 Scrolling reveals Direction (Right, Left, Down, Up), Default column width (One third, Half, Two thirds, Full), and Focus fit. Center centres the focused column; Fit brings it into view with minimal movement. Follow focus allows the tape to move when focus changes, including clicks. Fullscreen when one column lets a lone column fill the screen; it does not put the application into fullscreen. Defaults are Right, Half, Fit, and both switches on. These options stay saved when returning to Tiling. Walker's Window layout menu offers each of them as a submenu.
 

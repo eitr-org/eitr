@@ -94,7 +94,7 @@ def extract(root=ROOT):
             if not re.search(r"\\[0-9]", match[1]):
                 add("menus", ast.literal_eval(match[1]), path)
     # Choice lists read by the bar, Walker and helpers through generated modules: their
-    # labels are shown in all three, descriptions only in Walker rows.
+    # labels are shown in all three. Window layout descriptions also appear in Settings.
     choice_lists = root / "tools/choice-lists.json"
     choices = json.loads(choice_lists.read_text())
     for group, layers in (("alarm_sounds", ("qml",)), ("idle_durations", ("qml",)), ("workspace_modes", ("qml", "menus", "helpers")), ("about_logos", ("qml",)), ("window_layouts", ("qml", "menus", "helpers")), ("scrolling_directions", ("qml", "menus", "helpers")), ("scrolling_widths", ("qml", "menus", "helpers")), ("scrolling_focus_fit", ("qml", "menus", "helpers")), ("window_gaps", ("qml", "menus", "helpers")), ("bar_layouts", ("qml", "menus")), ("bar_appearances", ("qml", "menus")),
@@ -103,6 +103,8 @@ def extract(root=ROOT):
             for layer in layers:
                 add(layer, row["label"], choice_lists)
             add("menus", row.get("description"), choice_lists)
+            if group == "window_layouts":
+                add("qml", row["description"], choice_lists)
     book = root / "quickshell/desktop-bar/handbook/chapters.json"
     for chapter in json.loads(book.read_text()):
         for field in ("title", "summary", "group"):

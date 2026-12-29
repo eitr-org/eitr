@@ -25,6 +25,10 @@ class ChoiceListTests(unittest.TestCase):
     def setUp(self):
         self.catalog = json.loads((ROOT / "tools/choice-lists.json").read_text())
 
+    def test_window_layout_order(self):
+        self.assertEqual([choice["id"] for choice in self.catalog["window_layouts"]],
+                         ["dwindle", "scrolling", "windowed"])
+
     def test_generated_modules_are_current(self):
         self.assertEqual(tool.synchronize(check=True), [])
 

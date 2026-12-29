@@ -60,17 +60,10 @@ var pages = [
     },
     {
         "group": "Desktop",
-        "id": "windowed",
-        "title": "Windowed",
-        "description": "Move and resize windows freely.",
-        "keywords": "floating title bars minimize maximize dock"
-    },
-    {
-        "group": "Desktop",
         "id": "windows",
         "title": "Windows",
         "description": "Window layout, gaps, corners and motion.",
-        "keywords": "gaps corners rounded square shape animations effects tiling scrolling columns direction focus width"
+        "keywords": "gaps corners rounded square shape animations effects tiling scrolling windowed floating title bars minimize maximize dock columns direction focus width"
     },
     {
         "group": "Desktop",

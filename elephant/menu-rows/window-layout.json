@@ -3,5 +3,6 @@
   {"text": "Direction", "subtext": ">", "icon": "󰍹", "submenu": "scrolling-direction"},
   {"text": "Focus fit", "subtext": ">", "icon": "󰍹", "keywords": ["center", "scrolling"], "submenu": "scrolling-focus-fit"},
   {"text": "Follow focus", "subtext": ">", "icon": "󰍹", "keywords": ["scroll", "scrolling"], "submenu": "scrolling-follow-focus"},
-  {"text": "Fullscreen when one column", "subtext": ">", "icon": "󰍹", "keywords": ["lone", "single", "scrolling"], "submenu": "scrolling-fullscreen"}
+  {"text": "Fullscreen when one column", "subtext": ">", "icon": "󰍹", "keywords": ["lone", "single", "scrolling"], "submenu": "scrolling-fullscreen"},
+  {"text": "Windowed options", "subtext": ">", "icon": "󰖲", "keywords": ["title bars", "dock", "workspaces"], "submenu": "windowed"}
 ]

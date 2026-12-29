@@ -28,11 +28,10 @@ Use os nomes de página abaixo. Os capítulos vinculados explicam os passos.
 | Entrada | [Entrada](handbook:devices) |
 | Aparência — Tema e papel de parede, Fontes e cursor, Terminal | [Aparência](handbook:appearance) |
 | Barra da área de trabalho | [Barra da área de trabalho](handbook:desktop-bar) |
-| Janelas | [Janelas](handbook:appearance) |
+| Janelas > Layout das janelas | [Janelas](handbook:appearance) · [Modo janela](handbook:windowed) |
 | Tela de bloqueio | [Tela de bloqueio](handbook:appearance) |
 | Notificações | [Notificações](handbook:information) |
 | Focus | [Focus](handbook:focus) |
-| Modo janela | [Modo janela](handbook:windowed) |
 | Assistente de IA | [Assistente de IA](handbook:development) |
 | Atalhos de teclado | [Atalhos de teclado](handbook:shortcuts) |
 | Regras de janelas | [Regras de janelas](handbook:apps) |

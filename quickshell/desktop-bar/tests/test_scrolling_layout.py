@@ -59,6 +59,31 @@ class ScrollingLayoutTests(unittest.TestCase):
         for option in ['direction', 'column_width', 'focus_fit_method', 'follow_focus', 'fullscreen_on_one_column', 'explicit_column_widths']:
             self.assertIn(option + ' = window_layout.' + option, source)
 
+    def test_windowed_preserves_the_tiled_preference_and_never_reaches_hyprland(self):
+        mode = style.eitr_windowed
+        with tempfile.TemporaryDirectory() as directory, patch.dict(os.environ, XDG_CONFIG_HOME=directory, XDG_STATE_HOME=directory), \
+                patch.object(style, "SETTINGS", Path(directory) / "eitr/style.json"), \
+                patch.object(mode, "Hypr"), patch.object(mode, "probe"), patch.object(style.subprocess, "run"):
+            style.choose_layout("scrolling")
+            generated = style.SETTINGS.with_name("window-layout.lua")
+            original = generated.read_text()
+            mode.main(["on", "--workspace", "2"])
+            style.choose_layout("windowed")
+            self.assertTrue(mode.preferences()["desktop"])
+            self.assertEqual(mode.preferences()["exceptions"], [])
+            self.assertEqual(json.loads(style.SETTINGS.read_text())["layout"], "scrolling")
+            self.assertEqual(generated.read_text(), original)
+            for layout in ("dwindle", "scrolling"):
+                style.choose_layout(layout)
+                self.assertFalse(mode.active(mode.preferences()))
+                self.assertEqual(style.current_layout()["layout"], layout)
+                mode.main(["on", "--workspace", "2"])
+            with self.assertRaises(ValueError):
+                style.select("windowed", "layout")
+            style.SETTINGS.write_text('{"layout":"windowed"}')
+            style.generate_layout()
+            self.assertIn('layout = "dwindle"', generated.read_text())
+
     def test_shortcut_dispatch_is_guarded_by_live_layout(self):
         for layout in ['dwindle', 'scrolling']:
             with patch.object(style.subprocess, 'run') as run:
@@ -98,7 +123,7 @@ io.popen = function(command)
     local current = saved[command:match(" get (%a+)$")] or "scrolling"
     return {read=function() return current end, close=function() end}
 end
-for _, spec in ipairs({{"window-layout", "windows", "scrolling", 7}, {"scrolling-width", "window-layout", "half", 4},
+for _, spec in ipairs({{"window-layout", "windows", "scrolling", 8}, {"scrolling-width", "window-layout", "half", 4},
                        {"scrolling-direction", "window-layout", "right", 4}, {"scrolling-focus-fit", "window-layout", "fit", 2},
                        {"scrolling-follow-focus", "window-layout", "no", 2}, {"scrolling-fullscreen", "window-layout", "yes", 2}}) do
     dofile(root .. "/elephant/menus/" .. spec[1] .. ".lua")
@@ -118,6 +143,36 @@ for _, spec in ipairs({{"window-layout", "windows", "scrolling", 7}, {"scrolling
     GetEntries("column")
     assert(calls == before, "typed query reran helper")
 end
+local desktop = false
+local open = io.open
+io.open = function(path, mode)
+    if path:match("/eitr/windowed.json$") then
+        return {read=function() return desktop and "desktop" or "partial" end, close=function() end}
+    end
+    return open(path, mode)
+end
+decoded.desktop = {desktop=true, exceptions={3}}
+decoded.partial = {desktop=false, exceptions={2}}
+dofile(root .. "/elephant/menus/window-layout.lua")
+for _, entry in ipairs(GetEntries("")) do assert(entry.SubMenu ~= "windowed") end
+desktop = true
+assert(#GetEntries("stale") == 0)
+local entries = GetEntries("")
+assert(#entries == 4 and entries[1].SubMenu == "windowed")
+for index = 2, 4 do
+    local entry = entries[index]
+    assert((entry.State[1] == "current") == (entry.Value == "windowed"))
+    assert(entry.Actions.open:find(" set layout " .. entry.Value, 1, true))
+end
+dofile(root .. "/elephant/menus/windowed.lua")
+assert(Parent == "window-layout")
+local checked = false
+for _, entry in ipairs(GetEntries("")) do
+    if entry.Actions.open == "eitr windowed toggle --workspace 3" then checked = entry.State[1] == "current" end
+end
+assert(checked)
+desktop = false
+assert(#GetEntries("") == 0)
 '''
         with tempfile.TemporaryDirectory() as directory:
             environment = {**os.environ, 'EITR_CODE_ROOT': str(REPO), 'EITR_LIBRARY_ROOT': str(REPO / 'distro/lib'),
@@ -141,7 +196,7 @@ end
             result = domain.read('display.topology')
             self.assertEqual(result['windowLayout'], {'layout': 'scrolling'})
 
-    def test_windows_page_dark_light_and_both_layouts(self):
+    def test_windows_page_dark_light_and_all_layouts(self):
         from PIL import Image
         for theme in ['dark', 'light']:
             with self.subTest(theme=theme), tempfile.TemporaryDirectory() as directory:
@@ -150,6 +205,7 @@ end
                 (folder / 'services/FocusMode.qml').write_text('pragma Singleton\nimport QtQuick\nQtObject { property bool enabled: false }\n')
                 tiling = capture_path('SCROLLING', directory, theme + '-tiling.png')
                 scrolling = capture_path('SCROLLING', directory, theme + '-scrolling.png')
+                windowed = capture_path('SCROLLING', directory, theme + '-windowed.png')
                 fixture = '''import QtQuick
 import QtTest
 import Quickshell
@@ -197,11 +253,35 @@ ShellRoot {
    dropdowns[1].commit(0);
    compare(chosen, "third");
    canvas.grabToImage(result => result.saveToFile("SCROLLING"));
-   wait(200); console.log("SCROLLING_RENDER_OK"); Qt.quit();
+   wait(200);
+   const choice = find(page, "windowLayoutChoice");
+   const free = find(page, "windowedOptions");
+   const note = find(page, "windowedWorkspacesNote");
+   Bar.WindowedMode.saved = {desktop: false, exceptions: [2, 7]};
+   const gaps = find(page, "windowGapsSection");
+   verify(!free.visible && note.visible && note.text.includes("2, 7") && gaps.visible);
+   compare(choice.current, "scrolling");
+   Bar.WindowedMode.saved = {desktop: true, exceptions: [3], buttons: "mac", autoHide: true};
+   wait(250);
+   compare(choice.current, "windowed");
+   verify(free.visible && !options.visible && !note.visible && gaps.visible);
+   Bar.WindowedMode.saved = {desktop: true, exceptions: [], buttons: "mac", autoHide: true};
+   wait(100);
+   verify(!gaps.visible);
+   Bar.WindowedMode.saved = {desktop: true, exceptions: [3], buttons: "mac", autoHide: true};
+   wait(150);
+   verify(page.height < window.height - 24);
+   canvas.grabToImage(result => result.saveToFile("WINDOWED"));
+   wait(200);
+   Bar.WindowedMode.saved = {};
+   Bar.DesktopStyle.applyLayout({layout: "windowed"});
+   compare(choice.current, "dwindle");
+   verify(!free.visible && !options.visible && !note.visible);
+   console.log("SCROLLING_RENDER_OK"); Qt.quit();
   }
  }
 }
-'''.replace('LIGHT', 'true' if theme == 'light' else 'false').replace('TILING', str(tiling)).replace('SCROLLING"', str(scrolling) + '"')
+'''.replace('LIGHT', 'true' if theme == 'light' else 'false').replace('TILING', str(tiling)).replace('WINDOWED', str(windowed)).replace('SCROLLING"', str(scrolling) + '"')
                 (folder / 'fixture.qml').write_text(fixture)
                 code, output = render(folder / 'fixture.qml', render_environment(folder, (900, 1200)), 12)
                 self.assertEqual(code, 0, output)
@@ -209,7 +289,7 @@ ShellRoot {
                 self.assertNotIn('FAIL!', output)
                 self.assertNotIn('Error:', output)
                 self.assertNotIn('Unable to assign', output)
-                for image in [tiling, scrolling]:
+                for image in [tiling, scrolling, windowed]:
                     self.assertTrue(image.is_file(), output)
                     with Image.open(image) as captured:
                         self.assertEqual(captured.size, (760, 1600))

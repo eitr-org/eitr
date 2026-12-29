@@ -102,15 +102,18 @@ class WindowedTests(unittest.TestCase):
 
     def test_menu_rows_and_anchors(self):
         rows = json.loads((ROOT / "elephant/menu-rows/style.json").read_text())
+        self.assertFalse(any(row.get("submenu") == "windowed" for row in rows))
+        rows = json.loads((ROOT / "elephant/menu-rows/window-layout.json").read_text())
         self.assertEqual(next(row for row in rows if row["submenu"] == "windowed")["subtext"], ">")
-        mode.main(["on", "--workspace", "2"])
+        mode.main(["on", "--desktop"])
+        mode.main(["off", "--workspace", "2"])
         script = """
         jsonDecode = function(raw)
-            if raw:find('exceptions') then return {exceptions={2}} end
+            if raw:find('exceptions') then return {desktop=true, exceptions={2}} end
             return {}
         end
         dofile("elephant/menus/windowed.lua")
-        assert(Parent=="style")
+        assert(Parent=="window-layout")
         local rows = {}
         for _,entry in ipairs(GetEntries("")) do rows[entry.Text]=entry end
         assert(rows["Workspace 2"].State[1]=="current")

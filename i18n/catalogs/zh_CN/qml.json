@@ -1074,7 +1074,6 @@
   "dddd, d MMMM": "M月d日 dddd",
   "ddd MMM dd hh:mm AP": "ddd MMM dd hh:mm AP",
   "fingerprint fido tpm firewall authentication": "指纹 fido tpm 防火墙 身份验证",
-  "gaps corners rounded square shape animations effects tiling scrolling columns direction focus width": "间隙 圆角 圆角 方形 形状 动画 特效 平铺 滚动 列 方向 焦点 宽度",
   "good afternoon": "下午好",
   "good evening": "晚上好",
   "good morning": "早上好",
@@ -1443,14 +1442,14 @@
   "Auto-hide dock": "自动隐藏快捷栏",
   "Close, minimize, maximize and tile, starting at the outer edge.": "从外向内依次为关闭、最小化、最大化和平铺。",
   "Mac (left)": "Mac（左侧）",
-  "Move and resize windows freely.": "自由移动窗口和调整大小。",
   "Reveal the dock at the opposite edge without changing the bar.": "在对侧边缘显示快捷栏，桌面栏保持不变。",
-  "Set all workspaces at once, then adjust individual ones below.": "先统一设置所有工作区，再在下方单独调整。",
   "Title bar buttons": "标题栏按钮",
-  "Title bars and dock": "标题栏和快捷栏",
-  "Whole desktop": "整个桌面",
   "Windowed": "窗口模式",
-  "Windowed workspaces": "窗口模式工作区",
   "Windows (right)": "Windows（右侧）",
-  "floating title bars minimize maximize dock": "浮动 标题栏 最小化 最大化 快捷栏"
+  "Keep these workspaces tiled": "保持平铺的工作区",
+  "Windowed on workspaces %1": "使用窗口模式的工作区 %1",
+  "gaps corners rounded square shape animations effects tiling scrolling windowed floating title bars minimize maximize dock columns direction focus width": "间隙 圆角 圆角 方形 形状 动画 特效 平铺 滚动 列 方向 焦点 宽度 窗口模式 浮动 标题栏 最小化 最大化 快捷栏",
+  "Arrange windows in scrolling columns": "按滚动列排列窗口",
+  "Move and resize windows freely, with title bars": "自由移动带标题栏的窗口并调整大小",
+  "Split windows into tiles": "将窗口分割平铺"
 }

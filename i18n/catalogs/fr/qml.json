@@ -1074,7 +1074,6 @@
   "dddd, d MMMM": "dddd d MMMM",
   "ddd MMM dd hh:mm AP": "ddd MMM dd hh:mm AP",
   "fingerprint fido tpm firewall authentication": "empreinte fido tpm pare-feu authentification",
-  "gaps corners rounded square shape animations effects tiling scrolling columns direction focus width": "espacements coins arrondis carrés forme animations effets mosaïque défilement colonnes direction focus largeur",
   "good afternoon": "bon après-midi",
   "good evening": "bonsoir",
   "good morning": "bonjour",
@@ -1443,14 +1442,14 @@
   "Auto-hide dock": "Masquer automatiquement le dock",
   "Close, minimize, maximize and tile, starting at the outer edge.": "Depuis le bord extérieur, fermer, réduire, agrandir et placer en mosaïque.",
   "Mac (left)": "Mac (gauche)",
-  "Move and resize windows freely.": "Déplacez et redimensionnez librement les fenêtres.",
   "Reveal the dock at the opposite edge without changing the bar.": "Affichez le dock au bord opposé sans modifier la barre.",
-  "Set all workspaces at once, then adjust individual ones below.": "Réglez tous les espaces de travail, puis ajustez-les un par un ci-dessous.",
   "Title bar buttons": "Boutons de la barre de titre",
-  "Title bars and dock": "Barres de titre et dock",
-  "Whole desktop": "Tout le bureau",
   "Windowed": "Mode fenêtré",
-  "Windowed workspaces": "Espaces en mode fenêtré",
   "Windows (right)": "Windows (droite)",
-  "floating title bars minimize maximize dock": "flottant barres de titre réduire agrandir dock"
+  "Keep these workspaces tiled": "Garder ces espaces en mosaïque",
+  "Windowed on workspaces %1": "Mode fenêtré sur les espaces %1",
+  "gaps corners rounded square shape animations effects tiling scrolling windowed floating title bars minimize maximize dock columns direction focus width": "espacements coins arrondis carrés forme animations effets mosaïque défilement colonnes direction focus largeur Mode fenêtré flottant barres de titre réduire agrandir dock",
+  "Arrange windows in scrolling columns": "Organiser les fenêtres en colonnes défilantes",
+  "Move and resize windows freely, with title bars": "Déplacer et redimensionner librement les fenêtres avec des barres de titre",
+  "Split windows into tiles": "Organiser les fenêtres en mosaïque"
 }

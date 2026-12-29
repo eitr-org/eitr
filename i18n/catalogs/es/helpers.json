@@ -2022,5 +2022,6 @@
   "Windows · Close window to disconnect": "Windows · Cierra para desconectar",
   "Windows · Hold Ctrl+Shift": "Windows · Mantén Ctrl+Mayús",
   "Right Ctrl release · Ctrl+Alt+Enter fullscreen": "Ctrl der. soltar · Ctrl+Alt+Intro pant. completa",
-  "Title bars will return after the next Eitr update. You can still move, resize and minimize windows.": "Las barras de título volverán tras la próxima actualización de Eitr. Aún puedes mover, redimensionar y minimizar ventanas."
+  "Title bars will return after the next Eitr update. You can still move, resize and minimize windows.": "Las barras de título volverán tras la próxima actualización de Eitr. Aún puedes mover, redimensionar y minimizar ventanas.",
+  "Windowed": "Modo ventana"
 }

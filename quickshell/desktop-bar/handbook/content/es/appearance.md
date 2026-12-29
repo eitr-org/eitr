@@ -6,7 +6,9 @@ Con Gota arriba o abajo, los carruseles de temas y fondos se despliegan desde la
 
 ## Distribución de ventanas
 
-Elige **Mosaico** (predeterminado, dwindle de Hyprland) o **Desplazamiento** en **Configuración > Ventanas > Distribución de ventanas** o **Walker > Configuración > Escritorio > Ventanas > Distribución de ventanas**. Desplazamiento organiza las ventanas en columnas sobre una cinta móvil. La selección se guarda localmente y persiste tras cambios de tema, recargas y reinicios; los cambios recargan la configuración del compositor sin reiniciar la sesión.
+**Configuración > Escritorio > Ventanas > Distribución de ventanas** — Mosaico · Desplazamiento · [Modo ventana](handbook:windowed)
+
+Mosaico (dwindle de Hyprland) es la opción predeterminada. Desplazamiento organiza las ventanas en columnas sobre una cinta móvil. La selección se guarda localmente y persiste tras cambios de tema, recargas y reinicios; los cambios recargan la configuración del compositor sin reiniciar la sesión.
 
 Desplazamiento muestra Dirección (Derecha, Izquierda, Abajo, Arriba), Anchura predeterminada de columna (Un tercio, Mitad, Dos tercios, Completa) y Ajuste del foco. Centrar centra la columna enfocada; Ajustar la muestra con el mínimo movimiento. Seguir el foco permite mover la cinta al cambiar el foco, incluidos los clics. Pantalla completa con una columna permite que una columna única ocupe la pantalla, sin activar la pantalla completa de la aplicación. Valores predeterminados: Derecha, Mitad, Ajustar y ambos interruptores activados. Las opciones se conservan al volver a Mosaico. El menú Distribución de ventanas de Walker ofrece cada una como submenú.
 

@@ -19,6 +19,7 @@ from eitr_workspaces import preferences as workspace_preferences, DEFAULTS as WO
 from eitr_choice_lists import (WINDOW_GAPS, WINDOW_LAYOUTS, SCROLLING_DIRECTIONS,
                                SCROLLING_WIDTHS, SCROLLING_FOCUS_FIT, WORKSPACE_MODES)
 import subprocess
+import eitr_windowed
 
 SETTINGS = user_config("eitr/style.json")
 DEFINITIONS = Path(__file__).resolve().parent.parent / "corner-styles.json"
@@ -67,7 +68,7 @@ def write_generated(name, content):
             os.unlink(temporary)
 
 
-LAYOUT_CHOICES = {"layout": WINDOW_LAYOUTS, "scrollDirection": SCROLLING_DIRECTIONS,
+LAYOUT_CHOICES = {"layout": tuple(choice for choice in WINDOW_LAYOUTS if choice["id"] != "windowed"), "scrollDirection": SCROLLING_DIRECTIONS,
                   "scrollWidth": SCROLLING_WIDTHS, "scrollFocusFit": SCROLLING_FOCUS_FIT}
 LAYOUT_DEFAULTS = {"layout": "dwindle", "scrollDirection": "right", "scrollWidth": "half",
                    "scrollFocusFit": "fit", "scrollFollowFocus": "yes", "scrollFullscreen": "yes"}
@@ -136,6 +137,17 @@ def select(value, key="corners"):
             print(tr('Saved desktop style, but refresh failed: {error}', error=f'{error}'), file=sys.stderr)
 
 
+def choose_layout(value):
+    if value == "windowed":
+        eitr_windowed.main(["on", "--desktop"])
+        return
+    if value not in {choice["id"] for choice in LAYOUT_CHOICES["layout"]}:
+        raise ValueError("Unknown desktop style")
+    if eitr_windowed.active(eitr_windowed.preferences()):
+        eitr_windowed.main(["off"])
+    select(value, "layout")
+
+
 def main():
     if len(sys.argv) >= 3 and sys.argv[2] in WORKSPACE_DEFAULTS:
         key = sys.argv[2]
@@ -151,7 +163,10 @@ def main():
     if len(sys.argv) >= 3 and sys.argv[2] in LAYOUT_DEFAULTS:
         key = sys.argv[2]
         if len(sys.argv) == 4 and sys.argv[1] == "set":
-            select(sys.argv[3], key)
+            if key == "layout":
+                choose_layout(sys.argv[3])
+            else:
+                select(sys.argv[3], key)
         elif sys.argv[1] != "get" or len(sys.argv) != 3:
             raise ValueError("Usage: desktop-style.py get KEY | set KEY VALUE")
         print(current_layout()[key])
@@ -189,5 +204,5 @@ def main():
 if __name__ == "__main__":
     try:
         main()
-    except (OSError, ValueError, KeyError) as error:
+    except (OSError, ValueError, KeyError, RuntimeError, subprocess.SubprocessError) as error:
         raise SystemExit(str(error))

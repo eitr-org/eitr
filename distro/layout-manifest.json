@@ -9,7 +9,7 @@
     {"pattern": "elephant/menus/windowed.lua", "class": "C", "runtime": true},
     {"pattern": "elephant/windowed-state.lua", "class": "C", "runtime": true},
     {"pattern": "walker/themes/current/item_menus-windowed.xml", "class": "C", "runtime": true},
-    {"pattern": "quickshell/desktop-bar/settings/SettingsWindowedPage.qml", "class": "C", "runtime": true},
+    {"pattern": "quickshell/desktop-bar/settings/SettingsWindowedOptions.qml", "class": "C", "runtime": true},
     {"pattern": "quickshell/desktop-bar/services/WindowedMode.qml", "class": "C", "runtime": true},
     {"pattern": "distro/pkg/eitr-hyprbars/PKGBUILD", "class": "C", "runtime": false},
     {"pattern": "eitr/windowed.json", "class": "P", "runtime": false},

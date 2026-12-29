@@ -5500,6 +5500,9 @@ msgstr "WiFi プロファイルは通常ファイルである必要がありま�
 msgid "WiFi profiles changed during restore."
 msgstr "復元中に Wi-Fi プロファイルが変更されました。"
 
+msgid "Windowed"
+msgstr "ウィンドウモード"
+
 msgid "Windows 10 Pro (out of support since October 2025)"
 msgstr "Windows 10 Pro（2025 年 10 月サポート終了）"
 

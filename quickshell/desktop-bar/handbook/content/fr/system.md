@@ -28,11 +28,10 @@ Utilisez les noms de page ci-dessous. Les chapitres liés expliquent les étapes
 | Saisie | [Saisie](handbook:devices) |
 | Apparence — Thème et fond d’écran, Polices et curseur, Terminal | [Apparence](handbook:appearance) |
 | Barre de bureau | [Barre de bureau](handbook:desktop-bar) |
-| Fenêtres | [Fenêtres](handbook:appearance) |
+| Fenêtres > Disposition des fenêtres | [Fenêtres](handbook:appearance) · [Mode fenêtré](handbook:windowed) |
 | Écran de verrouillage | [Écran de verrouillage](handbook:appearance) |
 | Notifications | [Notifications](handbook:information) |
 | Focus | [Focus](handbook:focus) |
-| Mode fenêtré | [Mode fenêtré](handbook:windowed) |
 | Assistant IA | [Assistant IA](handbook:development) |
 | Raccourcis clavier | [Raccourcis clavier](handbook:shortcuts) |
 | Règles de fenêtres | [Règles de fenêtres](handbook:apps) |

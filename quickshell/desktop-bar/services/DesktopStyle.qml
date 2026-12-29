@@ -20,7 +20,7 @@ QtObject {
     }
     function applyLayout(preference) {
         const defaults = {layout: "dwindle", scrollDirection: "right", scrollWidth: "half", scrollFocusFit: "fit", scrollFollowFocus: "yes", scrollFullscreen: "yes"};
-        const choices = {layout: ChoiceLists.windowLayouts, scrollDirection: ChoiceLists.scrollingDirections, scrollWidth: ChoiceLists.scrollingWidths, scrollFocusFit: ChoiceLists.scrollingFocusFit};
+        const choices = {layout: ChoiceLists.windowLayouts.filter(choice => choice.id !== "windowed"), scrollDirection: ChoiceLists.scrollingDirections, scrollWidth: ChoiceLists.scrollingWidths, scrollFocusFit: ChoiceLists.scrollingFocusFit};
         for (const key of Object.keys(defaults)) {
             const options = choices[key] ? ChoiceLists.ids(choices[key]) : ["yes", "no"];
             if (options.includes(preference[key])) defaults[key] = preference[key];

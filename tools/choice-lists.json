@@ -256,6 +256,11 @@
       "id": "scrolling",
       "label": "Scrolling",
       "description": "Arrange windows in scrolling columns"
+    },
+    {
+      "id": "windowed",
+      "label": "Windowed",
+      "description": "Move and resize windows freely, with title bars"
     }
   ],
   "scrolling_directions": [

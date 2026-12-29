@@ -28,11 +28,10 @@
 | 输入 | [输入](handbook:devices) |
 | 外观 — 主题与壁纸、字体与光标、终端 | [外观](handbook:appearance) |
 | 桌面栏 | [桌面栏](handbook:desktop-bar) |
-| 窗口 | [窗口](handbook:appearance) |
+| 窗口 > 窗口布局 | [窗口](handbook:appearance) · [窗口模式](handbook:windowed) |
 | 锁屏 | [锁屏](handbook:appearance) |
 | 通知 | [通知](handbook:information) |
 | Focus | [Focus](handbook:focus) |
-| 窗口模式 | [窗口模式](handbook:windowed) |
 | AI 助手 | [AI 助手](handbook:development) |
 | 按键绑定 | [按键绑定](handbook:shortcuts) |
 | 窗口规则 | [窗口规则](handbook:apps) |

@@ -2022,5 +2022,6 @@
   "Windows · Close window to disconnect": "Windows · Feche para desconectar",
   "Windows · Hold Ctrl+Shift": "Windows · Segure Ctrl+Shift",
   "Right Ctrl release · Ctrl+Alt+Enter fullscreen": "Ctrl direito libera · Ctrl+Alt+Enter tela cheia",
-  "Title bars will return after the next Eitr update. You can still move, resize and minimize windows.": "As barras de título voltarão após a próxima atualização do Eitr. Você ainda pode mover, redimensionar e minimizar janelas."
+  "Title bars will return after the next Eitr update. You can still move, resize and minimize windows.": "As barras de título voltarão após a próxima atualização do Eitr. Você ainda pode mover, redimensionar e minimizar janelas.",
+  "Windowed": "Modo janela"
 }

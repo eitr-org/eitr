@@ -1,9 +1,12 @@
 import ".."
 import QtQuick
+import "../PanelStyle.js" as PanelStyle
 import Eitr as Eitr
 import "../ChoiceLists.js" as ChoiceLists
 
 Column {
+    id: page
+    readonly property string layout: WindowedMode.desktop ? "windowed" : DesktopStyle.windowLayout.layout
     required property var context
     readonly property var view: context
     readonly property var styleModel: context.styleState
@@ -16,7 +19,7 @@ Column {
         foreground: view.foreground
         ControlRow {
             text: Eitr.I18n.tr("Window layout")
-            description: Eitr.I18n.tr((ChoiceLists.windowLayouts.find(choice => choice.id === DesktopStyle.windowLayout.layout) || {}).description || "")
+            description: Eitr.I18n.tr((ChoiceLists.windowLayouts.find(choice => choice.id === page.layout) || {}).description || "")
             foreground: view.foreground
             ChoiceSegmented {
                 objectName: "windowLayoutChoice"
@@ -24,14 +27,36 @@ Column {
                 foreground: view.foreground; background: SettingsInk.background; gold: SettingsInk.gold
 
                 choices: ChoiceLists.windowLayouts
-                current: DesktopStyle.windowLayout.layout
+                current: page.layout
+                available: !WindowedMode.busy && !DesktopStyle.save.running
                 onChosen: value => { if (view.live) DesktopStyle.selectLayout("layout", value); }
             }
+        }
+        Text {
+            objectName: "windowedWorkspacesNote"
+            width: parent.width
+            visible: !WindowedMode.desktop && WindowedMode.exceptions.length > 0
+            text: Eitr.I18n.tr("Windowed on workspaces %1", [WindowedMode.exceptions.join(", ")])
+            color: view.foreground
+            font.family: DesktopFonts.family; font.pixelSize: PanelStyle.bodySize
+            elide: Text.ElideRight
+        }
+        SettingsWindowedOptions {
+            objectName: "windowedOptions"
+            context: page.view
+            visible: page.layout === "windowed"
+        }
+        Text {
+            width: parent.width; wrapMode: Text.WordWrap
+            color: view.foreground
+            font.family: DesktopFonts.family; font.pixelSize: PanelStyle.bodySize
+            visible: text !== ""
+            text: WindowedMode.error
         }
         Column {
             objectName: "scrollingOptions"
             width: parent.width; spacing: 8
-            visible: DesktopStyle.windowLayout.layout === "scrolling"
+            visible: page.layout === "scrolling"
             // The three scrolling choices sit side by side, each describing its current value.
             Row {
                 width: parent.width
@@ -93,6 +118,9 @@ Column {
         foreground: view.foreground
         visible: view.page === "windows"
         SettingsChoiceSection {
+            // Floating windows have no gaps; they matter only while some workspaces stay tiled.
+            objectName: "windowGapsSection"
+            visible: page.layout !== "windowed" || WindowedMode.exceptions.length > 0
             SettingsTarget { objectName: "setting-windows-window-gaps" }
             text: Eitr.I18n.tr("Window gaps")
             description: Eitr.I18n.tr((ChoiceLists.windowGaps.find(choice => choice.id === DesktopStyle.gaps) || {}).description || "")

@@ -2779,17 +2779,6 @@
         "submenu": "lockscreen"
       },
       {
-        "text": "Windowed",
-        "subtext": ">",
-        "keywords": [
-          "floating",
-          "title bars",
-          "dock"
-        ],
-        "icon": "󰖲",
-        "submenu": "windowed"
-      },
-      {
         "text": "Windows",
         "subtext": ">",
         "keywords": [
@@ -2797,7 +2786,11 @@
           "gaps",
           "workspaces",
           "tiling",
-          "scrolling"
+          "scrolling",
+          "windowed",
+          "floating",
+          "title bars",
+          "dock"
         ],
         "icon": "󰍹",
         "submenu": "windows"
@@ -3473,6 +3466,17 @@
           "scrolling"
         ],
         "submenu": "scrolling-fullscreen"
+      },
+      {
+        "text": "Windowed options",
+        "subtext": ">",
+        "icon": "󰖲",
+        "keywords": [
+          "title bars",
+          "dock",
+          "workspaces"
+        ],
+        "submenu": "windowed"
       }
     ],
     "windows-vm": [
@@ -3861,7 +3865,7 @@
     "webapps": "install",
     "window-gaps": "windows",
     "window-layout": "windows",
-    "windowed": "style",
+    "windowed": "window-layout",
     "windows-vm": "install",
     "windows": "style",
     "workspace-always-show": "workspaces",
@@ -10234,27 +10238,6 @@
       "key": "9759c89765b9090024bb1a995e38490b6dec438cd2ae2f802bc60fcef4595b76",
       "provider": "menus:style",
       "identifier": "style:4",
-      "text": "Windowed",
-      "subtext": ">",
-      "icon": "󰖲",
-      "actions": [],
-      "keywords": [
-        "floating",
-        "title bars",
-        "dock",
-        "Windowed",
-        "Windowed"
-      ],
-      "menus": [
-        "settings",
-        "main"
-      ],
-      "submenu": "windowed"
-    },
-    {
-      "key": "a0509ac3a7a6e81fcbe51e6e6d16d66d6018dd28cb3c8fff0fc5a70c80ac9589",
-      "provider": "menus:style",
-      "identifier": "style:5",
       "text": "Windows",
       "subtext": ">",
       "icon": "󰍹",
@@ -10265,6 +10248,10 @@
         "workspaces",
         "tiling",
         "scrolling",
+        "windowed",
+        "floating",
+        "title bars",
+        "dock",
         "Windows",
         "Windows"
       ],
@@ -10275,9 +10262,9 @@
       "submenu": "windows"
     },
     {
-      "key": "9acfba9dd68576126807142dc4da7848b24a8e4cc88c3093f3a9bc6bbcb56295",
+      "key": "a0509ac3a7a6e81fcbe51e6e6d16d66d6018dd28cb3c8fff0fc5a70c80ac9589",
       "provider": "menus:style",
-      "identifier": "style:6",
+      "identifier": "style:5",
       "text": "Eitr Store",
       "subtext": "Browse themes, plugins and lockscreens",
       "icon": "󰸌",
@@ -11587,6 +11574,29 @@
         "main"
       ],
       "submenu": "scrolling-fullscreen"
+    },
+    {
+      "key": "129bde49b51525a53f06db8c602cf9af2de3dbeb1646f19479ef22a9815e3324",
+      "provider": "menus:window-layout",
+      "identifier": "window-layout:5",
+      "text": "Windowed options",
+      "subtext": ">",
+      "icon": "󰖲",
+      "actions": [],
+      "keywords": [
+        "title bars",
+        "dock",
+        "workspaces",
+        "Windowed options",
+        "Windowed options"
+      ],
+      "menus": [
+        "windows",
+        "style",
+        "settings",
+        "main"
+      ],
+      "submenu": "windowed"
     },
     {
       "key": "78d54a8e1a7b77670cf5f605668ebebf6a4e27f94a050768fcd90800e017d320",

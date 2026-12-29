@@ -230,7 +230,7 @@ SettingsWindowsPage settings/SettingsWindowsPage.qml
 SettingsIdleSheet settings/SettingsIdleSheet.qml
 SettingsLockscreenPage settings/SettingsLockscreenPage.qml
 SettingsNotificationsPage settings/SettingsNotificationsPage.qml
-SettingsWindowedPage settings/SettingsWindowedPage.qml
+SettingsWindowedOptions settings/SettingsWindowedOptions.qml
 SettingsFocusPage settings/SettingsFocusPage.qml
 OutlinedFrame components/OutlinedFrame.qml
 OutlinedTextField components/OutlinedTextField.qml

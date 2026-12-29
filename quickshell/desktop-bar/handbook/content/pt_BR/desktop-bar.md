@@ -20,7 +20,9 @@ Abrir um painel faz crescer um cartão a partir da sua ilha (para o lado livre: 
 
 Os ícones de estado mantêm o botão manual de mostrar/ocultar.
 
-Em Configurações > Janelas, o layout e os monitores usam escolhas com dois botões. O número de áreas de trabalho e Sempre mostrar usam listas suspensas; Sempre mostrar oferece de 2 até a quantidade atual. As descrições explicam cada ajuste, incluindo o layout selecionado e as opções de rolagem.
+**Configurações > Área de trabalho > Janelas > Layout das janelas** — Ladrilhos · Rolagem · [Modo janela](handbook:windowed)
+
+Monitores oferece duas opções. O número de áreas de trabalho e Sempre mostrar usam listas suspensas; Sempre mostrar oferece de 2 até a quantidade atual. As descrições explicam cada ajuste, incluindo o layout selecionado e as opções de rolagem.
 
 ## Atualizações
 

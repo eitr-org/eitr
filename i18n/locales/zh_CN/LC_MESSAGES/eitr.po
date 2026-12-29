@@ -5500,6 +5500,9 @@ msgstr "WiFi 配置文件必须是常规文件：{path}"
 msgid "WiFi profiles changed during restore."
 msgstr "Wi-Fi 配置在还原期间发生了变化。"
 
+msgid "Windowed"
+msgstr "窗口模式"
+
 msgid "Windows 10 Pro (out of support since October 2025)"
 msgstr "Windows 10 Pro（2025 年 10 月起停止支持）"
 

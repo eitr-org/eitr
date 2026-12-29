@@ -2,7 +2,11 @@
 
 ![Modo janela](assets/windowed.png)
 
-O padrão é o mosaico. Em Configurações ou no Walker, abra Configurações > Área de trabalho > Modo janela. Escolha todas as áreas ou números individuais. SUPER + Ctrl + Shift + W alterna a área numerada atual. O Focus tem prioridade temporária.
+**Configurações > Área de trabalho > Janelas > Layout das janelas > Modo janela**
+
+Selecione os números das áreas que devem continuar em ladrilhos. O botão de ladrilhos usa o layout anterior. Escolher Ladrilhos ou Rolagem desativa o modo janela em todas as áreas. Se apenas algumas usarem o modo janela, seus números aparecerão abaixo do seletor. No Walker, abra Opções do modo janela para acessar os mesmos controles.
+
+SUPER + Ctrl + Shift + W alterna a área numerada atual. O Focus tem prioridade temporária.
 
 Arraste a barra de título para mover a janela. Com SUPER, arraste com o botão esquerdo para mover ou com o direito para redimensionar, mesmo sem barra. Escolha Mac à esquerda ou Windows à direita. A partir dessa borda, os botões fecham, minimizam, maximizam e colocam em mosaico. Clique duas vezes para maximizar ou restaurar. O mosaico remove a barra e mantém essa janela lado a lado até sair do modo janela. Apps com moldura própria podem ficar sem barra extra.
 
