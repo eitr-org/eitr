@@ -76,8 +76,15 @@ function activationTarget(entry) {
 
 // The hyprctl call that focuses or closes one window. Hyprland's Lua config only
 // accepts hl.dsp calls; the old "focuswindow address:" form is silently ignored.
-function windowCommand(action, address) {
+function minimized(client) {
+    return !!(client && client.workspace && client.workspace.name === "special:minimized"
+        && Array.isArray(client.tags) && client.tags.some(tag => /^eitr-minimized-[1-9][0-9]*$/.test(tag)));
+}
+
+function windowCommand(action, address, client) {
     if (!/^0x[0-9a-fA-F]+$/.test(String(address))) return [];
+    if (action === "focus" && minimized(client))
+        return ["hyprctl", "eval", 'eitr_windowed.restore("' + address + '")'];
     var call = action === "close" ? "hl.dsp.window.close" : "hl.dsp.focus";
     return ["hyprctl", "dispatch", call + '({ window = "address:' + address + '" })'];
 }
@@ -109,11 +116,11 @@ function previewWindows(entry, toplevels) {
             : Array.isArray(client.size) && client.size.length === 2 ? client.size : [16, 10];
         return {
             address: client.address,
-            title: title,
+            title: minimized(client) ? "  " + title : title,
             active: client.focusHistoryID === 0,
             workspaceId: client.workspace ? client.workspace.id : 0,
             size: size,
-            wayland: toplevel ? (toplevel.wayland || null) : null
+            wayland: toplevel && !minimized(client) ? (toplevel.wayland || null) : null
         };
     });
 }

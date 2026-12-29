@@ -180,6 +180,8 @@ def select(family):
     if family not in installed():
         raise ValueError(tr('This font is no longer installed'))
     write_settings(STATE, {'family': family})
+    from eitr_windowed import refresh_style
+    refresh_style()
     sync()
     for generator in ('walker', 'swayosd'):
         subprocess.run(['bash', str(SCRIPT.parents[2] / f'themes/{generator}.sh')], check=True, timeout=20)

@@ -3,6 +3,7 @@ eitr-artwork
 eitr-cmux-tui-bin
 eitr-sunshine
 stockfish
+eitr-hyprbars
 eitr-lockscreen-clockwork-neo-orbital
 eitr-lockscreen-clockwork-tape
 eitr-lockscreen-girl-coffee

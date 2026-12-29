@@ -32,6 +32,7 @@ Utilisez les noms de page ci-dessous. Les chapitres liés expliquent les étapes
 | Écran de verrouillage | [Écran de verrouillage](handbook:appearance) |
 | Notifications | [Notifications](handbook:information) |
 | Focus | [Focus](handbook:focus) |
+| Mode fenêtré | [Mode fenêtré](handbook:windowed) |
 | Assistant IA | [Assistant IA](handbook:development) |
 | Raccourcis clavier | [Raccourcis clavier](handbook:shortcuts) |
 | Règles de fenêtres | [Règles de fenêtres](handbook:apps) |

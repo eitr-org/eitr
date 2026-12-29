@@ -32,6 +32,7 @@
 | ロック画面 | [ロック画面](handbook:appearance) |
 | 通知 | [通知](handbook:information) |
 | フォーカス | [フォーカス](handbook:focus) |
+| ウィンドウモード | [ウィンドウモード](handbook:windowed) |
 | AIアシスタント | [AIアシスタント](handbook:development) |
 | キーバインド | [キーバインド](handbook:shortcuts) |
 | ウィンドウルール | [ウィンドウルール](handbook:apps) |

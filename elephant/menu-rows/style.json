@@ -50,6 +50,17 @@
     "submenu": "lockscreen"
   },
   {
+    "text": "Windowed",
+    "subtext": ">",
+    "keywords": [
+      "floating",
+      "title bars",
+      "dock"
+    ],
+    "icon": "󰖲",
+    "submenu": "windowed"
+  },
+  {
     "text": "Windows",
     "subtext": ">",
     "keywords": [

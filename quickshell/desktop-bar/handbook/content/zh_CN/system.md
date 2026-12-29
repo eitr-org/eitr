@@ -32,6 +32,7 @@
 | 锁屏 | [锁屏](handbook:appearance) |
 | 通知 | [通知](handbook:information) |
 | Focus | [Focus](handbook:focus) |
+| 窗口模式 | [窗口模式](handbook:windowed) |
 | AI 助手 | [AI 助手](handbook:development) |
 | 按键绑定 | [按键绑定](handbook:shortcuts) |
 | 窗口规则 | [窗口规则](handbook:apps) |

@@ -129,6 +129,8 @@ Long lists scroll along the dock. Both the dock and its preview card follow Blur
 
 **Dock** in **Settings > Desktop Bar** turns it off or on. **Dock previews** on the same Behaviour tab turns live window previews off or on (on by default; when off, the hover card lists window titles only). The `dock` and `dockPreviews` settings in `bar-settings.json` both default to `"yes"`. There is no dock shortcut.
 
+[Windowed](handbook:windowed) — SUPER + Ctrl + M minimizes a Windowed window. Click its dock icon or select its preview to return to the original workspace. The dock stays enabled while any workspace uses Windowed. Auto-hide dock works independently of the desktop bar.
+
 Pinned apps stay at full opacity with no dots when closed; click one to launch it in its own application scope. Right-click an icon for Keep in Dock / Remove from Dock, New Window (when a desktop entry is available), and Close or Close All Windows. Escape or a click outside dismisses the menu. Apps without a desktop entry cannot be pinned.
 
 Drag icons along the dock to reorder pins. Drag a running app into the pinned section to keep it there, or drag a pin past that section to remove it. Other icons make room with a short animation (instant with Reduce motion); unpinned apps retain Hyprland’s window order. A thin divider separates pins from other running apps only when both sections contain apps. Menus and drags keep the dock revealed.

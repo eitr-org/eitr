@@ -190,6 +190,14 @@
     }
   },
   {
+    "text": "Minimize Window",
+    "subtext": "SUPER + Ctrl + M",
+    "icon": "󰖲",
+    "actions": {
+      "open": "hyprctl eval 'if eitr_windowed then eitr_windowed.minimize() end'"
+    }
+  },
+  {
     "text": "Move column left (scrolling only)",
     "subtext": "SUPER + ALT + SHIFT + Left",
     "icon": "󰍹",
@@ -339,6 +347,14 @@
     "icon": "󰊓",
     "actions": {
       "open": "hyprctl dispatch 'hl.dsp.window.fullscreen()'"
+    }
+  },
+  {
+    "text": "Toggle Windowed",
+    "subtext": "SUPER + Ctrl + Shift + W",
+    "icon": "󰖲",
+    "actions": {
+      "open": "hyprctl eval 'local ws = hl.get_active_workspace(); if ws and (ws.id or 0) > 0 then hl.exec_cmd(\"eitr windowed toggle --workspace \" .. ws.id) end'"
     }
   },
   {

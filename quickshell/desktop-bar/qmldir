@@ -6,6 +6,7 @@ singleton FocusTimer 1.0 services/FocusTimer.qml
 singleton ClockTimers 1.0 services/ClockTimers.qml
 singleton PluginRegistry 1.0 plugins/PluginRegistry.qml
 singleton SpectrumProvider 1.0 services/SpectrumProvider.qml
+singleton WindowedMode 1.0 services/WindowedMode.qml
 singleton FocusMode 1.0 services/FocusMode.qml
 singleton EventSounds 1.0 services/EventSounds.qml
 singleton LevelMoments 1.0 services/LevelMoments.qml
@@ -229,6 +230,7 @@ SettingsWindowsPage settings/SettingsWindowsPage.qml
 SettingsIdleSheet settings/SettingsIdleSheet.qml
 SettingsLockscreenPage settings/SettingsLockscreenPage.qml
 SettingsNotificationsPage settings/SettingsNotificationsPage.qml
+SettingsWindowedPage settings/SettingsWindowedPage.qml
 SettingsFocusPage settings/SettingsFocusPage.qml
 OutlinedFrame components/OutlinedFrame.qml
 OutlinedTextField components/OutlinedTextField.qml

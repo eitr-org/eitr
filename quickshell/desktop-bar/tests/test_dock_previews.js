@@ -101,3 +101,19 @@ test('previewCardGeometry follows each dock edge and clamps inside the screen', 
     assert.equal(right.x, 948 - 300 - 8);
     assert.equal(right.y, 400 + 18 - 90);
 });
+
+test('minimized windows stay grouped and restore only by validated address', () => {
+    const client = {address: '0xabc', workspace: {name: 'special:minimized', id: -99},
+        class: 'Editor', title: 'Draft', tags: ['eitr-windowed', 'eitr-minimized-7']};
+    const entry = context.groups([client], 1, [])[0];
+    assert.equal(context.activationTarget(entry), client);
+    const preview = context.previewWindows(entry, [{address: 'abc', wayland: {}}])[0];
+    assert.equal(preview.wayland, null);
+    assert.match(preview.title, /Draft/);
+    assert.deepEqual(Array.from(context.windowCommand('focus', preview.address, client)),
+        ['hyprctl', 'eval', 'eitr_windowed.restore("0xabc")']);
+    assert.equal(context.windowCommand('focus', 'bad address', client).length, 0);
+    assert.equal(context.windowCommand('close', client.address, client)[1], 'dispatch');
+    client.tags = [];
+    assert.equal(context.windowCommand('focus', client.address, client)[1], 'dispatch');
+});

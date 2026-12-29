@@ -175,7 +175,7 @@ ShellRoot {
     property bool barDock: true
     property bool barDockPreviews: true
     property bool barCollapseIcons: true
-    DockClients { id: dockClients; observing: shell.barDock && !FocusMode.enabled }
+    DockClients { id: dockClients; observing: (shell.barDock || WindowedMode.enabled) && !FocusMode.enabled }
     property string barMediaStyle: "bars"
     property string barClock: "12h"
     // Drop's online lyrics from LRCLIB, off until the owner allows it.

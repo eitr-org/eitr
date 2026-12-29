@@ -130,6 +130,8 @@ Cliquez sur une icône du dock pour activer la fenêtre utilisée le plus récem
 
 **Dock** dans **Paramètres > Barre de bureau** l’active ou le désactive. **Aperçus du dock** dans le même onglet active ou désactive les aperçus en direct (activés par défaut ; désactivés, la carte n’affiche que les titres). Les réglages `dock` et `dockPreviews` dans `bar-settings.json` valent `"yes"` par défaut. Il n’y a pas de raccourci pour le dock.
 
+[Mode fenêtré](handbook:windowed) — SUPER + Ctrl + M réduit la fenêtre. Cliquez sur son icône du dock ou choisissez son aperçu pour revenir à l’espace initial. Le dock reste actif tant qu’un espace utilise le mode fenêtré. Il se masque indépendamment de la barre.
+
 Les applications épinglées restent entièrement opaques et sans points lorsqu’elles sont fermées ; cliquez pour les lancer dans leur propre scope d’application. Un clic droit propose Garder dans le Dock / Retirer du Dock, Nouvelle fenêtre (si une entrée de bureau existe) et Fermer ou Fermer toutes les fenêtres. Échap ou un clic à l’extérieur ferme le menu. Les applications sans entrée de bureau ne peuvent pas être épinglées.
 
 Faites glisser les icônes le long du dock pour réordonner les applications épinglées. Glissez une application ouverte dans la section épinglée pour l’y garder, ou sortez une application de cette section pour la détacher. Les autres icônes libèrent la place avec une courte animation (instantanée avec Réduire les animations) ; les applications non épinglées conservent l’ordre des fenêtres de Hyprland. Un fin séparateur apparaît seulement si les deux sections contiennent des applications. Les menus et les déplacements maintiennent le dock visible.

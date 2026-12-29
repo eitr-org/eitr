@@ -32,6 +32,7 @@ Verwende die folgenden Seitennamen. Anleitungen stehen in den verlinkten Kapitel
 | Sperrbildschirm | [Sperrbildschirm](handbook:appearance) |
 | Benachrichtigungen | [Benachrichtigungen](handbook:information) |
 | Focus | [Focus](handbook:focus) |
+| Fenstermodus | [Fenstermodus](handbook:windowed) |
 | KI-Assistent | [KI-Assistent](handbook:development) |
 | Tastenbelegungen | [Tastenbelegungen](handbook:shortcuts) |
 | Fensterregeln | [Fensterregeln](handbook:apps) |

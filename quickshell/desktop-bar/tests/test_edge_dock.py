@@ -189,6 +189,16 @@ class EdgeDockTests(unittest.TestCase):
                 dock.dockEnabled = false;
             } else if (dock.phase === 10) {
                 if (dock.visible) throw new Error("Disabled dock visible");
+                WindowedMode.saved = {desktop: true};
+                dock.dockEnabled = WindowedMode.enabled;
+                if (!dock.available || reveal.autoHide || !reveal.shown) throw new Error("Persistent Windowed dock");
+                WindowedMode.saved = {exceptions: [2], autoHide: true};
+                if (!reveal.autoHide || !WindowedMode.enabled) throw new Error("Workspace dock auto-hide");
+                dock.monitor = {activeWorkspace: {id: 2, hasFullscreen: true}};
+                dock.clients = [Object.assign({}, dock.clients[1], {fullscreen: 1})];
+                if (!dock.available) throw new Error("Maximized window hid the dock");
+                dock.clients = [Object.assign({}, dock.clients[0], {fullscreen: 2})];
+                if (dock.available) throw new Error("Real fullscreen left the dock visible");
                 console.log("DOCK_OK"); Qt.quit();
             }
             dock.phase++;

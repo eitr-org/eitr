@@ -114,6 +114,14 @@
     "row": "Toggle Floating And Pin"
   },
   {
+    "description": "Toggle Windowed on this workspace",
+    "row": "Toggle Windowed"
+  },
+  {
+    "description": "Minimize Window",
+    "row": "Minimize Window"
+  },
+  {
     "description": "Toggle fullscreen",
     "command": "hyprctl dispatch fullscreen",
     "row": "Toggle Fullscreen"

@@ -856,5 +856,22 @@
   "Start Windows and open the desktop": "Iniciar Windows y abrir el escritorio",
   "Stop Windows": "Detener Windows",
   "Windows Status": "Estado de Windows",
-  "Windows VM": "VM de Windows"
+  "Windows VM": "VM de Windows",
+  "Auto-hide dock": "Ocultar el dock automáticamente",
+  "Mac (left)": "Mac (izquierda)",
+  "Minimize Window": "Minimizar ventana",
+  "Place title bar buttons on the left": "Colocar los botones a la izquierda",
+  "Place title bar buttons on the right": "Colocar los botones a la derecha",
+  "Required by Windowed": "Necesario en modo ventana",
+  "Return all workspaces to tiling": "Volver al mosaico en todos los espacios",
+  "SUPER + Ctrl + M": "SUPER + Ctrl + M",
+  "SUPER + Ctrl + Shift + W": "SUPER + Ctrl + Shift + W",
+  "Toggle Windowed": "Alternar modo ventana",
+  "Toggle Windowed on this workspace": "Alternar modo ventana en este espacio",
+  "Toggle edge reveal for the dock": "Alternar la aparición del dock en el borde",
+  "Use Windowed on all workspaces": "Usar el modo ventana en todos los espacios",
+  "Whole desktop": "Todo el escritorio",
+  "Windowed": "Modo ventana",
+  "Windows (right)": "Windows (derecha)",
+  "Workspace {number}": "Espacio de trabajo {number}"
 }

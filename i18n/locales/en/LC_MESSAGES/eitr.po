@@ -4951,6 +4951,9 @@ msgstr "Timezone set to {zone}"
 msgid "Timezone: {timezone} / Hostname: {hostname}"
 msgstr "Timezone: {timezone} / Hostname: {hostname}"
 
+msgid "Title bars will return after the next Eitr update. You can still move, resize and minimize windows."
+msgstr "Title bars will return after the next Eitr update. You can still move, resize and minimize windows."
+
 msgid "To enable mise, add eval \"$(mise activate zsh)\" to ~/.zshrc. It can conflict with nvm/uv for the same runtime."
 msgstr "To enable mise, add eval \"$(mise activate zsh)\" to ~/.zshrc. It can conflict with nvm/uv for the same runtime."
 

@@ -32,6 +32,7 @@ Use the page names below. See the linked chapters for instructions.
 | Lockscreen | [Lockscreen](handbook:appearance) |
 | Notifications | [Notifications](handbook:information) |
 | Focus | [Focus](handbook:focus) |
+| Windowed | [Windowed](handbook:windowed) |
 | AI Assistant | [AI Assistant](handbook:development) |
 | Keybinds | [Keybinds](handbook:shortcuts) |
 | Window Rules | [Window Rules](handbook:apps) |

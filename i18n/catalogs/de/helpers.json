@@ -2021,5 +2021,6 @@
   "G Windows keys on/off · Enter fullscreen · D disconnect": "G Tasten an Windows ein/aus · Enter Vollbild · D trennen",
   "Windows · Close window to disconnect": "Windows · Schließen zum Trennen",
   "Windows · Hold Ctrl+Shift": "Windows · Strg+Umschalt halten",
-  "Right Ctrl release · Ctrl+Alt+Enter fullscreen": "Strg rechts freigeben · Strg+Alt+Enter Vollbild"
+  "Right Ctrl release · Ctrl+Alt+Enter fullscreen": "Strg rechts freigeben · Strg+Alt+Enter Vollbild",
+  "Title bars will return after the next Eitr update. You can still move, resize and minimize windows.": "Die Titelleisten kehren nach dem nächsten Eitr-Update zurück. Fenster lassen sich weiterhin verschieben, skalieren und minimieren."
 }

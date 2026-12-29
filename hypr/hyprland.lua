@@ -69,7 +69,7 @@ if window_layout.layout ~= "scrolling" then window_layout.layout = "dwindle" end
 local window_rounding = nil
 local corner_styles = read_file(paths.code("quickshell/desktop-bar/corner-styles.json"))
 if corner_styles then
-	local preference = read_file(os.getenv("HOME") .. "/.config/eitr/style.json") or ""
+	local preference = read_file(paths.config .. "/eitr/style.json") or ""
 	local function rounding(style)
 		return style and corner_styles:match('"' .. style:gsub("%-", "%%-") .. '"%s*:%s*{[^}]-"windowRounding"%s*:%s*(%d+)')
 	end
@@ -248,6 +248,7 @@ hl.config({
 })
 
 local focus_bindings = dofile(paths.code("hypr/focus.lua"))(paths, shellQuote, keybinds)
+eitr_windowed = dofile(paths.code("hypr/windowed.lua"))(paths, shellQuote, focus_bindings, window_rounding)
 
 -----------
 -- Input --
@@ -382,6 +383,16 @@ bind_key(mainMod .. " + CTRL + h", hl.dsp.window.move({ direction = "l" }))
 bind_key(mainMod .. " + CTRL + j", hl.dsp.window.move({ direction = "d" }))
 bind_key(mainMod .. " + CTRL + k", hl.dsp.window.move({ direction = "u" }))
 bind_key(mainMod .. " + CTRL + l", hl.dsp.window.move({ direction = "r" }))
+
+if not focus_bindings then
+    bind_key(mainMod .. " + CTRL + SHIFT + W", function()
+        local workspace = hl.get_active_workspace()
+        if workspace and (workspace.id or 0) > 0 then
+            hl.exec_cmd("eitr windowed toggle --workspace " .. workspace.id)
+        end
+    end)
+    bind_key(mainMod .. " + CTRL + M", function() if eitr_windowed then eitr_windowed.minimize() end end)
+end
 
 -- Desktop panels and Focus
 bind_key(mainMod .. " + TAB", hl.dsp.exec_cmd("eitr-shell desktop-bar ipc call -- panels show overview"))

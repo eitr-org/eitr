@@ -133,6 +133,7 @@ Flickable {
     Component { id: windowsComponent; SettingsWindowsPage { context: hostView } }
     Component { id: lockscreenComponent; SettingsLockscreenPage { context: hostView } }
     Component { id: notificationsComponent; SettingsNotificationsPage { context: hostView } }
+    Component { id: windowedComponent; SettingsWindowedPage { context: hostView } }
     Component { id: focusComponent; SettingsFocusPage { context: hostView } }
     Column {
         id: content
@@ -143,7 +144,7 @@ Flickable {
             id: pageLoader
             width: parent.width
             height: item ? item.implicitHeight : 0
-            sourceComponent: ({"appearance": appearanceComponent, "bar": barComponent, "windows": windowsComponent, "lockscreen": lockscreenComponent, "notifications": notificationsComponent, "focus": focusComponent})[hostView.page] || null
+            sourceComponent: ({"appearance": appearanceComponent, "bar": barComponent, "windows": windowsComponent, "lockscreen": lockscreenComponent, "notifications": notificationsComponent, "focus": focusComponent, "windowed": windowedComponent})[hostView.page] || null
         }
         Label {
             visible: state.actionError !== ""
@@ -179,7 +180,7 @@ Flickable {
             text: Eitr.I18n.tr("Learn more")
             foreground: hostView.foreground
             onClicked: if (hostView.live)
-                Quickshell.execDetached(["bash", Eitr.Paths.code("quickshell/desktop-bar/scripts/handbook.sh"), "open", hostView.page === "focus" ? "focus" : hostView.page === "bar" ? "desktop-bar" : hostView.page === "notifications" ? "control-center" : "appearance"])
+                Quickshell.execDetached(["bash", Eitr.Paths.code("quickshell/desktop-bar/scripts/handbook.sh"), "open", ["focus", "windowed"].includes(hostView.page) ? hostView.page : hostView.page === "bar" ? "desktop-bar" : hostView.page === "notifications" ? "control-center" : "appearance"])
         }
     }
 }

@@ -231,5 +231,9 @@
   "XF86Calculator": "XF86Calculator",
   "XF86KbdBrightnessDown": "XF86KbdBrightnessDown",
   "XF86KbdBrightnessUp": "XF86KbdBrightnessUp",
-  "iwd, NetworkManager, reboot-only switching and enterprise configuration": "iwd, NetworkManager, Reboot-Only Switching und Unternehmenskonfiguration"
+  "iwd, NetworkManager, reboot-only switching and enterprise configuration": "iwd, NetworkManager, Reboot-Only Switching und Unternehmenskonfiguration",
+  "Floating windows, title bars and the dock": "Schwebende Fenster, Titelleisten und Dock",
+  "Minimize Window": "Fenster minimieren",
+  "Toggle Windowed on this workspace": "Fenstermodus auf dieser Arbeitsfläche umschalten",
+  "Windowed": "Fenstermodus"
 }

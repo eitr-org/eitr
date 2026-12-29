@@ -40,7 +40,7 @@ Item {
                 if (event.data === model.activeAddress) return;
                 model.activeAddress = event.data;
                 refreshDelay.restart();
-            } else if (["openwindow", "closewindow", "movewindow", "movewindowv2", "configreloaded"].indexOf(event.name) >= 0)
+            } else if (["openwindow", "closewindow", "movewindow", "movewindowv2", "configreloaded", "fullscreen"].indexOf(event.name) >= 0)
                 refreshDelay.restart();
             else if (event.name === "windowtitlev2" && model.followTitles && !titleDelay.running)
                 titleDelay.start();

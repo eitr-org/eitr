@@ -856,5 +856,22 @@
   "Start Windows and open the desktop": "Démarrer Windows et ouvrir le bureau",
   "Stop Windows": "Arrêter Windows",
   "Windows Status": "État de Windows",
-  "Windows VM": "VM Windows"
+  "Windows VM": "VM Windows",
+  "Auto-hide dock": "Masquer automatiquement le dock",
+  "Mac (left)": "Mac (gauche)",
+  "Minimize Window": "Réduire la fenêtre",
+  "Place title bar buttons on the left": "Placer les boutons à gauche",
+  "Place title bar buttons on the right": "Placer les boutons à droite",
+  "Required by Windowed": "Requis en mode fenêtré",
+  "Return all workspaces to tiling": "Revenir à la mosaïque partout",
+  "SUPER + Ctrl + M": "SUPER + Ctrl + M",
+  "SUPER + Ctrl + Shift + W": "SUPER + Ctrl + Shift + W",
+  "Toggle Windowed": "Basculer le mode fenêtré",
+  "Toggle Windowed on this workspace": "Basculer le mode fenêtré sur cet espace",
+  "Toggle edge reveal for the dock": "Basculer l’affichage du dock au bord de l’écran",
+  "Use Windowed on all workspaces": "Activer le mode fenêtré sur tous les espaces",
+  "Whole desktop": "Tout le bureau",
+  "Windowed": "Mode fenêtré",
+  "Windows (right)": "Windows (droite)",
+  "Workspace {number}": "Espace de travail {number}"
 }

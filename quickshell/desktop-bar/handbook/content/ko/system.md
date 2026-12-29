@@ -32,6 +32,7 @@
 | 잠금 화면 | [잠금 화면](handbook:appearance) |
 | 알림 | [알림](handbook:information) |
 | Focus | [Focus](handbook:focus) |
+| 창 모드 | [창 모드](handbook:windowed) |
 | AI 어시스턴트 | [AI 어시스턴트](handbook:development) |
 | 키 바인딩 | [키 바인딩](handbook:shortcuts) |
 | 창 규칙 | [창 규칙](handbook:apps) |

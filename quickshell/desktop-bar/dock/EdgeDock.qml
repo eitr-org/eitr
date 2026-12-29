@@ -72,6 +72,7 @@ PanelWindow {
     readonly property bool vertical: edge === "left" || edge === "right"
     readonly property var monitor: Hyprland.monitorFor(screen)
     readonly property bool fullscreen: !!(monitor && monitor.activeWorkspace && monitor.activeWorkspace.hasFullscreen)
+        && !(WindowedMode.enabled && clients.some(client => client.workspace?.id === workspaceId && client.fullscreen === 1))
     readonly property int workspaceId: monitor && monitor.activeWorkspace ? monitor.activeWorkspace.id : 0
     // Recomputed when its inputs change rather than bound: looking up desktop entries can
     // update them while the groups are built, which as a binding is a loop (monitor hotplug).
@@ -183,7 +184,7 @@ PanelWindow {
     BarAutoHide {
         id: reveal
         held: dock.menuOpen || surface.dragging || dock.previewOpen
-        autoHide: true
+        autoHide: WindowedMode.autoHide
         revealed: false
         pointerInside: dock.available && (edgeHover.hovered || surface.hovered || previewCard.hovered)
     }
@@ -232,7 +233,7 @@ PanelWindow {
             dock.closePreviews();
             var target = DockModel.activationTarget(entry);
             if (!target) dock.launch(entry);
-            if (target) dock.run(DockModel.windowCommand("focus", target.address));
+            if (target) dock.run(DockModel.windowCommand("focus", target.address, target));
         }
         onCloseRequested: function(entry) { if (entry.recent) dock.run(DockModel.windowCommand("close", entry.recent.address)); }
     }
@@ -267,7 +268,7 @@ PanelWindow {
         }
         onFocusRequested: function(address) {
             dock.closePreviews();
-            dock.run(DockModel.windowCommand("focus", address));
+            dock.run(DockModel.windowCommand("focus", address, dock.clients.find(client => client.address === address)));
         }
         onCloseRequested: function(address) {
             dock.run(DockModel.windowCommand("close", address));

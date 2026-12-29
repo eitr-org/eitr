@@ -128,6 +128,8 @@ Clique em um ícone do dock para focar a janela usada mais recentemente, mudando
 
 **Dock** em **Configurações > Barra da área de trabalho** ativa ou desativa o dock. **Pré-visualizações do dock** na mesma aba ativa ou desativa as pré-visualizações ao vivo (ativado por padrão; quando desativado, o cartão mostra apenas os títulos das janelas). As opções `dock` e `dockPreviews` em `bar-settings.json` começam em `"yes"`. Não há atalho para o dock.
 
+[Modo janela](handbook:windowed) — SUPER + Ctrl + M minimiza a janela. Clique no ícone do dock ou escolha a prévia para voltar à área original. O dock fica ativo enquanto alguma área usa o modo janela. A ocultação automática do dock independe da barra.
+
 Aplicativos fixados permanecem totalmente opacos e sem pontos quando fechados; clique para abri-los em seu próprio escopo de aplicativo. Clique com o botão direito para Manter no Dock / Remover do Dock, Nova janela (quando houver uma entrada de desktop) e Fechar ou Fechar todas as janelas. Escape ou um clique fora fecha o menu. Aplicativos sem entrada de desktop não podem ser fixados.
 
 Arraste os ícones ao longo do dock para organizar os fixados. Arraste um aplicativo aberto para a seção de fixados para mantê-lo ali ou arraste um fixado para fora dessa seção para removê-lo. Os outros ícones abrem espaço com uma animação curta (instantânea com Reduzir movimento); os não fixados mantêm a ordem das janelas do Hyprland. Um divisor fino separa as seções apenas quando ambas contêm aplicativos. Menus e arrastos mantêm o dock visível.

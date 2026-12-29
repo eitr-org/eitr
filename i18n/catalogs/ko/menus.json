@@ -856,5 +856,22 @@
   "Start Windows and open the desktop": "Windows를 시작하고 데스크톱 열기",
   "Stop Windows": "Windows 중지",
   "Windows Status": "Windows 상태",
-  "Windows VM": "Windows VM"
+  "Windows VM": "Windows VM",
+  "Auto-hide dock": "독 자동 숨김",
+  "Mac (left)": "Mac(왼쪽)",
+  "Minimize Window": "창 최소화",
+  "Place title bar buttons on the left": "버튼을 왼쪽에 배치",
+  "Place title bar buttons on the right": "버튼을 오른쪽에 배치",
+  "Required by Windowed": "창 모드에서 필요함",
+  "Return all workspaces to tiling": "모든 작업 공간을 타일 배치로 복원",
+  "SUPER + Ctrl + M": "SUPER + Ctrl + M",
+  "SUPER + Ctrl + Shift + W": "SUPER + Ctrl + Shift + W",
+  "Toggle Windowed": "창 모드 전환",
+  "Toggle Windowed on this workspace": "이 작업 공간의 창 모드 전환",
+  "Toggle edge reveal for the dock": "가장자리에서 독 표시 전환",
+  "Use Windowed on all workspaces": "모든 작업 공간에 창 모드 사용",
+  "Whole desktop": "전체 데스크톱",
+  "Windowed": "창 모드",
+  "Windows (right)": "Windows(오른쪽)",
+  "Workspace {number}": "작업 공간 {number}"
 }

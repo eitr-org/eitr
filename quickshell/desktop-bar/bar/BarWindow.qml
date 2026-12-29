@@ -216,7 +216,7 @@ PanelWindow {
         screen: bar.screen
         barEdge: host.barEdge
         clients: dockClientsRef.clients
-        dockEnabled: host.barDock && host.barVisible && !FocusMode.enabled
+        dockEnabled: (WindowedMode.enabled || (host.barDock && host.barVisible)) && !FocusMode.enabled
         dockPreviews: host.barDockPreviews
         foreground: host.fg
         background: host.barBackground()

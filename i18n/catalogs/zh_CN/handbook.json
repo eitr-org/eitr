@@ -231,5 +231,9 @@
   "XF86Calculator": "XF86Calculator",
   "XF86KbdBrightnessDown": "XF86KbdBrightnessDown",
   "XF86KbdBrightnessUp": "XF86KbdBrightnessUp",
-  "iwd, NetworkManager, reboot-only switching and enterprise configuration": "iwd、NetworkManager、仅重启切换与企业配置"
+  "iwd, NetworkManager, reboot-only switching and enterprise configuration": "iwd、NetworkManager、仅重启切换与企业配置",
+  "Floating windows, title bars and the dock": "浮动窗口、标题栏和快捷栏",
+  "Minimize Window": "最小化窗口",
+  "Toggle Windowed on this workspace": "切换此工作区的窗口模式",
+  "Windowed": "窗口模式"
 }

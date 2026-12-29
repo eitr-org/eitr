@@ -231,5 +231,9 @@
   "XF86Calculator": "XF86Calculator",
   "XF86KbdBrightnessDown": "XF86KbdBrightnessDown",
   "XF86KbdBrightnessUp": "XF86KbdBrightnessUp",
-  "iwd, NetworkManager, reboot-only switching and enterprise configuration": "iwd, NetworkManager, 재부팅 시 전환 및 기업용 구성"
+  "iwd, NetworkManager, reboot-only switching and enterprise configuration": "iwd, NetworkManager, 재부팅 시 전환 및 기업용 구성",
+  "Floating windows, title bars and the dock": "플로팅 창, 제목 표시줄과 독",
+  "Minimize Window": "창 최소화",
+  "Toggle Windowed on this workspace": "이 작업 공간의 창 모드 전환",
+  "Windowed": "창 모드"
 }

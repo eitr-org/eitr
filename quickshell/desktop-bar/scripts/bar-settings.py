@@ -147,6 +147,9 @@ def save_settings(data):
             os.unlink(temp_name)
     if settings["appearance"] != previous_appearance:
         refresh_walker_appearance()
+        if 'blur-strength' not in data:
+            from eitr_windowed import refresh_style
+            refresh_style()
     if 'blur-strength' in data:
         eitr_appearance.generate_blur()
         eitr_appearance.reload_compositor()

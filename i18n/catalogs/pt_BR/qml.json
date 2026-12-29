@@ -1439,5 +1439,18 @@
   "Length": "Comprimento",
   "Level": "Nível",
   "Shuffles left": "Embaralhadas restantes",
-  "Stockfish unavailable": "Stockfish indisponível"
+  "Stockfish unavailable": "Stockfish indisponível",
+  "Auto-hide dock": "Ocultar dock automaticamente",
+  "Close, minimize, maximize and tile, starting at the outer edge.": "Da borda para dentro, fechar, minimizar, maximizar e colocar em mosaico.",
+  "Mac (left)": "Mac (esquerda)",
+  "Move and resize windows freely.": "Mova e redimensione as janelas livremente.",
+  "Reveal the dock at the opposite edge without changing the bar.": "Mostre o dock na borda oposta sem alterar a barra.",
+  "Set all workspaces at once, then adjust individual ones below.": "Configure todas as áreas de trabalho de uma vez e ajuste cada uma abaixo.",
+  "Title bar buttons": "Botões da barra de título",
+  "Title bars and dock": "Barras de título e dock",
+  "Whole desktop": "Área de trabalho inteira",
+  "Windowed": "Modo janela",
+  "Windowed workspaces": "Áreas em modo janela",
+  "Windows (right)": "Windows (direita)",
+  "floating title bars minimize maximize dock": "flutuante barras de título minimizar maximizar dock"
 }

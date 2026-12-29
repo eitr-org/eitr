@@ -301,6 +301,7 @@ Column {
             description: Eitr.I18n.tr("Show the application dock.")
             foreground: view.foreground
             accent: view.accent
+            visible: !WindowedMode.enabled
             checked: styleModel.barDock
             onToggled: checked => {
                 if (view.live) {

@@ -1439,5 +1439,18 @@
   "Locked": "Locked",
   "Power off": "Power off",
   "Sign in": "Sign in",
-  "Sleep": "Sleep"
+  "Sleep": "Sleep",
+  "Auto-hide dock": "Auto-hide dock",
+  "Close, minimize, maximize and tile, starting at the outer edge.": "Close, minimize, maximize and tile, starting at the outer edge.",
+  "Mac (left)": "Mac (left)",
+  "Move and resize windows freely.": "Move and resize windows freely.",
+  "Reveal the dock at the opposite edge without changing the bar.": "Reveal the dock at the opposite edge without changing the bar.",
+  "Set all workspaces at once, then adjust individual ones below.": "Set all workspaces at once, then adjust individual ones below.",
+  "Title bar buttons": "Title bar buttons",
+  "Title bars and dock": "Title bars and dock",
+  "Whole desktop": "Whole desktop",
+  "Windowed": "Windowed",
+  "Windowed workspaces": "Windowed workspaces",
+  "Windows (right)": "Windows (right)",
+  "floating title bars minimize maximize dock": "floating title bars minimize maximize dock"
 }

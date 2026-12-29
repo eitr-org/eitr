@@ -1439,5 +1439,18 @@
   "Length": "長さ",
   "Level": "レベル",
   "Shuffles left": "残りのシャッフル",
-  "Stockfish unavailable": "Stockfish が使えません"
+  "Stockfish unavailable": "Stockfish が使えません",
+  "Auto-hide dock": "ドックを自動的に隠す",
+  "Close, minimize, maximize and tile, starting at the outer edge.": "外側から順に閉じる、最小化、最大化、タイル配置です。",
+  "Mac (left)": "Mac（左）",
+  "Move and resize windows freely.": "ウィンドウを自由に移動、サイズ変更できます。",
+  "Reveal the dock at the opposite edge without changing the bar.": "バーはそのままで、反対側の端にドックを表示します。",
+  "Set all workspaces at once, then adjust individual ones below.": "すべてのワークスペースを一括設定し、下で個別に調整します。",
+  "Title bar buttons": "タイトルバーのボタン",
+  "Title bars and dock": "タイトルバーとドック",
+  "Whole desktop": "デスクトップ全体",
+  "Windowed": "ウィンドウモード",
+  "Windowed workspaces": "ウィンドウモードのワークスペース",
+  "Windows (right)": "Windows（右）",
+  "floating title bars minimize maximize dock": "フローティング タイトルバー 最小化 最大化 ドック"
 }

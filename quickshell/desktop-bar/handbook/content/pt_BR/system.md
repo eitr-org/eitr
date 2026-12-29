@@ -32,6 +32,7 @@ Use os nomes de página abaixo. Os capítulos vinculados explicam os passos.
 | Tela de bloqueio | [Tela de bloqueio](handbook:appearance) |
 | Notificações | [Notificações](handbook:information) |
 | Focus | [Focus](handbook:focus) |
+| Modo janela | [Modo janela](handbook:windowed) |
 | Assistente de IA | [Assistente de IA](handbook:development) |
 | Atalhos de teclado | [Atalhos de teclado](handbook:shortcuts) |
 | Regras de janelas | [Regras de janelas](handbook:apps) |

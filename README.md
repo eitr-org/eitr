@@ -159,6 +159,13 @@ The checkout is mounted read-only and copied, so its file ownership is untouched
 docker run --rm --platform linux/amd64 -v "$PWD":/repo:ro archlinux:latest bash -c 'sed -i "/^\[options\]/a DisableSandbox" /etc/pacman.conf && pacman -Syu --noconfirm --needed bash git python python-pillow python-gobject nodejs shellcheck lua qt6-declarative jq util-linux xkeyboard-config noto-fonts ttf-jetbrains-mono-nerd >/dev/null && useradd -m tester && cp -a /repo /home/tester/eitr && chown -R tester: /home/tester/eitr && su tester -c "cd ~/eitr && bash tools/check.sh"'
 ```
 
+## Windowed layout
+
+Tiling is the default. Settings and Walker offer Desktop > Windowed for the
+whole desktop or individual numbered workspaces. SUPER + Ctrl + Shift + W
+toggles the current workspace. See the [Windowed Handbook chapter](quickshell/desktop-bar/handbook/content/windowed.md)
+for title bars, dock restore and `eitr windowed` commands.
+
 ## Focus preset
 
 Settings > Desktop > Focus, the Settings window's Focus page and `eitr focus on|off|toggle|status`

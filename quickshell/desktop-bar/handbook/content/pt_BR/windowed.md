@@ -1,0 +1,18 @@
+# Modo janela
+
+![Modo janela](assets/windowed.png)
+
+O padrão é o mosaico. Em Configurações ou no Walker, abra Configurações > Área de trabalho > Modo janela. Escolha todas as áreas ou números individuais. SUPER + Ctrl + Shift + W alterna a área numerada atual. O Focus tem prioridade temporária.
+
+Arraste a barra de título para mover a janela. Com SUPER, arraste com o botão esquerdo para mover ou com o direito para redimensionar, mesmo sem barra. Escolha Mac à esquerda ou Windows à direita. A partir dessa borda, os botões fecham, minimizam, maximizam e colocam em mosaico. Clique duas vezes para maximizar ou restaurar. O mosaico remove a barra e mantém essa janela lado a lado até sair do modo janela. Apps com moldura própria podem ficar sem barra extra.
+
+SUPER + Ctrl + M minimiza a janela. Clique no ícone do dock ou escolha a prévia para voltar à área original. O dock fica ativo enquanto alguma área usa o modo janela. A ocultação automática do dock independe da barra.
+
+Se o plugin não corresponder ao Hyprland em execução, as barras voltarão na próxima atualização do Eitr. As preferências ficam em `$XDG_CONFIG_HOME/eitr/windowed.json`. Estes comandos ativam a área 2, consultam seu estado, ativam todas as áreas ou voltam ao mosaico.
+
+```sh
+eitr windowed on --workspace 2
+eitr windowed status --workspace 2
+eitr windowed on --desktop
+eitr windowed off --desktop
+```

@@ -111,7 +111,7 @@ Rectangle {
         SettingsDesktopHost {
             id: desktopHost
             anchors.fill: parent
-            visible: ["appearance", "bar", "windows", "lockscreen", "notifications", "focus"].includes(settings.page)
+            visible: ["appearance", "bar", "windows", "lockscreen", "notifications", "focus", "windowed"].includes(settings.page)
             page: settings.page; title: settings.current.title; tab: settings.tab
             onTabRequested: value => { reveal.stop(); settings.tab = value; }
             active: settings.opened && visible

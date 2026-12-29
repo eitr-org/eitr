@@ -49,6 +49,14 @@
     ]
   },
   {
+    "id": "windowed",
+    "title": "Windowed",
+    "icon": "󰖲",
+    "group": "Desktop",
+    "summary": "Floating windows, title bars and the dock",
+    "source": "quickshell/desktop-bar/handbook/content/windowed.md"
+  },
+  {
     "id": "focus",
     "title": "Focus mode",
     "icon": "󰍹",

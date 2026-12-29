@@ -409,6 +409,10 @@
       "quickshell/desktop-bar/settings/SettingsBarPage.qml",
       "quickshell/desktop-bar/settings/SettingsCatalog.js"
     ],
+    "Auto-hide dock": [
+      "quickshell/desktop-bar/settings/SettingsCatalog.js",
+      "quickshell/desktop-bar/settings/SettingsWindowedPage.qml"
+    ],
     "Automatic · {start} - {end}": [
       "quickshell/desktop-bar/panels/NightLightSection.qml"
     ],
@@ -946,6 +950,9 @@
     ],
     "Close search": [
       "quickshell/desktop-bar/drop/DropWeatherDetail.qml"
+    ],
+    "Close, minimize, maximize and tile, starting at the outer edge.": [
+      "quickshell/desktop-bar/settings/SettingsWindowedPage.qml"
     ],
     "Codename": [
       "quickshell/desktop-bar/settings/SettingsCatalog.js"
@@ -2266,6 +2273,9 @@
     "MAC address": [
       "quickshell/desktop-bar/settings/SettingsWifiPage.qml"
     ],
+    "Mac (left)": [
+      "quickshell/desktop-bar/settings/SettingsWindowedPage.qml"
+    ],
     "Mahjong Solitaire": [
       "quickshell/games/GamesView.qml",
       "quickshell/games/rules.json"
@@ -2377,6 +2387,9 @@
     ],
     "Mouse & Touchpad": [
       "quickshell/desktop-bar/components/SettingsPointerCard.qml"
+    ],
+    "Move and resize windows freely.": [
+      "quickshell/desktop-bar/settings/SettingsIndex.js"
     ],
     "Move diagonally forward on dark squares. Jumps are mandatory. In Brazilian Dama, White starts, men can jump backwards, kings slide and you must take the most pieces. In English Checkers, Black starts, men jump forward, kings step and any complete capture works. Finish on the far row to crown.": [
       "quickshell/games/rules.json"
@@ -3439,6 +3452,9 @@
     "Return to Password Authentication": [
       "quickshell/desktop-bar/settings/SettingsCatalog.js"
     ],
+    "Reveal the dock at the opposite edge without changing the bar.": [
+      "quickshell/desktop-bar/settings/SettingsWindowedPage.qml"
+    ],
     "Reversi": [
       "quickshell/games/GamesView.qml",
       "quickshell/games/rules.json"
@@ -3701,6 +3717,9 @@
     ],
     "Set a size": [
       "quickshell/desktop-bar/settings/SettingsWindowRulesPage.qml"
+    ],
+    "Set all workspaces at once, then adjust individual ones below.": [
+      "quickshell/desktop-bar/settings/SettingsWindowedPage.qml"
     ],
     "Set password": [
       "quickshell/desktop-bar/settings/SettingsAccountSheet.qml",
@@ -4263,6 +4282,13 @@
     "Title": [
       "quickshell/desktop-bar/panels/ControlCenterWindowInfo.qml"
     ],
+    "Title bar buttons": [
+      "quickshell/desktop-bar/settings/SettingsCatalog.js",
+      "quickshell/desktop-bar/settings/SettingsWindowedPage.qml"
+    ],
+    "Title bars and dock": [
+      "quickshell/desktop-bar/settings/SettingsWindowedPage.qml"
+    ],
     "Today": [
       "quickshell/desktop-bar/panels/CalendarMenu.qml"
     ],
@@ -4593,6 +4619,10 @@
     "White wins": [
       "quickshell/games/GamesView.qml"
     ],
+    "Whole desktop": [
+      "quickshell/desktop-bar/settings/SettingsCatalog.js",
+      "quickshell/desktop-bar/settings/SettingsWindowedPage.qml"
+    ],
     "Wi-Fi": [
       "quickshell/desktop-bar/settings/SettingsCatalog.js",
       "quickshell/desktop-bar/settings/SettingsDevicesPage.qml",
@@ -4659,8 +4689,18 @@
     "Window title (optional, exact match)": [
       "quickshell/desktop-bar/settings/SettingsWindowRulesPage.qml"
     ],
+    "Windowed": [
+      "quickshell/desktop-bar/settings/SettingsIndex.js",
+      "quickshell/desktop-bar/settings/SettingsWindowedPage.qml"
+    ],
+    "Windowed workspaces": [
+      "quickshell/desktop-bar/settings/SettingsCatalog.js"
+    ],
     "Windows": [
       "quickshell/desktop-bar/settings/SettingsIndex.js"
+    ],
+    "Windows (right)": [
+      "quickshell/desktop-bar/settings/SettingsWindowedPage.qml"
     ],
     "Windows did not stop. Try again, or shut it down from inside Windows.": [
       "quickshell/windows-vm/WindowsVmView.qml"
@@ -4691,6 +4731,7 @@
     ],
     "Workspaces": [
       "quickshell/desktop-bar/figures/BarAnatomyFigure.qml",
+      "quickshell/desktop-bar/settings/SettingsWindowedPage.qml",
       "quickshell/desktop-bar/settings/SettingsWorkspacesCard.qml"
     ],
     "Write speed": [
@@ -4782,6 +4823,9 @@
       "quickshell/desktop-bar/bar/DynamicClockCard.qml"
     ],
     "fingerprint fido tpm firewall authentication": [
+      "quickshell/desktop-bar/settings/SettingsIndex.js"
+    ],
+    "floating title bars minimize maximize dock": [
       "quickshell/desktop-bar/settings/SettingsIndex.js"
     ],
     "gaps corners rounded square shape animations effects tiling scrolling columns direction focus width": [
@@ -5123,6 +5167,9 @@
     "Auto-hide": [
       "elephant/menu-rows/bar.json",
       "elephant/menus/bar-autohide.lua"
+    ],
+    "Auto-hide dock": [
+      "elephant/menus/windowed.lua"
     ],
     "Azure": [
       "elephant/menu-rows/cloud.json",
@@ -6227,6 +6274,9 @@
     "Look up lyrics on LRCLIB; sends each song's title, artist and album": [
       "elephant/menus/bar-lyrics.lua"
     ],
+    "Mac (left)": [
+      "elephant/menus/windowed.lua"
+    ],
     "Mahjong Solitaire": [
       "elephant/menu-rows/games.json"
     ],
@@ -6264,6 +6314,9 @@
     ],
     "Minesweeper": [
       "elephant/menu-rows/games.json"
+    ],
+    "Minimize Window": [
+      "elephant/menu-rows/shortcuts.json"
     ],
     "Monitoring": [
       "elephant/menu-rows/development.json",
@@ -6412,7 +6465,8 @@
       "elephant/menus/sound-charger.lua",
       "elephant/menus/sound-notifications.lua",
       "elephant/menus/terminal-blur.lua",
-      "elephant/menus/wallpaper-per-display.lua"
+      "elephant/menus/wallpaper-per-display.lua",
+      "elephant/menus/windowed.lua"
     ],
     "Official Eitr plugin": [
       "elephant/menus/plugin-actions.lua"
@@ -6561,6 +6615,12 @@
     ],
     "Place the bar on the right": [
       "elephant/menus/bar-position.lua"
+    ],
+    "Place title bar buttons on the left": [
+      "elephant/menus/windowed.lua"
+    ],
+    "Place title bar buttons on the right": [
+      "elephant/menus/windowed.lua"
     ],
     "Play GNU Go or a friend": [
       "elephant/menu-rows/games.json"
@@ -6744,6 +6804,9 @@
     "Repositories inside it use this account": [
       "walker/scripts/actions/development/git_accounts_model.py"
     ],
+    "Required by Windowed": [
+      "elephant/menus/bar-dock.lua"
+    ],
     "Requires Btrfs root; never formats or repartitions": [
       "elephant/menu-rows/snapshots.json"
     ],
@@ -6816,6 +6879,9 @@
     ],
     "RetroArch": [
       "elephant/menu-rows/gaming.json"
+    ],
+    "Return all workspaces to tiling": [
+      "elephant/menus/windowed.lua"
     ],
     "Return pane to a tab": [
       "distro/lib/eitr_focus.py"
@@ -6932,6 +6998,9 @@
     "SUPER + Ctrl + F": [
       "elephant/menu-rows/shortcuts.json"
     ],
+    "SUPER + Ctrl + M": [
+      "elephant/menu-rows/shortcuts.json"
+    ],
     "SUPER + Ctrl + N": [
       "elephant/menu-rows/shortcuts.json"
     ],
@@ -6939,6 +7008,9 @@
       "elephant/menu-rows/shortcuts.json"
     ],
     "SUPER + Ctrl + Shift + N": [
+      "elephant/menu-rows/shortcuts.json"
+    ],
+    "SUPER + Ctrl + Shift + W": [
       "elephant/menu-rows/shortcuts.json"
     ],
     "SUPER + Ctrl + V": [
@@ -7517,6 +7589,15 @@
     "Toggle Fullscreen": [
       "elephant/menu-rows/shortcuts.json"
     ],
+    "Toggle Windowed": [
+      "elephant/menu-rows/shortcuts.json"
+    ],
+    "Toggle Windowed on this workspace": [
+      "elephant/menus/windowed.lua"
+    ],
+    "Toggle edge reveal for the dock": [
+      "elephant/menus/windowed.lua"
+    ],
     "Tools": [
       "elephant/menu-rows/main.json",
       "elephant/menus/tools.lua"
@@ -7580,6 +7661,9 @@
     ],
     "Use Kitty’s built-in blazing cursor trail": [
       "elephant/menus/terminal-cursor-fire.lua"
+    ],
+    "Use Windowed on all workspaces": [
+      "elephant/menus/windowed.lua"
     ],
     "Use a blurred transparent bar": [
       "tools/choice-lists.json"
@@ -7700,6 +7784,9 @@
     "Which ways can unlock the encrypted disk": [
       "elephant/menu-rows/tpm-unlock.json"
     ],
+    "Whole desktop": [
+      "elephant/menus/windowed.lua"
+    ],
     "WiFi": [
       "elephant/menu-rows/system-connectivity.json"
     ],
@@ -7729,9 +7816,16 @@
     "Window: Copy": [
       "elephant/menu-rows/screenshot.json"
     ],
+    "Windowed": [
+      "elephant/menu-rows/style.json",
+      "elephant/menus/windowed.lua"
+    ],
     "Windows": [
       "elephant/menu-rows/style.json",
       "elephant/menus/windows.lua"
+    ],
+    "Windows (right)": [
+      "elephant/menus/windowed.lua"
     ],
     "Windows Status": [
       "elephant/menu-rows/windows-vm.json"
@@ -7749,6 +7843,9 @@
     "Workspace style": [
       "elephant/menu-rows/workspaces.json",
       "elephant/menus/workspace-style.lua"
+    ],
+    "Workspace {number}": [
+      "elephant/menus/windowed.lua"
     ],
     "Workspaces": [
       "elephant/menu-rows/windows.json",
@@ -7899,6 +7996,9 @@
     "First-login baseline, Keep My Files, Erase Everything and warnings": [
       "quickshell/desktop-bar/handbook/chapters.json"
     ],
+    "Floating windows, title bars and the dock": [
+      "quickshell/desktop-bar/handbook/chapters.json"
+    ],
     "Focus": [
       "tools/handbook-build.py"
     ],
@@ -8045,6 +8145,9 @@
       "tools/handbook-build.py"
     ],
     "Mic Mute": [
+      "tools/handbook-build.py"
+    ],
+    "Minimize Window": [
       "tools/handbook-build.py"
     ],
     "Missing helpers, service restarts, dependencies, installation checks and backups": [
@@ -8385,6 +8488,9 @@
     "Toggle Focus": [
       "tools/handbook-build.py"
     ],
+    "Toggle Windowed on this workspace": [
+      "tools/handbook-build.py"
+    ],
     "Toggle automatic locking.": [
       "tools/handbook-build.py"
     ],
@@ -8450,6 +8556,9 @@
     ],
     "Window screenshot (floating editor)": [
       "tools/handbook-build.py"
+    ],
+    "Windowed": [
+      "quickshell/desktop-bar/handbook/chapters.json"
     ],
     "Windows": [
       "tools/handbook-build.py"
@@ -13557,6 +13666,9 @@
     ],
     "Timezone: {timezone} / Hostname: {hostname}": [
       "distro/archinstall/installer-ui.py"
+    ],
+    "Title bars will return after the next Eitr update. You can still move, resize and minimize windows.": [
+      "distro/lib/eitr_windowed.py"
     ],
     "To enable mise, add eval \"$(mise activate zsh)\" to ~/.zshrc. It can conflict with nvm/uv for the same runtime.": [
       "walker/scripts/actions/install/software.py"

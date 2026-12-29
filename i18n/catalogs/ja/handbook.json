@@ -231,5 +231,9 @@
   "XF86Calculator": "XF86Calculator",
   "XF86KbdBrightnessDown": "XF86KbdBrightnessDown",
   "XF86KbdBrightnessUp": "XF86KbdBrightnessUp",
-  "iwd, NetworkManager, reboot-only switching and enterprise configuration": "iwd、NetworkManager、再起動時のみの切り替え、エンタープライズ設定"
+  "iwd, NetworkManager, reboot-only switching and enterprise configuration": "iwd、NetworkManager、再起動時のみの切り替え、エンタープライズ設定",
+  "Floating windows, title bars and the dock": "フローティングウィンドウ、タイトルバー、ドック",
+  "Minimize Window": "ウィンドウを最小化",
+  "Toggle Windowed on this workspace": "このワークスペースのウィンドウモードを切り替え",
+  "Windowed": "ウィンドウモード"
 }

@@ -42,6 +42,7 @@ packaged by EITR. Their licenses travel inside each package under
 | obs-cmd | https://github.com/grigio/obs-cmd | MIT |
 | kvantum-theme-catppuccin-git | https://github.com/catppuccin/Kvantum | MIT |
 | eitr-cmux-tui-bin | https://cmux.com/tui | GPL-3.0-or-later |
+| eitr-hyprbars (hyprbars) | https://github.com/hyprwm/hyprland-plugins/tree/2e03a09a92ba8b0adcd2840a69d84ffc2174b886/hyprbars | BSD-3-Clause |
 | stockfish | https://github.com/official-stockfish/Stockfish/releases/tag/sf_17.1 | GPL-3.0-or-later |
 | eitr-sunshine (Sunshine, upstream's prebuilt release) | https://github.com/LizardByte/Sunshine | GPL-3.0-only |
 

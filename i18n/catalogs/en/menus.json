@@ -856,5 +856,22 @@
   "Change Resources": "Change Resources",
   "Change the memory, CPU cores and disk Windows uses": "Change the memory, CPU cores and disk Windows uses",
   "Reinstall Windows": "Reinstall Windows",
-  "Remove Windows and set it up again": "Remove Windows and set it up again"
+  "Remove Windows and set it up again": "Remove Windows and set it up again",
+  "Auto-hide dock": "Auto-hide dock",
+  "Mac (left)": "Mac (left)",
+  "Minimize Window": "Minimize Window",
+  "Place title bar buttons on the left": "Place title bar buttons on the left",
+  "Place title bar buttons on the right": "Place title bar buttons on the right",
+  "Required by Windowed": "Required by Windowed",
+  "Return all workspaces to tiling": "Return all workspaces to tiling",
+  "SUPER + Ctrl + M": "SUPER + Ctrl + M",
+  "SUPER + Ctrl + Shift + W": "SUPER + Ctrl + Shift + W",
+  "Toggle Windowed": "Toggle Windowed",
+  "Toggle Windowed on this workspace": "Toggle Windowed on this workspace",
+  "Toggle edge reveal for the dock": "Toggle edge reveal for the dock",
+  "Use Windowed on all workspaces": "Use Windowed on all workspaces",
+  "Whole desktop": "Whole desktop",
+  "Windowed": "Windowed",
+  "Windows (right)": "Windows (right)",
+  "Workspace {number}": "Workspace {number}"
 }

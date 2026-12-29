@@ -2021,5 +2021,6 @@
   "G Windows keys on/off · Enter fullscreen · D disconnect": "G touches vers Windows oui/non · Entrée plein écran · D déconnecter",
   "Windows · Close window to disconnect": "Windows · Fermez pour déconnecter",
   "Windows · Hold Ctrl+Shift": "Windows · Maintenez Ctrl+Maj",
-  "Right Ctrl release · Ctrl+Alt+Enter fullscreen": "Ctrl droit libère · Ctrl+Alt+Entrée plein écran"
+  "Right Ctrl release · Ctrl+Alt+Enter fullscreen": "Ctrl droit libère · Ctrl+Alt+Entrée plein écran",
+  "Title bars will return after the next Eitr update. You can still move, resize and minimize windows.": "Les barres de titre reviendront après la prochaine mise à jour d’Eitr. Vous pouvez toujours déplacer, redimensionner et réduire les fenêtres."
 }

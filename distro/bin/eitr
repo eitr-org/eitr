@@ -51,6 +51,7 @@ GROUPS = [
     ("Everyday", [
         ("update", "update the system (with a snapshot) or only pacman/AUR packages"),
         ("picture", "show, set or remove your round profile picture"),
+        ("windowed", "use free-moving windows on the desktop or a numbered workspace"),
         ("focus", "turn the distraction-free tabbed desktop on or off, or show its status"),
         ("clean", "lock keyboard, mouse and touchpad for cleaning"),
         ("theme", "list themes, show the current one, or switch"),
@@ -172,6 +173,12 @@ def parser():
     picture_actions.add_parser("remove")
     picture_actions.add_parser("set").add_argument("file")
 
+    windowed = commands.add_parser("windowed", help="free-moving windows with title bars")
+    windowed.add_argument("action", nargs="?", default="status", choices=["on", "off", "toggle", "status"])
+    scope = windowed.add_mutually_exclusive_group()
+    scope.add_argument("--workspace", type=int)
+    scope.add_argument("--desktop", action="store_true")
+
     focus = commands.add_parser("focus", help="distraction-free tabbed desktop")
     focus.add_argument("action", nargs="?", default="status", choices=["on", "off", "toggle", "status"])
 
@@ -271,6 +278,9 @@ def plan(arguments, code=None, config=None):
     if command == "picture":
         action = {None: "status", "show": "status", "set": "save", "remove": "remove"}[arguments.action]
         return ["python3", str(library_script(code, "eitr_avatar.py")), action, *([arguments.file] if action == "save" else [])]
+    if command == "windowed":
+        scope = ["--workspace", str(arguments.workspace)] if arguments.workspace is not None else ["--desktop"] if arguments.desktop else []
+        return ["python3", str(library_script(code, "eitr_windowed.py")), arguments.action, *scope]
     if command == "focus":
         return ["python3", str(library_script(code, "eitr_focus.py")), arguments.action]
     if command == "clean":

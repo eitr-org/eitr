@@ -4951,6 +4951,9 @@ msgstr "Fuseau horaire défini sur {zone}"
 msgid "Timezone: {timezone} / Hostname: {hostname}"
 msgstr "Fuseau horaire : {timezone} / Nom de l’ordinateur : {hostname}"
 
+msgid "Title bars will return after the next Eitr update. You can still move, resize and minimize windows."
+msgstr "Les barres de titre reviendront après la prochaine mise à jour d’Eitr. Vous pouvez toujours déplacer, redimensionner et réduire les fenêtres."
+
 msgid "To enable mise, add eval \"$(mise activate zsh)\" to ~/.zshrc. It can conflict with nvm/uv for the same runtime."
 msgstr "Pour activer mise, ajoutez eval \"$(mise activate zsh)\" à ~/.zshrc. Il peut entrer en conflit avec nvm/uv pour le même environnement."
 

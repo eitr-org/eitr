@@ -116,6 +116,8 @@ Ein Mittelklick auf ein Dock-Symbol schließt das zuletzt verwendete Fenster. La
 
 **Dock** unter **Einstellungen > Desktopleiste** schaltet es ein oder aus. **Dock-Vorschauen** auf demselben Tab schaltet Live-Fenstervorschauen ein oder aus (standardmäßig ein; ausgeschaltet zeigt die Karte nur Fenstertitel). Die Einstellungen `dock` und `dockPreviews` in `bar-settings.json` sind standardmäßig `"yes"`. Es gibt kein Tastenkürzel für das Dock.
 
+[Fenstermodus](handbook:windowed) — SUPER + Ctrl + M minimiert das Fenster. Klicke auf das Dock-Symbol oder die Vorschau, um zur ursprünglichen Arbeitsfläche zurückzukehren. Das Dock bleibt aktiv, solange eine Arbeitsfläche den Fenstermodus nutzt. Es lässt sich unabhängig von der Leiste automatisch ausblenden.
+
 Angeheftete Anwendungen bleiben auch ohne Fenster vollständig sichtbar und zeigen dann keine Punkte. Ein Klick startet sie in einem eigenen Anwendungs-Scope. Ein Rechtsklick bietet Im Dock behalten / Aus Dock entfernen, Neues Fenster (bei vorhandenem Desktop-Eintrag) und Schließen oder Alle Fenster schließen. Escape oder ein Klick außerhalb schließt das Menü. Anwendungen ohne Desktop-Eintrag lassen sich nicht anheften.
 
 Ziehen Sie Symbole entlang des Docks, um angeheftete Anwendungen zu sortieren. Ziehen Sie eine laufende Anwendung in den angehefteten Bereich, um sie dort zu behalten, oder eine angeheftete Anwendung aus diesem Bereich, um sie zu lösen. Andere Symbole machen mit einer kurzen Animation Platz (sofort bei reduzierter Bewegung); nicht angeheftete Anwendungen behalten die Hyprland-Fensterreihenfolge. Eine dünne Trennlinie erscheint nur, wenn beide Bereiche Anwendungen enthalten. Während Menüs und Ziehvorgängen bleibt das Dock sichtbar.

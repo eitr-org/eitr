@@ -4951,6 +4951,9 @@ msgstr "시간대가 {zone}(으)로 설정되었습니다"
 msgid "Timezone: {timezone} / Hostname: {hostname}"
 msgstr "시간대: {timezone} / 호스트 이름: {hostname}"
 
+msgid "Title bars will return after the next Eitr update. You can still move, resize and minimize windows."
+msgstr "다음 Eitr 업데이트 후 제목 표시줄이 돌아옵니다. 창 이동, 크기 조절, 최소화는 계속 사용할 수 있습니다."
+
 msgid "To enable mise, add eval \"$(mise activate zsh)\" to ~/.zshrc. It can conflict with nvm/uv for the same runtime."
 msgstr "mise를 활성화하려면 ~/.zshrc에 eval \"$(mise activate zsh)\"를 추가하세요. 동일한 런타임에 대해 nvm/uv와 충돌할 수 있습니다."
 

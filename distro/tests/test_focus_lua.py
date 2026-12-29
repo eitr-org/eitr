@@ -35,7 +35,8 @@ hl = setmetatable({
     dsp=namespace("dsp"),
     bind=function(key, action)
         local normalized = key:lower()
-        if normalized:match("^super %+ shift %+ [fabcwm]$") then
+        if normalized:match("^super %+ shift %+ [fabcwm]$") or normalized == "super + ctrl + shift + w"
+            or normalized == "super + ctrl + m" then
             assert(not keys[normalized], "shortcut collision: " .. key)
         end
         keys[normalized]=action
@@ -62,12 +63,22 @@ end
 check_shared_shortcuts()
 if not mode then
     assert(gestures == 2 and provider == nil)
+    local command
+    hl.exec_cmd = function(value) command = value end
+    hl.get_active_workspace = function() return {id = -2} end
+    keys["super + ctrl + shift + w"]()
+    assert(not command)
+    hl.get_active_workspace = function() return {id = 12} end
+    keys["super + ctrl + shift + w"]()
+    assert(command == "eitr windowed toggle --workspace 12")
+    assert(type(keys["super + ctrl + m"]) == "function")
     -- Numbered workspace keys dispatch in Lua from the generated plan, without a process.
     assert(type(keys["super + 1"]) == "function")
     assert(options.general.gaps_in == 6)
     print("NORMAL_LUA_OK")
     return
 end
+assert(not keys["super + ctrl + shift + w"] and not keys["super + ctrl + m"])
 assert(gestures == 0)
 assert(keys["super + 1"].arguments:match("tab 1$"))
 assert(keys["super + tab"].arguments:match("next$"))

@@ -60,6 +60,13 @@ var pages = [
     },
     {
         "group": "Desktop",
+        "id": "windowed",
+        "title": "Windowed",
+        "description": "Move and resize windows freely.",
+        "keywords": "floating title bars minimize maximize dock"
+    },
+    {
+        "group": "Desktop",
         "id": "windows",
         "title": "Windows",
         "description": "Window layout, gaps, corners and motion.",
@@ -194,7 +201,7 @@ var groups = [
     {name: "Accounts & Security", rune: "ᚱ"},
     {name: "System", rune: "ᚲ"}
 ];
-var pageRunes = ["ᚠ", "ᚢ", "ᚦ", "ᚨ", "ᚱ", "ᚲ", "ᚷ", "ᚹ", "ᚺ", "ᚾ", "ᛁ", "ᛃ", "ᛇ", "ᛈ", "ᛉ", "ᛊ", "ᛏ", "ᛒ", "ᛖ", "ᛗ", "ᛚ", "ᛜ"];
+var pageRunes = ["ᚠ", "ᚢ", "ᚦ", "ᚨ", "ᚱ", "ᚲ", "ᚷ", "ᛞ", "ᚹ", "ᚺ", "ᚾ", "ᛁ", "ᛃ", "ᛇ", "ᛈ", "ᛉ", "ᛊ", "ᛏ", "ᛒ", "ᛖ", "ᛗ", "ᛚ", "ᛜ"];
 pages.forEach((page, index) => { page.rune = pageRunes[index]; });
 function groupFor(page) { return groups.find(group => group.name === page.group) || groups[0]; }
 function entry(identifier) { return pages.find(page => page.id === resolve(identifier).page) || pages[0]; }

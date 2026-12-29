@@ -128,6 +128,8 @@ Haz clic en un icono del dock para enfocar la ventana usada más recientemente, 
 
 **Dock** en **Configuración > Barra del escritorio** lo activa o desactiva. **Vistas previas del dock** en la misma pestaña activa o desactiva las vistas previas en vivo (activadas por defecto; desactivadas, la tarjeta muestra solo los títulos). Las opciones `dock` y `dockPreviews` de `bar-settings.json` tienen el valor predeterminado `"yes"`. No hay atajo para el dock.
 
+[Modo ventana](handbook:windowed) — SUPER + Ctrl + M minimiza la ventana. Pulsa su icono del dock o elige la vista previa para volver al espacio original. El dock sigue activo mientras algún espacio use el modo ventana. Su ocultación automática es independiente de la barra.
+
 Las aplicaciones fijadas permanecen totalmente opacas y sin puntos cuando están cerradas; haz clic para abrirlas en su propio ámbito de aplicación. Haz clic derecho para Mantener en el Dock / Quitar del Dock, Nueva ventana (si hay una entrada de escritorio) y Cerrar o Cerrar todas las ventanas. Escape o un clic fuera cierra el menú. Las aplicaciones sin entrada de escritorio no se pueden fijar.
 
 Arrastra los iconos a lo largo del dock para ordenar los fijados. Arrastra una aplicación abierta a la sección de fijadas para mantenerla allí, o saca una fijada de esa sección para quitarla. Los demás iconos dejan espacio con una animación breve (instantánea con Reducir movimiento); los no fijados conservan el orden de ventanas de Hyprland. Un separador fino divide las secciones solo cuando ambas contienen aplicaciones. Los menús y los arrastres mantienen el dock visible.

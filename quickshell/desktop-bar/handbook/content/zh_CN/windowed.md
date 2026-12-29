@@ -1,0 +1,18 @@
+# 窗口模式
+
+![窗口模式](assets/windowed.png)
+
+默认使用平铺布局。在设置应用或 Walker 中打开“设置 > 桌面 > 窗口模式”，选择整个桌面或单独的工作区编号。SUPER + Ctrl + Shift + W 可切换当前编号工作区。启用 Focus 时会暂时优先使用该模式。
+
+拖动标题栏可移动窗口。即使没有标题栏，按住 SUPER 并用左键拖动也能移动窗口，用右键拖动可调整大小。Mac 按钮在左侧，Windows 按钮在右侧。从边缘向内依次为关闭、最小化、最大化和平铺。双击可最大化或还原。选择平铺后，标题栏消失，该窗口保持平铺，直到退出窗口模式。自带边框的应用可能没有额外的标题栏。
+
+按 SUPER + Ctrl + M 最小化窗口。点击快捷栏图标或选择预览可返回原工作区。只要有工作区使用窗口模式，快捷栏就会保持启用。快捷栏和桌面栏的自动隐藏设置相互独立。
+
+如果插件与正在运行的 Hyprland 不匹配，标题栏将在下次 Eitr 更新后恢复。偏好设置保存在 `$XDG_CONFIG_HOME/eitr/windowed.json`。以下命令分别用于启用工作区 2、查看其状态、启用整个桌面和恢复平铺。
+
+```sh
+eitr windowed on --workspace 2
+eitr windowed status --workspace 2
+eitr windowed on --desktop
+eitr windowed off --desktop
+```
