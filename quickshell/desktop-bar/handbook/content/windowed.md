@@ -8,7 +8,7 @@ Select workspace numbers to keep them tiled. Choosing Tiling or Scrolling turns 
 
 SUPER + Ctrl + Shift + W toggles the current numbered workspace. Focus temporarily takes precedence.
 
-Drag a title bar to move a window. SUPER + left drag moves it and SUPER + right drag resizes it, even without a title bar. Choose Mac on the left or Windows on the right. From that edge the buttons close, minimize and maximize. Double-click to maximize or restore. A maximized window fills the screen, and clicking another window still brings it forward. Apps with their own frames may have no extra bar.
+Drag a title bar to move a window. SUPER + left drag moves it and SUPER + right drag resizes it, even without a title bar. Choose Mac on the left or Windows on the right. From that edge the buttons close, minimize and maximize. Double-click to maximize or restore. A maximized window fills the screen, and clicking another window still brings it forward. Apps with their own frames, such as Chrome, get no extra bar and show the same buttons on the same side in their own frame.
 
 SUPER + Ctrl + M minimizes a Windowed window. Click its dock icon or select its preview to return to the original workspace. The dock stays enabled while any workspace uses Windowed. Auto-hide dock works independently of the desktop bar.
 

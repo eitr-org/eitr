@@ -38,6 +38,27 @@ def refresh_style():
         reload_compositor()
 
 
+# Apps drawing their own frame (Chrome, GTK apps) take their buttons from this GNOME key,
+# whose default shows only close. Windowed sets it to its own button side and resets it
+# when it turns off, unless the person has changed it since.
+BUTTON_SCHEMA = ('org.gnome.desktop.wm.preferences', 'button-layout')
+BUTTON_LAYOUTS = {'mac': 'close,minimize,maximize:', 'windows': ':minimize,maximize,close'}
+
+
+def sync_button_layout(settings):
+    try:
+        current = subprocess.run(['gsettings', 'get', *BUTTON_SCHEMA], capture_output=True, text=True,
+                                 timeout=5, check=True).stdout.strip().strip("'")
+        if active(settings):
+            wanted = BUTTON_LAYOUTS[settings['buttons']]
+            if current != wanted:
+                subprocess.run(['gsettings', 'set', *BUTTON_SCHEMA, wanted], timeout=5, check=True)
+        elif current in BUTTON_LAYOUTS.values():
+            subprocess.run(['gsettings', 'reset', *BUTTON_SCHEMA], timeout=5, check=True)
+    except (OSError, subprocess.SubprocessError):
+        pass
+
+
 def selected(settings, workspace):
     return settings['desktop'] != (workspace in settings['exceptions'])
 
@@ -123,7 +144,9 @@ def main(argv=None):
     if args.value not in choices.get(args.action, (None,)):
         parser.error('invalid Windowed option')
     if args.action == 'config':
-        print('return ' + lua_value(projection(preferences())))
+        settings = preferences()
+        sync_button_layout(settings)
+        print('return ' + lua_value(projection(settings)))
         return 0
     if args.action == 'status':
         settings = preferences()
@@ -157,6 +180,7 @@ def main(argv=None):
             settings['desktop'] = not enabled if args.action == 'toggle' else args.action == 'on'
             settings['exceptions'] = []
         write_settings(config(PREFERENCE), settings)
+        sync_button_layout(settings)
         if args.action == 'autohide' or (args.action == 'buttons' and not active(settings)):
             return 0
         if active(settings):

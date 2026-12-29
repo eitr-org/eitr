@@ -10,6 +10,8 @@ import unittest
 from unittest.mock import patch
 
 import eitr_windowed as mode
+
+original = mode.sync_button_layout
 from eitr_paths import config, write_settings
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -24,6 +26,8 @@ class WindowedTests(unittest.TestCase):
                                      XDG_STATE_HOME=temporary.name, HYPRLAND_INSTANCE_SIGNATURE="test"))
         self.enterContext(patch.object(mode, "PLUGIN", self.folder))
         self.hypr = self.enterContext(patch.object(mode, "Hypr")).return_value
+        # Never touch the running session's GNOME settings.
+        self.layouts = self.enterContext(patch.object(mode, "sync_button_layout"))
         self.hypr.query.return_value = {"commit": "a" * 40}
         self.folder.joinpath("hyprland-commit").write_text("a" * 40 + "\n")
         self.folder.joinpath("hyprbars.so").touch()
@@ -124,3 +128,28 @@ class WindowedTests(unittest.TestCase):
         assert(#dock==1 and dock[1].State[1]=="current" and dock[1].Actions.open=="true")
         """
         subprocess.run(["lua", "-e", script], cwd=ROOT, check=True)
+
+    def test_app_frames_follow_the_title_bar_buttons(self):
+        mode.main(["on", "--desktop"])
+        self.assertTrue(self.layouts.call_args.args[0]["desktop"])
+
+    def test_button_layout_is_set_and_reset_only_when_still_ours(self):
+        def gsettings(current):
+            calls = []
+            def run(command, **options):
+                calls.append(command[1:])
+                return subprocess.CompletedProcess(command, 0, stdout=f"'{current}'\n")
+            return calls, run
+        on = dict(desktop=True, exceptions=[], buttons="mac", autoHide=False)
+        off = dict(on, desktop=False)
+        for settings, current, expected in (
+                (on, "appmenu:close", ["set", *mode.BUTTON_SCHEMA, "close,minimize,maximize:"]),
+                (dict(on, buttons="windows"), "close,minimize,maximize:", ["set", *mode.BUTTON_SCHEMA, ":minimize,maximize,close"]),
+                (off, ":minimize,maximize,close", ["reset", *mode.BUTTON_SCHEMA]),
+                (off, "close:", None), (on, "close,minimize,maximize:", None)):
+            calls, run = gsettings(current)
+            with self.subTest(current=current), patch.object(mode.subprocess, "run", run):
+                original(settings)
+                self.assertEqual(calls[1:], [expected] if expected else [])
+        with patch.object(mode.subprocess, "run", side_effect=FileNotFoundError):
+            original(on)
