@@ -132,6 +132,27 @@
       ]
     },
     {
+      "id": "switching",
+      "title": "Windows や macOS からの乗り換え",
+      "icon": "󰓡",
+      "group": "スタート",
+      "summary": "使い慣れたショートカットやアプリ、ウィンドウ操作を探す",
+      "sourceLocale": "ja",
+      "markdown": "# Windows や macOS からの乗り換え\n\nEitr は標準でウィンドウをタイル状に並べます。2 つ開くと画面を分けて表示します。タイトルバーをつかんで自由に動かしたいときは、[ウィンドウモード](handbook:windowed)をお試しください。\n\n**SUPER** は Windows キーまたは Command キーです。**SUPER + F** でメインメニューの Walker が開きます。\n\n## いつもの操作を Eitr で\n\n| Windows | macOS | Eitr |\n| --- | --- | --- |\n| スタートメニュー | Spotlight / Launchpad | SUPER + Space でアプリ名を入力し、Enter を押します。 |\n| タスクバー / 通知領域 | Dock / メニューバー | デスクトップバーのステータスアイコンをクリックします。 |\n| Alt + Tab | Cmd + Tab | SUPER + H/J/K/L でウィンドウ間のフォーカスを移動します。SUPER + Tab で概要を開きます。 |\n| Alt + F4 | Cmd + W | SUPER + W でウィンドウを 1 つ閉じます。 |\n| ファイル > 終了 | Cmd + Q | 先に保存してください。SUPER + Ctrl + W でアプリ全体を終了します。 |\n| 最小化 | Cmd + M | ウィンドウモード · SUPER + Ctrl + M |\n| 最大化 | ズーム | ウィンドウモードでタイトルバーをダブルクリックします。 |\n| 全画面表示 | フルスクリーン | SUPER + Ctrl + F |\n| スナップ | Split View | タイル配置の同じワークスペースでウィンドウを 2 つ開きます。 |\n| 仮想デスクトップ | 操作スペース | SUPER + 2 でワークスペース 2 に移動します。 |\n| エクスプローラー | Finder | SUPER + E · Dolphin |\n| 設定 | システム設定 | SUPER + , |\n| クイック設定 / アクションセンター | コントロールセンター | SUPER + I |\n| Microsoft Store / インストーラー | App Store / インストーラー | Walker > インストール で追加し、アプリ から起動します。 |\n| 個人用設定 | 個人用設定 | テーマやプラグインは Eitr Store（SUPER + Alt + S）で探せます。 |\n| アンインストール | ゴミ箱に入れる | SUPER + Space でアプリを選び、Delete を押して確認します。 |\n| Win + Shift + S | Cmd + Shift + 4 | SUPER + Print を押し、ドラッグで範囲を選びます。 |\n| Win + L | Ctrl + Cmd + Q | SUPER + M · 画面をロック |\n| Windows アプリ | Parallels / UTM | Walker > インストール > Windows VM > Windows をセットアップ |\n| Steam | Steam | Walker > ゲーム > Steam |\n| Windows Update | ソフトウェアアップデート | Walker > 設定 > システム > システムアップデート |\n| 端末でコピー / 貼り付け | Cmd + C / Cmd + V | SUPER + C / SUPER + V |\n\n## ウィンドウをドラッグで動かすには\n\n設定アプリまたは Walker で **設定 > デスクトップ > ウィンドウ > ウィンドウレイアウト > ウィンドウモード** を選びます。現在の番号付きワークスペースだけで試すには **SUPER + Ctrl + Shift + W** を押します。フォーカスモードが優先されます。\n\nMac ならボタンが左側に、Windows なら右側に並びます。最小化したウィンドウは Dock のアイコンをクリックすると元に戻ります。詳しくは[ウィンドウモード](handbook:windowed)をご覧ください。\n\n## さらに詳しく\n\n**SUPER + F1** でハンドブックを開閉します。初期設定は[ショートカット](handbook:shortcuts)、現在の割り当ては Walker > 学ぶ > ショートカット で確認できます。\n",
+      "blocks": [
+        "<h1>Windows や macOS からの乗り換え</h1>",
+        "<p>Eitr は標準でウィンドウをタイル状に並べます。2 つ開くと画面を分けて表示します。タイトルバーをつかんで自由に動かしたいときは、<a href=\"handbook:windowed\">ウィンドウモード</a>をお試しください。</p>",
+        "<p><strong>SUPER</strong> は Windows キーまたは Command キーです。<strong>SUPER + F</strong> でメインメニューの Walker が開きます。</p>",
+        "<h2>いつもの操作を Eitr で</h2>",
+        "<table>\n<thead>\n<tr>\n<th>Windows</th>\n<th>macOS</th>\n<th>Eitr</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>スタートメニュー</td>\n<td>Spotlight / Launchpad</td>\n<td>SUPER + Space でアプリ名を入力し、Enter を押します。</td>\n</tr>\n<tr>\n<td>タスクバー / 通知領域</td>\n<td>Dock / メニューバー</td>\n<td>デスクトップバーのステータスアイコンをクリックします。</td>\n</tr>\n<tr>\n<td>Alt + Tab</td>\n<td>Cmd + Tab</td>\n<td>SUPER + H/J/K/L でウィンドウ間のフォーカスを移動します。SUPER + Tab で概要を開きます。</td>\n</tr>\n<tr>\n<td>Alt + F4</td>\n<td>Cmd + W</td>\n<td>SUPER + W でウィンドウを 1 つ閉じます。</td>\n</tr>\n<tr>\n<td>ファイル &gt; 終了</td>\n<td>Cmd + Q</td>\n<td>先に保存してください。SUPER + Ctrl + W でアプリ全体を終了します。</td>\n</tr>\n<tr>\n<td>最小化</td>\n<td>Cmd + M</td>\n<td>ウィンドウモード · SUPER + Ctrl + M</td>\n</tr>\n<tr>\n<td>最大化</td>\n<td>ズーム</td>\n<td>ウィンドウモードでタイトルバーをダブルクリックします。</td>\n</tr>\n<tr>\n<td>全画面表示</td>\n<td>フルスクリーン</td>\n<td>SUPER + Ctrl + F</td>\n</tr>\n<tr>\n<td>スナップ</td>\n<td>Split View</td>\n<td>タイル配置の同じワークスペースでウィンドウを 2 つ開きます。</td>\n</tr>\n<tr>\n<td>仮想デスクトップ</td>\n<td>操作スペース</td>\n<td>SUPER + 2 でワークスペース 2 に移動します。</td>\n</tr>\n<tr>\n<td>エクスプローラー</td>\n<td>Finder</td>\n<td>SUPER + E · Dolphin</td>\n</tr>\n<tr>\n<td>設定</td>\n<td>システム設定</td>\n<td>SUPER + ,</td>\n</tr>\n<tr>\n<td>クイック設定 / アクションセンター</td>\n<td>コントロールセンター</td>\n<td>SUPER + I</td>\n</tr>\n<tr>\n<td>Microsoft Store / インストーラー</td>\n<td>App Store / インストーラー</td>\n<td>Walker &gt; インストール で追加し、アプリ から起動します。</td>\n</tr>\n<tr>\n<td>個人用設定</td>\n<td>個人用設定</td>\n<td>テーマやプラグインは Eitr Store（SUPER + Alt + S）で探せます。</td>\n</tr>\n<tr>\n<td>アンインストール</td>\n<td>ゴミ箱に入れる</td>\n<td>SUPER + Space でアプリを選び、Delete を押して確認します。</td>\n</tr>\n<tr>\n<td>Win + Shift + S</td>\n<td>Cmd + Shift + 4</td>\n<td>SUPER + Print を押し、ドラッグで範囲を選びます。</td>\n</tr>\n<tr>\n<td>Win + L</td>\n<td>Ctrl + Cmd + Q</td>\n<td>SUPER + M · 画面をロック</td>\n</tr>\n<tr>\n<td>Windows アプリ</td>\n<td>Parallels / UTM</td>\n<td>Walker &gt; インストール &gt; Windows VM &gt; Windows をセットアップ</td>\n</tr>\n<tr>\n<td>Steam</td>\n<td>Steam</td>\n<td>Walker &gt; ゲーム &gt; Steam</td>\n</tr>\n<tr>\n<td>Windows Update</td>\n<td>ソフトウェアアップデート</td>\n<td>Walker &gt; 設定 &gt; システム &gt; システムアップデート</td>\n</tr>\n<tr>\n<td>端末でコピー / 貼り付け</td>\n<td>Cmd + C / Cmd + V</td>\n<td>SUPER + C / SUPER + V</td>\n</tr>\n</tbody>\n</table>",
+        "<h2>ウィンドウをドラッグで動かすには</h2>",
+        "<p>設定アプリまたは Walker で <strong>設定 &gt; デスクトップ &gt; ウィンドウ &gt; ウィンドウレイアウト &gt; ウィンドウモード</strong> を選びます。現在の番号付きワークスペースだけで試すには <strong>SUPER + Ctrl + Shift + W</strong> を押します。フォーカスモードが優先されます。</p>",
+        "<p>Mac ならボタンが左側に、Windows なら右側に並びます。最小化したウィンドウは Dock のアイコンをクリックすると元に戻ります。詳しくは<a href=\"handbook:windowed\">ウィンドウモード</a>をご覧ください。</p>",
+        "<h2>さらに詳しく</h2>",
+        "<p><strong>SUPER + F1</strong> でハンドブックを開閉します。初期設定は<a href=\"handbook:shortcuts\">ショートカット</a>、現在の割り当ては Walker &gt; 学ぶ &gt; ショートカット で確認できます。</p>"
+      ]
+    },
+    {
       "id": "shortcuts",
       "title": "ショートカット",
       "icon": "󰌌",

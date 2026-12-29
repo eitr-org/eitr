@@ -1,6 +1,7 @@
 import ".."
 import QtQuick
 import "../PanelStyle.js" as PanelStyle
+import "../HandbookModel.js" as HandbookModel
 
 // Large setup cards from the welcome chapter; each asks the reader to open its
 // Settings page (`route`, such as "connections/wifi"). Nothing runs from here.
@@ -52,7 +53,7 @@ Column {
                 border.color: lit ? Qt.alpha(SettingsInk.gold, 0.8) : SettingsPalette.line
                 activeFocusOnTab: true
                 Accessible.role: Accessible.Button
-                Accessible.name: title.text.replace(/<[^>]*>/g, "").replace(/&amp;/g, "&")
+                Accessible.name: HandbookModel.plainText(title.text)
                 Accessible.description: detail.text
                 Keys.onReturnPressed: setup.chosen(modelData.route)
                 Keys.onEnterPressed: setup.chosen(modelData.route)

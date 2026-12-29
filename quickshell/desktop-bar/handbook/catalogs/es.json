@@ -132,6 +132,27 @@
       ]
     },
     {
+      "id": "switching",
+      "title": "Si vienes de Windows o macOS",
+      "icon": "󰓡",
+      "group": "Inicio",
+      "summary": "Encuentra los atajos, las aplicaciones y los controles de ventana que ya conoces",
+      "sourceLocale": "es",
+      "markdown": "# Si vienes de Windows o macOS\n\nEitr organiza las ventanas en mosaico de forma predeterminada. Abre dos y compartirán la pantalla. ¿Prefieres ventanas flotantes con barra de título? Prueba el [modo ventana](handbook:windowed).\n\n**SUPER** es la tecla Windows o Comando. Pulsa **SUPER + F** para abrir Walker, el menú principal.\n\n## Si antes usabas…\n\n| Windows | macOS | Eitr |\n| --- | --- | --- |\n| Menú Inicio | Spotlight / Launchpad | SUPER + Space. Escribe el nombre de la aplicación y pulsa Enter. |\n| Barra de tareas / área de notificación | Dock / barra de menús | Haz clic en un icono de estado de la barra del escritorio. |\n| Alt + Tab | Cmd + Tab | SUPER + H/J/K/L cambia el foco entre ventanas. SUPER + Tab abre la Vista general. |\n| Alt + F4 | Cmd + W | SUPER + W cierra una ventana. |\n| Archivo > Salir | Cmd + Q | Guarda primero. SUPER + Ctrl + W detiene toda la aplicación. |\n| Minimizar | Cmd + M | Modo ventana · SUPER + Ctrl + M |\n| Maximizar | Zoom | Modo ventana · Haz doble clic en la barra de título. |\n| Pantalla completa | Pantalla completa | SUPER + Ctrl + F |\n| Acoplar | Split View | Abre dos ventanas en el mismo espacio de trabajo en mosaico. |\n| Escritorios virtuales | Spaces | SUPER + 2 te lleva al espacio 2. |\n| Explorador de archivos | Finder | SUPER + E · Dolphin |\n| Configuración | Ajustes del Sistema | SUPER + , |\n| Ajustes rápidos / centro de actividades | Centro de control | SUPER + I |\n| Microsoft Store / instaladores | App Store / instaladores | Walker > Instalar. Abre la aplicación desde Aplicaciones. |\n| Personalizar | Personalizar | Eitr Store (SUPER + Alt + S) para temas y complementos. |\n| Desinstalar | Mover a la papelera | SUPER + Space. Selecciona la aplicación, pulsa Delete y confirma. |\n| Win + Shift + S | Cmd + Shift + 4 | SUPER + Print. Arrastra para seleccionar un área. |\n| Win + L | Ctrl + Cmd + Q | SUPER + M · Bloquear pantalla |\n| Aplicaciones de Windows | Parallels / UTM | Walker > Instalar > VM de Windows > Configurar Windows |\n| Steam | Steam | Walker > Gaming > Steam |\n| Windows Update | Actualización de software | Walker > Configuración > Sistema > Actualización del sistema |\n| Copiar / pegar en la terminal | Cmd + C / Cmd + V | SUPER + C / SUPER + V |\n\n## ¿Prefieres arrastrar las ventanas?\n\nEn Configuración o Walker, elige **Configuración > Escritorio > Ventanas > Distribución de ventanas > Modo ventana**. Para probarlo solo en el espacio numerado actual, pulsa **SUPER + Ctrl + Shift + W**. El modo de concentración tiene prioridad.\n\nElige Mac para tener los botones a la izquierda o Windows a la derecha. Minimiza una ventana al Dock y haz clic en su icono para recuperarla. Consulta [Modo ventana](handbook:windowed).\n\n## Más información\n\n**SUPER + F1** abre y cierra el manual. Consulta los [atajos](handbook:shortcuts) predeterminados o ve a Walker > Aprender > Atajos para ver los actuales.\n",
+      "blocks": [
+        "<h1>Si vienes de Windows o macOS</h1>",
+        "<p>Eitr organiza las ventanas en mosaico de forma predeterminada. Abre dos y compartirán la pantalla. ¿Prefieres ventanas flotantes con barra de título? Prueba el <a href=\"handbook:windowed\">modo ventana</a>.</p>",
+        "<p><strong>SUPER</strong> es la tecla Windows o Comando. Pulsa <strong>SUPER + F</strong> para abrir Walker, el menú principal.</p>",
+        "<h2>Si antes usabas…</h2>",
+        "<table>\n<thead>\n<tr>\n<th>Windows</th>\n<th>macOS</th>\n<th>Eitr</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>Menú Inicio</td>\n<td>Spotlight / Launchpad</td>\n<td>SUPER + Space. Escribe el nombre de la aplicación y pulsa Enter.</td>\n</tr>\n<tr>\n<td>Barra de tareas / área de notificación</td>\n<td>Dock / barra de menús</td>\n<td>Haz clic en un icono de estado de la barra del escritorio.</td>\n</tr>\n<tr>\n<td>Alt + Tab</td>\n<td>Cmd + Tab</td>\n<td>SUPER + H/J/K/L cambia el foco entre ventanas. SUPER + Tab abre la Vista general.</td>\n</tr>\n<tr>\n<td>Alt + F4</td>\n<td>Cmd + W</td>\n<td>SUPER + W cierra una ventana.</td>\n</tr>\n<tr>\n<td>Archivo &gt; Salir</td>\n<td>Cmd + Q</td>\n<td>Guarda primero. SUPER + Ctrl + W detiene toda la aplicación.</td>\n</tr>\n<tr>\n<td>Minimizar</td>\n<td>Cmd + M</td>\n<td>Modo ventana · SUPER + Ctrl + M</td>\n</tr>\n<tr>\n<td>Maximizar</td>\n<td>Zoom</td>\n<td>Modo ventana · Haz doble clic en la barra de título.</td>\n</tr>\n<tr>\n<td>Pantalla completa</td>\n<td>Pantalla completa</td>\n<td>SUPER + Ctrl + F</td>\n</tr>\n<tr>\n<td>Acoplar</td>\n<td>Split View</td>\n<td>Abre dos ventanas en el mismo espacio de trabajo en mosaico.</td>\n</tr>\n<tr>\n<td>Escritorios virtuales</td>\n<td>Spaces</td>\n<td>SUPER + 2 te lleva al espacio 2.</td>\n</tr>\n<tr>\n<td>Explorador de archivos</td>\n<td>Finder</td>\n<td>SUPER + E · Dolphin</td>\n</tr>\n<tr>\n<td>Configuración</td>\n<td>Ajustes del Sistema</td>\n<td>SUPER + ,</td>\n</tr>\n<tr>\n<td>Ajustes rápidos / centro de actividades</td>\n<td>Centro de control</td>\n<td>SUPER + I</td>\n</tr>\n<tr>\n<td>Microsoft Store / instaladores</td>\n<td>App Store / instaladores</td>\n<td>Walker &gt; Instalar. Abre la aplicación desde Aplicaciones.</td>\n</tr>\n<tr>\n<td>Personalizar</td>\n<td>Personalizar</td>\n<td>Eitr Store (SUPER + Alt + S) para temas y complementos.</td>\n</tr>\n<tr>\n<td>Desinstalar</td>\n<td>Mover a la papelera</td>\n<td>SUPER + Space. Selecciona la aplicación, pulsa Delete y confirma.</td>\n</tr>\n<tr>\n<td>Win + Shift + S</td>\n<td>Cmd + Shift + 4</td>\n<td>SUPER + Print. Arrastra para seleccionar un área.</td>\n</tr>\n<tr>\n<td>Win + L</td>\n<td>Ctrl + Cmd + Q</td>\n<td>SUPER + M · Bloquear pantalla</td>\n</tr>\n<tr>\n<td>Aplicaciones de Windows</td>\n<td>Parallels / UTM</td>\n<td>Walker &gt; Instalar &gt; VM de Windows &gt; Configurar Windows</td>\n</tr>\n<tr>\n<td>Steam</td>\n<td>Steam</td>\n<td>Walker &gt; Gaming &gt; Steam</td>\n</tr>\n<tr>\n<td>Windows Update</td>\n<td>Actualización de software</td>\n<td>Walker &gt; Configuración &gt; Sistema &gt; Actualización del sistema</td>\n</tr>\n<tr>\n<td>Copiar / pegar en la terminal</td>\n<td>Cmd + C / Cmd + V</td>\n<td>SUPER + C / SUPER + V</td>\n</tr>\n</tbody>\n</table>",
+        "<h2>¿Prefieres arrastrar las ventanas?</h2>",
+        "<p>En Configuración o Walker, elige <strong>Configuración &gt; Escritorio &gt; Ventanas &gt; Distribución de ventanas &gt; Modo ventana</strong>. Para probarlo solo en el espacio numerado actual, pulsa <strong>SUPER + Ctrl + Shift + W</strong>. El modo de concentración tiene prioridad.</p>",
+        "<p>Elige Mac para tener los botones a la izquierda o Windows a la derecha. Minimiza una ventana al Dock y haz clic en su icono para recuperarla. Consulta <a href=\"handbook:windowed\">Modo ventana</a>.</p>",
+        "<h2>Más información</h2>",
+        "<p><strong>SUPER + F1</strong> abre y cierra el manual. Consulta los <a href=\"handbook:shortcuts\">atajos</a> predeterminados o ve a Walker &gt; Aprender &gt; Atajos para ver los actuales.</p>"
+      ]
+    },
+    {
       "id": "shortcuts",
       "title": "Atajos",
       "icon": "󰌌",
@@ -196,7 +217,7 @@
     },
     {
       "id": "desktop-bar",
-      "title": "Desktop Bar",
+      "title": "Barra del escritorio",
       "icon": "󰍜",
       "group": "Escritorio",
       "summary": "Iconos, posicionamiento, diseño centrado, gestos de pin y ratón",
@@ -385,7 +406,7 @@
     },
     {
       "id": "appearance",
-      "title": "Temas &amp; Estilo",
+      "title": "Temas y estilo",
       "icon": "󰸌",
       "group": "Escritorio",
       "summary": "Temas, fondos, fuentes, cursores, espaciado de ventanas, esquinas y bloqueo",
@@ -463,7 +484,7 @@
     },
     {
       "id": "information",
-      "title": "Información &quot; Medios",
+      "title": "Información y multimedia",
       "icon": "",
       "group": "Escritorio",
       "summary": "Acerca, hardware, uso de AI, tiempo, calendario, medios de comunicación y notificaciones",
@@ -494,7 +515,7 @@
     },
     {
       "id": "connectivity",
-      "title": "WiFi &amp; Bluetooth",
+      "title": "WiFi y Bluetooth",
       "icon": "󰖩",
       "group": "Red y dispositivos",
       "summary": "Conexión, redes conocidas, credenciales de empresa, modo de emparejamiento y avión",
@@ -519,7 +540,7 @@
     },
     {
       "id": "network-backends",
-      "title": "Red Backends",
+      "title": "Backends de red",
       "icon": "󰖩",
       "group": "Red y dispositivos",
       "summary": "iwd, NetworkManager, reiniciar sólo conmutación y configuración empresarial",
@@ -820,7 +841,7 @@
     },
     {
       "id": "capture",
-      "title": "Captura &quot; Compartir &quot;",
+      "title": "Captura y uso compartido",
       "icon": "",
       "group": "Apps y herramientas",
       "summary": "Capturas de pantalla, OCR, códigos QR, selector de color, grabación OBS y LocalSend",
@@ -850,7 +871,7 @@
     },
     {
       "id": "terminal",
-      "title": "Terminal &amp; Editores",
+      "title": "Terminal y editores",
       "icon": "",
       "group": "Apps y herramientas",
       "summary": "Kitty, tmux, cmux TUI, LazyVim, VS Code, banners de tareas e historia de la concha",
@@ -1069,7 +1090,7 @@
     },
     {
       "id": "recovery",
-      "title": "Recuperación &gt; instantáneas",
+      "title": "Recuperación e instantáneas",
       "icon": "󰋊",
       "group": "Seguridad y recuperación",
       "summary": "Btrfs, Snapper, respaldos de arranque, recuperación de autenticación y TPM",
@@ -1134,7 +1155,7 @@
     },
     {
       "id": "factory-reset",
-      "title": "Factory Reset",
+      "title": "Restablecimiento de fábrica",
       "icon": "󰑓",
       "group": "Seguridad y recuperación",
       "summary": "Base de referencia de primer nivel, Mantener mis archivos, borrar todo y advertencias",
@@ -1174,7 +1195,7 @@
     },
     {
       "id": "secure-boot",
-      "title": "Botín seguro",
+      "title": "Arranque seguro",
       "icon": "󰧑",
       "group": "Seguridad y recuperación",
       "summary": "Flujo de trabajo manual sbctl, claves de firmware, riesgos de arranque y deshacer",
@@ -1199,7 +1220,7 @@
     },
     {
       "id": "maintenance",
-      "title": "Actualizaciones &quot; Limpieza",
+      "title": "Actualizaciones y limpieza",
       "icon": "󰃢",
       "group": "Sistema",
       "summary": "Actualización del sistema versus actualizaciones avanzadas de pacman/yay, limpieza y instantáneas",

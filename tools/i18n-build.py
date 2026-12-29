@@ -178,6 +178,9 @@ def compile_gettext(messages, locale):
         return source, mo.read_bytes()
 
 
+HTML_ENTITY = re.compile(r"&(?:[A-Za-z]+|#[0-9]+|#x[0-9A-Fa-f]+);")
+
+
 def validate(catalog, sources):
     errors = []
     for message in sources:
@@ -189,6 +192,10 @@ def validate(catalog, sources):
                     errors.append("Placeholder mismatch: " + repr(message))
             except ValueError:
                 errors.append("Invalid placeholder syntax: " + repr(message))
+            # Catalog text is shown as plain text, so an HTML entity the source does not have
+            # (a translator writing "&amp;" for "&") appears literally on screen.
+            if HTML_ENTITY.findall(catalog[message]) != HTML_ENTITY.findall(message):
+                errors.append("HTML entity not in the source: " + repr(message))
     for message in catalog.keys() - sources.keys():
         errors.append("Stale translation: " + repr(message))
     return errors

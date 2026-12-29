@@ -59,10 +59,19 @@ function figureFile(name) {
     return name.split("-").map(word => word.charAt(0).toUpperCase() + word.slice(1)).join("") + "Figure.qml";
 }
 
+// Text of an HTML fragment as people read it: tags dropped and the entities Markdown writes decoded,
+// so a heading such as "Q&amp;A" never shows its entity in a plain-text place.
+function plainText(html) {
+    const entities = {amp: "&", lt: "<", gt: ">", quot: "\"", apos: "'", nbsp: "\u00a0"};
+    return String(html).replace(/<[^>]*>/g, "")
+        .replace(/&(#x[0-9a-f]+|#[0-9]+|[a-z]+);/gi, (entity, name) => name[0] === "#"
+            ? String.fromCodePoint(parseInt(name[1].toLowerCase() === "x" ? name.slice(2) : name.slice(1), name[1].toLowerCase() === "x" ? 16 : 10))
+            : entities[name.toLowerCase()] ?? entity).trim();
+}
+
 // Plain titles of the level-2 headings among `blocks`, such as the welcome's further reading.
 function sectionTitles(blocks) {
-    return blocks.filter(block => /^<h2>/.test(block))
-        .map(block => block.replace(/<[^>]*>/g, "").replace(/&amp;/g, "&").trim());
+    return blocks.filter(block => /^<h2>/.test(block)).map(plainText);
 }
 
 // The reader frames code and table blocks as cards in QML; the plain renderer uses a one-cell code table.

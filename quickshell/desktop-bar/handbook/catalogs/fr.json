@@ -133,6 +133,27 @@
       ]
     },
     {
+      "id": "switching",
+      "title": "Vous venez de Windows ou de macOS ?",
+      "icon": "󰓡",
+      "group": "Démarrage",
+      "summary": "Retrouvez vos raccourcis, applications et commandes de fenêtre",
+      "sourceLocale": "fr",
+      "markdown": "# Vous venez de Windows ou de macOS ?\n\nPar défaut, Eitr dispose les fenêtres en mosaïque. Ouvrez deux fenêtres et elles se partagent l’écran. Vous préférez des fenêtres flottantes avec une barre de titre ? Essayez le [mode fenêtré](handbook:windowed).\n\n**SUPER** correspond à la touche Windows ou Commande. Appuyez sur **SUPER + F** pour ouvrir Walker, le menu principal.\n\n## Si vous utilisiez…\n\n| Windows | macOS | Eitr |\n| --- | --- | --- |\n| Menu Démarrer | Spotlight / Launchpad | SUPER + Space. Tapez le nom de l’application et appuyez sur Enter. |\n| Barre des tâches / zone de notification | Dock / barre des menus | Cliquez sur une icône d’état de la barre du bureau. |\n| Alt + Tab | Cmd + Tab | SUPER + H/J/K/L fait passer le focus d’une fenêtre à l’autre. SUPER + Tab ouvre la Vue d’ensemble. |\n| Alt + F4 | Cmd + W | SUPER + W ferme une fenêtre. |\n| Fichier > Quitter | Cmd + Q | Enregistrez d’abord. SUPER + Ctrl + W arrête toute l’application. |\n| Réduire | Cmd + M | Mode fenêtré · SUPER + Ctrl + M |\n| Agrandir | Zoom | Mode fenêtré · Double-cliquez sur la barre de titre. |\n| Plein écran | Plein écran | SUPER + Ctrl + F |\n| Ancrer | Split View | Ouvrez deux fenêtres dans le même espace de travail en mosaïque. |\n| Bureaux virtuels | Spaces | SUPER + 2 passe à l’espace 2. |\n| Explorateur de fichiers | Finder | SUPER + E · Dolphin |\n| Paramètres | Réglages Système | SUPER + , |\n| Paramètres rapides / centre de notifications | Centre de contrôle | SUPER + I |\n| Microsoft Store / programmes d’installation | App Store / programmes d’installation | Walker > Installer. Lancez l’application depuis Applications. |\n| Personnaliser | Personnaliser | Eitr Store (SUPER + Alt + S) pour les thèmes et extensions. |\n| Désinstaller | Placer dans la corbeille | SUPER + Space. Sélectionnez l’application, appuyez sur Delete et confirmez. |\n| Win + Shift + S | Cmd + Shift + 4 | SUPER + Print. Faites glisser le pointeur pour sélectionner une zone. |\n| Win + L | Ctrl + Cmd + Q | SUPER + M · Verrouiller l’écran |\n| Applications Windows | Parallels / UTM | Walker > Installer > VM Windows > Configurer Windows |\n| Steam | Steam | Walker > Jeu > Steam |\n| Windows Update | Mise à jour de logiciels | Walker > Paramètres > Système > Mise à jour du système |\n| Copier / coller dans le terminal | Cmd + C / Cmd + V | SUPER + C / SUPER + V |\n\n## Vous préférez déplacer vos fenêtres à la souris ?\n\nDans les paramètres ou dans Walker, choisissez **Paramètres > Bureau > Fenêtres > Disposition des fenêtres > Mode fenêtré**. Pour essayer sur le seul espace numéroté actif, appuyez sur **SUPER + Ctrl + Shift + W**. Le mode Focus est prioritaire.\n\nChoisissez Mac pour placer les boutons à gauche ou Windows pour les placer à droite. Réduisez une fenêtre dans le dock et cliquez sur son icône pour la retrouver. Consultez le chapitre [Mode fenêtré](handbook:windowed).\n\n## Pour en savoir plus\n\n**SUPER + F1** ouvre ou ferme le manuel. Consultez les [raccourcis](handbook:shortcuts) par défaut ou ouvrez Walker > Apprendre > Raccourcis pour voir les vôtres.\n",
+      "blocks": [
+        "<h1>Vous venez de Windows ou de macOS ?</h1>",
+        "<p>Par défaut, Eitr dispose les fenêtres en mosaïque. Ouvrez deux fenêtres et elles se partagent l’écran. Vous préférez des fenêtres flottantes avec une barre de titre ? Essayez le <a href=\"handbook:windowed\">mode fenêtré</a>.</p>",
+        "<p><strong>SUPER</strong> correspond à la touche Windows ou Commande. Appuyez sur <strong>SUPER + F</strong> pour ouvrir Walker, le menu principal.</p>",
+        "<h2>Si vous utilisiez…</h2>",
+        "<table>\n<thead>\n<tr>\n<th>Windows</th>\n<th>macOS</th>\n<th>Eitr</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>Menu Démarrer</td>\n<td>Spotlight / Launchpad</td>\n<td>SUPER + Space. Tapez le nom de l’application et appuyez sur Enter.</td>\n</tr>\n<tr>\n<td>Barre des tâches / zone de notification</td>\n<td>Dock / barre des menus</td>\n<td>Cliquez sur une icône d’état de la barre du bureau.</td>\n</tr>\n<tr>\n<td>Alt + Tab</td>\n<td>Cmd + Tab</td>\n<td>SUPER + H/J/K/L fait passer le focus d’une fenêtre à l’autre. SUPER + Tab ouvre la Vue d’ensemble.</td>\n</tr>\n<tr>\n<td>Alt + F4</td>\n<td>Cmd + W</td>\n<td>SUPER + W ferme une fenêtre.</td>\n</tr>\n<tr>\n<td>Fichier &gt; Quitter</td>\n<td>Cmd + Q</td>\n<td>Enregistrez d’abord. SUPER + Ctrl + W arrête toute l’application.</td>\n</tr>\n<tr>\n<td>Réduire</td>\n<td>Cmd + M</td>\n<td>Mode fenêtré · SUPER + Ctrl + M</td>\n</tr>\n<tr>\n<td>Agrandir</td>\n<td>Zoom</td>\n<td>Mode fenêtré · Double-cliquez sur la barre de titre.</td>\n</tr>\n<tr>\n<td>Plein écran</td>\n<td>Plein écran</td>\n<td>SUPER + Ctrl + F</td>\n</tr>\n<tr>\n<td>Ancrer</td>\n<td>Split View</td>\n<td>Ouvrez deux fenêtres dans le même espace de travail en mosaïque.</td>\n</tr>\n<tr>\n<td>Bureaux virtuels</td>\n<td>Spaces</td>\n<td>SUPER + 2 passe à l’espace 2.</td>\n</tr>\n<tr>\n<td>Explorateur de fichiers</td>\n<td>Finder</td>\n<td>SUPER + E · Dolphin</td>\n</tr>\n<tr>\n<td>Paramètres</td>\n<td>Réglages Système</td>\n<td>SUPER + ,</td>\n</tr>\n<tr>\n<td>Paramètres rapides / centre de notifications</td>\n<td>Centre de contrôle</td>\n<td>SUPER + I</td>\n</tr>\n<tr>\n<td>Microsoft Store / programmes d’installation</td>\n<td>App Store / programmes d’installation</td>\n<td>Walker &gt; Installer. Lancez l’application depuis Applications.</td>\n</tr>\n<tr>\n<td>Personnaliser</td>\n<td>Personnaliser</td>\n<td>Eitr Store (SUPER + Alt + S) pour les thèmes et extensions.</td>\n</tr>\n<tr>\n<td>Désinstaller</td>\n<td>Placer dans la corbeille</td>\n<td>SUPER + Space. Sélectionnez l’application, appuyez sur Delete et confirmez.</td>\n</tr>\n<tr>\n<td>Win + Shift + S</td>\n<td>Cmd + Shift + 4</td>\n<td>SUPER + Print. Faites glisser le pointeur pour sélectionner une zone.</td>\n</tr>\n<tr>\n<td>Win + L</td>\n<td>Ctrl + Cmd + Q</td>\n<td>SUPER + M · Verrouiller l’écran</td>\n</tr>\n<tr>\n<td>Applications Windows</td>\n<td>Parallels / UTM</td>\n<td>Walker &gt; Installer &gt; VM Windows &gt; Configurer Windows</td>\n</tr>\n<tr>\n<td>Steam</td>\n<td>Steam</td>\n<td>Walker &gt; Jeu &gt; Steam</td>\n</tr>\n<tr>\n<td>Windows Update</td>\n<td>Mise à jour de logiciels</td>\n<td>Walker &gt; Paramètres &gt; Système &gt; Mise à jour du système</td>\n</tr>\n<tr>\n<td>Copier / coller dans le terminal</td>\n<td>Cmd + C / Cmd + V</td>\n<td>SUPER + C / SUPER + V</td>\n</tr>\n</tbody>\n</table>",
+        "<h2>Vous préférez déplacer vos fenêtres à la souris ?</h2>",
+        "<p>Dans les paramètres ou dans Walker, choisissez <strong>Paramètres &gt; Bureau &gt; Fenêtres &gt; Disposition des fenêtres &gt; Mode fenêtré</strong>. Pour essayer sur le seul espace numéroté actif, appuyez sur <strong>SUPER + Ctrl + Shift + W</strong>. Le mode Focus est prioritaire.</p>",
+        "<p>Choisissez Mac pour placer les boutons à gauche ou Windows pour les placer à droite. Réduisez une fenêtre dans le dock et cliquez sur son icône pour la retrouver. Consultez le chapitre <a href=\"handbook:windowed\">Mode fenêtré</a>.</p>",
+        "<h2>Pour en savoir plus</h2>",
+        "<p><strong>SUPER + F1</strong> ouvre ou ferme le manuel. Consultez les <a href=\"handbook:shortcuts\">raccourcis</a> par défaut ou ouvrez Walker &gt; Apprendre &gt; Raccourcis pour voir les vôtres.</p>"
+      ]
+    },
+    {
       "id": "shortcuts",
       "title": "Raccourcis",
       "icon": "󰌌",
@@ -387,7 +408,7 @@
     },
     {
       "id": "appearance",
-      "title": "Thèmes & Style",
+      "title": "Thèmes et style",
       "icon": "󰸌",
       "group": "Bureau",
       "summary": "Thèmes, fonds, polices, curseurs, espacement des fenêtres, coins et verrouillage",
@@ -579,7 +600,7 @@
     },
     {
       "id": "devices",
-      "title": "Périphériques & Entrée",
+      "title": "Périphériques et saisie",
       "icon": "󰍹",
       "group": "Réseau et appareils",
       "summary": "Audio, microphone, luminosité, écrans, clavier, batterie et profils d'alimentation",
@@ -625,7 +646,7 @@
     },
     {
       "id": "apps",
-      "title": "Apps & Installation",
+      "title": "Applications et installation",
       "icon": "󰏖",
       "group": "Applications et outils",
       "summary": "Walker, recherche globale, désinstaller, pacman, AUR et outils optionnels",
@@ -860,7 +881,7 @@
     },
     {
       "id": "terminal",
-      "title": "Éditeurs de terminaux",
+      "title": "Terminal et éditeurs",
       "icon": "",
       "group": "Applications et outils",
       "summary": "Kitty, tmux, cmux TUI, LazyVim, VS Code, bannières de tâches et historique des shells",
@@ -1045,7 +1066,7 @@
     },
     {
       "id": "security",
-      "title": "Sécurité & Verrouillage",
+      "title": "Sécurité et verrouillage",
       "icon": "󰒃",
       "group": "Sécurité et récupération",
       "summary": "Mot de passe, empreintes digitales, FIDO2, verrouillage au ralenti, TPM et chiffrement",
@@ -1081,7 +1102,7 @@
     },
     {
       "id": "recovery",
-      "title": "Récupération & Snapshots",
+      "title": "Récupération et instantanés",
       "icon": "󰋊",
       "group": "Sécurité et récupération",
       "summary": "Btrfs, Snapper, sauvegardes de démarrage, récupération d'authentification et TPM",

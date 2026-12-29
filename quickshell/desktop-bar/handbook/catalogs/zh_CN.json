@@ -132,6 +132,27 @@
       ]
     },
     {
+      "id": "switching",
+      "title": "从 Windows 或 macOS 迁移到 Eitr",
+      "icon": "󰓡",
+      "group": "开始",
+      "summary": "查找熟悉的快捷键、应用和窗口操作",
+      "sourceLocale": "zh_CN",
+      "markdown": "# 从 Windows 或 macOS 迁移到 Eitr\n\nEitr 默认平铺窗口。打开两个窗口，它们就会并排显示。喜欢带标题栏、能自由移动的浮动窗口？试试[窗口模式](handbook:windowed)。\n\n**SUPER** 就是 Windows 键或 Command 键。按 **SUPER + F** 打开主菜单 Walker。\n\n## 以前常用的操作\n\n| Windows | macOS | Eitr |\n| --- | --- | --- |\n| 开始菜单 | 聚焦 / 启动台 | 按 SUPER + Space，输入应用名称，再按 Enter。 |\n| 任务栏 / 系统托盘 | 程序坞 / 菜单栏 | 点击桌面栏上的状态图标。 |\n| Alt + Tab | Cmd + Tab | 按 SUPER + H/J/K/L 在窗口之间切换焦点。按 SUPER + Tab 打开概览。 |\n| Alt + F4 | Cmd + W | 按 SUPER + W 关闭一个窗口。 |\n| 文件 > 退出 | Cmd + Q | 请先保存。SUPER + Ctrl + W 会结束整个应用。 |\n| 最小化 | Cmd + M | 窗口模式 · SUPER + Ctrl + M |\n| 最大化 | 缩放 | 在窗口模式下双击标题栏。 |\n| 全屏 | 全屏 | SUPER + Ctrl + F |\n| 贴靠窗口 | 分屏浏览 | 在同一个平铺工作区打开两个窗口。 |\n| 虚拟桌面 | 空间 | 按 SUPER + 2 切换到工作区 2。 |\n| 文件资源管理器 | 访达 | SUPER + E · Dolphin |\n| 设置 | 系统设置 | SUPER + , |\n| 快速设置 / 操作中心 | 控制中心 | SUPER + I |\n| Microsoft Store / 安装程序 | App Store / 安装程序 | 在 Walker > 安装 中安装，从应用启动。 |\n| 个性化 | 个性化 | 在 Eitr Store（SUPER + Alt + S）中查找主题和插件。 |\n| 卸载 | 移到废纸篓 | 按 SUPER + Space，选中应用，按 Delete 并确认。 |\n| Win + Shift + S | Cmd + Shift + 4 | 按 SUPER + Print，拖动选择区域。 |\n| Win + L | Ctrl + Cmd + Q | SUPER + M · 锁屏 |\n| Windows 应用 | Parallels / UTM | Walker > 安装 > Windows 虚拟机 > 设置 Windows |\n| Steam | Steam | Walker > 游戏 > Steam |\n| Windows 更新 | 软件更新 | Walker > 设置 > 系统 > 系统更新 |\n| 终端复制 / 粘贴 | Cmd + C / Cmd + V | SUPER + C / SUPER + V |\n\n## 想自由拖动窗口？\n\n在设置应用或 Walker 中选择 **设置 > 桌面 > 窗口 > 窗口布局 > 窗口模式**。如果只想在当前编号工作区试用，按 **SUPER + Ctrl + Shift + W**。专注模式优先。\n\n选择 Mac 将按钮放在左侧，选择 Windows 则放在右侧。窗口最小化到程序坞后，点击对应图标即可恢复。详见[窗口模式](handbook:windowed)。\n\n## 了解更多\n\n按 **SUPER + F1** 打开或关闭手册。[快捷键](handbook:shortcuts)列出了默认按键。要查看当前按键，请打开 Walker > 学习 > 快捷键。\n",
+      "blocks": [
+        "<h1>从 Windows 或 macOS 迁移到 Eitr</h1>",
+        "<p>Eitr 默认平铺窗口。打开两个窗口，它们就会并排显示。喜欢带标题栏、能自由移动的浮动窗口？试试<a href=\"handbook:windowed\">窗口模式</a>。</p>",
+        "<p><strong>SUPER</strong> 就是 Windows 键或 Command 键。按 <strong>SUPER + F</strong> 打开主菜单 Walker。</p>",
+        "<h2>以前常用的操作</h2>",
+        "<table>\n<thead>\n<tr>\n<th>Windows</th>\n<th>macOS</th>\n<th>Eitr</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>开始菜单</td>\n<td>聚焦 / 启动台</td>\n<td>按 SUPER + Space，输入应用名称，再按 Enter。</td>\n</tr>\n<tr>\n<td>任务栏 / 系统托盘</td>\n<td>程序坞 / 菜单栏</td>\n<td>点击桌面栏上的状态图标。</td>\n</tr>\n<tr>\n<td>Alt + Tab</td>\n<td>Cmd + Tab</td>\n<td>按 SUPER + H/J/K/L 在窗口之间切换焦点。按 SUPER + Tab 打开概览。</td>\n</tr>\n<tr>\n<td>Alt + F4</td>\n<td>Cmd + W</td>\n<td>按 SUPER + W 关闭一个窗口。</td>\n</tr>\n<tr>\n<td>文件 &gt; 退出</td>\n<td>Cmd + Q</td>\n<td>请先保存。SUPER + Ctrl + W 会结束整个应用。</td>\n</tr>\n<tr>\n<td>最小化</td>\n<td>Cmd + M</td>\n<td>窗口模式 · SUPER + Ctrl + M</td>\n</tr>\n<tr>\n<td>最大化</td>\n<td>缩放</td>\n<td>在窗口模式下双击标题栏。</td>\n</tr>\n<tr>\n<td>全屏</td>\n<td>全屏</td>\n<td>SUPER + Ctrl + F</td>\n</tr>\n<tr>\n<td>贴靠窗口</td>\n<td>分屏浏览</td>\n<td>在同一个平铺工作区打开两个窗口。</td>\n</tr>\n<tr>\n<td>虚拟桌面</td>\n<td>空间</td>\n<td>按 SUPER + 2 切换到工作区 2。</td>\n</tr>\n<tr>\n<td>文件资源管理器</td>\n<td>访达</td>\n<td>SUPER + E · Dolphin</td>\n</tr>\n<tr>\n<td>设置</td>\n<td>系统设置</td>\n<td>SUPER + ,</td>\n</tr>\n<tr>\n<td>快速设置 / 操作中心</td>\n<td>控制中心</td>\n<td>SUPER + I</td>\n</tr>\n<tr>\n<td>Microsoft Store / 安装程序</td>\n<td>App Store / 安装程序</td>\n<td>在 Walker &gt; 安装 中安装，从应用启动。</td>\n</tr>\n<tr>\n<td>个性化</td>\n<td>个性化</td>\n<td>在 Eitr Store（SUPER + Alt + S）中查找主题和插件。</td>\n</tr>\n<tr>\n<td>卸载</td>\n<td>移到废纸篓</td>\n<td>按 SUPER + Space，选中应用，按 Delete 并确认。</td>\n</tr>\n<tr>\n<td>Win + Shift + S</td>\n<td>Cmd + Shift + 4</td>\n<td>按 SUPER + Print，拖动选择区域。</td>\n</tr>\n<tr>\n<td>Win + L</td>\n<td>Ctrl + Cmd + Q</td>\n<td>SUPER + M · 锁屏</td>\n</tr>\n<tr>\n<td>Windows 应用</td>\n<td>Parallels / UTM</td>\n<td>Walker &gt; 安装 &gt; Windows 虚拟机 &gt; 设置 Windows</td>\n</tr>\n<tr>\n<td>Steam</td>\n<td>Steam</td>\n<td>Walker &gt; 游戏 &gt; Steam</td>\n</tr>\n<tr>\n<td>Windows 更新</td>\n<td>软件更新</td>\n<td>Walker &gt; 设置 &gt; 系统 &gt; 系统更新</td>\n</tr>\n<tr>\n<td>终端复制 / 粘贴</td>\n<td>Cmd + C / Cmd + V</td>\n<td>SUPER + C / SUPER + V</td>\n</tr>\n</tbody>\n</table>",
+        "<h2>想自由拖动窗口？</h2>",
+        "<p>在设置应用或 Walker 中选择 <strong>设置 &gt; 桌面 &gt; 窗口 &gt; 窗口布局 &gt; 窗口模式</strong>。如果只想在当前编号工作区试用，按 <strong>SUPER + Ctrl + Shift + W</strong>。专注模式优先。</p>",
+        "<p>选择 Mac 将按钮放在左侧，选择 Windows 则放在右侧。窗口最小化到程序坞后，点击对应图标即可恢复。详见<a href=\"handbook:windowed\">窗口模式</a>。</p>",
+        "<h2>了解更多</h2>",
+        "<p>按 <strong>SUPER + F1</strong> 打开或关闭手册。<a href=\"handbook:shortcuts\">快捷键</a>列出了默认按键。要查看当前按键，请打开 Walker &gt; 学习 &gt; 快捷键。</p>"
+      ]
+    },
+    {
       "id": "shortcuts",
       "title": "快捷键",
       "icon": "󰌌",

@@ -19,6 +19,14 @@
     }
   },
   {
+    "id": "switching",
+    "title": "Coming from Windows or macOS",
+    "icon": "󰓡",
+    "group": "Start",
+    "summary": "Find familiar shortcuts, apps and window controls",
+    "source": "quickshell/desktop-bar/handbook/content/switching.md"
+  },
+  {
     "id": "shortcuts",
     "title": "Shortcuts",
     "icon": "󰌌",

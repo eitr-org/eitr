@@ -7921,6 +7921,9 @@
     "Color picker": [
       "tools/handbook-build.py"
     ],
+    "Coming from Windows or macOS": [
+      "quickshell/desktop-bar/handbook/chapters.json"
+    ],
     "Connecting, known networks, enterprise credentials, pairing and airplane mode": [
       "quickshell/desktop-bar/handbook/chapters.json"
     ],
@@ -7976,6 +7979,9 @@
       "tools/handbook-build.py"
     ],
     "Factory Reset": [
+      "quickshell/desktop-bar/handbook/chapters.json"
+    ],
+    "Find familiar shortcuts, apps and window controls": [
       "quickshell/desktop-bar/handbook/chapters.json"
     ],
     "Finish dictation or voice reminder": [

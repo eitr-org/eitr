@@ -13,6 +13,13 @@ item says what decides the next step. Remove an item when it ships;
 
 # 1. New features
 
+- **Wired network icon (found 2026-12-29).** Full, Tabs, Centered and Islands show only the WiFi
+  glyph (`NetworkStatus.glyph`), so on a cable with no WiFi the slot goes blank and looks offline;
+  Focus strips, Dynamic and Drop already use `NetworkService.focusGlyph` (󰈀 when wired). Use one
+  rule everywhere (cable up: plug icon and an "Ethernet" tooltip; otherwise WiFi bars or blocked)
+  and let the Control Center tile follow it. Owner to say whether a cable should win when WiFi is
+  also connected.
+
 - **Remote access, next.** Sharing works at home, away through Tailscale and from a Mac
   (2026-11-11). Share the Login Screen is built (2026-11-17, `distro/system/eitr_remote_login.py`,
   `distro/REMOTE-ACCESS.md`): a system Sunshine while nobody is signed in, with the sharing

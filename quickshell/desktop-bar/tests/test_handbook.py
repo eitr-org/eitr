@@ -68,6 +68,15 @@ class HandbookTests(unittest.TestCase):
         self.assertIn("Model.sidebarEntries(book.chapters, book.filtered", source)
         self.assertIn("enabled: book.opened", source)
 
+    def test_plain_text_fields_have_no_html_entities(self):
+        # The reader's sidebar and search show titles, summaries and groups as plain text,
+        # so "Temas &amp; Estilo" would appear on screen exactly like that.
+        for catalog in [BOOK / "catalog.json", *sorted((BOOK / "catalogs").glob("*.json"))]:
+            for chapter in json.loads(catalog.read_text())["chapters"]:
+                for field in ("title", "summary", "group"):
+                    with self.subTest(catalog=catalog.name, chapter=chapter["id"], field=field):
+                        self.assertIsNone(re.search(r"&(?:[A-Za-z]+|#[0-9]+|#x[0-9A-Fa-f]+);", chapter.get(field, "")))
+
     def test_every_chapter_has_a_contiguous_group(self):
         chapters = json.loads((BOOK / "chapters.json").read_text())
         groups = [chapter["group"] for chapter in chapters]
