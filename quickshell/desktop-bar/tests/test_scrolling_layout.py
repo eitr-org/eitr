@@ -265,6 +265,12 @@ ShellRoot {
    wait(250);
    compare(choice.current, "windowed");
    verify(free.visible && !options.visible && !note.visible && gaps.visible);
+   const chips = [];
+   (function collect(item) { if (item.hasOwnProperty("focusFill")) chips.push(item); for (const child of item.children || []) collect(child); })(free);
+   const kept = chips.find(chip => chip.text === "3"), other = chips.find(chip => chip.text === "4");
+   verify(kept.border.width === 1 && other.border.width === 0);
+   other.forceActiveFocus();
+   verify(Math.abs(other.fillColor.a - chips.find(chip => chip.text === "5").fillColor.a) < 0.001 && other.fillColor.a < kept.fillColor.a);
    Bar.WindowedMode.saved = {desktop: true, exceptions: [], buttons: "mac", autoHide: true};
    wait(100);
    verify(!gaps.visible);

@@ -44,6 +44,11 @@ Column {
                     text: String(modelData)
                     foreground: page.context.foreground
                     selected: !WindowedMode.selected(modelData)
+                    // A kept workspace shows an accent border; focus after a click adds no fill,
+                    // so unselecting one clears its background at once.
+                    focusFill: false
+                    outlined: selected
+                    border.color: page.context.accent
                     available: !WindowedMode.busy
                     Accessible.checkable: true
                     Accessible.checked: selected
