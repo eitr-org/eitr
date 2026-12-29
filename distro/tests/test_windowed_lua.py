@@ -126,6 +126,11 @@ actions=reload(true,false)
 active=fresh; actions.maximize()
 assert(fresh.at.x==before[1] and fresh.at.y==before[2] and fresh.size.x==before[3] and fresh.size.y==before[4])
 for _,value in ipairs(fresh.tags) do assert(not value:find("^eitr%-maximized%-")) end
+-- An app's own maximize request (Chrome's button) becomes the same toggle, never Hyprland's state.
+fresh.fullscreen=1; events["window.fullscreen"](fresh)
+assert(fresh.fullscreen==0 and fresh.size.x>before[3] and fresh.size.y>before[4])
+fresh.fullscreen=1; events["window.fullscreen"](fresh)
+assert(fresh.fullscreen==0 and fresh.at.x==before[1] and fresh.at.y==before[2] and fresh.size.x==before[3])
 second.workspace={id=-3}; events["window.move_to_workspace"](second,second.workspace)
 assert(second.floating)
 second.workspace={id=1}; events["window.move_to_workspace"](second,second.workspace)

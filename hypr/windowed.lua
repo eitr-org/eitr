@@ -97,11 +97,15 @@ local function place(window, box)
 end
 
 -- Maximize fills the work area as an ordinary float, unlike Hyprland's maximized state,
--- so other windows can still be focused and raised over it.
-local function maximize(bar)
-    local window = hl.get_active_window()
+-- so other windows can still be focused and raised over it. An app's own maximize button
+-- (Chrome's) asks for that state; it is turned into this toggle, so the app never stays maximized.
+local function maximize(bar, window)
+    window = window or hl.get_active_window()
     if not window or not window.floating or not window.monitor or (window.fullscreen or 0) > 1 then return end
-    unmaximize(window)
+    if window.fullscreen == 1 then
+        unmaximize(window)
+        window = hl.get_window("address:" .. window.address) or window
+    end
     for _, value in ipairs(window.tags or {}) do
         local saved = value:sub(1, #maximized) == maximized and value:sub(#maximized + 1)
         if saved then
@@ -201,7 +205,8 @@ local function install(settings, bar)
         if workspace and (workspace.id or 0) > 0 then reconcile(nil, workspace.id) elseif window then mark(window) end
     end)
     hl.on("window.fullscreen", function(window)
-        if window and has(window, owned) and (window.fullscreen or 0) == 0 then reconcile() end
+        if not window or not has(window, owned) then return end
+        if window.fullscreen == 1 then maximize(bar, window) elseif (window.fullscreen or 0) == 0 then reconcile() end
     end)
     hl.on("window.pin", function(window)
         if window and has(window, owned) and not window.pinned then reconcile() end
