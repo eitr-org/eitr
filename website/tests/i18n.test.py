@@ -48,6 +48,9 @@ class WebsiteTranslations(unittest.TestCase):
                     self.assertTrue(text.strip(), (language, scope, key))
                     self.assertEqual(placeholders(text), placeholders(source), (language, scope, key))
                     self.assertNotIn('<script', text)
+                    # Astro escapes these strings, so an entity a translator wrote shows literally.
+                    entity = r'&(?:[A-Za-z]+|#[0-9]+|#x[0-9A-Fa-f]+);'
+                    self.assertEqual(re.findall(entity, text), re.findall(entity, source), (language, scope, key))
 
     def test_built_routes_metadata_and_links(self):
         documents = {}

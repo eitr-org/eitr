@@ -33,8 +33,11 @@ try {
   await page.waitForSelector('.ragnarok.fenrir');
   await trigger();
   assert.equal(await page.locator('.ragnarok').count(), 1, 'Repeated triggers cannot overlap');
-  await page.waitForSelector('.ragnarok.roaring');
-  assert.equal(await page.locator('.fenrir-face').evaluate(face => getComputedStyle(face).backgroundPosition), '100% 50%');
+  // Roaring lasts a fraction of a second, so check its open jaw in the same page task.
+  await page.waitForFunction(() => {
+    const face = document.querySelector('.ragnarok.roaring .fenrir-face');
+    return face && getComputedStyle(face).backgroundPosition === '100% 50%';
+  });
   await page.waitForSelector('.ragnarok.biting');
   assert.equal(await page.locator('.fenrir-jaw').count(), 2);
   await page.waitForSelector('.ragnarok.swallowed');

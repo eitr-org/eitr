@@ -29,11 +29,7 @@ try {
   await page.locator('.theme-viewer .theme-viewer-close').click();
   assert.equal(await page.locator('.theme-viewer').evaluate(dialog => dialog.open), false);
 
-  const phone = await browser.newPage({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
-  await phone.goto(site, { waitUntil: 'load' });
-  assert.equal(await phone.locator('#realms').isVisible(), false, 'Phones leave out the nine realms');
-  assert.equal(await page.locator('#realms').isVisible(), true, 'Wider screens keep them');
-  console.log('Passed: theme viewer arrows, keys and wrapping; realms hidden on phones only.');
+  console.log('Passed: theme viewer arrows, keys and wrapping.');
 } finally {
   await browser.close();
 }

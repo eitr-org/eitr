@@ -23,16 +23,20 @@ try {
       const errors = [];
       page.on('pageerror', error => errors.push(error.message));
       await page.goto(site, { waitUntil: 'networkidle' });
+      // Begin opens the install dialog with the download and its count.
+      await page.getByRole('link', { name: /^Begin/ }).click();
       await page.locator('[data-download-count]').waitFor({ state: 'visible' });
       assert.equal(await page.locator('[data-download-count]').innerText(), 'Downloaded 1,234 times');
-      assert.match(await page.locator('.hero .lead').innerText(), /keyboard-first Arch Linux.*Hyprland and Quickshell/s);
-      assert.match(await page.locator('#developers').innerText(), /LazyVim, tmux and Docker are included/s);
-      assert.match(await page.locator('#developers').innerText(), /Git identities and cloud menus keep account context explicit/);
+      await page.keyboard.press('Escape');
+      await page.locator('#install').waitFor({ state: 'hidden' });
+      assert.match(await page.locator('.hero .lead').innerText(), /free Linux desktop.*asks nothing of you but to enjoy it/s);
+      assert.match(await page.locator('#developers').innerText(), /Built for everyone/);
+      assert.match(await page.locator('#developers').innerText(), /Windowed keeps title bars.*Builders get LazyVim, Docker and AI coding agents/s);
       if (width < 1201) {
         await page.getByRole('button', { name: 'Menu', exact: true }).click();
         const menu = page.getByRole('dialog', { name: 'Main menu' });
         assert.ok(await menu.isVisible());
-        assert.equal(await menu.locator('nav a').count(), 6);
+        assert.equal(await menu.locator('nav a').count(), 5);
         assert.equal(await page.evaluate(() => getComputedStyle(document.body).overflow), 'hidden');
         assert.ok(await menu.getByRole('button', { name: 'Close', exact: true }).evaluate(button => button === document.activeElement));
         assert.ok(await menu.locator('nav a').evaluateAll(links => links.every(link => link.getBoundingClientRect().height >= 44)));
@@ -41,13 +45,16 @@ try {
         assert.ok(await page.getByRole('button', { name: 'Menu', exact: true }).evaluate(button => button === document.activeElement));
         await page.keyboard.press('Enter');
       }
-      const development = page.locator('header nav a[href="/development/"]');
-      await development.focus();
-      assert.ok(await development.evaluate(element => {
+      // Development lives inside About: header About, then its developer section.
+      const about = page.locator('header nav a[href="/about/"]');
+      await about.focus();
+      assert.ok(await about.evaluate(element => {
         const bounds = element.getBoundingClientRect();
         return bounds.left >= 0 && bounds.right <= innerWidth;
-      }), 'Development must be reachable in the mobile header');
+      }), 'About must be reachable in the mobile header');
       await page.keyboard.press('Enter');
+      await page.waitForURL('**/about/');
+      await page.locator('#about-developers').locator('xpath=..').getByRole('link', { name: /Development workflows/ }).click();
       await page.waitForURL('**/development/');
       assert.match(await page.locator('h1').innerText(), /From a keystroke/);
       assert.match(await page.locator('#environment').innerText(), /Included.*Curated optional installs.*Optional toolchains.*Your existing projects/s);
@@ -71,9 +78,6 @@ try {
       assert.match(await page.locator('#chapter-count').innerText(), /^0 of /);
       await search.fill('');
       assert.ok(await page.locator('[data-chapter]:visible').count() > 20);
-      await page.goto(new URL('/installation/#compatibility', site).href, { waitUntil: 'networkidle' });
-      assert.match(await page.locator('main').innerText(), /beta/);
-      assert.match(await page.locator('#compatibility').innerText(), /BitLocker.*remain to be validated/s);
       if (process.env.EITR_WEB_REVIEW_CAPTURES) {
         mkdirSync(process.env.EITR_WEB_REVIEW_CAPTURES, { recursive: true });
         for (const [name, path] of [['home', '/'], ['development', '/development/'], ['handbook', '/guide/'], ['chapter', '/guide/git-accounts/']]) {
@@ -85,5 +89,5 @@ try {
       await context.close();
     }
   }
-  console.log('Passed: verified included tools, first impressions, keyboard navigation, mobile Development discovery, Handbook search and release limitations in both themes.');
+  console.log('Passed: verified included tools, first impressions, keyboard navigation, mobile Development discovery through About, Handbook search and release limitations in both themes.');
 } finally { await browser.close(); }

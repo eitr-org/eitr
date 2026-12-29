@@ -76,19 +76,6 @@ try {
         }
         await page.mouse.move(0,0);
         await page.waitForTimeout(1200);
-        for(const button of await page.locator('[data-realm-open]').all()) {
-          await button.click();
-          await page.locator('.realm-dialog[open]').evaluate(async dialog => {
-            await Promise.all(dialog.getAnimations().map(animation => animation.finished.catch(() => {})));
-          });
-          const modal=await page.evaluate(()=>window.axe.run(document,{
-            runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21aa','wcag22aa']},
-          }));
-          for(const issue of modal.violations.filter(violation=>['serious','critical'].includes(violation.impact))) {
-            problems.push(`${appearance} realm ${await button.getAttribute('data-realm-open')}: ${issue.id} ${issue.nodes.map(node => node.target.join(' ')).join(' | ')}`);
-          }
-          await page.keyboard.press('Escape');
-        }
       }
       await page.close();
     }

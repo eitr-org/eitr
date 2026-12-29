@@ -3,27 +3,25 @@ import { translator } from '../i18n';
 const t = translator(Astro.url.pathname, 'AmbientMusic');
 ---
 <div class="ambient-music">
-  <button class="music-toggle" type="button" aria-pressed="false" aria-controls="norse-audio" aria-label={t('music_off')}><span aria-hidden="true">♫</span><span class="music-state" hidden>{t('off')}</span></button>
-  <details>
-    <summary>{t('music_credits')}</summary>
-    <p><a href="https://creatorchords.com/music/wild-west-vikings/" target="_blank" rel="noopener noreferrer">{t('wild_west_vikings')}</a>
-      {t('by_alexander_nakarada')} <a href="https://creatorchords.com" target="_blank" rel="noopener noreferrer">{t('creatorchords')}</a> ·
-      <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">{t('cc_by_4_0')}</a>{t('re_encoded_at_128_kbps_and_repeated_for_playback')}</p>
+  <button class="music-toggle" type="button" aria-pressed="false" aria-controls="norse-audio" aria-label={t('music_off')}><span class="music-note" aria-hidden="true">♫</span><span class="music-state" hidden>{t('off')}</span></button>
+  <p class="music-status" role="status"></p>
+  <div class="music-credits" role="note" aria-label={t('music_credits')}>
+    <p><a href="https://creatorchords.com/music/wild-west-vikings/" target="_blank" rel="noopener noreferrer">{t('wild_west_vikings')}</a>{' '}{t('by_alexander_nakarada')} <a href="https://creatorchords.com" target="_blank" rel="noopener noreferrer">{t('creatorchords')}</a> ·{' '}<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">{t('cc_by_4_0')}</a>{t('re_encoded_at_128_kbps_and_repeated_for_playback')}</p>
     <p>{t('theme_switch_howl')} <a href="https://freesound.org/people/NaturesTemper/sounds/398430/" target="_blank" rel="noopener noreferrer">{t('wolf_howl')}</a> {t('by_naturestemper_cc0')}</p>
     <p>{t('charged_lightning')} <a href="https://freesound.org/people/TRP/sounds/616992/" target="_blank" rel="noopener noreferrer">{t('thunder_crack_pretty_close')}</a> {t('by_trp_cc0')}</p>
-  </details>
-  <p class="music-status" role="status"></p>
+  </div>
   <audio id="norse-audio" preload="none" loop src="/audio/wild-west-vikings.mp3"></audio>
 </div>
 <style>
-.ambient-music{position:absolute;z-index:2;right:max(20px,calc((100% - 1280px)/2));bottom:12px;display:flex;align-items:center;gap:12px;color:var(--muted);font-size:12px}
-.music-toggle{display:grid;place-items:center;width:40px;height:40px;border:1px solid var(--line-strong);border-radius:4px;background:var(--bg);color:var(--muted);font:inherit;font-size:20px;cursor:pointer}
-.music-toggle:hover,.music-toggle[aria-pressed="true"]{border-color:var(--fg);color:var(--fg)}
-.music-toggle:focus-visible,summary:focus-visible{outline:2px solid var(--fg);outline-offset:4px}
-summary{cursor:pointer;min-height:40px;display:flex;align-items:center}
-details[open]{position:absolute;bottom:48px;right:0;width:min(310px,calc(100vw - 40px));padding:16px;background:var(--bg);border:1px solid var(--line-strong);border-radius:4px}
-details p{margin-top:10px;line-height:1.7}details a{text-decoration:underline}
-.music-status{position:absolute;right:0;bottom:48px;width:240px;padding:12px;background:var(--bg);margin:0}.music-status:empty{display:none}
+/* Sits in the header settings column; its credits are that icon's card (global.css). */
+.ambient-music{display:contents}
+.music-note{display:inline-block;line-height:1}
+/* While the song plays the note sways gently; with reduced motion it only lights up. */
+@media(prefers-reduced-motion:no-preference){.music-toggle[aria-pressed="true"] .music-note{animation:music-sway 1.1s ease-in-out infinite}}
+.music-credits{text-align:left}
+.music-credits p{margin:0}
+.music-credits a{color:var(--fg);text-decoration:underline}
+.music-status{position:absolute;right:0;top:44px;width:240px;padding:12px;background:var(--bg);border:1px solid var(--line-strong);border-radius:4px;margin:0;font-size:12px}.music-status:empty{display:none}
 </style>
 <script>
 import { message } from "../scripts/messages";
@@ -50,15 +48,5 @@ if(audio && toggle && status) {
  });
  audio.addEventListener('error',()=>{status.textContent=message('music_unavailable');update();});
  document.addEventListener('visibilitychange',()=>{if(document.hidden) audio.pause();});
-}
-// The credits close on a click anywhere outside them, or on Escape (focus returns to their title).
-const credits=document.querySelector<HTMLDetailsElement>('.ambient-music details');
-if(credits) {
- document.addEventListener('click',(event)=>{
-  if(credits.open && !credits.contains(event.target as Node)) credits.open=false;
- });
- document.addEventListener('keydown',(event)=>{
-  if(event.key==='Escape' && credits.open) {credits.open=false;credits.querySelector('summary')?.focus();}
- });
 }
 </script>

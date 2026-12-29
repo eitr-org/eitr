@@ -1,5 +1,5 @@
 ---
-import { languageFor, languages, languageCodes, htmlLanguage, languageBadge, isCjk, localizedPath, unprefixed, hasLocalizedPage, localizeLinks, translator } from '../i18n';
+import { languageFor, languages, languageCodes, htmlLanguage, isCjk, localizedPath, unprefixed, hasLocalizedPage, localizeLinks, translator } from '../i18n';
 const t = translator(Astro.url.pathname, 'shared');
 import "@fontsource/cinzel/500.css";
 import "@fontsource/cinzel/700.css";
@@ -10,6 +10,7 @@ import "../styles/global.css";
 import "../styles/appearance.css";
 import InnerPage from "../components/InnerPage.astro";
 import SkySwitch from "../components/SkySwitch.astro";
+import AmbientMusic from "../components/AmbientMusic.astro";
 import RuneText from "../components/RuneText.astro";
 import englishMessages from "../i18n/en.json";
 import release from "../data/release.json";
@@ -105,22 +106,34 @@ const futhark = "ᚠᚢᚦᚨᚱᚲᚷᚹ ᚺᚾᛁᛃᛇᛈᛉᛊ ᛏᛒᛖᛗ�
         <button class="menu-toggle" type="button" aria-haspopup="dialog" aria-controls="mobile-menu" aria-expanded="false">{t('menu')}</button>
         <nav aria-label={t('main_navigation')}>
           <a href={sitePages.about.path} aria-current={Astro.url.pathname === sitePages.about.path ? "page" : undefined}>{t('about')}</a>
-          <a href={sitePages.development.path} aria-current={Astro.url.pathname === sitePages.development.path ? "page" : undefined}>{t('development')}</a>
           <a href={sitePages.features.path} aria-current={Astro.url.pathname === sitePages.features.path ? "page" : undefined}>{t('features')}</a>
           <a href={sitePages.guide.path} aria-current={Astro.url.pathname === sitePages.guide.path ? "page" : undefined}>{t('handbook')}</a>
           <a href={sitePages.screenshots.path} aria-current={Astro.url.pathname === sitePages.screenshots.path ? "page" : undefined}>{t('screenshots')}</a>
           <a href={sitePages.installation.path} aria-current={Astro.url.pathname === sitePages.installation.path ? "page" : undefined}>{t('installation')}</a>
         </nav>
         <div class="header-tools">
-        <a class="version-badge" href={link("/#road")} aria-label={t('version_roadmap', {version: release.version, codename: release.codename})}><span class="status-dot"></span> {release.version} {release.codename}</a>
-        <details class="language-menu">
-          <summary aria-label={t('language')}>{languageBadge(language)}</summary>
-          <ul>{Object.entries(languages).map(([locale, name]) => <li><a href={localizedPath(path, locale as keyof typeof languages)} lang={htmlLanguage(locale as keyof typeof languages)} hreflang={hasLocalizedPage(path) ? htmlLanguage(locale as keyof typeof languages) : 'en'} data-language={locale} aria-current={locale === language ? 'true' : undefined}>{name}</a></li>)}<li class="language-note">{t('language_ai_note')}</li></ul>
-        </details>
-        <SkySwitch />
-        <a class="github" href="https://github.com/eitr-org/eitr" target="_blank" rel="noopener noreferrer" aria-label={t('eitr_on_github')}>
-          <svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z" /></svg>
-        </a>
+        <a class="button primary header-download" href={link("/#install")}>{t('download')}</a>
+        <a class="version-badge" href={sitePages.whatsnew.path + "#road"} aria-label={t('version_roadmap', {version: release.version, codename: release.codename})}><span class="status-dot"></span> {release.version}<span class="version-name" aria-hidden="true">{release.codename}</span></a>
+        <!-- Hovering the gear (or clicking it) drops a column of tools; each shows its details beside it. -->
+        <div class="header-settings">
+          <button class="settings-gear-button" type="button" aria-expanded="false" aria-controls="settings-rail" aria-label={t('site_settings')}>
+            <svg class="settings-gear" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2" /><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z" /></svg>
+            <span class="settings-music-note" aria-hidden="true">♫</span>
+          </button>
+          <ul class="settings-rail" id="settings-rail">
+            <li class="rail-item">
+              <button class="rail-button language-button" type="button" aria-label={t('language')} aria-haspopup="true"><svg class="globe" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /><ellipse cx="12" cy="12" rx="4" ry="9" /><path d="M3 12h18M4.6 7.5h14.8M4.6 16.5h14.8" /></svg></button>
+              <div class="rail-flyout">
+                <p class="label">{t('language')}</p>
+                <ul class="language-list">{Object.entries(languages).map(([locale, name]) => <li><a href={localizedPath(path, locale as keyof typeof languages)} lang={htmlLanguage(locale as keyof typeof languages)} hreflang={hasLocalizedPage(path) ? htmlLanguage(locale as keyof typeof languages) : 'en'} data-language={locale} aria-current={locale === language ? 'true' : undefined}>{name}</a></li>)}</ul>
+                <p class="language-note">{t('language_ai_note')}</p>
+              </div>
+            </li>
+            <li class="rail-item music-item"><AmbientMusic /></li>
+            <li class="rail-item"><SkySwitch /><span class="rail-flyout rail-tip" aria-hidden="true">{t('appearance')}</span></li>
+            <li class="rail-item"><a class="rail-button" href="https://github.com/eitr-org/eitr" target="_blank" rel="noopener noreferrer" aria-label={t('eitr_on_github')}><svg class="github-mark" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z" /></svg></a><span class="rail-flyout rail-tip" aria-hidden="true">{t('eitr_on_github')}</span></li>
+          </ul>
+        </div>
         </div>
       </div>
       <dialog id="mobile-menu" class="mobile-menu" aria-label={t('main_menu')}>
@@ -151,7 +164,7 @@ const futhark = "ᚠᚢᚦᚨᚱᚲᚷᚹ ᚺᚾᛁᛃᛇᛈᛉᛊ ᛏᛒᛖᛗ�
             <a href={sitePages.whatsnew.path} aria-current={Astro.url.pathname === sitePages.whatsnew.path ? "page" : undefined}>{sitePages.whatsnew.label}</a>
             <a href={sitePages.development.path} aria-current={Astro.url.pathname === sitePages.development.path ? "page" : undefined}>{sitePages.development.label}</a>
             <a href={sitePages.screenshots.path}>{t('screenshots')}</a>
-            <a href={link("/#road")}>{t('roadmap')}</a>
+            <a href={sitePages.whatsnew.path + "#road"}>{t('roadmap')}</a>
           </div>
           <div>
             <p class="label">{t('learn')}</p>
@@ -177,7 +190,7 @@ const futhark = "ᚠᚢᚦᚨᚱᚲᚷᚹ ᚺᚾᛁᛃᛇᛈᛉᛊ ᛏᛒᛖᛗ�
     <script id="site-messages" type="application/json" set:html={JSON.stringify(Object.fromEntries(Object.keys(englishMessages.client).map(key => [key, translator(Astro.url.pathname, "client")(key)]))).replaceAll("<", "\\u003c")} />
     <script>
       import "../scripts/dialog-support";
-      import "../scripts/language-menu";
+      import "../scripts/header-settings";
       import "../scripts/effects";
       import "../scripts/realm/thunder";
       import "../scripts/realm/mjolnir-charge";

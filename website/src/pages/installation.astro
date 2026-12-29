@@ -10,13 +10,20 @@ import release from '../data/release.json';
   <section class="wrap guide-intro">
     <p class="eyebrow">{t('installation_hardware_eitr_linux')}</p>
     <h1>{t('a_place_to_begin')}<br /><em>{t('know_the_ground_first')}</em></h1>
-    <p class="lead">{t('the_eitr_linux_iso_includes_the_packages_for_an_offline')} {download.version}{t('the_project_is_a')} {translator(Astro.url.pathname, 'roadmap')(release.stage)} {t('for_early_users_with_specific_tested_configurations_and')}</p>
-    <nav class="info-links" aria-label={t('installation_resources')}>
+    <p class="lead">{t('quick_lead')}</p>
+    <ul class="install-needs">
+      {[['need_pc','need_pc_text'],['need_disk','need_disk_text'],['need_offline','need_offline_text']].map(([title, text]) => <li><strong>{t(title)}</strong><span>{t(text)}</span></li>)}
+    </ul>    <nav class="info-links" aria-label={t('installation_resources')}>
       <a class="button primary" href="/#install">{t('download_sha_256')}</a>
       <a class="text-link" href="/guide/">{t('vm_testing_canonical_guides')}</a>
     </nav>
   </section>
-  <div class="wrap info-body">
+  <!-- The full requirements and test evidence stay one click away. -->
+  <details class="wrap more-details" id="details">
+    <summary><span class="more-label">{t('more_details')}</span><span class="less-label">{t('fewer_details')}</span></summary>
+  <div class="info-body">
+    <p class="details-lead">{t('the_eitr_linux_iso_includes_the_packages_for_an_offline')} {download.version}{t('the_project_is_a')} {translator(Astro.url.pathname, 'roadmap')(release.stage)} {t('for_early_users_with_specific_tested_configurations_and')}</p>
+
     <section class="info-section" aria-labelledby="installation-target">
       <p class="eyebrow">{t('target_system')}</p>
       <h2 id="installation-target">{t('x86_64')}<br /><em>{t('uefi_arch_underneath')}</em></h2>
@@ -38,23 +45,6 @@ import release from '../data/release.json';
       <p>{t('add')} <code>eitr-profile.json</code> {t('to_the_same_stick_with_or_without_answers_for_an_organi')}</p>
       <div class="info-links"><a class="text-link" href="https://github.com/eitr-org/eitr/blob/main/distro/README.md#unattended-install" target="_blank" rel="noopener noreferrer">{t('unattended_install')}</a><a class="text-link" href="https://github.com/eitr-org/eitr/blob/main/distro/ORGANIZATION-PROFILES.md" target="_blank" rel="noopener noreferrer">{t('organization_profiles')}</a></div>
     </section>
-    <section class="info-section" id="compatibility" aria-labelledby="installation-evidence">
-      <p class="eyebrow">{t('evidence_not_a_blanket_compatibility_claim')}</p>
-      <h2 id="installation-evidence">{t('what_has')}<br /><em>{t('actually_been_tested')}</em></h2>
-      <div class="info-table-scroll">
-        <table class="info-table">
-          <caption>{t('eitr_s_current_validation_scope')}</caption>
-          <thead><tr><th scope="col">{t('configuration')}</th><th scope="col">{t('current_evidence')}</th></tr></thead>
-          <tbody>
-            <tr><th scope="row">{t('released_isos_in_virtual_machines')}</th><td>{t('automated_offline_installation_update_and_factory_reset')}</td></tr>
-            <tr><th scope="row">{t('developer_s_desktop')}</th><td>{t('installed_from_eitr_s_iso_and_used_daily_with_updates_t')}</td></tr>
-            <tr><th scope="row">{t('installing_beside_windows')}</th><td>{t('verified_in_a_vm_with_a_simulated_windows_disk_real_win')}</td></tr>
-            <tr><th scope="row">{t('other_graphics_cards_and_laptops')}</th><td>{t('driver_handling_exists_but_broader_real_hardware_valida')}</td></tr>
-            <tr><th scope="row">{t('encrypted_system_recovery')}</th><td>{t('encrypted_installation_and_daily_use_have_real_machine_')}</td></tr>
-          </tbody>
-        </table>
-      </div>
-    </section>
     <section class="info-section" aria-labelledby="installation-graphics">
       <p class="eyebrow">{t('graphics_firmware')}</p>
       <h2 id="installation-graphics">{t('driver_handling')}<br /><em>{t('explicit_choices')}</em></h2>
@@ -69,4 +59,22 @@ import release from '../data/release.json';
       <div class="info-links"><a class="text-link" href="/guide/">{t('choose_a_testing_guide')}</a><a class="text-link" href="https://github.com/eitr-org/eitr/issues" target="_blank" rel="noopener noreferrer">{t('report_an_issue')}</a><a class="text-link" href="/privacy/">{t('how_reports_are_handled')}</a></div>
     </section>
   </div>
+  </details>
 </Layout>
+<script>
+  // Links to a section inside the details (such as #unattended) open it first.
+  const details = document.querySelector<HTMLDetailsElement>('.more-details');
+  const openFor = (hash: string) => {
+    const target = hash.length > 1 ? document.getElementById(decodeURIComponent(hash.slice(1))) : null;
+    if (!details || !target || !details.contains(target)) return null;
+    details.open = true;
+    return target;
+  };
+  // On arrival the browser tried to scroll before the details opened.
+  openFor(location.hash)?.scrollIntoView();
+  window.addEventListener('hashchange', () => openFor(location.hash));
+  document.addEventListener('click', event => {
+    const link = (event.target as Element).closest<HTMLAnchorElement>('a[href^="#"]');
+    if (link) openFor(link.hash);
+  }, true);
+</script>

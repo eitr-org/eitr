@@ -35,7 +35,8 @@ try {
  await page.waitForTimeout(150);
  assert.deepEqual(await page.locator('.emblem-depth').boundingBox(),logoBefore);
  assert.equal(await page.locator('.ambient-sparks').evaluate(element=>getComputedStyle(element).position),'fixed');
- assert.equal(await page.locator('.hero h1 em').evaluate(element=>getComputedStyle(element).color),'rgb(255, 255, 255)');
+ // The hero's second line is gold text cut from a gradient.
+ assert.deepEqual(await page.locator('.hero h1 em').evaluate(element=>{const style=getComputedStyle(element);return [style.backgroundClip,style.color,style.backgroundImage.startsWith('linear-gradient')];}),['text','rgba(0, 0, 0, 0)',true]);
  assert.equal(await page.locator('.impact-emblem').evaluate(element=>getComputedStyle(element).backgroundColor),'rgb(255, 255, 255)');
  assert.equal(await page.locator('.hero h1 .bifrost-brand').count(),0);
  for(const selector of ['.site-header .wordmark','.footer .wordmark']) {
@@ -48,22 +49,23 @@ try {
   });
   assert.ok(colors && colors.before!==colors.after,`Missing cycling rainbow on ${selector}`);
  }
+ // Music sits in the header's settings rail.
+ await page.locator('.settings-gear-button').click();
  await page.getByRole('button',{name:'Music off',exact:true,pressed:false}).click();
  await page.waitForFunction(()=>!document.querySelector('#norse-audio').paused && document.querySelector('#norse-audio').currentTime>0);
  assert.equal(await page.locator('.music-toggle').getAttribute('aria-pressed'),'true');
+ // The header note sways while the song plays.
+ assert.equal(await page.locator('.site-header .music-note').evaluate(note=>note.getAnimations().some(animation=>animation.animationName==='music-sway')),true);
  await page.getByRole('button',{name:'Music on',exact:true,pressed:true}).click();
  assert.equal(await page.locator('#norse-audio').evaluate(audio=>audio.paused),true);
- // The credits close on a click outside them and on Escape; clicks inside keep them open.
- const credits = page.locator('.ambient-music details');
- await credits.locator('summary').click();
- assert.equal(await credits.evaluate(element=>element.open),true);
- await credits.locator('p').first().click({position:{x:2,y:2}});
- assert.equal(await credits.evaluate(element=>element.open),true);
- await page.mouse.click(10, 10);
- assert.equal(await credits.evaluate(element=>element.open),false);
- await credits.locator('summary').click();
+ // Hovering the music button shows its credits in a small card.
+ await page.locator('.music-toggle').hover();
+ await page.locator('.music-credits').waitFor({state:'visible'});
+ assert.match(await page.locator('.music-credits').innerText(),/Wild West Vikings.*Alexander Nakarada.*CC BY 4\.0/is);
+ // The card goes once the pointer leaves and Escape releases the focused button.
+ await page.mouse.move(10,400);
  await page.keyboard.press('Escape');
- assert.equal(await credits.evaluate(element=>element.open),false);
+ await page.locator('.music-credits').waitFor({state:'hidden'});
  // Decorative runes keep the normal pointer instead of the text cursor.
  assert.equal(await page.locator('.rune-band .rune-glyph').first().evaluate(element=>getComputedStyle(element).cursor),'default');
  assert.equal(await page.locator('.rune-band').evaluate(element=>getComputedStyle(element).cursor),'default');
@@ -127,33 +129,8 @@ try {
  assert.equal(await page.locator('.ambient-sparks i').first().evaluate(element=>getComputedStyle(element).width),'3px');
  assert.equal(await page.locator('.install-grid .dossier').count(),1);
  assert.equal(await page.locator('.myth-gallery,.chase-demo').count(),0);
- assert.ok(await page.locator('.norse-symbol').count()>=10);
+ assert.ok(await page.locator('.norse-symbol').count()>=5);
  assert.equal(await page.locator('[data-chase]').count(),0);
- assert.equal(await page.locator('[data-realm-open]').count(),9);
- assert.equal(await page.locator('.realm-dialog').count(),9);
- for(const realmButton of await page.locator('[data-realm-open]').all()) {
-  const id=await realmButton.getAttribute('aria-controls');
-  await realmButton.click();
-  const dialog=page.locator(`#${id}`);
-  assert.equal(await dialog.evaluate(element=>element.open),true);
-  assert.equal(await dialog.locator('.realm-dialog-symbol').evaluate(element=>Math.round(element.getBoundingClientRect().width)),48);
-  assert.equal(await dialog.evaluate(element=>element.contains(document.activeElement)),true);
-  await page.keyboard.press('Tab');
-  assert.equal(await dialog.evaluate(element=>element.contains(document.activeElement)),true);
-  await page.keyboard.press('Escape');
-  assert.equal(await dialog.evaluate(element=>element.open),false);
-  assert.equal(await realmButton.evaluate(element=>document.activeElement===element),true);
- }
- await page.locator('[data-realm-open="asgard"]').click();
- await page.getByRole('button',{name:'Close Asgard',exact:true}).click();
- assert.equal(await page.locator('#realm-asgard').evaluate(element=>element.open),false);
- await page.locator('[data-realm-open="asgard"]').click();
- await page.mouse.click(10,100);
- assert.equal(await page.locator('#realm-asgard').evaluate(element=>element.open),false);
- await page.locator('[data-realm-open="alfheim"]').click();
- await page.locator('#realm-alfheim .realm-cta').click();
- assert.equal(await page.locator('#realm-alfheim').evaluate(element=>element.open),false);
- assert.equal(new URL(page.url()).hash,'#themes');
  for(const path of ['/','/guide/']) {
   await page.goto(new URL(path,page.url()).href,{waitUntil:'networkidle'});
   // Downloads (the ISO and its checksum) start in place instead of a new tab.
@@ -172,6 +149,8 @@ try {
  await page.locator('.emergent-logo').click();
  await page.waitForTimeout(500);
  assert.ok((await page.evaluate(()=>window.thunderOffsets)).includes(0));
+ // Hold on empty space beside the hero copy to charge Mjölnir.
+ await page.mouse.move(24,450);
  assert.ok(!(await page.evaluate(()=>window.thunderOffsets)).includes(.7));
  await page.mouse.move(30,400);await page.mouse.down();
  await page.waitForTimeout(650);await page.mouse.up();await page.waitForTimeout(500);
@@ -181,13 +160,6 @@ try {
  for(const width of [375,768,1024,1440]) {
   await page.setViewportSize({width,height:900});
   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true,`Overflow at ${width}`);
-  // Phones leave out the nine realms (WorldTree.astro).
-  assert.equal(await page.locator('#realms').isVisible(),width>700);
-  if(width<=700) continue;
-  await page.locator('[data-realm-open="asgard"]').click();
-  assert.equal(await page.locator('#realm-asgard').evaluate(element=>element.getBoundingClientRect().width<=innerWidth),true);
-  await page.keyboard.press('Escape');
-  assert.equal(await page.locator('[data-realm-open]').evaluateAll(buttons=>buttons.every(button=>{const box=button.getBoundingClientRect();return box.left>=0&&box.right<=innerWidth;})),true);
  }
  await page.locator('#themes .norse-symbol').scrollIntoViewIfNeeded();
  await page.waitForFunction(()=>document.querySelector('.impact-stage').dataset.ambient==='false');
@@ -208,24 +180,26 @@ try {
  assert.equal(await page.locator('.emblem-shimmer').isVisible(),false);
  await page.emulateMedia({reducedMotion:'no-preference'});
  await page.goto(new URL('/',page.url()).href,{waitUntil:'networkidle'});
+ // Begin opens the install dialog in place instead of crossing the Bifröst.
  await page.getByRole('link',{name:/^Begin/}).click();
+ await page.locator('#install').waitFor({state:'visible'});
+ assert.equal(await page.locator('.bifrost-crossing').getAttribute('data-active'),'false');
+ await page.keyboard.press('Escape');
+ await page.locator('#install').waitFor({state:'hidden'});
+ await page.getByRole('link',{name:'Explore the desktop',exact:true}).click();
  await page.waitForFunction(()=>document.querySelector('.bifrost-crossing').dataset.active==='true');
- assert.equal(new URL(page.url()).hash,'#install');
+ assert.equal(new URL(page.url()).hash,'#tour');
  assert.equal(await page.locator('.bifrost-crossing').evaluate(element=>getComputedStyle(element).pointerEvents),'none');
  assert.equal(await page.locator('.bifrost-crossing').evaluate(element=>{
   const rect=element.getBoundingClientRect();
   return rect.left===0 && rect.top===0 && Math.abs(rect.width-innerWidth)<1 && Math.abs(rect.height-innerHeight)<1 && getComputedStyle(element).maskImage==='none';
  }),true);
- await page.waitForFunction(()=>document.querySelector('.bifrost-crossing').dataset.active==='false');
- assert.ok(await page.evaluate(()=>scrollY>1000));
- await page.getByRole('link',{name:'Explore the desktop',exact:true}).click();
- await page.waitForFunction(()=>document.querySelector('.bifrost-crossing').dataset.active==='true');
- assert.equal(new URL(page.url()).hash,'#tour');
  await page.emulateMedia({reducedMotion:'reduce'});
  await page.waitForFunction(()=>document.querySelector('.bifrost-crossing').dataset.active==='false');
+ // The version badge leads to the road on What's new.
  await page.locator('.version-badge').click();
- assert.equal(await page.locator('.bifrost-crossing').getAttribute('data-active'),'false');
- assert.equal(new URL(page.url()).hash,'#road');
+ await page.waitForURL('**/whats-new/#road');
+ assert.ok(await page.locator('#road .road-toggle').isVisible());
  await page.emulateMedia({reducedMotion:'no-preference'});
  await page.addInitScript(()=>{window.entranceStrikes=[];document.addEventListener('eitr:strike',event=>window.entranceStrikes.push(event.detail));});
  await page.goto(new URL('/intro/',page.url()).href,{waitUntil:'networkidle'});

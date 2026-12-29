@@ -54,7 +54,8 @@ try {
   const noindex=await page.locator('meta[name="robots"]').count();
   assert.equal(noindex,path==='/intro/'?1:0);
   if(noindex) assert.equal(await page.locator('meta[name="robots"]').getAttribute('content'),'noindex, follow');
-  for(const route of ['/about/','/features/','/development/','/guide/','/installation/']) {
+  // Development is reached through About and the footer.
+  for(const route of ['/about/','/features/','/guide/','/installation/']) {
    assert.equal(await page.locator(`header nav a[href="${route}"]`).count(),1);
   }
   if(path!=='/intro/') {
@@ -121,7 +122,7 @@ try {
     const expected=`https://eitr.info${alternate==='en'||alternate==='x-default'?'':`/${alternate}`}${base}`;
     assert.equal(await page.locator(`link[rel="alternate"][hreflang="${hreflang}"]`).getAttribute('href'),expected,path);
    }
-   assert.equal(await page.locator('.language-menu [data-language]').count(),locales.length+1);
+   assert.equal(await page.locator('.language-list [data-language]').count(),locales.length+1);
    for(const destination of ['en',...locales]) {
     assert.equal(await page.locator(`[data-language="${destination}"]`).getAttribute('href'),`${destination==='en'?'':`/${destination}`}${base}`);
    }
@@ -153,16 +154,16 @@ try {
   }
  }
  await translated.goto(new URL('/pt-br/features/?view=all#features-desktop',site).href,{waitUntil:'networkidle'});
- const languageMenu=translated.locator('.language-menu');
- await languageMenu.locator('summary').focus();
+ // The gear opens the settings rail from the keyboard and Escape closes it.
+ const gear=translated.locator('.settings-gear-button');
+ await gear.focus();
  await translated.keyboard.press('Enter');
- assert.equal(await languageMenu.evaluate(menu=>menu.open),true);
+ assert.equal(await gear.getAttribute('aria-expanded'),'true');
  await translated.keyboard.press('Escape');
- assert.equal(await languageMenu.evaluate(menu=>menu.open),false);
- assert.equal(await languageMenu.locator('summary').evaluate(summary=>summary===document.activeElement),true);
- await translated.keyboard.press('Enter');
- await languageMenu.locator('[data-language="de"]').focus();
- await Promise.all([translated.waitForURL('**/de/features/?view=all#features-desktop'),translated.keyboard.press('Enter')]);
+ assert.equal(await gear.getAttribute('aria-expanded'),'false');
+ await gear.click();
+ await translated.locator('.language-button').hover();
+ await Promise.all([translated.waitForURL('**/de/features/?view=all#features-desktop'),translated.locator('.language-list [data-language="de"]').click()]);
  await translated.waitForFunction(()=>document.documentElement.lang==='de');
  assert.equal(await translated.locator('html').getAttribute('lang'),'de');
  assert.equal(await translated.evaluate(()=>localStorage.getItem('eitr-language')),'de');
@@ -182,8 +183,9 @@ try {
  assert.equal(await blockedPage.locator('.shot-viewer img').getAttribute('alt'),await blockedPage.locator('.screenshot-link img').first().getAttribute('alt'));
  assert.equal(await blockedPage.locator('.shot-viewer .theme-name').textContent(),await blockedPage.locator('figcaption').first().textContent());
  await blockedPage.keyboard.press('Escape');
- await blockedPage.locator('.language-menu summary').click();
- await blockedPage.locator('[data-language="es"]').click();
+ await blockedPage.locator('.settings-gear-button').click();
+ await blockedPage.locator('.language-button').hover();
+ await blockedPage.locator('.language-list [data-language="es"]').click();
  await blockedPage.waitForURL('**/es/screenshots/');
  assert.equal(await blockedPage.locator('html').getAttribute('lang'),'es');
  assert.deepEqual(errors,[],'blocked storage must not break the controls');

@@ -12,6 +12,9 @@ try {
  const page=await browser.newPage({viewport:{width:1440,height:1000}});
  const errors=[];page.on('pageerror',error=>errors.push(String(error)));
  await page.goto(site,{waitUntil:'networkidle'});
+ // The appearance switch lives in the header's settings rail; the gear keeps it open.
+ const openRail=async target=>{if(await target.locator('.settings-gear-button').getAttribute('aria-expanded')!=='true') await target.locator('.settings-gear-button').click();};
+ await openRail(page);
  const toggle=page.getByRole('switch',{name:'Light theme'});
  const assertSkyIcon=async appearance=>{
   assert.equal(await toggle.locator('.sky-icon-sun').isVisible(),appearance==='dark');
@@ -70,6 +73,7 @@ try {
  const serious=results.violations.filter(violation=>['serious','critical'].includes(violation.impact));
  assert.deepEqual(serious.map(violation=>({id:violation.id,nodes:violation.nodes.map(node=>node.target)})),[]);
  await page.reload({waitUntil:'networkidle'});
+ await openRail(page);
  assert.equal(await toggle.getAttribute('aria-checked'),'true');
  await assertSkyIcon('light');
  await page.evaluate(()=>{
@@ -87,6 +91,7 @@ try {
  await page.waitForFunction(()=>document.querySelector('[data-sky-change]').dataset.active==='false');
  assert.equal(await page.evaluate(()=>window.skyHowls),2);
  await page.goto(new URL('/guide/',site).href,{waitUntil:'networkidle'});
+ await openRail(page);
  assert.equal(await toggle.getAttribute('aria-checked'),'true');
  await assertSkyIcon('light');
  await toggle.click();
@@ -104,13 +109,15 @@ try {
  await blocked.addInitScript(()=>{document.startViewTransition=undefined;Storage.prototype.getItem=()=>{throw new DOMException('Blocked','SecurityError')};Storage.prototype.setItem=()=>{throw new DOMException('Blocked','SecurityError')};});
  await blocked.emulateMedia({reducedMotion:'reduce'});
  await blocked.goto(site,{waitUntil:'networkidle'});
+ await openRail(blocked);
  await blocked.getByRole('switch',{name:'Light theme'}).click();
  assert.equal(await blocked.locator('html').getAttribute('data-appearance'),'light');
  await blocked.close();
  // Deep-scroll Retina captures must remain viewport-sized in both directions.
  const retina=await browser.newPage({viewport:{width:1440,height:1000},deviceScaleFactor:2});
  await retina.goto(site,{waitUntil:'networkidle'});
- for(const section of ['#themes','#road']) {
+ await openRail(retina);
+ for(const section of ['#themes','#faq']) {
  await retina.evaluate(section=>scrollTo({top:document.querySelector(section).getBoundingClientRect().top+scrollY-80,behavior:'instant'}),section);
  await retina.waitForTimeout(400);
  const savedY=await retina.evaluate(()=>scrollY);

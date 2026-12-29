@@ -23,7 +23,8 @@ try {
       const contentType = path.endsWith('.html') ? 'text/html' : path.endsWith('.js') ? 'text/javascript' : path.endsWith('.css') ? 'text/css' : 'application/octet-stream';
       return route.fulfill({ body: readFileSync(file), contentType });
     });
-    await page.goto('https://eitr.info/', { waitUntil: 'networkidle' });
+    // The download lives in the install dialog, which /#install opens.
+    await page.goto('https://eitr.info/#install', { waitUntil: 'networkidle' });
     const label = page.locator('[data-download-count]');
     if (scenario === 'positive') {
       assert.equal(await label.innerText(), 'Downloaded 1,234 times');

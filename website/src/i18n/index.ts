@@ -18,10 +18,6 @@ export function htmlLanguage(language: Language) {
 export function desktopLocale(language: Language) {
   return ({'pt-br': 'pt_BR', 'zh-cn': 'zh_CN'} as Record<string, string>)[language] ?? language;
 }
-/** The short code the language menu shows. */
-export function languageBadge(language: Language) {
-  return language.split('-')[0].toUpperCase();
-}
 /** Japanese, Chinese and Korean set without Latin capitals and letter-spacing. */
 export function isCjk(language: Language) {
   return ['ja', 'zh-cn', 'ko'].includes(language);

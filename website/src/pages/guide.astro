@@ -32,7 +32,7 @@ const guides = [
     {handbookChapters.map((chapter, index) => (
       <a class="guide-link" href={chapter.path} lang={chapter.contentLanguage} data-chapter data-search={`${chapter.title} ${chapter.summary} ${Array.from(new Set(chapter.markdown.toLocaleLowerCase('en').split(/\s+/))).join(' ')}`.toLocaleLowerCase('en')}>
         <span class="feature-number" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
-        <div><h2>{chapter.title}</h2><p>{chapter.summary}</p></div><span aria-hidden="true">→</span>
+        <div><h2 data-outline-href={chapter.path}>{chapter.title}</h2><p>{chapter.summary}</p></div><span aria-hidden="true">→</span>
       </a>
     ))}
   </section>

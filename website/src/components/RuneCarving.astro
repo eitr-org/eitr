@@ -12,6 +12,8 @@ const strokes = {
   wunjo: ['30,10 30,150', '30,14 72,44 30,74'],
   tiwaz: ['50,10 50,150', '50,10 16,50', '50,10 84,50'],
   laguz: ['34,10 34,150', '34,10 76,48'],
+  algiz: ['50,150 50,10', '50,62 16,16', '50,62 84,16'],
+  gebo: ['18,14 82,146', '82,14 18,146'],
 } as const;
 type Rune = keyof typeof strokes;
 const { rune } = Astro.props as { rune: Rune };
