@@ -1,5 +1,11 @@
 # Releases
 
+Settings > Desktop > Windows offers a third window layout, Windowed, beside Tiling
+and Scrolling: windows float with title bars in the desktop bar's colours, with
+close, minimize and maximize on the chosen side, for the whole desktop or chosen
+workspaces. Apps with their own frames, such as Chrome, get the same title bar and
+show no buttons of their own in any layout. The welcome tour shows the three layouts.
+
 Guided installation extracts a prebuilt system image from the ISO and uses
 the supplemental pool for machine-specific and selected optional packages.
 Each installation creates its own pacman keyring, built while the image is
@@ -126,7 +132,8 @@ problem report and the ISO name and boot menu all read it.
 | 0.7.5 | Huginn | beta | The Eitr Store, Backup and Restore, the Clock app, editors for keybinds and window rules, sharing the login screen, Clean My Eitr, window previews in the dock, and typing Japanese, Chinese and Korean |
 | 0.7.6 | Huginn | beta | A lighter ISO: only Eitr and Eitr Light inside, with starter themes downloaded at first login; themes removable from the Store, which got faster with sorting; the GitHub plugin; the bar reloads itself after updates |
 | 0.7.7 | Huginn | beta | Installation in about a minute from a prebuilt system image, tested beside Windows 11 |
-| 0.8.0 | Muninn | release candidate | The exact ISO intended for 1.0: repeated clean installs, upgrades from earlier public releases and destructive recovery tests in isolated environments, until installation, maintenance and recovery are reproducible on the declared supported configurations |
+| 0.8.0 | Muninn | beta | Eitr for everyone: the Windowed layout with title bars, Windows in a window, twelve offline games, AI accounts by folder, Store ratings, idle timings in Settings and Restart and Shut Down on every lockscreen |
+| 0.9.0 | Sleipnir | release candidate | The exact ISO intended for 1.0: repeated clean installs, upgrades from earlier public releases and destructive recovery tests in isolated environments, until installation, maintenance and recovery are reproducible on the declared supported configurations |
 | 1.0.0 | Bifröst | stable | A supported hardware matrix, tested upgrade paths, documented rollback limitations, a security-update process and a clear compatibility policy |
 
 Milestones we can verify ourselves (virtual machines and the owner's desktop)
@@ -137,7 +144,7 @@ GPUs or a real Windows/BitLocker disk, waits for the public preview and lands in
 Later codenames are planned, not promised: a release may move to the next row
 when its milestone changes. Patch releases (0.3.1) keep their minor's codename.
 
-## Eitr Games (unreleased)
+## Eitr Games
 
 Main > Games includes Chess, Dama, Minesweeper, Solitaire, Sudoku, Reversi,
 Four in a Row, Mahjong Solitaire, Snake, Falling blocks, Backgammon and Go.
@@ -153,7 +160,7 @@ blocks return paused. Starting over asks before discarding progress. Moves,
 cards, dice and results make short sounds at the system volume; the speaker
 button or M turns them off, and Do Not Disturb or Game Mode keeps them quiet.
 
-## Windows window (unreleased)
+## Windows window
 
 SUPER+Space > Windows opens a small window with Windows' state and the memory, CPU
 cores and disk it uses. Enter opens Windows; Stop, Change Resources, Reinstall and Remove
@@ -167,7 +174,7 @@ Ctrl+Shift+R, M and I stay with Windows apps. FreeRDP reads them only from
 `~/.config/freerdp/sdl-freerdp.json` and only with SDL3 names, so opening Windows writes
 that file when it is missing or was written by an earlier Eitr (the user's own is kept). Installs made before the launcher existed get it at the next login.
 
-## Lockscreen power and wrong-password feedback (unreleased)
+## Lockscreen power and wrong-password feedback
 
 Every lockscreen design offers Restart and Shut Down on the lock as well as at login;
 on the lock a first click arms the button and a second acts. Clockwork gains Material-style
@@ -175,7 +182,7 @@ power tiles. The Eitr design moves to a password card with the account's picture
 (and the user selector on a multi-account login screen), says when it is checking, shakes
 and counts wrong passwords, and shows PAM's reason when too many attempts lock the account.
 
-## Walker follows the Settings app (unreleased)
+## Walker follows the Settings app
 
 Walker's Main menu reads Apps, Development, Tools, Quick Actions, Install, Gaming,
 Learn, Settings and Power. Its Settings menu uses the Settings app's groups in their
@@ -187,7 +194,7 @@ Capture, Share, Reminders with Calendar Sources, Fun (Music Visualizer and Rune
 Rain) and the one-step capture actions. Development > AI holds Default Assistant
 and Assistant Access. Hardware, Weather and AI Usage open from their bar icons only.
 
-## Web app browser profiles (unreleased)
+## Web app browser profiles
 
 Creating a web app in a terminal offers a browser profile when several exist,
 including Productivity recipes. Launchers store only the profile directory and
@@ -196,14 +203,14 @@ the supported desktop default browser and also support Vivaldi. If none is
 installed, terminal creation and launching offer Chromium installation: Enter
 installs through the browser recipe, and Esc skips.
 
-## Task failure help and optional mise (unreleased)
+## Task failure help and optional mise
 
 Failed task terminals offer A to ask the default AI assistant using a memory-only,
 ANSI-stripped output tail with obvious secret lines hidden. Esc still closes;
 cloud assistants send the shared output to their provider. Install > Languages
 also offers mise without activating it or replacing existing language managers.
 
-## Realm themes (unreleased)
+## Realm themes
 
 The official Store offers ten dark realm palettes: Alfheim, Asgard, Helheim,
 Jotunheim, Midgard, Muspelheim, Niflheim, Ragnarök, Svartalfheim and Vanaheim.
@@ -216,7 +223,7 @@ Theme previews show the default wallpaper above a strip of palette swatches. App
 include separate panel surfaces and alerts; dark crimson accents retain readable
 text shades.
 
-## Your own wallpapers, themes and lockscreens (unreleased)
+## Your own wallpapers, themes and lockscreens
 
 Settings > Style > Wallpaper adds a picture from a file or an https address (50 MB at most,
 decoded before a copy is kept). Settings > Style > Theme > Create Theme builds a complete
@@ -226,7 +233,7 @@ picture, accent and greeting into the Theme Wallpaper or Material design. All
 three stay in `~/.local/share/eitr/`, are listed as Yours and can be deleted.
 Not yet tried on the owner's live desktop.
 
-## Ollama (unreleased)
+## Ollama
 
 Development > AI > Default Assistant offers Ollama, a local, experimental assistant.
 Setup downloads `ollama` and the default `qwen3:4b` (Apache-2.0) after confirmation.
@@ -238,7 +245,7 @@ reminders use it with JSON-constrained answers and the same validator; it is nev
 an assistants-together helper. Delete on the Ollama row confirms with Enter (Esc cancels), then deletes the service, models
 and a package setup installed. Not yet tried on real hardware.
 
-## Repeating reminders (unreleased)
+## Repeating reminders
 
 Local daily, weekday, weekly, monthly and yearly reminders retain alert offsets,
 end by date or count, and skip elapsed occurrences after one missed notification.
@@ -249,7 +256,7 @@ reminders without shifting a repeating series.
 The calendar panel's reminder rows have a trash button with an inline confirmation
 (This one or All for a repeating reminder) that runs the same cancel command.
 
-## Calendar subscriptions (unreleased)
+## Calendar subscriptions
 
 Tools > Calendar Sources adds a Google, Outlook or any calendar by its secret iCal
 address, without OAuth. The address stays in a private file and never reaches a
@@ -258,7 +265,7 @@ calendar) refreshes at login and every 15 minutes; the calendar panel lists the
 events read-only beside reminders, and timed events alert once at their start.
 Two-way sync remains planned.
 
-## Organization profiles (unreleased)
+## Organization profiles
 
 Reviewed optional-app exclusions, strict checksum-checked stick profiles, installer
 review/countdown, `eitr profile check/apply`, root-owned policies and persistent
@@ -499,7 +506,7 @@ can pick up from the repository alone. Remove items as they ship.
 - **Publishing checklist.** `PUBLISHING.md` lists what remains: splitting the
   personal overlay from the distro.
 
-## Nearby package mirrors (unreleased)
+## Nearby package mirrors
 
 Maintenance offers Choose Fastest Mirrors with Enter confirmation, a preview of
 selected HTTPS servers and restoration of the previous list. Fresh installs try

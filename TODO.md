@@ -146,9 +146,9 @@ Shipped features that still need hardware or a setup the VMs cannot give.
   leaves a record when it ends unexpectedly (`~/.local/state/eitr/shell-exits/`): read the
   newest one if it happens again.
 
-# 6. 0.8 release candidate and 1.0.0
+# 6. 0.9 release candidate and 1.0.0
 
-0.8 (Muninn) is the exact ISO intended for 1.0; 1.0 (Bifröst) publishes the
+0.9 (Sleipnir) is the exact ISO intended for 1.0; 1.0 (Bifröst) publishes the
 promises below. The roadmap table in `distro/RELEASES.md` has the wording.
 
 - **After 1.0: choose Hyprland or niri (decided 2026-11-13).** Parked until 1.0 ships. The
