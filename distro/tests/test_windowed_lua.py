@@ -141,7 +141,9 @@ class WindowedLuaTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as folder:
             write_settings(Path(folder) / 'eitr/windowed.json', {'desktop': True, 'exceptions': [2]})
             environment = dict(os.environ, HOME=folder, XDG_CONFIG_HOME=folder, XDG_STATE_HOME=folder,
-                               EITR_CODE_ROOT=str(ROOT), EITR_LIBRARY_ROOT=str(ROOT / 'distro/lib'))
+                               EITR_CODE_ROOT=str(ROOT), EITR_LIBRARY_ROOT=str(ROOT / 'distro/lib'),
+                               # The real projection syncs GNOME's button layout: keep it off the session.
+                               GSETTINGS_BACKEND='memory')
             environment.pop('HYPRLAND_INSTANCE_SIGNATURE', None)
             script = HARNESS.split('local function reload')[0] + r'''
             local requested
