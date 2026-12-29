@@ -123,7 +123,7 @@ end
 local function install(settings, bar)
     local exceptions, cascade = {}, {}
     -- The title bar marks the window in front, so Windowed windows need no focus border.
-    hl.window_rule({name = "eitr-windowed-no-border", match = {tag = owned}, no_border = true})
+    hl.window_rule({name = "eitr-windowed-no-border", match = {tag = owned}, border_size = 0})
     for _, number in pairs(settings.exceptions or {}) do exceptions[number] = true end
     local function enabled(id)
         return settings.enabled and (settings.desktop ~= (exceptions[id] == true))

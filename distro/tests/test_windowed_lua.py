@@ -90,7 +90,7 @@ local bars, borderless = {}, nil
 for _,rule in ipairs(rules) do
     if rule.name:find("^eitr%-bars%-") then table.insert(bars,rule) elseif rule.name=="eitr-windowed-no-border" then borderless=rule end
 end
-assert(borderless and borderless.no_border==true and borderless.match.tag=="eitr-windowed")
+assert(borderless and borderless.border_size==0 and borderless.match.tag=="eitr-windowed")
 for _,rule in ipairs(bars) do assert(rule["hyprbars:no_bar"]==true) end
 assert(bars[3].match.float==false and bars[4].match.tag=="eitr-bare")
 for _, rule in ipairs(bars) do assert(not tostring(rule.match.class or ""):find("eitr%-catalog"), "Eitr windows keep their bar") end
