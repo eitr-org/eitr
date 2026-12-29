@@ -100,6 +100,7 @@
     "myth_mimir": "Der Brunnen der Weisheit.",
     "myth_huginn": "Odins Rabe des Gedankens.",
     "myth_muninn": "Odins Rabe der Erinnerung.",
+    "myth_sleipnir": "Odins achtbeiniges Pferd.",
     "myth_bifröst": "Die brennende Brücke zwischen Welten.",
     "theme_count": "{count}, jedes färbt Desktop, Neovim und mehr",
     "beta_answer": "{version} {codename} enthält bereits den integrierten Desktop, Entwicklermenüs und Wiederherstellungsabläufe. Beta beschreibt den Prüfungsumfang: Eitr läuft täglich beim Entwickler, veröffentlichte ISOs bestehen automatisierte VM-Tests. Weitere Hardware und manche Wiederherstellungsszenarien müssen noch geprüft werden. Lies vor dem Installieren Installation und Hardware und halte unabhängige Backups bereit.",
@@ -611,8 +612,8 @@
     "privacy_title": "Eitr-Linux-Datenschutz — Berichte und Website-Daten",
     "privacy_description": "Wie Eitr Linux optionale Problemberichte behandelt und welche Daten die Website erfasst.",
     "whatsnew_label": "Neuigkeiten",
-    "whatsnew_title": "Neu in Eitr Linux 0.7.7 Huginn",
-    "whatsnew_description": "Huginn 0.7.7 installiert sich in etwa einer Minute, ist neben Windows 11 getestet und bringt Starter-Themes, einen schnelleren Eitr Store, automatisches Neuladen der Leiste und ein GitHub-Plugin."
+    "whatsnew_title": "Neu in Eitr Linux 0.8.0 Muninn",
+    "whatsnew_description": "Muninn macht Eitr zum Desktop für alle: der Fenstermodus mit Titelleisten, Windows in einem Fenster, zwölf Offline-Spiele und KI-Konten nach Ordner."
   },
   "gallery": {
     "desktop_bar": "Desktop und Leiste",
@@ -725,7 +726,8 @@
     "Japanese, Simplified Chinese and Korean with a Language step in the installer, the Drop bar layout and its dashboard, plugin widgets you can copy and turn, Eitr's own password dialog, a wallpaper per display, and notifications and recording that follow the display you use": "Japanisch, vereinfachtes Chinesisch und Koreanisch mit einem Sprachschritt im Installer, das Leistenlayout Drop und sein Dashboard, Plugin-Widgets zum Kopieren und Drehen, Eitrs eigener Passwortdialog, ein Hintergrundbild pro Bildschirm sowie Benachrichtigungen und Aufnahme, die dem genutzten Bildschirm folgen",
     "The Eitr Store, Backup and Restore, the Clock app, editors for keybinds and window rules, sharing the login screen, Clean My Eitr, window previews in the dock, and typing Japanese, Chinese and Korean": "Der Eitr Store, Sicherung und Wiederherstellung, die Uhr-App, Editoren für Tastenkürzel und Fensterregeln, Freigabe des Anmeldebildschirms, Mein Eitr reinigen, Dock-Vorschauen und die Eingabe von Japanisch, Chinesisch und Koreanisch",
     "A lighter ISO: only Eitr and Eitr Light inside, with starter themes downloaded at first login; themes removable from the Store, which got faster with sorting; the GitHub plugin; the bar reloads itself after updates": "Ein schlankeres ISO mit Eitr und Eitr Light, zusätzliche Designs nach der ersten Anmeldung, ein schnellerer Store mit Sortierung und Design-Entfernung, das GitHub-Plugin und automatisches Neuladen der Leiste nach Updates",
-    "Installation in about a minute from a prebuilt system image, tested beside Windows 11": "Installation in etwa einer Minute aus einem fertigen Systemabbild, getestet neben Windows 11"
+    "Installation in about a minute from a prebuilt system image, tested beside Windows 11": "Installation in etwa einer Minute aus einem fertigen Systemabbild, getestet neben Windows 11",
+    "Eitr for everyone: the Windowed layout with title bars, Windows in a window, twelve offline games, AI accounts by folder, Store ratings, idle timings in Settings and Restart and Shut Down on every lockscreen": "Eitr für alle: der Fenstermodus mit Titelleisten, Windows in einem Fenster, zwölf Offline-Spiele, KI-Konten nach Ordner, Store-Bewertungen, Leerlaufzeiten in den Einstellungen sowie Neustart und Herunterfahren auf jedem Sperrbildschirm"
   },
   "client": {
     "day": "Tag",
@@ -782,24 +784,24 @@
     "download": "{version} herunterladen",
     "installation_link": "Installationsanleitung",
     "screenshots_link": "Mehr Bildschirmfotos",
-    "lead": "Huginn 0.7.7 installiert sich in etwa einer Minute und ist neben Windows 11 getestet. Dazu kommen die Starter-Themes, der schnellere Eitr Store, das automatische Neuladen der Leiste und das GitHub-Plugin aus 0.7.6.",
-    "install_eyebrow": "Installation",
-    "install_title": "In etwa einer Minute installiert",
-    "install_text": "Die ISO enthält jetzt ein fertiges Eitr-System. Der Installer kopiert es auf deinen Datenträger, statt Hunderte Pakete einzeln zu installieren. In unserer Test-VM dauert eine vollständige Installation etwa 70 Sekunden statt über zwei Minuten, und das installierte System ist dasselbe. Auch die Installation neben Windows 11 ist getestet: Windows behält jede Partition, und beide Systeme starten aus dem Bootmenü von Eitr.",
-    "themes_eyebrow": "Designs",
-    "themes_title": "Zwei Themes an Bord, mehr bei der ersten Anmeldung",
-    "themes_text": "Das ISO-Abbild enthält zwei Designs: Eitr und Eitr Light. Ein neues Konto lädt eine Auswahl offizieller und von der Community erstellter Designs herunter, sobald es online ist, per Ethernet sofort oder nach dem Verbinden mit dem WLAN. Afterglow und die Welten-Designs gibt es im Eitr Store. Alle Designs außer Eitr und Eitr Light lassen sich entfernen.",
-    "store_eyebrow": "Eitr Store",
-    "store_title": "Stöbern, während Updates geprüft werden",
-    "store_text": "Sortiere nach Name oder Erstellungsdatum und grenze die Ergebnisse mit Filtermenüs ein. Entdecken öffnet sich, während die Prüfungen parallel laufen. Unter Updates bleibt bis zum Abschluss der Prüfstatus sichtbar. Update-Zeilen lassen sich direkt aufklappen, beim Anwenden erscheint ein Ladeindikator und Community-Designs werden aus eitr-org/eitr-store gelistet.",
-    "bar_eyebrow": "Desktopleiste",
-    "bar_title": "Die Leiste lädt sich selbst neu",
-    "bar_text": "Nach einem Eitr- oder Plugin-Update wartet die Leiste, bis ihre Fenster geschlossen sind, und lädt sich dann automatisch neu. Du bleibst angemeldet, und Benachrichtigungen, Timer und Wecker bleiben erhalten.",
-    "polish_eyebrow": "Oberfläche",
-    "polish_title": "Übersichtlichere Einstellungen und Anzeigen",
-    "polish_text": "Auswahlmenüs und Felder haben einen Rahmen im Material-Stil. Die Benachrichtigungsglocke und Plugin-Symbole können Zähler anzeigen. Im Bildschirm-Panel der Leiste klappt jede Bildschirmzeile direkt auf und zeigt ihre Einstellungen. Die Balken für die KI-Nutzung wechseln nahe am Limit zu Gelb oder Rot.",
-    "plugins_eyebrow": "Plugins",
-    "plugins_title": "GitHub-Pull-Requests auf einen Blick",
-    "plugins_text": "Das GitHub-Plugin im offiziellen Plugin-Katalog zeigt dir kontenübergreifend die Pull-Requests, die deine Aufmerksamkeit brauchen."
+    "lead": "Muninn macht Eitr zum Desktop für alle. Wähle, wie sich deine Fenster verhalten, nutze Windows neben deinen Apps, spiele offline und halte berufliche und private KI-Konten getrennt.",
+    "windowed_eyebrow": "Fenster",
+    "windowed_title": "Kacheln, Scrollen oder Fenstermodus",
+    "windowed_text": "Einstellungen > Desktop > Fenster bietet jetzt neben Kacheln und Scrollen den Fenstermodus: Fenster bleiben, wo du sie hinlegst, mit Titelleisten in den Farben deiner Leiste und Schließen, Minimieren und Maximieren auf der Mac- oder Windows-Seite. Für den ganzen Desktop oder nur für ausgewählte Arbeitsflächen. Apps mit eigenem Rahmen wie Chrome bekommen dieselbe Titelleiste, und die Willkommenstour zeigt alle drei Layouts.",
+    "windows_eyebrow": "Windows-Apps",
+    "windows_title": "Windows in einem Fenster",
+    "windows_text": "Walker > Install > Windows VM richtet Windows 11 Pro oder Windows 10 Pro in einer virtuellen Maschine auf deinem Computer ein und zeigt seinen Desktop in einem Fenster, mit Zwischenablage, Ton und deinem Ordner ~/Windows als Laufwerk. Ein kleines Fenster zeigt seinen Zustand und lässt dich es anhalten, Speicher, Kerne und Festplatte ändern oder neu installieren. Nach 15 Minuten ohne Nutzung hält es von selbst an. Windows ist nicht aktiviert.",
+    "games_eyebrow": "Spiele",
+    "games_title": "Zwölf Spiele, offline",
+    "games_text": "Walker > Games öffnet Schach gegen Stockfish, Dama oder englische Dame, Go, Reversi, Vier gewinnt, Backgammon, Minesweeper, Solitär, Sudoku, Mahjong-Solitär, Snake und Fallende Blöcke. Jedes hat vier Schwierigkeitsstufen, erklärt beim ersten Mal seine Regeln, setzt unfertige Partien fort und speichert Ergebnisse auf deinem Computer.",
+    "accounts_eyebrow": "KI-Assistenten",
+    "accounts_title": "KI-Konten nach Ordner",
+    "accounts_text": "Wie bei Git Accounts können Claude Code, Codex, Gemini CLI, Grok, Copilot und Pi ein Standardkonto und in ausgewählten Ordnern ein anderes nutzen, damit Arbeit und Privates getrennt bleiben. Terminals wechseln das Konto, wenn du den Ordner wechselst.",
+    "lock_eyebrow": "Sperrbildschirm",
+    "lock_title": "Neustart und Herunterfahren aus der Sperre",
+    "lock_text": "Jedes Sperrbildschirm-Design bietet Neustart und Herunterfahren, wie der Anmeldebildschirm. Das Eitr-Design zeigt dein Bild und deinen Namen auf einer Passwortkarte, zeigt an, wenn es prüft, und wackelt und zählt falsche Passwörter.",
+    "more_eyebrow": "Und mehr",
+    "more_title": "Kleine Dinge, die zählen",
+    "more_text": "Bewerte installierte Store-Einträge mit ein bis fünf Sternen. Lege unter Einstellungen > Desktop > Sperrbildschirm fest, wann der Bildschirm abdunkelt, sperrt, sich ausschaltet und in den Ruhezustand geht. Das Mikrofon im Kontrollzentrum zeigt den Eingangspegel, Bluetooth-Geräte verbinden sich direkt nach dem Koppeln, und SUPER+Strg+W beendet eine App vollständig."
   }
 }

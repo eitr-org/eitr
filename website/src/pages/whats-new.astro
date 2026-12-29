@@ -10,12 +10,12 @@ import { localizedScreenshots } from '../data/screenshots';
 
 const screenshots = localizedScreenshots(translator(Astro.url.pathname, 'gallery')).flatMap(group => group.shots);
 const highlights = [
-  { id: 'install', files: [] },
-  { id: 'themes', files: ['settings-appearance'] },
-  { id: 'store', files: ['catalog'] },
-  { id: 'bar', files: ['settings-bar'] },
-  { id: 'polish', files: ['display', 'settings-displays'] },
-  { id: 'plugins', files: [] },
+  { id: 'windowed', files: [] },
+  { id: 'windows', files: [] },
+  { id: 'games', files: [] },
+  { id: 'accounts', files: [] },
+  { id: 'lock', files: [] },
+  { id: 'more', files: [] },
 ];
 ---
 <Layout {...sitePages.whatsnew}>

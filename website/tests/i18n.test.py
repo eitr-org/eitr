@@ -92,19 +92,13 @@ class WebsiteTranslations(unittest.TestCase):
                     self.assertIn(unquote(target.fragment), linked.ids, (path, anchor))
 
     def test_release_highlight_screenshots(self):
-        expected = {
-            'settings-appearance': 'settings_appearance_alt',
-            'catalog': 'catalog_alt',
-            'settings-bar': 'settings_alt',
-            'display': 'display_alt',
-            'settings-displays': 'settings_displays_alt',
-        }
+        expected = {}
         for language in LANGUAGES:
             prefix = '' if language == 'en' else f'{language}/'
             document = Document(ROOT / f'dist/{prefix}whats-new/index.html')
             gallery = json.loads((ROOT / f'src/i18n/{language}.json').read_text())['gallery']
             sections = document.attributes('section', **{'class': 'info-section release-highlight'})
-            self.assertEqual([section['id'] for section in sections], ['install', 'themes', 'store', 'bar', 'polish', 'plugins'])
+            self.assertEqual([section['id'] for section in sections], ['windowed', 'windows', 'games', 'accounts', 'lock', 'more'])
             links = document.attributes('a', **{'class': 'release-shot'})
             self.assertEqual([link['href'] for link in links], [f'/shots/{file}.webp' for file in expected])
             for file, alt_key in expected.items():

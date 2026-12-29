@@ -100,6 +100,7 @@
     "myth_mimir": "지혜의 샘.",
     "myth_huginn": "Odin의 생각의 까마귀.",
     "myth_muninn": "Odin의 기억의 까마귀.",
+    "myth_sleipnir": "오딘의 다리 여덟 개 달린 말.",
     "myth_bifröst": "세계들을 잇는 불타는 다리.",
     "theme_count": "각각 데스크톱, Neovim 등을 새롭게 채색하는 {count}개의 테마",
     "beta_answer": "{version} {codename}에는 이미 통합 데스크톱, 개발자 메뉴 및 복구 워크플로가 포함되어 있습니다. 베타는 검증 범위를 나타냅니다. Eitr는 개발자의 데스크톱에서 매일 실행되며 릴리스된 ISO는 자동 VM 검사를 통과하지만, 더 다양한 하드웨어 및 일부 복구 시나리오는 여전히 테스트가 필요합니다. 설치하기 전에 '설치 및 하드웨어'를 읽어보고 독립적인 백업을 유지하세요.",
@@ -611,8 +612,8 @@
     "privacy_title": "Eitr Linux 개인정보 보호 — 보고서 및 웹사이트 데이터",
     "privacy_description": "Eitr Linux가 선택적 문제 보고서를 처리하는 방식과 Eitr 웹사이트가 수집하는 정보를 안내합니다.",
     "whatsnew_label": "새로운 기능",
-    "whatsnew_title": "Eitr Linux 0.7.7 Huginn의 새로운 기능",
-    "whatsnew_description": "Huginn 0.7.7은 약 1분 만에 설치되고 Windows 11과 함께 설치하는 것도 테스트되었으며, 스타터 테마, 더 빠른 Eitr Store, 바 자동 새로고침, GitHub 플러그인을 제공합니다."
+    "whatsnew_title": "Eitr Linux 0.8.0 Muninn의 새로운 기능",
+    "whatsnew_description": "Muninn은 Eitr를 모두를 위한 데스크톱으로 만듭니다: 제목 표시줄이 있는 창 모드, 창 속의 Windows, 오프라인 게임 12개, 폴더별 AI 계정."
   },
   "gallery": {
     "desktop_bar": "데스크톱 및 바",
@@ -725,7 +726,8 @@
     "Japanese, Simplified Chinese and Korean with a Language step in the installer, the Drop bar layout and its dashboard, plugin widgets you can copy and turn, Eitr's own password dialog, a wallpaper per display, and notifications and recording that follow the display you use": "설치 프로그램의 언어 단계를 통한 일본어, 중국어 간체 및 한국어 지원, Drop 바 레이아웃 및 대시보드, 복사하고 회전할 수 있는 플러그인 위젯, Eitr 전용 비밀번호 대화상자, 디스플레이별 배경화면, 사용하는 디스플레이를 따르는 알림 및 녹화",
     "The Eitr Store, Backup and Restore, the Clock app, editors for keybinds and window rules, sharing the login screen, Clean My Eitr, window previews in the dock, and typing Japanese, Chinese and Korean": "Eitr Store, 백업 및 복원, 시계 앱, 키 바인딩 및 창 규칙 편집기, 로그인 화면 공유, 내 Eitr 청소, 독의 창 미리보기 및 일본어·중국어·한국어 입력",
     "A lighter ISO: only Eitr and Eitr Light inside, with starter themes downloaded at first login; themes removable from the Store, which got faster with sorting; the GitHub plugin; the bar reloads itself after updates": "Eitr와 Eitr Light만 담은 가벼운 ISO, 첫 로그인 후 받는 입문 테마, 정렬과 테마 제거를 지원하는 더 빠른 스토어, GitHub 플러그인, 업데이트 후 바 자동 새로고침",
-    "Installation in about a minute from a prebuilt system image, tested beside Windows 11": "미리 만들어진 시스템 이미지로 약 1분 만에 설치, Windows 11과 함께 설치하는 것도 테스트 완료"
+    "Installation in about a minute from a prebuilt system image, tested beside Windows 11": "미리 만들어진 시스템 이미지로 약 1분 만에 설치, Windows 11과 함께 설치하는 것도 테스트 완료",
+    "Eitr for everyone: the Windowed layout with title bars, Windows in a window, twelve offline games, AI accounts by folder, Store ratings, idle timings in Settings and Restart and Shut Down on every lockscreen": "모두를 위한 Eitr: 제목 표시줄이 있는 창 모드, 창 속의 Windows, 오프라인 게임 12개, 폴더별 AI 계정, Store 평가, 설정의 유휴 시간, 모든 잠금 화면의 다시 시작과 종료"
   },
   "client": {
     "day": "주간",
@@ -782,24 +784,24 @@
     "download": "{version} 다운로드",
     "installation_link": "설치 가이드",
     "screenshots_link": "스크린샷 더 보기",
-    "lead": "Huginn 0.7.7은 약 1분 만에 설치되며 Windows 11과 함께 설치하는 것도 테스트되었습니다. 0.7.6의 스타터 테마, 더 빠른 Eitr Store, 바 자동 새로고침, GitHub 플러그인도 그대로 포함됩니다.",
-    "install_eyebrow": "설치",
-    "install_title": "약 1분 만에 설치",
-    "install_text": "이제 ISO에 미리 만들어진 Eitr 시스템이 들어 있어, 설치 프로그램이 수백 개의 패키지를 하나씩 설치하는 대신 이를 디스크에 복사합니다. 테스트용 가상 머신에서 전체 설치 시간이 2분 이상에서 약 70초로 줄었으며, 설치된 시스템은 동일합니다. Windows 11과 함께 설치하는 것도 테스트되었습니다. Windows의 모든 파티션이 그대로 유지되고, 두 시스템 모두 Eitr의 부팅 메뉴에서 시작됩니다.",
-    "themes_eyebrow": "테마",
-    "themes_title": "기본 테마 두 개, 첫 로그인 시 더 많은 테마",
-    "themes_text": "ISO에는 Eitr와 Eitr Light 두 테마가 들어 있습니다. 새 계정은 인터넷에 연결되면 공식 및 커뮤니티 입문 테마를 다운로드합니다. 유선 연결에서는 즉시, Wi-Fi에서는 연결 후에 시작합니다. Afterglow와 세계 테마는 Eitr Store에서 받을 수 있습니다. Eitr와 Eitr Light를 제외한 테마는 모두 제거할 수 있습니다.",
-    "store_eyebrow": "Eitr Store",
-    "store_title": "업데이트를 확인하는 동안에도 탐색",
-    "store_text": "이름이나 생성일로 정렬하고 드롭다운 필터로 결과를 좁힐 수 있습니다. 업데이트를 병렬로 확인하는 중에도 둘러보기가 열리며, 확인이 끝날 때까지 업데이트 화면에 확인 중이라고 표시됩니다. 업데이트 행은 제자리에서 펼쳐지고, 적용 중에는 로딩 표시가 나타납니다. 커뮤니티 테마 목록은 eitr-org/eitr-store에서 가져옵니다.",
-    "bar_eyebrow": "데스크톱 바",
-    "bar_title": "바가 자동으로 새로고침",
-    "bar_text": "Eitr나 플러그인 업데이트 후에는 바의 패널이 모두 닫히면 자동으로 새로고침됩니다. 로그인 상태를 유지할 수 있고 알림, 타이머, 알람도 그대로 남습니다.",
-    "polish_eyebrow": "인터페이스",
-    "polish_title": "더 명확한 컨트롤과 상태 표시",
-    "polish_text": "드롭다운과 입력 필드에 Material 스타일 테두리가 적용되었습니다. 알림 종과 플러그인 아이콘에 개수 배지가 표시될 수 있습니다. 바의 디스플레이 패널에서 화면 행을 제자리에서 펼쳐 설정을 볼 수 있습니다. AI 사용량 막대는 한도에 가까워지면 황색이나 빨간색으로 바뀝니다.",
-    "plugins_eyebrow": "플러그인",
-    "plugins_title": "GitHub 풀 리퀘스트를 한눈에",
-    "plugins_text": "공식 카탈로그의 GitHub 플러그인은 여러 Git 계정에서 확인이 필요한 풀 리퀘스트를 보여줍니다."
+    "lead": "Muninn은 Eitr를 모두를 위한 데스크톱으로 만듭니다. 창이 동작하는 방식을 고르고, 앱 옆에서 Windows를 실행하고, 오프라인으로 게임을 즐기고, 업무용과 개인용 AI 계정을 분리하세요.",
+    "windowed_eyebrow": "창",
+    "windowed_title": "Tiling, Scrolling 또는 창 모드",
+    "windowed_text": "설정 > 데스크톱 > 창에 Tiling과 Scrolling 외에 창 모드가 추가되었습니다. 창은 놓은 자리에 머물고, 바의 색을 따르는 제목 표시줄과 Mac 쪽 또는 Windows 쪽의 닫기, 최소화, 최대화 버튼이 붙습니다. 데스크톱 전체나 선택한 작업 공간에서만 사용할 수 있습니다. Chrome처럼 자체 테두리를 그리는 앱도 같은 제목 표시줄을 받으며, 환영 투어에서 세 가지 레이아웃을 보여 줍니다.",
+    "windows_eyebrow": "Windows 앱",
+    "windows_title": "창 속의 Windows",
+    "windows_text": "Walker > Install > Windows VM은 이 컴퓨터의 가상 머신에 Windows 11 Pro 또는 Windows 10 Pro를 설치하고 그 데스크톱을 창으로 보여 줍니다. 클립보드, 소리, ~/Windows 폴더를 드라이브로 쓸 수 있습니다. 작은 창에서 상태를 보고 중지하거나, 메모리·코어·디스크를 바꾸거나, 다시 설치할 수 있습니다. 15분 동안 쓰지 않으면 스스로 멈춥니다. Windows는 정품 인증되어 있지 않습니다.",
+    "games_eyebrow": "게임",
+    "games_title": "오프라인 게임 12개",
+    "games_text": "Walker > Games에서 Stockfish와 두는 체스, 다마 또는 잉글리시 체커, 바둑, 리버시, 사목, 백개먼, 지뢰 찾기, 솔리테어, 스도쿠, 마작 솔리테어, 스네이크, 떨어지는 블록을 엽니다. 각 게임은 난이도 4단계가 있고, 처음에 규칙을 설명하며, 끝나지 않은 게임을 이어 하고, 결과를 이 컴퓨터에 저장합니다.",
+    "accounts_eyebrow": "AI 어시스턴트",
+    "accounts_title": "폴더별 AI 계정",
+    "accounts_text": "Git Accounts처럼 Claude Code, Codex, Gemini CLI, Grok, Copilot, Pi는 기본 계정과, 선택한 폴더에서는 다른 계정을 쓸 수 있어 업무와 개인 프로젝트를 분리할 수 있습니다. 터미널은 폴더를 옮기면 계정을 바꿉니다.",
+    "lock_eyebrow": "잠금 화면",
+    "lock_title": "잠금 화면에서 다시 시작과 종료",
+    "lock_text": "모든 잠금 화면 디자인이 로그인 화면처럼 다시 시작과 종료를 제공합니다. Eitr 디자인은 비밀번호 카드에 사진과 이름을 보여 주고, 확인 중임을 알리며, 틀린 비밀번호에는 흔들리고 횟수를 셉니다.",
+    "more_eyebrow": "그리고 더",
+    "more_title": "쌓이는 작은 개선",
+    "more_text": "설치한 Store 항목을 별 1~5개로 평가할 수 있습니다. 화면이 어두워지고, 잠기고, 꺼지고, 절전되는 시간을 설정 > 데스크톱 > 잠금 화면에서 고르세요. 제어 센터의 마이크는 입력 레벨을 보여 주고, Bluetooth 기기는 페어링 직후 연결되며, SUPER+Ctrl+W는 앱을 완전히 종료합니다."
   }
 }

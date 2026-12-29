@@ -100,6 +100,7 @@
     "myth_mimir": "智慧之泉。",
     "myth_huginn": "奥丁的思想之鸦。",
     "myth_muninn": "奥丁的记忆之鸦。",
+    "myth_sleipnir": "奥丁的八足神马。",
     "myth_bifröst": "连接诸界的燃烧彩虹桥。",
     "theme_count": "{count} 款，每一款都会为桌面、Neovim 等重新着色",
     "beta_answer": "{version} {codename} 已包含集成桌面、开发者菜单和恢复工作流。Beta 代表验证范围：Eitr 每天都在开发者的桌面上运行，发布的 ISO 也通过了自动化虚拟机检查，但更广泛的硬件及部分恢复场景仍需测试。安装前请阅读“安装与硬件”，并务必保留独立备份。",
@@ -611,8 +612,8 @@
     "privacy_title": "Eitr Linux 隐私政策 — 错误报告与网站数据",
     "privacy_description": "了解 Eitr Linux 如何处理可选的问题报告，以及 Eitr 官方网站收集哪些数据。",
     "whatsnew_label": "新变化",
-    "whatsnew_title": "Eitr Linux 0.7.7 Huginn 新功能",
-    "whatsnew_description": "Huginn 0.7.7 约一分钟即可完成安装，已在 Windows 11 旁并存安装测试，并带来入门主题、更快的 Eitr Store、桌面栏自动重载和 GitHub 插件。"
+    "whatsnew_title": "Eitr Linux 0.8.0 Muninn 新功能",
+    "whatsnew_description": "Muninn 让 Eitr 成为人人可用的桌面：带标题栏的窗口模式、窗口中的 Windows、十二款离线游戏以及按文件夹区分的 AI 账户。"
   },
   "gallery": {
     "desktop_bar": "桌面与桌面栏",
@@ -725,7 +726,8 @@
     "Japanese, Simplified Chinese and Korean with a Language step in the installer, the Drop bar layout and its dashboard, plugin widgets you can copy and turn, Eitr's own password dialog, a wallpaper per display, and notifications and recording that follow the display you use": "安装程序新增“语言”步骤并支持日语、简体中文与韩语，引入水滴桌面栏布局及其仪表板、支持复制与旋转的插件微件、Eitr 原生密码对话框、多显示器独立壁纸，以及跟随工作所在显示器的通知与录屏",
     "The Eitr Store, Backup and Restore, the Clock app, editors for keybinds and window rules, sharing the login screen, Clean My Eitr, window previews in the dock, and typing Japanese, Chinese and Korean": "Eitr Store、备份与还原、“时钟”应用、快捷键与窗口规则编辑器、共享登录界面、“清理我的 Eitr”、Dock 窗口预览，以及日语、中文与韩语输入支持",
     "A lighter ISO: only Eitr and Eitr Light inside, with starter themes downloaded at first login; themes removable from the Store, which got faster with sorting; the GitHub plugin; the bar reloads itself after updates": "仅包含 Eitr 和 Eitr Light 的轻量 ISO、首次登录后下载的入门主题、支持排序和移除主题的更快商店、GitHub 插件，以及更新后自动重载桌面栏",
-    "Installation in about a minute from a prebuilt system image, tested beside Windows 11": "基于预构建系统映像，约一分钟完成安装，并已与 Windows 11 并存安装测试"
+    "Installation in about a minute from a prebuilt system image, tested beside Windows 11": "基于预构建系统映像，约一分钟完成安装，并已与 Windows 11 并存安装测试",
+    "Eitr for everyone: the Windowed layout with title bars, Windows in a window, twelve offline games, AI accounts by folder, Store ratings, idle timings in Settings and Restart and Shut Down on every lockscreen": "人人可用的 Eitr：带标题栏的窗口模式、窗口中的 Windows、十二款离线游戏、按文件夹区分的 AI 账户、Store 评分、设置中的空闲时间，以及所有锁屏上的重启和关机"
   },
   "client": {
     "day": "白昼",
@@ -782,24 +784,24 @@
     "download": "下载 {version}",
     "installation_link": "安装指南",
     "screenshots_link": "查看更多截图",
-    "lead": "Huginn 0.7.7 约一分钟即可完成安装，并已在 Windows 11 旁完成并存安装测试。0.7.6 的入门主题、更快的 Eitr Store、桌面栏自动重载和 GitHub 插件也都保留。",
-    "install_eyebrow": "安装",
-    "install_title": "约一分钟完成安装",
-    "install_text": "ISO 现在包含一个预先构建好的 Eitr 系统，安装程序会把它直接复制到磁盘，而不再逐个安装数百个软件包。在我们的测试虚拟机中，完整安装从两分钟以上缩短到约 70 秒，安装出的系统完全相同。与 Windows 11 并存安装也已测试：Windows 的所有分区保持不变，两个系统都可以从 Eitr 的启动菜单启动。",
-    "themes_eyebrow": "主题",
-    "themes_title": "内置两款主题，首次登录时获取更多",
-    "themes_text": "ISO 随附 Eitr 和 Eitr Light 两款主题。 新账户联网后会下载一组官方和社区入门主题，有线连接可立即下载，Wi-Fi 则在连接后开始。Afterglow 和诸界主题可在 Eitr Store 获取。除 Eitr 和 Eitr Light 外，所有主题均可移除。",
-    "store_eyebrow": "Eitr Store",
-    "store_title": "检查更新时也能浏览",
-    "store_text": "可以按名称或创建日期排序，并用下拉筛选器缩小范围。更新检查并行运行，期间可直接打开“发现”页，而“更新”页会一直显示正在检查，直到检查结束。更新条目可原地展开，应用时会显示加载动画，社区主题列表来自 eitr-org/eitr-store。",
-    "bar_eyebrow": "桌面栏",
-    "bar_title": "桌面栏自动重载",
-    "bar_text": "更新 Eitr 或插件后，桌面栏会等待所有面板关闭，然后自动重载。你可以保持登录状态，通知、计时器和闹钟也会保留。",
-    "polish_eyebrow": "界面",
-    "polish_title": "更清晰的控件和状态",
-    "polish_text": "下拉菜单和输入框采用 Material 风格的描边。通知铃铛和插件图标可以显示数字徽标。在桌面栏的显示面板中，每个显示器条目都可原地展开，显示相应控件。AI 用量接近上限时，进度条会变为琥珀色或红色。",
-    "plugins_eyebrow": "插件",
-    "plugins_title": "一眼查看 GitHub 拉取请求",
-    "plugins_text": "官方插件目录中的 GitHub 插件会汇总各个 Git 账户里需要你处理的拉取请求。"
+    "lead": "Muninn 让 Eitr 成为人人可用的桌面。选择窗口的行为方式，在应用旁运行 Windows，离线畅玩游戏，并将工作和个人的 AI 账户分开。",
+    "windowed_eyebrow": "窗口",
+    "windowed_title": "平铺、滚动或窗口模式",
+    "windowed_text": "设置 > 桌面 > 窗口 现在在平铺和滚动之外提供窗口模式：窗口停留在您放置的位置，带有与桌面栏配色一致的标题栏，关闭、最小化和最大化按钮位于 Mac 侧或 Windows 侧。可用于整个桌面，或只用于选定的工作区。像 Chrome 这样自绘边框的应用也会获得相同的标题栏，欢迎导览会展示这三种布局。",
+    "windows_eyebrow": "Windows 应用",
+    "windows_title": "窗口中的 Windows",
+    "windows_text": "Walker > Install > Windows VM 会在您电脑上的虚拟机中安装 Windows 11 Pro 或 Windows 10 Pro，并在窗口中显示其桌面，支持剪贴板、声音，并将 ~/Windows 文件夹作为驱动器。一个小窗口显示其状态，可停止它、更改内存、核心和磁盘，或重新安装。闲置 15 分钟后会自动停止。Windows 未激活。",
+    "games_eyebrow": "游戏",
+    "games_title": "十二款离线游戏",
+    "games_text": "Walker > Games 可打开与 Stockfish 对弈的国际象棋、巴西跳棋或英式跳棋、围棋、黑白棋、四子棋、双陆棋、扫雷、纸牌、数独、麻将接龙、贪吃蛇和下落方块。每款游戏有四个难度，首次游玩时讲解规则，可继续未完成的对局，成绩保存在您的电脑上。",
+    "accounts_eyebrow": "AI 助手",
+    "accounts_title": "按文件夹区分的 AI 账户",
+    "accounts_text": "与 Git Accounts 一样，Claude Code、Codex、Gemini CLI、Grok、Copilot 和 Pi 可以使用一个默认账户，并在选定的文件夹中使用另一个账户，让工作和个人项目互不干扰。终端会在您切换文件夹时切换账户。",
+    "lock_eyebrow": "锁屏",
+    "lock_title": "在锁屏上重启和关机",
+    "lock_text": "每种锁屏设计都像登录界面一样提供重启和关机。Eitr 设计在密码卡片上显示您的头像和名字，提示正在验证，并在密码错误时晃动并计数。",
+    "more_eyebrow": "还有更多",
+    "more_title": "积少成多的小改进",
+    "more_text": "可以为已安装的 Store 项目打一到五颗星。在 设置 > 桌面 > 锁屏 中选择屏幕何时变暗、锁定、关闭和挂起。控制中心的麦克风会显示输入电平，蓝牙设备配对后立即连接，SUPER+Ctrl+W 可彻底退出应用。"
   }
 }

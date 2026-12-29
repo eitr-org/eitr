@@ -100,6 +100,7 @@
     "myth_mimir": "The well of wisdom.",
     "myth_huginn": "Odin's raven of thought.",
     "myth_muninn": "Odin's raven of memory.",
+    "myth_sleipnir": "Odin's eight-legged horse.",
     "myth_bifröst": "The burning bridge between worlds.",
     "theme_count": "{count}, each recoloring the desktop, Neovim and more",
     "beta_answer": "{version} {codename} already includes the integrated desktop, developer menus and recovery workflows. Beta describes the validation scope: Eitr runs daily on its developer’s desktop and released ISOs pass automated VM checks, while broader hardware and some recovery scenarios still need testing. Read Installation & hardware before installing, and keep independent backups.",
@@ -611,8 +612,8 @@
     "privacy_title": "Eitr Linux privacy — Reports and website data",
     "privacy_description": "How Eitr Linux handles optional problem reports and what the Eitr website collects.",
     "whatsnew_label": "What's new",
-    "whatsnew_title": "What's new in Eitr Linux 0.7.7 Huginn",
-    "whatsnew_description": "Huginn 0.7.7 installs in about a minute, is tested beside Windows 11, and brings starter themes, a faster Eitr Store, automatic bar reloads and a GitHub plugin."
+    "whatsnew_title": "What's new in Eitr Linux 0.8.0 Muninn",
+    "whatsnew_description": "Muninn makes Eitr a desktop for everyone: a Windowed layout with title bars, Windows in a window, twelve offline games and AI accounts by folder."
   },
   "gallery": {
     "desktop_bar": "Desktop & bar",
@@ -725,7 +726,8 @@
     "Japanese, Simplified Chinese and Korean with a Language step in the installer, the Drop bar layout and its dashboard, plugin widgets you can copy and turn, Eitr's own password dialog, a wallpaper per display, and notifications and recording that follow the display you use": "Japanese, Simplified Chinese and Korean with a Language step in the installer, the Drop bar layout and its dashboard, plugin widgets you can copy and turn, Eitr's own password dialog, a wallpaper per display, and notifications and recording that follow the display you use",
     "The Eitr Store, Backup and Restore, the Clock app, editors for keybinds and window rules, sharing the login screen, Clean My Eitr, window previews in the dock, and typing Japanese, Chinese and Korean": "The Eitr Store, Backup and Restore, the Clock app, editors for keybinds and window rules, sharing the login screen, Clean My Eitr, window previews in the dock, and typing Japanese, Chinese and Korean",
     "A lighter ISO: only Eitr and Eitr Light inside, with starter themes downloaded at first login; themes removable from the Store, which got faster with sorting; the GitHub plugin; the bar reloads itself after updates": "A lighter ISO with Eitr and Eitr Light, starter themes after first login, a faster Store with sorting and theme removal, the GitHub plugin, and automatic bar reloads after updates",
-    "Installation in about a minute from a prebuilt system image, tested beside Windows 11": "Installation in about a minute from a prebuilt system image, tested beside Windows 11"
+    "Installation in about a minute from a prebuilt system image, tested beside Windows 11": "Installation in about a minute from a prebuilt system image, tested beside Windows 11",
+    "Eitr for everyone: the Windowed layout with title bars, Windows in a window, twelve offline games, AI accounts by folder, Store ratings, idle timings in Settings and Restart and Shut Down on every lockscreen": "Eitr for everyone: the Windowed layout with title bars, Windows in a window, twelve offline games, AI accounts by folder, Store ratings, idle timings in Settings and Restart and Shut Down on every lockscreen"
   },
   "client": {
     "day": "Day",
@@ -782,24 +784,24 @@
     "download": "Download {version}",
     "installation_link": "Installation guide",
     "screenshots_link": "More screenshots",
-    "lead": "Huginn 0.7.7 installs in about a minute and is tested beside Windows 11. It keeps 0.7.6's starter themes, faster Eitr Store, automatic bar reloads and GitHub plugin.",
-    "install_eyebrow": "Installation",
-    "install_title": "Installed in about a minute",
-    "install_text": "The ISO now carries a ready-made Eitr system, so the installer copies it to your disk instead of installing hundreds of packages one by one. In our test virtual machine a complete installation takes about 70 seconds instead of over two minutes, and the installed system is the same. Installing beside Windows 11 is tested too: Windows keeps every partition, and both systems start from Eitr's boot menu.",
-    "themes_eyebrow": "Themes",
-    "themes_title": "Two themes inside, more at first login",
-    "themes_text": "The ISO includes two themes, Eitr and Eitr Light. A new account downloads a starter set of official and community themes once it is online, immediately over Ethernet or after connecting to Wi-Fi. Afterglow and the realm themes are available in the Eitr Store. You can remove any theme except Eitr and Eitr Light.",
-    "store_eyebrow": "Eitr Store",
-    "store_title": "Browse while updates are checked",
-    "store_text": "Sort by name or creation date and narrow results with filter dropdowns. Discover opens while checks run in parallel, and Updates shows “Checking for updates” until they finish. Update rows expand in place, Apply shows a spinner while it works, and community themes are listed from eitr-org/eitr-store.",
-    "bar_eyebrow": "Desktop bar",
-    "bar_title": "The bar reloads itself",
-    "bar_text": "After an Eitr or plugin update, the bar waits until its panels are closed, then reloads automatically. You can stay signed in, and your notifications, timers and alarms carry over.",
-    "polish_eyebrow": "Interface",
-    "polish_title": "Clearer controls and status",
-    "polish_text": "Dropdowns and fields use Material-style outlines. The notification bell and plugin icons can show count badges. In the bar’s Display panel, each display row expands in place to reveal its controls. AI Usage bars turn amber or red as usage approaches its limits.",
-    "plugins_eyebrow": "Plugins",
-    "plugins_title": "GitHub pull requests at a glance",
-    "plugins_text": "The GitHub plugin in the official plugin catalog shows pull requests that need your attention across your Git accounts."
+    "lead": "Muninn makes Eitr a desktop for everyone. Choose how your windows behave, run Windows beside your own apps, play offline, and keep work and personal AI accounts apart.",
+    "windowed_eyebrow": "Windows",
+    "windowed_title": "Tiling, Scrolling or Windowed",
+    "windowed_text": "Settings > Desktop > Windows now offers Windowed beside Tiling and Scrolling: windows stay where you put them, with title bars in your desktop bar's colours and close, minimize and maximize on the Mac or Windows side. Use it for the whole desktop or only on chosen workspaces. Apps that draw their own frame, such as Chrome, get the same title bar, and the welcome tour shows all three layouts.",
+    "windows_eyebrow": "Windows apps",
+    "windows_title": "Windows in a window",
+    "windows_text": "Walker > Install > Windows VM sets up Windows 11 Pro, or Windows 10 Pro, in a virtual machine on your computer and shows its desktop in a window, with clipboard, sound and your ~/Windows folder as a drive. A small window shows its state and lets you stop it, change its memory, cores and disk, or reinstall it. It stops by itself after 15 idle minutes. Windows is not activated.",
+    "games_eyebrow": "Games",
+    "games_title": "Twelve games, offline",
+    "games_text": "Walker > Games opens Chess against Stockfish, Dama or English checkers, Go, Reversi, Four in a Row, Backgammon, Minesweeper, Solitaire, Sudoku, Mahjong Solitaire, Snake and Falling blocks. Each has four difficulty levels, explains its rules the first time, resumes unfinished games and keeps results on your computer.",
+    "accounts_eyebrow": "AI assistants",
+    "accounts_title": "AI accounts by folder",
+    "accounts_text": "Like Git Accounts, Claude Code, Codex, Gemini CLI, Grok, Copilot and Pi can each use a default account and a different one inside chosen folders, so work and personal projects stay apart. Terminals switch accounts as you change folders.",
+    "lock_eyebrow": "Lockscreen",
+    "lock_title": "Restart and shut down from the lock",
+    "lock_text": "Every lockscreen design offers Restart and Shut Down, as the login screen does. The Eitr design shows your picture and name on a password card, says when it is checking, and shakes and counts wrong passwords.",
+    "more_eyebrow": "And more",
+    "more_title": "Small things that add up",
+    "more_text": "Rate installed Store items with one to five stars. Choose when the screen dims, locks, turns off and suspends in Settings > Desktop > Lockscreen. The Control Center's Microphone shows its input level, Bluetooth devices connect right after pairing, and SUPER+Ctrl+W quits an app completely."
   }
 }

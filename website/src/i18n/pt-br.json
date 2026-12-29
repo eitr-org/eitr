@@ -100,6 +100,7 @@
     "myth_mimir": "O poço da sabedoria.",
     "myth_huginn": "O corvo do pensamento de Odin.",
     "myth_muninn": "O corvo da memória de Odin.",
+    "myth_sleipnir": "O cavalo de oito patas de Odin.",
     "myth_bifröst": "A ponte ardente entre mundos.",
     "theme_count": "{count}, cada um mudando as cores do desktop, Neovim e mais",
     "beta_answer": "{version} {codename} já inclui o desktop integrado, menus de desenvolvimento e recuperação. Beta descreve o alcance da validação: Eitr é usado diariamente pelo desenvolvedor e as ISOs publicadas passam em testes automatizados de VM, mas mais hardwares e alguns cenários de recuperação ainda precisam de testes. Leia Instalação e hardware antes de instalar e guarde backups independentes.",
@@ -611,8 +612,8 @@
     "privacy_title": "Privacidade do Eitr Linux — Relatos e dados do site",
     "privacy_description": "Como Eitr Linux trata relatos opcionais de problemas e o que o site coleta.",
     "whatsnew_label": "Novidades",
-    "whatsnew_title": "Novidades do Eitr Linux 0.7.7 Huginn",
-    "whatsnew_description": "Huginn 0.7.7 instala em cerca de um minuto, foi testado ao lado do Windows 11 e traz temas iniciais, um Eitr Store mais rápido, recarga automática da barra e um plugin do GitHub."
+    "whatsnew_title": "Novidades do Eitr Linux 0.8.0 Muninn",
+    "whatsnew_description": "Muninn torna o Eitr um desktop para todos: o layout Janela com barras de título, o Windows numa janela, doze jogos offline e contas de IA por pasta."
   },
   "gallery": {
     "desktop_bar": "Desktop e barra",
@@ -725,7 +726,8 @@
     "Japanese, Simplified Chinese and Korean with a Language step in the installer, the Drop bar layout and its dashboard, plugin widgets you can copy and turn, Eitr's own password dialog, a wallpaper per display, and notifications and recording that follow the display you use": "Japonês, chinês simplificado e coreano com uma etapa de Idioma no instalador, o layout de barra Drop e seu painel, widgets de plugins que você pode copiar e girar, a caixa de diálogo de senha própria do Eitr, um papel de parede por monitor, e notificações e gravação que acompanham a tela em uso",
     "The Eitr Store, Backup and Restore, the Clock app, editors for keybinds and window rules, sharing the login screen, Clean My Eitr, window previews in the dock, and typing Japanese, Chinese and Korean": "A Eitr Store, Backup e restauração, o app de Relógio, editores para atalhos e regras de janela, compartilhamento da tela de login, Limpar meu Eitr, pré-visualizações de janelas no dock e digitação em japonês, chinês e coreano",
     "A lighter ISO: only Eitr and Eitr Light inside, with starter themes downloaded at first login; themes removable from the Store, which got faster with sorting; the GitHub plugin; the bar reloads itself after updates": "Uma ISO mais leve com Eitr e Eitr Light, temas iniciais após o primeiro login, uma loja mais rápida com ordenação e remoção de temas, o plugin do GitHub e recarga automática da barra após atualizações",
-    "Installation in about a minute from a prebuilt system image, tested beside Windows 11": "Instalação em cerca de um minuto a partir de uma imagem de sistema pronta, testada ao lado do Windows 11"
+    "Installation in about a minute from a prebuilt system image, tested beside Windows 11": "Instalação em cerca de um minuto a partir de uma imagem de sistema pronta, testada ao lado do Windows 11",
+    "Eitr for everyone: the Windowed layout with title bars, Windows in a window, twelve offline games, AI accounts by folder, Store ratings, idle timings in Settings and Restart and Shut Down on every lockscreen": "Eitr para todos: o layout Janela com barras de título, o Windows numa janela, doze jogos offline, contas de IA por pasta, avaliações na Store, tempos de inatividade nas Configurações e Reiniciar e Desligar em todas as telas de bloqueio"
   },
   "client": {
     "day": "Dia",
@@ -782,24 +784,24 @@
     "download": "Baixar {version}",
     "installation_link": "Guia de instalação",
     "screenshots_link": "Mais capturas de tela",
-    "lead": "Huginn 0.7.7 instala em cerca de um minuto e foi testado ao lado do Windows 11. Ele mantém os temas iniciais, o Eitr Store mais rápido, a recarga automática da barra e o plugin do GitHub da 0.7.6.",
-    "install_eyebrow": "Instalação",
-    "install_title": "Instalado em cerca de um minuto",
-    "install_text": "A ISO agora traz um sistema Eitr pronto, então o instalador o copia para o seu disco em vez de instalar centenas de pacotes um por um. Na nossa máquina virtual de testes, uma instalação completa leva cerca de 70 segundos em vez de mais de dois minutos, e o sistema instalado é o mesmo. A instalação ao lado do Windows 11 também foi testada: o Windows mantém todas as partições, e os dois sistemas iniciam pelo menu de boot do Eitr.",
-    "themes_eyebrow": "Temas",
-    "themes_title": "Dois temas incluídos, mais no primeiro login",
-    "themes_text": "A ISO inclui dois temas, Eitr e Eitr Light. Uma conta nova baixa uma seleção inicial de temas oficiais e da comunidade quando fica on-line, imediatamente via Ethernet ou após se conectar ao Wi-Fi. Afterglow e os temas dos reinos estão no Eitr Store. Você pode remover qualquer tema, exceto Eitr e Eitr Light.",
-    "store_eyebrow": "Eitr Store",
-    "store_title": "Explore enquanto a loja busca atualizações",
-    "store_text": "Ordene por nome ou data de criação e refine os resultados com filtros suspensos. A aba Descobrir abre enquanto as verificações rodam em paralelo, e a tela de atualizações indica que a busca está em andamento até terminar. As linhas de atualização se expandem no lugar, Aplicar mostra um indicador de carregamento e os temas da comunidade vêm de eitr-org/eitr-store.",
-    "bar_eyebrow": "Barra da área de trabalho",
-    "bar_title": "A barra recarrega sozinha",
-    "bar_text": "Após atualizar o Eitr ou um plugin, a barra espera até que seus painéis sejam fechados e recarrega automaticamente. Você pode continuar na sessão, com suas notificações, temporizadores e alarmes preservados.",
-    "polish_eyebrow": "Interface",
-    "polish_title": "Controles e indicadores mais claros",
-    "polish_text": "Menus suspensos e campos ganharam contornos no estilo Material. O sino de notificações e os ícones de plugins podem exibir contadores. No painel Telas da barra, a linha de cada monitor se expande no lugar para revelar os controles. As barras de uso de IA ficam âmbar ou vermelhas perto dos limites.",
-    "plugins_eyebrow": "Plugins",
-    "plugins_title": "Pull requests do GitHub à vista",
-    "plugins_text": "O plugin do GitHub no catálogo oficial mostra os pull requests que precisam da sua atenção nas suas contas Git."
+    "lead": "Muninn torna o Eitr um desktop para todos. Escolha como as janelas se comportam, rode o Windows ao lado dos seus apps, jogue offline e mantenha separadas as contas de IA do trabalho e pessoais.",
+    "windowed_eyebrow": "Janelas",
+    "windowed_title": "Ladrilhos, Rolagem ou Modo janela",
+    "windowed_text": "Configurações > Área de trabalho > Janelas agora oferece o Modo janela ao lado de Ladrilhos e Rolagem: as janelas ficam onde você as coloca, com barras de título nas cores da sua barra e fechar, minimizar e maximizar do lado do Mac ou do Windows. Use no desktop inteiro ou só nas áreas de trabalho escolhidas. Apps que desenham a própria moldura, como o Chrome, ganham a mesma barra de título, e o tour de boas-vindas mostra os três layouts.",
+    "windows_eyebrow": "Apps do Windows",
+    "windows_title": "O Windows numa janela",
+    "windows_text": "Walker > Install > Windows VM instala o Windows 11 Pro, ou o Windows 10 Pro, numa máquina virtual no seu computador e mostra a área de trabalho dele numa janela, com área de transferência, som e sua pasta ~/Windows como unidade. Uma janela pequena mostra o estado e permite pará-lo, mudar memória, núcleos e disco ou reinstalá-lo. Ele para sozinho após 15 minutos ocioso. O Windows não vem ativado.",
+    "games_eyebrow": "Jogos",
+    "games_title": "Doze jogos, offline",
+    "games_text": "Walker > Games abre Xadrez contra o Stockfish, Dama ou damas inglesas, Go, Reversi, Quatro em Linha, Gamão, Campo Minado, Paciência, Sudoku, Mahjong Paciência, Snake e Blocos caindo. Cada um tem quatro níveis, explica as regras na primeira vez, retoma partidas inacabadas e guarda os resultados no seu computador.",
+    "accounts_eyebrow": "Assistentes de IA",
+    "accounts_title": "Contas de IA por pasta",
+    "accounts_text": "Como no Git Accounts, Claude Code, Codex, Gemini CLI, Grok, Copilot e Pi podem usar uma conta padrão e outra dentro de pastas escolhidas, mantendo separados os projetos do trabalho e os pessoais. Os terminais trocam de conta quando você muda de pasta.",
+    "lock_eyebrow": "Tela de bloqueio",
+    "lock_title": "Reiniciar e desligar pelo bloqueio",
+    "lock_text": "Todos os designs de tela de bloqueio oferecem Reiniciar e Desligar, como a tela de login. O design Eitr mostra sua foto e nome num cartão de senha, avisa quando está verificando e treme e conta senhas erradas.",
+    "more_eyebrow": "E mais",
+    "more_title": "Pequenas coisas que somam",
+    "more_text": "Avalie itens instalados da Store com uma a cinco estrelas. Escolha quando a tela escurece, bloqueia, desliga e suspende em Configurações > Área de trabalho > Tela de bloqueio. O Microfone da Central de controle mostra o nível de entrada, dispositivos Bluetooth conectam logo após o pareamento e SUPER+Ctrl+W fecha um app por completo."
   }
 }
