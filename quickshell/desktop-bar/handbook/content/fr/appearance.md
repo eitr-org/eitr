@@ -100,7 +100,7 @@ Ouvrez Paramètres > Apparence > Polices et curseur. Famille du pointeur choisit
 
 Les modèles disponibles sont Clockwork Neo Orbital, Clockwork Tape, Eitr, Girl Coffee, Girl Pillow, Material Dark, Material Light, Nothing et Theme Wallpaper. Vos propres écrans de verrouillage suivent ; les aperçus ne verrouillent pas la session. Un modèle retiré est remplacé par Clockwork Tape. Les nouvelles installations commencent avec Eitr.
 
-Eitr affiche le mot-symbole EITR dans la couleur d’accent de votre thème, au centre de l’anneau de runes doré de l’écran de démarrage, qui avance chaque seconde, sur un ciel étoilé avec la Voie lactée, parfois une étoile filante, et l’aurore du bureau sur un noir pur (sur un écran OLED, ces pixels restent éteints).
+Eitr affiche l’heure au centre de l’anneau de runes doré de l’écran de démarrage, qui avance chaque seconde, sur un ciel étoilé avec la Voie lactée, parfois une étoile filante, et l’aurore du bureau sur un noir pur (sur un écran OLED, ces pixels restent éteints).
 
 L’horloge affiche les heures et les minutes avec les chiffres nordiques propres à Eitr et suit le format 12 ou 24 heures. Chaque caractère saisi grave une rune dans le champ du mot de passe (toujours les mêmes runes, dans l’ordre, donc seule la longueur se voit) ; les flèches, Début et Fin déplacent le curseur bloc, et Retour arrière ou Suppr font s’effriter la rune voisine.
 

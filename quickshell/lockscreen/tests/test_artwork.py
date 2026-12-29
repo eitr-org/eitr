@@ -17,10 +17,6 @@ class ArtworkTests(unittest.TestCase):
         self.assertEqual(designs, {row['id'] for row in catalog['lockscreen_designs']})
         self.assertFalse((ROOT / 'drafts').exists())
 
-    def test_eitr_reuses_the_unmodified_wordmark(self):
-        self.assertEqual((ROOT / 'themes/eitr/wordmark.svg').read_bytes(),
-                         (ROOT.parents[1] / 'branding/svg/eitr-wordmark.svg').read_bytes())
-
     def test_eitr_rune_ring_matches_the_boot_splash(self):
         ring = (ROOT / 'themes/eitr/RuneRing.qml').read_text()
         splash = (ROOT.parents[1] / 'distro/plymouth/eitr/export.py').read_text()

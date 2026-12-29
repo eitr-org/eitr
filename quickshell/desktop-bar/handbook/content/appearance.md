@@ -146,7 +146,7 @@ by any lockscreens of your own; previews do not lock the session. A selection of
 that is no longer shipped moves to Clockwork Tape. Fresh installations start with
 Eitr.
 
-Eitr shows the EITR wordmark in your theme's accent inside the boot splash's gold rune ring, which ticks once a second, over a starry sky with the Milky Way, now and then a shooting star, and the desktop's aurora on pure black (on an OLED those pixels stay off). The clock shows hours and minutes in Eitr's own Norse numerals and follows the 12- or 24-hour preference.
+Eitr shows the time inside the boot splash's gold rune ring, which ticks once a second, over a starry sky with the Milky Way, now and then a shooting star, and the desktop's aurora on pure black (on an OLED those pixels stay off). The clock shows hours and minutes in Eitr's own Norse numerals and follows the 12- or 24-hour preference.
 
 Each character you type carves a rune into the password field (always the same runes, in order, so only the length shows); arrows, Home and End move the block cursor, and Backspace or Delete crumble the rune beside it. Successful authentication unlocks immediately. Submitting, a failed login and switching accounts clear the runes instantly without crumbling.
 

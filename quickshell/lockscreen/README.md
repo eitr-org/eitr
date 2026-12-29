@@ -46,11 +46,10 @@ If the Quickshell lock fails to start or exits without a successful unlock,
 
 All nine shipped designs live under `themes/`: Clockwork Neo Orbital, Clockwork
 Tape, Eitr, Girl Coffee, Girl Pillow, Material Dark, Material Light, Nothing and
-Theme Wallpaper. Eitr, the default for fresh installations, shows the EITR
-wordmark in the theme's accent inside the boot splash's gold rune ring, which
-ticks once a second, over a starry sky with the Milky Way, shooting stars and
-the desktop's aurora on black. The clock uses Eitr's Norse glyphs, typed
-characters carve runes into the password field; only Backspace and Delete crumble them.
+Theme Wallpaper. Eitr, the default for fresh installations, shows the time in
+Eitr's Norse glyphs inside the boot splash's gold rune ring, which ticks once a
+second, over a starry sky with the Milky Way, shooting stars and the desktop's
+aurora on black. Typed characters carve runes into the password field; only Backspace and Delete crumble them.
 Successful authentication unlocks immediately (ARTWORK.md has the
 details). The current light/dark theme, clock format and Reduce motion
 preference are read at launch; Reduce motion holds every layer still and skips
@@ -184,9 +183,8 @@ Its bundled 4K preview uses public Norse artwork, never an owner's wallpaper.
 `python3 quickshell/lockscreen/references/render-eitr.py` writes 18 offscreen
 mock previews to `../eitr-lockscreen-renders/`: ultrawide, landscape and portrait,
 Eitr dark and Eitr Light palettes, and empty, typed and rejected passwords.
-Use `--output DIRECTORY` for a sandbox-writable destination. The wordmark
-SVG is a byte-identical copy of the branding master; the rune ring is the boot
-splash's 24 Noto Sans Runic letters, drawn as text. Native rendering uses
+Use `--output DIRECTORY` for a sandbox-writable destination. The rune ring is
+the boot splash's 24 Noto Sans Runic letters, drawn as text. Native rendering uses
 precompiled Qt shaders; `bash quickshell/lockscreen/themes/eitr/shaders/build.sh`
 regenerates the brand and sky shaders with Qt's `qsb` (qt6-shadertools). Aurora uses
 `quickshell/desktop-bar/shaders/aurora.frag.qsb` directly, drawn as the live

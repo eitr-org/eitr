@@ -21,8 +21,6 @@ Item {
     // Set by a wrong password; cleared as soon as the user types again.
     property bool failed: false
     readonly property bool motion: visible && settings.reduceMotion !== true
-    // The wordmark is filled with the current theme's accent, still.
-    readonly property var wordmarkFill: [accent, accent, accent, accent, accent, accent, accent]
     // A green northern-lights sky on every theme: the wallpaper's lime and green at
     // the foot, rising through teal to a little violet instead of magenta.
     readonly property var sky: ["#c2ee5a", "#3fe39a", "#2fd6b0", "#6f7fe0"]
@@ -109,19 +107,17 @@ Item {
                         rotation: root.ringAngle
                         Behavior on rotation { NumberAnimation { duration: root.settings.reduceMotion === true ? 0 : 160; easing.type: Easing.OutCubic } }
                     }
-                    Brand {
+                    // The time sits inside the turning ring, in the Norse glyphs, shrunk to fit
+                    // inside the runes when the 12-hour clock adds AM/PM.
+                    NorseClock {
+                        objectName: "eitrRingClock"
                         anchors.centerIn: parent
-                        width: parent.width * 0.65; height: width * 310.36 / 710.41
-                        artwork: Qt.resolvedUrl("wordmark.svg")
-                        spectrum: root.wordmarkFill
+                        text: Qt.formatDateTime(root.now, root.settings.clock === "12h" ? "h:mm AP" : "HH:mm")
+                        color: root.ink
+                        glyphHeight: 84 * root.unit
+                        scale: Math.min(1, parent.width * 0.62 / Math.max(1, implicitWidth))
                     }
                 }
-        NorseClock {
-            anchors.horizontalCenter: parent.horizontalCenter
-            text: Qt.formatDateTime(root.now, root.settings.clock === "12h" ? "h:mm AP" : "HH:mm")
-            color: root.ink
-            glyphHeight: 62 * root.unit
-        }
         // The password card, after Material's: a header, the field with the message
         // inside it, and the Unlock button; Restart, Shut Down and Sleep sit below it.
         Rectangle {

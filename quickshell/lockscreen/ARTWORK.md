@@ -82,9 +82,8 @@ Qt scales/crops it to the lockscreen surface without generating a second copy.
 The default design for fresh installations. Original QML presentation on a pure
 black ground (dark themes), so an OLED leaves those pixels off.
 
-- **Wordmark:** a byte-identical copy of `branding/svg/eitr-wordmark.svg` for
-  self-contained SDDM packaging, filled with the theme's accent; no logo paths are
-  redrawn.
+- **Clock:** hours and minutes in Eitr's Norse glyphs (`NorseGlyphs.js`), centred
+  inside the rune ring and shrunk to fit it when the 12-hour clock adds AM/PM.
 - **Rune ring:** the boot splash's (`distro/plymouth/eitr/export.py`): the 24 Elder
   Futhark letters in Noto Sans Runic and runestone gold `#c4914f` with a soft glow,
   drawn as text so they stay sharp while turning. It ticks six degrees each second,

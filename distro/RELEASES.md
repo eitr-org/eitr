@@ -1,5 +1,8 @@
 # Releases
 
+The Eitr lockscreen shows the time, in its Norse numerals, inside the turning gold
+rune ring in place of the EITR wordmark; the password card moves up beneath it.
+
 Settings > Desktop > Windows offers a third window layout, Windowed, beside Tiling
 and Scrolling: windows float with title bars in the desktop bar's colours, with
 close, minimize and maximize on the chosen side, for the whole desktop or chosen
