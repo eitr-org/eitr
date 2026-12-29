@@ -98,7 +98,9 @@ class HandbookWelcomeTests(unittest.TestCase):
     def test_tour_advances_on_its_own_pauses_on_hover_and_follows_the_keyboard(self):
         tour = (ROOT / "welcome/WelcomeTour.qml").read_text()
         self.assertIn("interval: 6000; repeat: true", tour)
-        self.assertIn("running: tour.active && tour.visible && !hover.hovered", tour)
+        self.assertIn("running: tour.active && tour.visible && !tour.pointed", tour)
+        self.assertIn("pointerArea.containsMouse", tour)
+        self.assertIn("acceptedButtons: Qt.NoButton", tour)
         self.assertIn("HoverHandler { id: hover }", tour)
         self.assertIn('book.welcomeVisible && !event.modifiers && (event.key === Qt.Key_Left || event.key === Qt.Key_Right)', self.source)
         self.assertIn("artSource: wallpaper.source", self.source)

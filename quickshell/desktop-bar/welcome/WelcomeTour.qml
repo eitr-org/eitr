@@ -31,11 +31,16 @@ Rectangle {
     radius: DesktopStyle.radius(12)
     color: SettingsPalette.surface
     border.width: 1; border.color: SettingsPalette.line
+    // The tour holds still while the pointer is anywhere on it: the background area
+    // covers the picture and text, the dots and arrows report their own pointer.
+    property bool dotPointed: false
+    readonly property bool pointed: hover.hovered || pointerArea.containsMouse || dotPointed || previousStep.containsPointer || nextStep.containsPointer
     HoverHandler { id: hover }
+    MouseArea { id: pointerArea; anchors.fill: parent; hoverEnabled: true; acceptedButtons: Qt.NoButton }
     Timer {
         id: advance
         interval: 6000; repeat: true
-        running: tour.active && tour.visible && !hover.hovered && tour.items.length > 1
+        running: tour.active && tour.visible && !tour.pointed && tour.items.length > 1
         onTriggered: tour.current = (tour.current + 1) % tour.items.length
     }
     SequentialAnimation {
@@ -138,6 +143,7 @@ Rectangle {
                             id: dotMouse
                             anchors.fill: parent; anchors.margins: -8
                             hoverEnabled: true; cursorShape: Qt.PointingHandCursor
+                            onContainsMouseChanged: tour.dotPointed = containsMouse
                             onClicked: { tour.current = parent.index; advance.restart(); }
                         }
                     }
@@ -147,6 +153,7 @@ Rectangle {
                 anchors.right: parent.right
                 spacing: 8
                 PanelButton {
+                    id: previousStep
                     width: 32; icon: true; outlined: true; iconSize: 18
                     text: "󰅁"; foreground: tour.foreground
                     available: tour.items.length > 1
@@ -154,6 +161,7 @@ Rectangle {
                     onClicked: tour.step(-1)
                 }
                 PanelButton {
+                    id: nextStep
                     width: 32; icon: true; outlined: true; iconSize: 18
                     text: "󰅂"; foreground: tour.foreground
                     available: tour.items.length > 1
