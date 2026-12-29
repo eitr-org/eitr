@@ -7,7 +7,7 @@ Seu novo desktop está pronto. Faça o tour rápido, configure o essencial e dep
 
 - **Barra da área de trabalho**: Áreas de trabalho, relógio e ícones de status ficam na borda da tela. Clique em um ícone para seus controles; Bloqueio automático alterna diretamente o bloqueio por inatividade.
 - **O lançador**: Pressione **SUPER + Space** para seus aplicativos ou **SUPER + F** para todos os menus. Digite para pesquisar e pressione Enter.
-- **Configurações**: Pressione **SUPER + ,**, ou pesquise "Settings" em Apps, para telas, som, teclado, aparência e mais. Todas as páginas podem ser pesquisadas.
+- **Configurações**: Pressione **SUPER + ,** ou pesquise "Settings" em Apps para telas, som, teclado, aparência e mais. Todas as páginas podem ser pesquisadas.
 - **Layout das janelas**: Ladrilhos coloca as janelas lado a lado, Rolagem as alinha em colunas que você percorre, e Modo janela deixa você movê-las e redimensioná-las livremente, com barras de título. Escolha em Configurações > Área de trabalho > Janelas.
 - **Central de controle**: Pressione **SUPER + I** para os atalhos rápidos, a captura de tela e um chat rápido com seu assistente.
 - **Temas**: Um tema dá cor a todo o desktop e traz os próprios papéis de parede. Troque quando quiser ou crie o seu.
