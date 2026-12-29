@@ -7,7 +7,7 @@
     "summary": "First login, desktop essentials, where to find help",
     "source": "quickshell/desktop-bar/handbook/content/getting-started.md",
     "welcome": {
-      "tour": ["bar", "launcher", "settings", "control-center", "themes"],
+      "tour": ["bar", "launcher", "settings", "windows", "control-center", "themes"],
       "setup": [
         {"id": "wifi", "route": "connections/wifi", "icon": "󰖩"},
         {"id": "appearance", "route": "appearance/theme", "icon": "󰸌"},

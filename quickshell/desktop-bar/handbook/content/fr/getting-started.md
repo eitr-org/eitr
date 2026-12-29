@@ -8,6 +8,7 @@ Votre nouveau bureau est prêt. Suivez la courte visite, réglez l’essentiel, 
 - **Barre de bureau** : Les espaces de travail, l’horloge et les icônes d’état bordent l’écran. Cliquez sur une icône pour ses commandes ; Verrouillage automatique bascule directement le verrouillage en cas d’inactivité.
 - **Le lanceur** : Appuyez sur **SUPER + Space** pour vos applications, ou sur **SUPER + F** pour tous les menus. Tapez pour chercher, puis appuyez sur Enter.
 - **Paramètres** : Appuyez sur **SUPER + ,**, ou cherchez « Settings » dans Apps, pour les écrans, le son, le clavier, l’apparence et plus encore. Chaque page se recherche.
+- **Disposition des fenêtres** : Mosaïque place les fenêtres côte à côte, Défilement les aligne en colonnes que vous faites défiler, et Mode fenêtré vous laisse les déplacer et les redimensionner librement, avec des barres de titre. Choisissez dans Paramètres > Bureau > Fenêtres.
 - **Centre de contrôle** : Appuyez sur **SUPER + I** pour les bascules rapides, la capture d’écran et une discussion rapide avec votre assistant.
 - **Thèmes** : Un thème colore tout le bureau et apporte ses propres fonds d’écran. Changez-en à tout moment ou créez le vôtre.
 <!-- /eitr-welcome:tour -->

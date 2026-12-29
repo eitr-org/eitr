@@ -3,6 +3,7 @@ import QtQuick
 import "../PanelStyle.js" as PanelStyle
 import "../HandbookModel.js" as Model
 import "../ChoiceLists.js" as ChoiceLists
+import Eitr as Eitr
 
 // A small live drawing of one tour step in the current theme's colours. The bar and
 // themes reuse BarPreview, PalettePreview and WallpaperArt; the rest are simple shapes.
@@ -25,7 +26,7 @@ Rectangle {
     Loader {
         anchors.fill: parent
         anchors.margins: 1
-        sourceComponent: ({bar: barArt, launcher: launcherArt, settings: settingsArt, "control-center": centerArt, themes: themesArt})[art.step] || null
+        sourceComponent: ({bar: barArt, launcher: launcherArt, settings: settingsArt, windows: windowsArt, "control-center": centerArt, themes: themesArt})[art.step] || null
     }
     // A pill standing for a line of text.
     component Bar: Rectangle { height: 6; radius: 3; color: Qt.alpha(art.foreground, 0.3) }
@@ -123,6 +124,78 @@ Rectangle {
                                 color: parent.modelData ? art.accent : Qt.alpha(art.foreground, 0.2)
                                 Rectangle { x: parent.parent.modelData ? 14 : 2; y: 2; width: 10; height: 10; radius: 5; color: parent.parent.modelData ? art.selectedInk : art.foreground }
                             }
+                        }
+                    }
+                }
+            }
+        }
+    }
+    Component {
+        id: windowsArt
+        // Three windows rearrange through Tiling, Scrolling and Windowed.
+        Item {
+            id: desk
+            readonly property var layouts: ChoiceLists.windowLayouts
+            readonly property var frames: [
+                [[0, 0, 0.5, 1], [0.5, 0, 0.5, 0.5], [0.5, 0.5, 0.5, 0.5]],
+                [[-0.3, 0, 0.45, 1], [0.2, 0, 0.45, 1], [0.7, 0, 0.45, 1]],
+                [[0.02, 0.04, 0.52, 0.62], [0.36, 0.22, 0.46, 0.58], [0.6, 0.06, 0.38, 0.5]]]
+            property int shown: 0
+            readonly property real areaX: width * 0.1
+            readonly property real areaY: 38
+            readonly property real areaW: width * 0.8
+            readonly property real areaH: height - areaY - 14
+            Timer { interval: 1800; repeat: true; running: art.animate && !DesktopStyle.reduceMotion; onTriggered: desk.shown = (desk.shown + 1) % desk.layouts.length }
+            Rectangle {
+                anchors.horizontalCenter: parent.horizontalCenter; y: 10
+                width: layoutName.implicitWidth + 24; height: 20; radius: 10
+                color: Qt.alpha(art.foreground, 0.07); border.width: 1; border.color: Qt.alpha(art.gold, 0.6)
+                Text {
+                    id: layoutName
+                    anchors.centerIn: parent
+                    text: Eitr.I18n.tr(desk.layouts[desk.shown].label)
+                    color: art.foreground; font.family: DesktopFonts.family; font.pixelSize: 11
+                }
+            }
+            Item {
+                x: desk.areaX; y: desk.areaY; width: desk.areaW; height: desk.areaH
+                clip: true
+                Repeater {
+                    model: 3
+                    Rectangle {
+                        id: window
+                        required property int index
+                        readonly property var frame: desk.frames[desk.shown][index]
+                        readonly property bool windowed: desk.layouts[desk.shown].id === "windowed"
+                        readonly property real gap: 3
+                        x: frame[0] * parent.width + gap; y: frame[1] * parent.height + gap
+                        width: frame[2] * parent.width - gap * 2; height: frame[3] * parent.height - gap * 2
+                        z: windowed ? index : 0
+                        radius: DesktopStyle.radius(6)
+                        color: index === 1 ? Qt.tint(art.panel, Qt.alpha(art.accent, 0.12)) : art.panel
+                        border.width: 1; border.color: index === 1 && !windowed ? Qt.alpha(art.accent, 0.8) : art.line
+                        Behavior on x { enabled: !DesktopStyle.reduceMotion; NumberAnimation { duration: 420; easing.type: Easing.InOutCubic } }
+                        Behavior on y { enabled: !DesktopStyle.reduceMotion; NumberAnimation { duration: 420; easing.type: Easing.InOutCubic } }
+                        Behavior on width { enabled: !DesktopStyle.reduceMotion; NumberAnimation { duration: 420; easing.type: Easing.InOutCubic } }
+                        Behavior on height { enabled: !DesktopStyle.reduceMotion; NumberAnimation { duration: 420; easing.type: Easing.InOutCubic } }
+                        Rectangle {
+                            id: titleBar
+                            width: parent.width; height: 14; radius: parent.radius
+                            color: Qt.alpha(art.foreground, 0.08)
+                            opacity: window.windowed ? 1 : 0
+                            Behavior on opacity { enabled: !DesktopStyle.reduceMotion; NumberAnimation { duration: 300 } }
+                            Row {
+                                x: 6; anchors.verticalCenter: parent.verticalCenter; spacing: 4
+                                Repeater {
+                                    model: [art.accent, art.gold, Qt.alpha(art.foreground, 0.5)]
+                                    Rectangle { required property color modelData; width: 6; height: 6; radius: 3; color: modelData }
+                                }
+                            }
+                        }
+                        Column {
+                            x: 8; y: window.windowed ? 20 : 8; width: parent.width - 16; spacing: 5
+                            Bar { width: parent.width * 0.7 }
+                            Bar { width: parent.width * 0.45 }
                         }
                     }
                 }

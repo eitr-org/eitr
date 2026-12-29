@@ -8,6 +8,7 @@ Tu nuevo escritorio está listo. Haz el recorrido breve, configura lo esencial y
 - **Barra del escritorio**: Los espacios de trabajo, el reloj y los iconos de estado están en el borde de la pantalla. Pulsa un icono para sus controles; Bloqueo automático cambia directamente el bloqueo por inactividad.
 - **El lanzador**: Pulsa **SUPER + Space** para tus aplicaciones o **SUPER + F** para todos los menús. Escribe para buscar y pulsa Enter.
 - **Configuración**: Pulsa **SUPER + ,**, o busca "Settings" en Apps, para pantallas, sonido, teclado, apariencia y más. Todas las páginas se pueden buscar.
+- **Distribución de ventanas**: Mosaico coloca las ventanas lado a lado, Desplazamiento las alinea en columnas que recorres, y Modo ventana te deja moverlas y cambiar su tamaño libremente, con barras de título. Elige en Configuración > Escritorio > Ventanas.
 - **Centro de control**: Pulsa **SUPER + I** para los interruptores rápidos, la captura de pantalla y un chat rápido con tu asistente.
 - **Temas**: Un tema da color a todo el escritorio y trae sus propios fondos. Cámbialo cuando quieras o crea el tuyo.
 <!-- /eitr-welcome:tour -->

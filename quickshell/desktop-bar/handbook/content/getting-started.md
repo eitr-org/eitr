@@ -8,6 +8,7 @@ Your new desktop is ready. Take the short tour, set up the essentials, then make
 - **Desktop Bar**: Workspaces, the clock and your status icons live along the screen edge. Click an icon for its controls; Idle Lock switches automatic locking directly.
 - **The launcher**: Press **SUPER + Space** for your apps, or **SUPER + F** for every menu. Start typing to search, then press Enter.
 - **Settings**: Press **SUPER + ,**, or search "Settings" in Apps, for displays, sound, keyboard, appearance and more. Every page is searchable.
+- **Window layouts**: Tiling places windows side by side, Scrolling lines them up in columns you scroll through, and Windowed lets you move and resize them freely with title bars. Choose in Settings > Desktop > Windows.
 - **Control Center**: Press **SUPER + I** for quick toggles, screen capture and a quick chat with your assistant.
 - **Themes**: A theme colors the whole desktop and brings its own wallpapers. Switch any time, or create your own.
 <!-- /eitr-welcome:tour -->

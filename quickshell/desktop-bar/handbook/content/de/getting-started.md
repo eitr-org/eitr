@@ -8,6 +8,7 @@ Dein neuer Desktop ist bereit. Mach die kurze Tour, richte das Wichtigste ein un
 - **Desktopleiste**: Arbeitsflächen, Uhr und Statussymbole liegen am Bildschirmrand. Ein Klick auf ein Symbol öffnet seine Steuerung; automatische Sperre schaltet direkt um.
 - **Der Starter**: **SUPER + Space** öffnet deine Anwendungen, **SUPER + F** alle Menüs. Tippe zum Suchen und drücke Enter.
 - **Einstellungen**: **SUPER + ,** oder die Suche nach "Settings" in Apps öffnet Bildschirme, Ton, Tastatur, Darstellung und mehr. Jede Seite ist durchsuchbar.
+- **Fensterlayouts**: Kacheln ordnet Fenster nebeneinander an, Scrollen reiht sie in Spalten auf, durch die du scrollst, und im Fenstermodus verschiebst du sie frei und änderst ihre Größe, mit Titelleisten. Wähle unter Einstellungen > Desktop > Fenster.
 - **Kontrollzentrum**: **SUPER + I** öffnet Schnellschalter, Bildschirmaufnahme und einen schnellen Chat mit deinem Assistenten.
 - **Themes**: Ein Theme färbt den ganzen Desktop und bringt eigene Hintergrundbilder mit. Wechsle jederzeit oder erstelle dein eigenes.
 <!-- /eitr-welcome:tour -->
