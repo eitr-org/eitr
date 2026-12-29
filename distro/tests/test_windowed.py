@@ -132,8 +132,10 @@ class WindowedTests(unittest.TestCase):
     def test_app_frames_follow_the_title_bar_buttons(self):
         mode.main(["on", "--desktop"])
         self.assertTrue(self.layouts.call_args.args[0]["desktop"])
+        mode.main(["frames"])
+        self.assertEqual(self.layouts.call_count, 2)
 
-    def test_button_layout_is_set_and_reset_only_when_still_ours(self):
+    def test_button_layout_shows_buttons_only_in_windowed(self):
         def gsettings(current):
             calls = []
             def run(command, **options):
@@ -143,13 +145,15 @@ class WindowedTests(unittest.TestCase):
         on = dict(desktop=True, exceptions=[], buttons="mac", autoHide=False)
         off = dict(on, desktop=False)
         for settings, current, expected in (
-                (on, "appmenu:close", ["set", *mode.BUTTON_SCHEMA, "close,minimize,maximize:"]),
-                (dict(on, buttons="windows"), "close,minimize,maximize:", ["set", *mode.BUTTON_SCHEMA, ":minimize,maximize,close"]),
-                (off, ":minimize,maximize,close", ["reset", *mode.BUTTON_SCHEMA]),
-                (off, "close:", None), (on, "close,minimize,maximize:", None)):
+                (on, "appmenu:close", "close,minimize,maximize:"),
+                (dict(on, buttons="windows"), "close,minimize,maximize:", ":minimize,maximize,close"),
+                (off, "appmenu:close", ":"),
+                (off, ":minimize,maximize,close", ":"),
+                (on, ":", "close,minimize,maximize:"),
+                (off, "close:", None), (on, "close,minimize,maximize:", None), (off, ":", None)):
             calls, run = gsettings(current)
-            with self.subTest(current=current), patch.object(mode.subprocess, "run", run):
+            with self.subTest(current=current, desktop=settings["desktop"]), patch.object(mode.subprocess, "run", run):
                 original(settings)
-                self.assertEqual(calls[1:], [expected] if expected else [])
+                self.assertEqual(calls[1:], [["set", *mode.BUTTON_SCHEMA, expected]] if expected else [])
         with patch.object(mode.subprocess, "run", side_effect=FileNotFoundError):
             original(on)

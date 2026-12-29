@@ -38,23 +38,21 @@ def refresh_style():
         reload_compositor()
 
 
-# Apps drawing their own frame (Chrome, GTK apps) take their buttons from this GNOME key,
-# whose default shows only close. Windowed sets it to its own button side and resets it
-# when it turns off, unless the person has changed it since.
+# Apps drawing their own frame (Chrome, GTK apps) take their buttons from this GNOME key.
+# Tiling and Scrolling show none; Windowed shows close, minimize and maximize on its side.
+# Only GNOME's default and Eitr's own values are replaced, never a layout the person chose.
 BUTTON_SCHEMA = ('org.gnome.desktop.wm.preferences', 'button-layout')
-BUTTON_LAYOUTS = {'mac': 'close,minimize,maximize:', 'windows': ':minimize,maximize,close'}
+BUTTON_LAYOUTS = {'mac': 'close,minimize,maximize:', 'windows': ':minimize,maximize,close', 'none': ':'}
+GNOME_DEFAULT = 'appmenu:close'
 
 
 def sync_button_layout(settings):
     try:
         current = subprocess.run(['gsettings', 'get', *BUTTON_SCHEMA], capture_output=True, text=True,
                                  timeout=5, check=True).stdout.strip().strip("'")
-        if active(settings):
-            wanted = BUTTON_LAYOUTS[settings['buttons']]
-            if current != wanted:
-                subprocess.run(['gsettings', 'set', *BUTTON_SCHEMA, wanted], timeout=5, check=True)
-        elif current in BUTTON_LAYOUTS.values():
-            subprocess.run(['gsettings', 'reset', *BUTTON_SCHEMA], timeout=5, check=True)
+        wanted = BUTTON_LAYOUTS[settings['buttons'] if active(settings) else 'none']
+        if current != wanted and (current == GNOME_DEFAULT or current in BUTTON_LAYOUTS.values()):
+            subprocess.run(['gsettings', 'set', *BUTTON_SCHEMA, wanted], timeout=5, check=True)
     except (OSError, subprocess.SubprocessError):
         pass
 
@@ -131,7 +129,7 @@ def projection(settings):
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('action', choices=['on', 'off', 'toggle', 'status', 'config', 'probe', 'buttons', 'autohide'])
+    parser.add_argument('action', choices=['on', 'off', 'toggle', 'status', 'config', 'frames', 'probe', 'buttons', 'autohide'])
     parser.add_argument('value', nargs='?')
     scope = parser.add_mutually_exclusive_group()
     scope.add_argument('--workspace', type=int)
@@ -144,9 +142,10 @@ def main(argv=None):
     if args.value not in choices.get(args.action, (None,)):
         parser.error('invalid Windowed option')
     if args.action == 'config':
-        settings = preferences()
-        sync_button_layout(settings)
-        print('return ' + lua_value(projection(settings)))
+        print('return ' + lua_value(projection(preferences())))
+        return 0
+    if args.action == 'frames':
+        sync_button_layout(preferences())
         return 0
     if args.action == 'status':
         settings = preferences()

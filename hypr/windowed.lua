@@ -208,10 +208,12 @@ local function install(settings, bar)
 end
 
 return function(paths, quote, focus, rounding)
+    local helper = "python3 " .. quote((os.getenv("EITR_LIBRARY_ROOT") or "/usr/share/eitr/lib") .. "/eitr_windowed.py")
+    -- Apps with their own frame show no buttons unless Windowed is on; runs in the background.
+    hl.exec_cmd(helper .. " frames")
     local file = io.open(paths.config .. "/eitr/windowed.json", "r")
     if not file then return end
     file:close()
-    local helper = "python3 " .. quote((os.getenv("EITR_LIBRARY_ROOT") or "/usr/share/eitr/lib") .. "/eitr_windowed.py")
     local pipe = io.popen(helper .. " config")
     if not pipe then return end
     local projection = pipe:read("*a")

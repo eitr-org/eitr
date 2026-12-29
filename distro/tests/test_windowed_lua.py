@@ -55,11 +55,13 @@ local function dispatch(kind,args)
     else error(kind) end
 end
 local function factory(kind) return function(args) return function() dispatch(kind,args) end end end
+launched={}
 hl={on=function(name,callback) events[name]=callback end,
     get_active_window=function() return active end,
     get_window=function(address) for _,win in ipairs(windows) do if "address:"..win.address==address then return win end end end,
     get_windows=function() return windows end,
     config=function(data) style=data.plugin.hyprbars end,
+    exec_cmd=function(command) table.insert(launched,command) end,
     plugin={load=function(path) loaded=path end,hyprbars={add_button=function(data) table.insert(buttons,data) end}},
     window_rule=function(data) table.insert(rules,data) end,
     dispatch=function(action) action() end,
@@ -78,6 +80,7 @@ local function reload(enabled,verified)
     return actions
 end
 local actions=reload(true,true)
+assert(launched[1]:match("eitr_windowed.py.* frames$"),"frames run on every load")
 assert(loaded and #buttons==3 and style.bar_buttons_alignment=="left")
 assert(buttons[1].size==14 and style.icon_on_hover==true and style.inactive_button_color ~= nil)
 assert(buttons[2].action:find("minimize") and buttons[3].action:find("maximize"))
