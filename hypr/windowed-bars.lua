@@ -28,11 +28,10 @@ return function(settings, rounding)
         hl.window_rule({name = "eitr-bars-" .. name, match = match, ["hyprbars:no_bar"] = hidden})
     end
     -- Hyprland rules cannot negate a tag and a later "false" never clears an earlier
-    -- "true", so bars are hidden by what a window is: tiled windows, apps with their own
-    -- frame, and floating windows hypr/windowed.lua marks bare off Windowed workspaces.
+    -- "true", so bars are hidden by what a window is: tiled windows, browsers and the shell's
+    -- surfaces, and floating windows hypr/windowed.lua marks bare off Windowed workspaces.
     rule("browser", {class = "(?i)^((google-)?chrom(e|ium)|brave-browser|microsoft-edge|vivaldi-stable)(-.*)?$"}, true)
-    rule("shell", {class = "(?i)^(org[.]quickshell[.]quickshell|quickshell|eitr-catalog)$"}, true)
-    rule("eitr", {title = "(?i)^Eitr (Handbook|Store|Calculator|Games|Windows|Settings|Clock)$"}, true)
+    rule("shell", {class = "(?i)^(org[.]quickshell[.]quickshell|quickshell)$"}, true)
     rule("tiled", {float = false}, true)
     rule("bare", {tag = "eitr-bare"}, true)
     return height

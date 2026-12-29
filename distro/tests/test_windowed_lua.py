@@ -82,7 +82,8 @@ assert(loaded and #buttons==4 and style.bar_buttons_alignment=="left")
 assert(buttons[2].action:find("minimize") and buttons[4].action:find("tile"))
 -- A rule set to false never clears an earlier true in Hyprland, so every bar rule hides.
 for _,rule in ipairs(rules) do assert(rule["hyprbars:no_bar"]==true) end
-assert(rules[4].match.float==false and rules[5].match.tag=="eitr-bare")
+assert(rules[3].match.float==false and rules[4].match.tag=="eitr-bare")
+for _, rule in ipairs(rules) do assert(not tostring(rule.match.class or ""):find("eitr%-catalog"), "Eitr windows keep their bar") end
 assert(first.at.x==-770 and first.at.y==92 and first.size.x==330 and first.size.y==348)
 assert(second.at.x==-410 and second.floating)
 assert(large.size.x==499 and large.size.y==646 and large.at.x==-650 and large.at.y==192)
