@@ -1,0 +1,81 @@
+--- a/hyprbars/barDeco.cpp
++++ b/hyprbars/barDeco.cpp
+@@ -27,6 +27,7 @@
+ #include <hyprland/src/state/MonitorState.hpp>
+ 
+ #include "globals.hpp"
++#include <pango/pangocairo.h>
+ #include "BarPassElement.hpp"
+ 
+ #include <climits>
+@@ -435,6 +436,35 @@
+     }
+ }
+ 
++// Eitr: draw a button glyph centred on its ink, not on the font's line box, so icon
++// fonts whose glyphs sit off the baseline still land in the middle of the circle.
++static SP<Render::ITexture> renderCenteredIcon(const std::string& icon, const CHyprColor& col, const std::string& font, int box, double pixels) {
++    cairo_surface_t* surface = cairo_image_surface_create(CAIRO_FORMAT_ARGB32, box, box);
++    cairo_t*         cr      = cairo_create(surface);
++    cairo_set_operator(cr, CAIRO_OPERATOR_CLEAR);
++    cairo_paint(cr);
++    cairo_set_operator(cr, CAIRO_OPERATOR_OVER);
++    PangoLayout*          layout = pango_cairo_create_layout(cr);
++    PangoFontDescription* desc   = pango_font_description_from_string(font.c_str());
++    pango_font_description_set_absolute_size(desc, pixels * PANGO_SCALE);
++    pango_layout_set_font_description(layout, desc);
++    pango_layout_set_text(layout, icon.c_str(), -1);
++    PangoRectangle ink, logical;
++    pango_layout_get_extents(layout, &ink, &logical);
++    const double inkX = sc<double>(ink.x) / PANGO_SCALE, inkY = sc<double>(ink.y) / PANGO_SCALE;
++    const double inkW = sc<double>(ink.width) / PANGO_SCALE, inkH = sc<double>(ink.height) / PANGO_SCALE;
++    cairo_set_source_rgba(cr, col.r, col.g, col.b, col.a);
++    cairo_move_to(cr, (box - inkW) / 2.0 - inkX, (box - inkH) / 2.0 - inkY);
++    pango_cairo_show_layout(cr, layout);
++    cairo_surface_flush(surface);
++    auto texture = g_pHyprRenderer->createTexture(surface);
++    pango_font_description_free(desc);
++    g_object_unref(layout);
++    cairo_destroy(cr);
++    cairo_surface_destroy(surface);
++    return texture;
++}
++
+ void CHyprBar::renderBarButtonsText(Render::CRenderContext& ctx, CBox* barBox, const float scale, const float a) {
+     if (g_pGlobalState->config.buttonsOnHover->value() && !m_bBarHovered)
+         return;
+@@ -469,16 +499,17 @@
+             // render icon
+             auto fgcol = button.userfg ? button.fgcol : (button.bgcol.r + button.bgcol.g + button.bgcol.b < 1) ? CHyprColor(0xFFFFFFFF) : CHyprColor(0xFF000000);
+ 
+-            button.iconTex =
+-                g_pHyprRenderer->renderText(button.icon, fgcol, std::round(button.size * 0.62 * scale), false, g_pGlobalState->config.barTextFont->value(), scaledButtonSize);
++            button.iconTex = renderCenteredIcon(button.icon, fgcol, g_pGlobalState->config.barTextFont->value(), sc<int>(std::round(scaledButtonSize)),
++                                                button.size * 0.6 * scale);
+             button.m_fIconScale = scale;
+         }
+ 
+         if (!button.iconTex || button.iconTex->m_texID == 0)
+             continue;
+ 
+-        const auto iconX = barBox->x + (BUTTONSRIGHT ? barBox->width - offset - scaledButtonSize / 2.0 : offset + scaledButtonSize / 2.0) - button.iconTex->m_size.x / 2.0;
+-        const auto iconY = barBox->y + barBox->height / 2.0 - button.iconTex->m_size.y / 2.0;
++        // Same box as the circle in renderBarButtons, so glyph and circle share a centre.
++        const auto iconX = barBox->x + (BUTTONSRIGHT ? barBox->width - offset - scaledButtonSize : offset);
++        const auto iconY = barBox->y + (barBox->height - scaledButtonSize) / 2.0;
+         CBox       pos   = {iconX, iconY, button.iconTex->m_size.x, button.iconTex->m_size.y};
+         pos.round(); // snap to whole pixels, otherwise the icon is sampled at a half-pixel offset and blurs
+ 
+--- a/hyprbars/Makefile
++++ b/hyprbars/Makefile
+@@ -7,8 +7,8 @@
+ 
+ CXXFLAGS ?= -O2
+ CXXFLAGS += -shared -fPIC -std=c++2b -Wno-c++11-narrowing
+-INCLUDES = `pkg-config --cflags pixman-1 libdrm hyprland libinput libudev wayland-server xkbcommon`
+-LIBS =
++INCLUDES = `pkg-config --cflags pixman-1 libdrm hyprland libinput libudev wayland-server xkbcommon pangocairo`
++LIBS = `pkg-config --libs pangocairo`
+ 
+ SRC = main.cpp barDeco.cpp BarPassElement.cpp
+ TARGET = hyprbars.so

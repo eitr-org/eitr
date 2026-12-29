@@ -1,5 +1,7 @@
 -- A tagged float belongs to Windowed. Native floats never enter this set.
-local owned, tiled, origin, bare = "eitr-windowed", "eitr-tiled", "eitr-minimized-", "eitr-bare"
+local owned, origin, bare = "eitr-windowed", "eitr-minimized-", "eitr-bare"
+-- A maximized window keeps its earlier box in a tag, so a reload still restores it.
+local maximized = "eitr-maximized-"
 local minimized = "special:minimized"
 local function has(window, tag)
     for _, value in ipairs(window.tags or {}) do
@@ -86,14 +88,33 @@ local function minimize()
     hl.dispatch(hl.dsp.focus({workspace = id}))
 end
 
-local function tile()
-    local window = active()
-    if not window or (window.fullscreen or 0) > 1 then return end
+local function place(window, box)
+    hl.dispatch(hl.dsp.window.resize({window = window, x = box[3], y = box[4], relative = false}))
+    hl.dispatch(hl.dsp.window.move({window = window, x = box[1], y = box[2], relative = false}))
+end
+
+-- Maximize fills the work area as an ordinary float, unlike Hyprland's maximized state,
+-- so other windows can still be focused and raised over it.
+local function maximize(bar)
+    local window = hl.get_active_window()
+    if not window or not window.floating or not window.monitor or (window.fullscreen or 0) > 1 then return end
     unmaximize(window)
-    if window.group then window.group:remove(window) end
-    tag(window, "+" .. tiled)
-    tag(window, "-" .. owned)
-    float(window, false)
+    for _, value in ipairs(window.tags or {}) do
+        local saved = value:sub(1, #maximized) == maximized and value:sub(#maximized + 1)
+        if saved then
+            local box = {}
+            for number in saved:gmatch("m?%d+") do table.insert(box, tonumber((number:gsub("^m", "-")))) end
+            tag(window, "-" .. value)
+            if #box == 4 then place(window, box) end
+            return
+        end
+    end
+    local at, size = window.at, window.size
+    local box = {at.x or at[1], at.y or at[2], size.x or size[1], size.y or size[2]}
+    for index, number in ipairs(box) do box[index] = (number < 0 and "m" or "") .. math.floor(math.abs(number)) end
+    tag(window, "+" .. maximized .. table.concat(box, "-"))
+    local left, top, width, height = workarea(window.monitor)
+    place(window, {left, top + bar, width, height - bar})
 end
 
 local function install(settings, bar)
@@ -123,9 +144,8 @@ local function install(settings, bar)
                 table.insert(hidden, window)
             elseif id > 0 and (not destination or destination == id) and window.mapped and not window.pinned and (window.fullscreen or 0) == 0 then
                 if not enabled(id) then
-                    if has(window, tiled) then tag(window, "-" .. tiled) end
                     if has(window, owned) then table.insert(release, window) end
-                elseif not window.floating and not has(window, tiled) and window.monitor then
+                elseif not window.floating and window.monitor then
                     local box = geometry(window, fresh and window.address == fresh.address, cascade, bar)
                     table.insert(pending, {window = window, box = box})
                 end
@@ -136,8 +156,7 @@ local function install(settings, bar)
         for _, item in ipairs(pending) do
             local window, box = item.window, item.box
             float(window, true)
-            hl.dispatch(hl.dsp.window.resize({window = window, x = box[3], y = box[4], relative = false}))
-            hl.dispatch(hl.dsp.window.move({window = window, x = box[1], y = box[2], relative = false}))
+            place(window, box)
         end
         for _, window in ipairs(release) do
             tag(window, "-" .. owned)
@@ -182,7 +201,7 @@ local function install(settings, bar)
     hl.on("window.pin", function(window)
         if window and has(window, owned) and not window.pinned then reconcile() end
     end)
-    return {minimize = minimize, tile = tile, restore = function(address)
+    return {minimize = minimize, maximize = function() maximize(bar) end, restore = function(address)
         local window = hl.get_window("address:" .. address)
         if window and window.mapped then restore(window, true) end
     end}

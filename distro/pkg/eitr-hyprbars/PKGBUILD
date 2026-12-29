@@ -5,19 +5,27 @@
 # loading it after a Hyprland update until this package is rebuilt.
 pkgname=eitr-hyprbars
 pkgver=0.57.2
-pkgrel=1
+pkgrel=2
 pkgdesc='Window title bars for the Eitr Windowed layout (hyprbars)'
 arch=(x86_64)
 url='https://github.com/hyprwm/hyprland-plugins'
 license=('BSD-3-Clause')
-depends=(hyprland)
-makedepends=(pixman libdrm libinput systemd-libs wayland libxkbcommon pkgconf)
+depends=(hyprland pango)
+makedepends=(pixman libdrm libinput systemd-libs wayland libxkbcommon pango pkgconf)
 options=(!debug)
 # hyprland-plugins' hyprpm.toml pins this commit for Hyprland 0.57.0-0.57.2.
 _commit=2e03a09a92ba8b0adcd2840a69d84ffc2174b886
 _hyprland_commit=11cbc6c577b84ffb1edf4df3fc5b6128c3ae6947
-source=("hyprland-plugins-$_commit.tar.gz::https://github.com/hyprwm/hyprland-plugins/archive/$_commit.tar.gz")
-sha256sums=('360069ec11915f186c05741b90c81ed9b9c8d5dc38b77e392c8a2c1eb24ec724')
+# centered-icons.patch draws each button glyph centred on its ink inside the circle.
+source=("hyprland-plugins-$_commit.tar.gz::https://github.com/hyprwm/hyprland-plugins/archive/$_commit.tar.gz"
+        centered-icons.patch)
+sha256sums=('360069ec11915f186c05741b90c81ed9b9c8d5dc38b77e392c8a2c1eb24ec724'
+            '4d956ea1f0da1004aaebd682629715a43c1c83181d1aaf99eca9da825745bcca')
+
+prepare() {
+  cd "hyprland-plugins-$_commit" || return
+  patch -Np1 -i "$srcdir/centered-icons.patch"
+}
 
 build() {
   cd "hyprland-plugins-$_commit/hyprbars" || return

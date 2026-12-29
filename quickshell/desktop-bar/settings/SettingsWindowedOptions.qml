@@ -61,7 +61,7 @@ Column {
         SettingsTarget { objectName: "setting-windows-windowed-buttons" }
         width: parent.width
         floatingLabel: Eitr.I18n.tr("Title bar buttons")
-        helperText: Eitr.I18n.tr("Close, minimize, maximize and tile, starting at the outer edge.")
+        helperText: Eitr.I18n.tr("Close, minimize and maximize, starting at the outer edge.")
         foreground: page.context.foreground; gold: SettingsInk.gold; background: SettingsInk.background
         choices: [{id: "mac", label: Eitr.I18n.tr("Mac (left)")}, {id: "windows", label: Eitr.I18n.tr("Windows (right)")}]
         current: WindowedMode.buttons

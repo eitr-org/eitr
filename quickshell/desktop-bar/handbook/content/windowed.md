@@ -4,11 +4,11 @@
 
 **Settings > Desktop > Windows > Window layout > Windowed**
 
-Select workspace numbers to keep them tiled. The Tile button uses your previous layout. Choosing Tiling or Scrolling turns off Windowed on every workspace. When only some workspaces use Windowed, their numbers appear below the layout choice. In Walker, open Windowed options to change the same settings.
+Select workspace numbers to keep them tiled. Choosing Tiling or Scrolling turns off Windowed on every workspace. When only some workspaces use Windowed, their numbers appear below the layout choice. In Walker, open Windowed options to change the same settings.
 
 SUPER + Ctrl + Shift + W toggles the current numbered workspace. Focus temporarily takes precedence.
 
-Drag a title bar to move a window. SUPER + left drag moves it and SUPER + right drag resizes it, even without a title bar. Choose Mac on the left or Windows on the right. From that edge the buttons close, minimize, maximize and tile. Double-click to maximize or restore. Tile removes the bar and keeps that window tiled until you leave Windowed. Apps with their own frames may have no extra bar.
+Drag a title bar to move a window. SUPER + left drag moves it and SUPER + right drag resizes it, even without a title bar. Choose Mac on the left or Windows on the right. From that edge the buttons close, minimize and maximize. Double-click to maximize or restore. A maximized window fills the screen, and clicking another window still brings it forward. Apps with their own frames may have no extra bar.
 
 SUPER + Ctrl + M minimizes a Windowed window. Click its dock icon or select its preview to return to the original workspace. The dock stays enabled while any workspace uses Windowed. Auto-hide dock works independently of the desktop bar.
 

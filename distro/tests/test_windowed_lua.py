@@ -78,9 +78,9 @@ local function reload(enabled,verified)
     return actions
 end
 local actions=reload(true,true)
-assert(loaded and #buttons==4 and style.bar_buttons_alignment=="left")
+assert(loaded and #buttons==3 and style.bar_buttons_alignment=="left")
 assert(buttons[1].size==14 and style.icon_on_hover==true and style.inactive_button_color ~= nil)
-assert(buttons[2].action:find("minimize") and buttons[4].action:find("tile"))
+assert(buttons[2].action:find("minimize") and buttons[3].action:find("maximize"))
 -- A rule set to false never clears an earlier true in Hyprland, so every bar rule hides.
 for _,rule in ipairs(rules) do assert(rule["hyprbars:no_bar"]==true) end
 assert(rules[3].match.float==false and rules[4].match.tag=="eitr-bare")
@@ -105,10 +105,18 @@ actions=reload(true,false)
 assert(not loaded and fresh.workspace.name=="special:minimized" and first.at.x==-770)
 actions.restore(fresh.address)
 assert(focused==fresh and fresh.workspace.id==2 and not tagged(fresh,"eitr-minimized-2"))
-actions.tile()
-assert(not fresh.floating and not tagged(fresh,"eitr-windowed"))
+-- Maximize fills the work area below the title bar and a second press, even after a
+-- reload, puts the window back, negative coordinates included.
+local before={fresh.at.x,fresh.at.y,fresh.size.x,fresh.size.y}
+actions.maximize()
+assert(fresh.floating and fresh.fullscreen~=1 and fresh.size.x>before[3] and fresh.size.y>before[4])
+local kept=false
+for _,value in ipairs(fresh.tags) do kept=kept or value:find("^eitr%-maximized%-") ~= nil end
+assert(kept)
 actions=reload(true,false)
-assert(not fresh.floating,"tile must survive theme reloads")
+active=fresh; actions.maximize()
+assert(fresh.at.x==before[1] and fresh.at.y==before[2] and fresh.size.x==before[3] and fresh.size.y==before[4])
+for _,value in ipairs(fresh.tags) do assert(not value:find("^eitr%-maximized%-")) end
 second.workspace={id=-3}; events["window.move_to_workspace"](second,second.workspace)
 assert(second.floating)
 second.workspace={id=1}; events["window.move_to_workspace"](second,second.workspace)

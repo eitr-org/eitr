@@ -42,6 +42,9 @@ item says what decides the next step. Remove an item when it ships;
 - **Windowed session checks.** Verify title bars on the packaged compositor and the
   version-mismatch fallback, grouped windows, scaled displays and dock restore.
   See the [Windowed Handbook chapter](quickshell/desktop-bar/handbook/content/windowed.md).
+- **Windowed snap layouts (requested 2026-12-29).** While a window is dragged in Windowed, show
+  layout choices near the top of the screen, as Windows and Ubuntu do (halves, thirds, quarters),
+  and drop the window into the chosen slot.
 - **Windows desktop: owner's checks.** On stable since 2026-12-28 (dockur/windows +
   FreeRDP 3, used on the owner's PC: clipboard, sound, shared folder, idle stop, Ctrl+Shift
   shortcuts and the Windows window work). Still to confirm: the time zone on a fresh install,

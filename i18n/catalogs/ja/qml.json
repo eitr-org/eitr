@@ -1440,7 +1440,7 @@
   "Shuffles left": "残りのシャッフル",
   "Stockfish unavailable": "Stockfish が使えません",
   "Auto-hide dock": "ドックを自動的に隠す",
-  "Close, minimize, maximize and tile, starting at the outer edge.": "外側から順に閉じる、最小化、最大化、タイル配置です。",
+  "Close, minimize and maximize, starting at the outer edge.": "外側から順に閉じる、最小化、最大化です。",
   "Mac (left)": "Mac（左）",
   "Reveal the dock at the opposite edge without changing the bar.": "バーはそのままで、反対側の端にドックを表示します。",
   "Title bar buttons": "タイトルバーのボタン",

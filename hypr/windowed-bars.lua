@@ -5,7 +5,7 @@ return function(settings, rounding)
     -- Config plugins register their API after parsing and trigger a second pass.
     local height = 30
     if not hl.plugin.hyprbars then return height end
-    local maximize = [[hyprctl dispatch 'hl.dsp.window.fullscreen({mode="maximized", action="toggle"})']]
+    local maximize = "hyprctl eval 'eitr_windowed.maximize()'"
     local function color(hex, alpha) return "rgba(" .. hex .. (alpha or "ff") .. ")" end
     hl.config({plugin = {hyprbars = {
         enabled = true, bar_height = height, bar_color = color(settings.background, settings.blur and "bb" or "ff"),
@@ -25,7 +25,6 @@ return function(settings, rounding)
     button(settings.color1, "", "hyprctl dispatch 'hl.dsp.window.close()'")
     button(settings.color3, "", "hyprctl eval 'eitr_windowed.minimize()'")
     button(settings.color2, "", maximize)
-    button(settings.accent, "", "hyprctl eval 'eitr_windowed.tile()'")
     local function rule(name, match, hidden)
         hl.window_rule({name = "eitr-bars-" .. name, match = match, ["hyprbars:no_bar"] = hidden})
     end

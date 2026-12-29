@@ -954,7 +954,7 @@
     "Close search": [
       "quickshell/desktop-bar/drop/DropWeatherDetail.qml"
     ],
-    "Close, minimize, maximize and tile, starting at the outer edge.": [
+    "Close, minimize and maximize, starting at the outer edge.": [
       "quickshell/desktop-bar/settings/SettingsWindowedOptions.qml"
     ],
     "Codename": [

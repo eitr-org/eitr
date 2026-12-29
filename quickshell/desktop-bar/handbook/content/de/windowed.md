@@ -4,11 +4,11 @@
 
 **Einstellungen > Desktop > Fenster > Fensterlayout > Fenstermodus**
 
-Wähle die Nummern der Arbeitsflächen, die gekachelt bleiben sollen. Die Kachelschaltfläche verwendet das vorherige Layout. Kacheln oder Scrollen beendet den Fenstermodus auf allen Arbeitsflächen. Ist er nur auf einzelnen Arbeitsflächen aktiv, stehen deren Nummern unter der Layoutauswahl. Öffne in Walker „Optionen für den Fenstermodus“ für dieselben Einstellungen.
+Wähle die Nummern der Arbeitsflächen, die gekachelt bleiben sollen. Kacheln oder Scrollen beendet den Fenstermodus auf allen Arbeitsflächen. Ist er nur auf einzelnen Arbeitsflächen aktiv, stehen deren Nummern unter der Layoutauswahl. Öffne in Walker „Optionen für den Fenstermodus“ für dieselben Einstellungen.
 
 SUPER + Ctrl + Shift + W schaltet die aktuelle Arbeitsfläche um. Focus hat vorübergehend Vorrang.
 
-Ziehe ein Fenster an der Titelleiste. Mit SUPER und der linken Maustaste verschiebst du es, mit der rechten änderst du die Größe, auch ohne Titelleiste. Wähle Mac links oder Windows rechts. Vom Rand aus schließen, minimieren, maximieren und kacheln die Schaltflächen das Fenster. Ein Doppelklick maximiert es oder stellt es wieder her. Kacheln entfernt die Leiste und bleibt für dieses Fenster bis zum Verlassen des Fenstermodus aktiv. Anwendungen mit eigenem Rahmen erhalten eventuell keine zusätzliche Leiste.
+Ziehe ein Fenster an der Titelleiste. Mit SUPER und der linken Maustaste verschiebst du es, mit der rechten änderst du die Größe, auch ohne Titelleiste. Wähle Mac links oder Windows rechts. Vom Rand aus schließen, minimieren und maximieren die Schaltflächen das Fenster. Ein Doppelklick maximiert es oder stellt es wieder her. Ein maximiertes Fenster füllt den Bildschirm, und ein Klick auf ein anderes Fenster holt dieses trotzdem nach vorn. Anwendungen mit eigenem Rahmen erhalten eventuell keine zusätzliche Leiste.
 
 SUPER + Ctrl + M minimiert das Fenster. Klicke auf das Dock-Symbol oder die Vorschau, um zur ursprünglichen Arbeitsfläche zurückzukehren. Das Dock bleibt aktiv, solange eine Arbeitsfläche den Fenstermodus nutzt. Es lässt sich unabhängig von der Leiste automatisch ausblenden.
 
