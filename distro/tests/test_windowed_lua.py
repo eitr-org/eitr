@@ -80,12 +80,20 @@ end
 local actions=reload(true,true)
 assert(loaded and #buttons==4 and style.bar_buttons_alignment=="left")
 assert(buttons[2].action:find("minimize") and buttons[4].action:find("tile"))
-assert(rules[1]["hyprbars:no_bar"] and rules[2].match.tag=="eitr-windowed" and not rules[2]["hyprbars:no_bar"])
-assert(rules[3]["hyprbars:no_bar"] and rules[4]["hyprbars:no_bar"])
+-- A rule set to false never clears an earlier true in Hyprland, so every bar rule hides.
+for _,rule in ipairs(rules) do assert(rule["hyprbars:no_bar"]==true) end
+assert(rules[4].match.float==false and rules[5].match.tag=="eitr-bare")
 assert(first.at.x==-770 and first.at.y==92 and first.size.x==330 and first.size.y==348)
 assert(second.at.x==-410 and second.floating)
 assert(large.size.x==499 and large.size.y==646 and large.at.x==-650 and large.at.y==192)
 assert(#dialog.tags==0 and #pinned.tags==0 and #full.tags==0 and #special.tags==0 and #normal.tags==0)
+-- A dialog floating on a tiling workspace stays bare; on a Windowed one it keeps its bar.
+local loose=add(3,0,0,320,220); loose.floating=true
+events["window.open"](loose)
+assert(tagged(loose,"eitr-bare"))
+local framed=add(2,0,0,320,220); framed.floating=true; framed.mapped=false
+events["window.open"](framed)
+assert(not tagged(framed,"eitr-bare"))
 local fresh=add(2,0,0,320,220)
 events["window.open"](fresh)
 assert(fresh.at.x==-614 and fresh.at.y==228 and first.at.x==-770)

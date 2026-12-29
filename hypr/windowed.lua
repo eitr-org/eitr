@@ -1,5 +1,5 @@
 -- A tagged float belongs to Windowed. Native floats never enter this set.
-local owned, tiled, origin = "eitr-windowed", "eitr-tiled", "eitr-minimized-"
+local owned, tiled, origin, bare = "eitr-windowed", "eitr-tiled", "eitr-minimized-", "eitr-bare"
 local minimized = "special:minimized"
 local function has(window, tag)
     for _, value in ipairs(window.tags or {}) do
@@ -103,6 +103,15 @@ local function install(settings, bar)
         return settings.enabled and (settings.desktop ~= (exceptions[id] == true))
     end
 
+    -- Floating windows keep a title bar on Windowed workspaces (dialogs can be dragged by
+    -- it) and stay bare everywhere else.
+    local function mark(window)
+        local workspace = window.workspace
+        if not workspace or workspace.name == minimized then return end
+        local wanted = window.floating and not has(window, owned) and not enabled(workspace.id or 0)
+        if wanted ~= has(window, bare) then tag(window, (wanted and "+" or "-") .. bare) end
+    end
+
     local restoring = false
     local function reconcile(fresh, destination)
         if restoring then return end
@@ -143,6 +152,7 @@ local function install(settings, bar)
             end
         end
         restoring = false
+        for _, window in ipairs(hl.get_windows()) do mark(window) end
     end
 
     hl.on("config.reloaded", function()
@@ -158,10 +168,13 @@ local function install(settings, bar)
     end)
     hl.on("window.open", function(window)
         local id = window.workspace and window.workspace.id or 0
-        if id > 0 and enabled(id) then reconcile(window, id) end
+        if id > 0 and enabled(id) then reconcile(window, id) else mark(window) end
+    end)
+    hl.on("window.update_state", function(window)
+        if window and not restoring then mark(window) end
     end)
     hl.on("window.move_to_workspace", function(window, workspace)
-        if workspace and (workspace.id or 0) > 0 then reconcile(nil, workspace.id) end
+        if workspace and (workspace.id or 0) > 0 then reconcile(nil, workspace.id) elseif window then mark(window) end
     end)
     hl.on("window.fullscreen", function(window)
         if window and has(window, owned) and (window.fullscreen or 0) == 0 then reconcile() end
