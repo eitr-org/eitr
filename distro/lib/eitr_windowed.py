@@ -123,8 +123,22 @@ def projection(settings):
         result[key] = color[1:] if isinstance(color, str) and re.fullmatch('#[a-fA-F0-9]{6}', color) else fallback[1:]
     family = read_settings(config('eitr/font.json')).get('family')
     result['font'] = family if isinstance(family, str) and family else 'JetBrainsMono Nerd Font'
-    result['blur'] = read_settings(config('quickshell/desktop-bar/bar-settings.json')).get('appearance') == 'transparent'
+    result.update(bar_surface(read_settings(config('quickshell/desktop-bar/bar-settings.json')).get('appearance')))
     return result
+
+
+# Title bars follow the desktop bar's appearance as its panels do (shell.qml barBackground):
+# Blur and Clear tint the theme background at 38% over blur, Website uses the site's card and ink.
+SITE_COLORS = {False: ('130f0f', 'e4dcd2'), True: ('fbf6ed', '292521')}
+
+
+def bar_surface(appearance):
+    if appearance == 'website':
+        background, foreground = SITE_COLORS[config('theme/current/light.mode').exists()]
+        return dict(background=background, foreground=foreground, alpha='ff', blur=False)
+    if appearance in ('transparent', 'clear'):
+        return dict(alpha='61', blur=True)
+    return dict(alpha='ff', blur=False)
 
 
 def main(argv=None):

@@ -8,7 +8,7 @@ return function(settings, rounding)
     local maximize = "hyprctl eval 'eitr_windowed.maximize()'"
     local function color(hex, alpha) return "rgba(" .. hex .. (alpha or "ff") .. ")" end
     hl.config({plugin = {hyprbars = {
-        enabled = true, bar_height = height, bar_color = color(settings.background, settings.blur and "bb" or "ff"),
+        enabled = true, bar_height = height, bar_color = color(settings.background, settings.alpha),
         col = {text = color(settings.foreground)}, bar_text_font = settings.font, bar_text_size = 13,
         bar_text_align = "center", bar_title_enabled = true, bar_blur = settings.blur,
         bar_part_of_window = true, bar_padding = math.max(10, rounding or 0), bar_button_padding = 8,

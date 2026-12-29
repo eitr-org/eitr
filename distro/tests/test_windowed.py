@@ -88,6 +88,16 @@ class WindowedTests(unittest.TestCase):
             self.assertEqual(result["background"], color)
             self.assertEqual(result["font"], "Test Font")
             self.assertTrue(result["blur"])
+            self.assertEqual(result["alpha"], "61")
+        # Title bars follow every bar appearance, including the website palette in both modes.
+        for appearance, expected in (("solid", ("abcdef", "ff", False)), ("clear", ("abcdef", "61", True)),
+                                     ("website", ("130f0f", "ff", False))):
+            write_settings(config("quickshell/desktop-bar/bar-settings.json"), {"appearance": appearance})
+            result = mode.projection(mode.preferences())
+            self.assertEqual((result["background"], result["alpha"], result["blur"]), expected)
+        config("theme/current/light.mode").touch()
+        result = mode.projection(mode.preferences())
+        self.assertEqual((result["background"], result["foreground"]), ("fbf6ed", "292521"))
 
     def test_missing_binary_unreadable_metadata_and_failed_queries_skip_plugin(self):
         self.folder.joinpath("hyprbars.so").unlink()
