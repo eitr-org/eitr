@@ -100,7 +100,7 @@ class EdgeDockTests(unittest.TestCase):
                 if ((dock.vertical ? sensor.width : sensor.height) !== 1) throw new Error("Trigger thickness");
                 // Browser's recent window 0x3 already has focus, so a click moves on to 0x1.
                 surface.activated(dock.apps[0]); surface.activated(dock.apps[1]); surface.closeRequested(dock.apps[0]);
-                if (dock.actions.join("|") !== 'hyprctl dispatch hl.dsp.focus({ window = "address:0x1" })|hyprctl dispatch hl.dsp.focus({ window = "address:0x2" })|hyprctl dispatch hl.dsp.window.close({ window = "address:0x3" })') throw new Error("App actions: " + dock.actions.join("|"));
+                if (dock.actions.join("|") !== 'hyprctl eval hl.dispatch(hl.dsp.focus({ window = "address:0x1" })) hl.dispatch(hl.dsp.window.alter_zorder({ mode = "top", window = "address:0x1" }))|hyprctl eval hl.dispatch(hl.dsp.focus({ window = "address:0x2" })) hl.dispatch(hl.dsp.window.alter_zorder({ mode = "top", window = "address:0x2" }))|hyprctl dispatch hl.dsp.window.close({ window = "address:0x3" })') throw new Error("App actions: " + dock.actions.join("|"));
                 reveal.pointerInside = true;
             } else if (dock.phase === 1) {
                 if (reveal.progress !== 1) throw new Error("Dock did not reveal");
@@ -328,7 +328,7 @@ class EdgeDockTests(unittest.TestCase):
                 var tile = findAction(previewCard, "dockPreviewItem-0x3");
                 if (!tile) throw new Error("Missing preview tile 0x3");
                 pointer.mouseClick(tile, tile.width / 2, tile.height / 2, Qt.LeftButton, Qt.NoModifier, 1);
-                if (dock.actions.indexOf('hyprctl dispatch hl.dsp.focus({ window = "address:0x3" })') < 0)
+                if (dock.actions.indexOf('hyprctl eval hl.dispatch(hl.dsp.focus({ window = "address:0x3" })) hl.dispatch(hl.dsp.window.alter_zorder({ mode = "top", window = "address:0x3" }))') < 0)
                     throw new Error("Focus action missing: " + dock.actions.join("|"));
                 if (dock.previewOpen || previewCard.capturing) throw new Error("Preview card did not close after focus");
             } else if (dock.phase === 4) {
