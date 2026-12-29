@@ -52,6 +52,7 @@ local function dispatch(kind,args)
     elseif kind=="resize" then win.size={x=args.x,y=args.y}
     elseif kind=="fullscreen" then win.fullscreen=0
     elseif kind=="focus" then focused=args.workspace or win
+    elseif kind=="alter_zorder" then raised=win
     else error(kind) end
 end
 local function factory(kind) return function(args) return function() dispatch(kind,args) end end end
@@ -85,9 +86,14 @@ assert(loaded and #buttons==3 and style.bar_buttons_alignment=="left")
 assert(buttons[1].size==14 and style.icon_on_hover==true and style.inactive_button_color ~= nil)
 assert(buttons[2].action:find("minimize") and buttons[3].action:find("maximize"))
 -- A rule set to false never clears an earlier true in Hyprland, so every bar rule hides.
-for _,rule in ipairs(rules) do assert(rule["hyprbars:no_bar"]==true) end
-assert(rules[3].match.float==false and rules[4].match.tag=="eitr-bare")
-for _, rule in ipairs(rules) do assert(not tostring(rule.match.class or ""):find("eitr%-catalog"), "Eitr windows keep their bar") end
+local bars, borderless = {}, nil
+for _,rule in ipairs(rules) do
+    if rule.name:find("^eitr%-bars%-") then table.insert(bars,rule) elseif rule.name=="eitr-windowed-no-border" then borderless=rule end
+end
+assert(borderless and borderless.no_border==true and borderless.match.tag=="eitr-windowed")
+for _,rule in ipairs(bars) do assert(rule["hyprbars:no_bar"]==true) end
+assert(bars[3].match.float==false and bars[4].match.tag=="eitr-bare")
+for _, rule in ipairs(bars) do assert(not tostring(rule.match.class or ""):find("eitr%-catalog"), "Eitr windows keep their bar") end
 assert(first.at.x==-770 and first.at.y==90 and first.size.x==330 and first.size.y==350)
 assert(second.at.x==-410 and second.floating)
 assert(large.size.x==499 and large.size.y==646 and large.at.x==-650 and large.at.y==192)
@@ -107,7 +113,7 @@ assert(fresh.workspace.name=="special:minimized" and tagged(fresh,"eitr-minimize
 actions=reload(true,false)
 assert(not loaded and fresh.workspace.name=="special:minimized" and first.at.x==-770)
 actions.restore(fresh.address)
-assert(focused==fresh and fresh.workspace.id==2 and not tagged(fresh,"eitr-minimized-2"))
+assert(focused==fresh and raised==fresh and fresh.workspace.id==2 and not tagged(fresh,"eitr-minimized-2"))
 -- Maximize fills the work area below the title bar and a second press, even after a
 -- reload, puts the window back, negative coordinates included.
 local before={fresh.at.x,fresh.at.y,fresh.size.x,fresh.size.y}

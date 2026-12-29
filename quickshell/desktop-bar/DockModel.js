@@ -85,8 +85,10 @@ function windowCommand(action, address, client) {
     if (!/^0x[0-9a-fA-F]+$/.test(String(address))) return [];
     if (action === "focus" && minimized(client))
         return ["hyprctl", "eval", 'eitr_windowed.restore("' + address + '")'];
-    var call = action === "close" ? "hl.dsp.window.close" : "hl.dsp.focus";
-    return ["hyprctl", "dispatch", call + '({ window = "address:' + address + '" })'];
+    var target = '{ window = "address:' + address + '" }';
+    if (action === "close") return ["hyprctl", "dispatch", "hl.dsp.window.close(" + target + ")"];
+    // A floating window chosen from the dock also comes to the front, even behind a maximized one.
+    return ["hyprctl", "eval", "hl.dispatch(hl.dsp.focus(" + target + ")) hl.dispatch(hl.dsp.window.alter_zorder({ mode = \"top\", window = \"address:" + address + "\" }))"];
 }
 
 function opposite(edge) {

@@ -60,7 +60,10 @@ local function restore(window, focus)
     hl.dispatch(hl.dsp.window.move({window = window, workspace = id, follow = false}))
     if window.workspace and window.workspace.id == id then
         tag(window, "-" .. origin .. id)
-        if focus then hl.dispatch(hl.dsp.focus({window = window})) end
+        if focus then
+            hl.dispatch(hl.dsp.focus({window = window}))
+            hl.dispatch(hl.dsp.window.alter_zorder({mode = "top", window = window}))
+        end
     end
 end
 
@@ -119,6 +122,8 @@ end
 
 local function install(settings, bar)
     local exceptions, cascade = {}, {}
+    -- The title bar marks the window in front, so Windowed windows need no focus border.
+    hl.window_rule({name = "eitr-windowed-no-border", match = {tag = owned}, no_border = true})
     for _, number in pairs(settings.exceptions or {}) do exceptions[number] = true end
     local function enabled(id)
         return settings.enabled and (settings.desktop ~= (exceptions[id] == true))

@@ -115,5 +115,7 @@ test('minimized windows stay grouped and restore only by validated address', () 
     assert.equal(context.windowCommand('focus', 'bad address', client).length, 0);
     assert.equal(context.windowCommand('close', client.address, client)[1], 'dispatch');
     client.tags = [];
-    assert.equal(context.windowCommand('focus', client.address, client)[1], 'dispatch');
+    const focus = Array.from(context.windowCommand('focus', client.address, client));
+    assert.equal(focus[1], 'eval');
+    assert.equal(focus[2], `hl.dispatch(hl.dsp.focus({ window = "address:${client.address}" })) hl.dispatch(hl.dsp.window.alter_zorder({ mode = "top", window = "address:${client.address}" }))`);
 });
