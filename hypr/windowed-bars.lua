@@ -3,7 +3,7 @@ return function(settings, rounding)
     if not settings.verified then return 0 end
     hl.plugin.load("/usr/lib/eitr/hyprbars/hyprbars.so")
     -- Config plugins register their API after parsing and trigger a second pass.
-    local height = 32
+    local height = 30
     if not hl.plugin.hyprbars then return height end
     local maximize = [[hyprctl dispatch 'hl.dsp.window.fullscreen({mode="maximized", action="toggle"})']]
     local function color(hex, alpha) return "rgba(" .. hex .. (alpha or "ff") .. ")" end
@@ -11,13 +11,15 @@ return function(settings, rounding)
         enabled = true, bar_height = height, bar_color = color(settings.background, settings.blur and "bb" or "ff"),
         col = {text = color(settings.foreground)}, bar_text_font = settings.font, bar_text_size = 13,
         bar_text_align = "center", bar_title_enabled = true, bar_blur = settings.blur,
-        bar_part_of_window = true, bar_padding = math.max(8, rounding or 0), bar_button_padding = 6,
+        bar_part_of_window = true, bar_padding = math.max(10, rounding or 0), bar_button_padding = 8,
         bar_buttons_alignment = settings.buttons == "mac" and "left" or "right",
-        icon_on_hover = false, buttons_on_hover = false, on_double_click = maximize,
+        -- Small coloured dots show their glyph on hover; unfocused windows dim them.
+        icon_on_hover = true, buttons_on_hover = false, on_double_click = maximize,
+        inactive_button_color = color(settings.foreground, "40"),
     }}})
     local function button(background, icon, action)
         hl.plugin.hyprbars.add_button({bg_color = color(background), fg_color = color(settings.background),
-            size = 20, icon = icon, action = action})
+            size = 14, icon = icon, action = action})
     end
     -- The plugin counts from the aligned edge, so the right side mirrors the left.
     button(settings.color1, "", "hyprctl dispatch 'hl.dsp.window.close()'")
