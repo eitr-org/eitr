@@ -92,7 +92,7 @@ for _,rule in ipairs(rules) do
 end
 assert(borderless and borderless.border_size==0 and borderless.match.tag=="eitr-windowed")
 for _,rule in ipairs(bars) do assert(rule["hyprbars:no_bar"]==true) end
-assert(bars[3].match.float==false and bars[4].match.tag=="eitr-bare")
+assert(#bars==3 and bars[2].match.float==false and bars[3].match.tag=="eitr-bare")
 for _, rule in ipairs(bars) do assert(not tostring(rule.match.class or ""):find("eitr%-catalog"), "Eitr windows keep their bar") end
 assert(first.at.x==-770 and first.at.y==90 and first.size.x==330 and first.size.y==350)
 assert(second.at.x==-410 and second.floating)

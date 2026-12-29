@@ -11,7 +11,7 @@ from unittest.mock import patch
 
 import eitr_windowed as mode
 
-original = mode.sync_button_layout
+original = mode.hide_app_buttons
 from eitr_paths import config, write_settings
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -27,7 +27,7 @@ class WindowedTests(unittest.TestCase):
         self.enterContext(patch.object(mode, "PLUGIN", self.folder))
         self.hypr = self.enterContext(patch.object(mode, "Hypr")).return_value
         # Never touch the running session's GNOME settings.
-        self.layouts = self.enterContext(patch.object(mode, "sync_button_layout"))
+        self.layouts = self.enterContext(patch.object(mode, "hide_app_buttons"))
         self.hypr.query.return_value = {"commit": "a" * 40}
         self.folder.joinpath("hyprland-commit").write_text("a" * 40 + "\n")
         self.folder.joinpath("hyprbars.so").touch()
@@ -139,31 +139,24 @@ class WindowedTests(unittest.TestCase):
         """
         subprocess.run(["lua", "-e", script], cwd=ROOT, check=True)
 
-    def test_app_frames_follow_the_title_bar_buttons(self):
+    def test_app_frames_are_synced_on_every_compositor_load_only(self):
         mode.main(["on", "--desktop"])
-        self.assertTrue(self.layouts.call_args.args[0]["desktop"])
+        self.layouts.assert_not_called()
         mode.main(["frames"])
-        self.assertEqual(self.layouts.call_count, 2)
+        self.layouts.assert_called_once_with()
 
-    def test_button_layout_shows_buttons_only_in_windowed(self):
+    def test_app_buttons_are_hidden_unless_the_person_chose_a_layout(self):
         def gsettings(current):
             calls = []
             def run(command, **options):
                 calls.append(command[1:])
                 return subprocess.CompletedProcess(command, 0, stdout=f"'{current}'\n")
             return calls, run
-        on = dict(desktop=True, exceptions=[], buttons="mac", autoHide=False)
-        off = dict(on, desktop=False)
-        for settings, current, expected in (
-                (on, "appmenu:close", "close,minimize,maximize:"),
-                (dict(on, buttons="windows"), "close,minimize,maximize:", ":minimize,maximize,close"),
-                (off, "appmenu:close", ":"),
-                (off, ":minimize,maximize,close", ":"),
-                (on, ":", "close,minimize,maximize:"),
-                (off, "close:", None), (on, "close,minimize,maximize:", None), (off, ":", None)):
+        for current, expected in (("appmenu:close", True), ("close,minimize,maximize:", True),
+                                  (":minimize,maximize,close", True), (":", False), ("close:", False)):
             calls, run = gsettings(current)
-            with self.subTest(current=current, desktop=settings["desktop"]), patch.object(mode.subprocess, "run", run):
-                original(settings)
-                self.assertEqual(calls[1:], [["set", *mode.BUTTON_SCHEMA, expected]] if expected else [])
+            with self.subTest(current=current), patch.object(mode.subprocess, "run", run):
+                original()
+                self.assertEqual(calls[1:], [["set", *mode.BUTTON_SCHEMA, ":"]] if expected else [])
         with patch.object(mode.subprocess, "run", side_effect=FileNotFoundError):
-            original(on)
+            original()

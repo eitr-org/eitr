@@ -8,7 +8,7 @@ Selecione os números das áreas que devem continuar em ladrilhos. Escolher Ladr
 
 SUPER + Ctrl + Shift + W alterna a área numerada atual. O Focus tem prioridade temporária.
 
-Arraste a barra de título para mover a janela. Com SUPER, arraste com o botão esquerdo para mover ou com o direito para redimensionar, mesmo sem barra. Escolha Mac à esquerda ou Windows à direita. A partir dessa borda, os botões fecham, minimizam e maximizam. Clique duas vezes para maximizar ou restaurar. Uma janela maximizada ocupa a tela, e clicar em outra janela ainda a traz para a frente. Apps com moldura própria, como o Chrome, ficam sem barra extra e mostram os mesmos botões no mesmo lado da própria moldura. Em Ladrilhos e Rolagem, não mostram botões.
+Arraste a barra de título para mover a janela. Com SUPER, arraste com o botão esquerdo para mover ou com o direito para redimensionar, mesmo sem barra. Escolha Mac à esquerda ou Windows à direita. A partir dessa borda, os botões fecham, minimizam e maximizam. Clique duas vezes para maximizar ou restaurar. Uma janela maximizada ocupa a tela, e clicar em outra janela ainda a traz para a frente. Apps com moldura própria, como o Chrome, recebem a mesma barra de título, e os próprios botões ficam ocultos em todos os layouts.
 
 SUPER + Ctrl + M minimiza a janela. Clique no ícone do dock ou escolha a prévia para voltar à área original. O dock fica ativo enquanto alguma área usa o modo janela. A ocultação automática do dock independe da barra.
 

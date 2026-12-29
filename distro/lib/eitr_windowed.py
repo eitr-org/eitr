@@ -39,20 +39,20 @@ def refresh_style():
 
 
 # Apps drawing their own frame (Chrome, GTK apps) take their buttons from this GNOME key.
-# Tiling and Scrolling show none; Windowed shows close, minimize and maximize on its side.
-# Only GNOME's default and Eitr's own values are replaced, never a layout the person chose.
+# Eitr shows none there: Tiling and Scrolling need none, and Windowed gives those apps its
+# own title bar like every other window. Only GNOME's default and values an earlier Eitr
+# wrote are replaced, never a layout the person chose.
 BUTTON_SCHEMA = ('org.gnome.desktop.wm.preferences', 'button-layout')
-BUTTON_LAYOUTS = {'mac': 'close,minimize,maximize:', 'windows': ':minimize,maximize,close', 'none': ':'}
-GNOME_DEFAULT = 'appmenu:close'
+NO_BUTTONS = ':'
+REPLACEABLE = {'appmenu:close', 'close,minimize,maximize:', ':minimize,maximize,close'}
 
 
-def sync_button_layout(settings):
+def hide_app_buttons():
     try:
         current = subprocess.run(['gsettings', 'get', *BUTTON_SCHEMA], capture_output=True, text=True,
                                  timeout=5, check=True).stdout.strip().strip("'")
-        wanted = BUTTON_LAYOUTS[settings['buttons'] if active(settings) else 'none']
-        if current != wanted and (current == GNOME_DEFAULT or current in BUTTON_LAYOUTS.values()):
-            subprocess.run(['gsettings', 'set', *BUTTON_SCHEMA, wanted], timeout=5, check=True)
+        if current in REPLACEABLE:
+            subprocess.run(['gsettings', 'set', *BUTTON_SCHEMA, NO_BUTTONS], timeout=5, check=True)
     except (OSError, subprocess.SubprocessError):
         pass
 
@@ -159,7 +159,7 @@ def main(argv=None):
         print('return ' + lua_value(projection(preferences())))
         return 0
     if args.action == 'frames':
-        sync_button_layout(preferences())
+        hide_app_buttons()
         return 0
     if args.action == 'status':
         settings = preferences()
@@ -193,7 +193,6 @@ def main(argv=None):
             settings['desktop'] = not enabled if args.action == 'toggle' else args.action == 'on'
             settings['exceptions'] = []
         write_settings(config(PREFERENCE), settings)
-        sync_button_layout(settings)
         if args.action == 'autohide' or (args.action == 'buttons' and not active(settings)):
             return 0
         if active(settings):

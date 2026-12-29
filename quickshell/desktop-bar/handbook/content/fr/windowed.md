@@ -8,7 +8,7 @@ Sélectionnez les numéros des espaces à garder en mosaïque. Choisir Mosaïque
 
 SUPER + Ctrl + Shift + W bascule l’espace numéroté actuel. Focus est temporairement prioritaire.
 
-Faites glisser la barre de titre pour déplacer la fenêtre. Avec SUPER, faites glisser le bouton gauche pour déplacer ou le droit pour redimensionner, même sans barre. Choisissez Mac à gauche ou Windows à droite. Depuis ce bord, les boutons ferment, réduisent et agrandissent. Double-cliquez pour agrandir ou restaurer. Une fenêtre agrandie occupe l’écran, et un clic sur une autre fenêtre la fait toujours passer devant. Les applications ayant leur propre cadre, comme Chrome, n’ont pas de barre supplémentaire et affichent les mêmes boutons du même côté dans leur cadre. En Mosaïque et Défilement, elles n’affichent aucun bouton.
+Faites glisser la barre de titre pour déplacer la fenêtre. Avec SUPER, faites glisser le bouton gauche pour déplacer ou le droit pour redimensionner, même sans barre. Choisissez Mac à gauche ou Windows à droite. Depuis ce bord, les boutons ferment, réduisent et agrandissent. Double-cliquez pour agrandir ou restaurer. Une fenêtre agrandie occupe l’écran, et un clic sur une autre fenêtre la fait toujours passer devant. Les applications ayant leur propre cadre, comme Chrome, reçoivent la même barre de titre, et leurs propres boutons restent masqués dans toutes les dispositions.
 
 SUPER + Ctrl + M réduit la fenêtre. Cliquez sur son icône du dock ou choisissez son aperçu pour revenir à l’espace initial. Le dock reste actif tant qu’un espace utilise le mode fenêtré. Il se masque indépendamment de la barre.
 
