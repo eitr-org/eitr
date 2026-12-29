@@ -19,7 +19,7 @@ The General page. The buttons on the left switch between General, Plugins and To
   and popups off and the performance profile on, until you turn it off) and Night
   Light.
 - **Screen:** Hide Bar (SUPER+Shift+Space brings it back) and Start Screensaver run once.
-- **Sound:** Sound and Microphone open their devices in place; volume and microphone gain/mute, and two optional switches, off by
+- **Sound:** Sound and Microphone open their devices in place; the volume or microphone gain, with the microphone's input level, and a click on the level's icon mutes. Two optional switches, off by
   default: **Notification sounds** (a chime, a different one for urgent
   notifications; low-priority ones stay silent) and, on PCs with a battery,
   **Charger sounds** when the charger connects or disconnects. Neither plays during

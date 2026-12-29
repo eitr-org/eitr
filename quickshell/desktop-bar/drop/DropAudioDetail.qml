@@ -5,9 +5,9 @@ import Eitr as Eitr
 import Quickshell.Services.Pipewire
 import "../PanelStyle.js" as PanelStyle
 
-// Sound or microphone opened in Drop's quick controls: the level, then every device as a
-// row (a card's other ports too, such as a second monitor), so switching between headset and
-// speakers is one click.
+// Sound or microphone opened in Drop's quick controls: the level (and the microphone's input
+// meter), then every device as a row (a card's other ports too, such as a second monitor),
+// so switching between headset and speakers is one click.
 Column {
     id: detail
     required property bool microphone
@@ -27,6 +27,19 @@ Column {
         width: parent.width
         node: detail.current; microphone: detail.microphone; showName: false; textSize: 12; iconSize: 16
         foreground: detail.foreground; background: detail.background; accent: detail.accent
+    }
+    PwNodePeakMonitor {
+        id: inputPeak
+        node: detail.microphone ? detail.current : null
+        enabled: detail.visible && detail.microphone && detail.current !== null
+    }
+    MicrophoneMeter {
+        visible: detail.microphone
+        width: parent.width
+        peak: inputPeak.peak
+        node: detail.current
+        muted: !detail.current || !detail.current.audio || detail.current.audio.muted
+        foreground: detail.foreground; accent: detail.accent
     }
     Item { width: 1; height: 6 }
     Text {

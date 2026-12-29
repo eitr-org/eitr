@@ -51,20 +51,18 @@ Column {
                 busy: detail.kind === "wifi" ? !!detail.wifi.device && detail.wifi.device.scanning : bluetoothDetail.scanning
                 foreground: detail.foreground; background: detail.background
             }
+            // Sound and Microphone mute from their level icon, so only radios get a switch.
             PanelSwitch {
-                visible: detail.kind === "wifi" || detail.kind === "bluetooth" || detail.kind === "sound" || detail.kind === "microphone"
+                visible: detail.kind === "wifi" || detail.kind === "bluetooth"
                 anchors.verticalCenter: parent.verticalCenter
                 foreground: detail.foreground; accent: detail.accent
-                readonly property var node: detail.kind === "sound" ? detail.sink : detail.kind === "microphone" ? detail.source : null
                 checked: detail.kind === "wifi" ? !!detail.wifi.device && detail.wifi.device.powered
-                    : detail.kind === "bluetooth" ? !!detail.bluetooth.adapter && detail.bluetooth.adapter.enabled
-                    : !!node && !!node.audio && !node.audio.muted
+                    : !!detail.bluetooth.adapter && detail.bluetooth.adapter.enabled
                 enabled: detail.kind === "wifi" ? !!detail.wifi.device && !detail.wifi.busy && !detail.airplane.enabled
-                    : detail.kind === "bluetooth" ? !!detail.bluetooth.adapter && !detail.airplane.enabled : !!node && !!node.audio
+                    : !!detail.bluetooth.adapter && !detail.airplane.enabled
                 onClicked: {
                     if (detail.kind === "wifi") detail.wifi.act(detail.centerRef, "power", detail.wifi.device.path, checked ? "true" : "false");
-                    else if (detail.kind === "bluetooth") detail.bluetooth.adapter.enabled = checked;
-                    else node.audio.muted = !checked;
+                    else detail.bluetooth.adapter.enabled = checked;
                 }
             }
         }
