@@ -16,6 +16,8 @@ Rectangle {
     property color gold: SettingsInk.gold
     property url artSource: ""
     property bool animate: true
+    // The colour behind this frame, painted in the corners outside its rounding.
+    property color backdrop: SettingsPalette.surface
     readonly property color line: Qt.alpha(foreground, 0.14)
     readonly property color panel: Qt.tint(background, Qt.alpha(foreground, 0.06))
     readonly property color selectedInk: PanelStyle.readableInk(accent, foreground, background)
@@ -35,7 +37,7 @@ Rectangle {
         id: barArt
         WallpaperArt {
             id: desktopPicture
-            radius: art.radius; surround: art.color
+            radius: art.radius; surround: art.backdrop
             color: Qt.tint(art.background, Qt.alpha(art.accent, 0.18))
             source: art.artSource
             BarPreview {
