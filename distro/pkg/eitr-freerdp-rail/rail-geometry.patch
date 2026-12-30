@@ -46,7 +46,7 @@ index 0f4a9f1..aae662a 100644
  
  		if (appWindow)
 diff --git a/client/X11/xf_rail.c b/client/X11/xf_rail.c
-index 0f14df6..1cfa221 100644
+index 0f14df6..d62b539 100644
 --- a/client/X11/xf_rail.c
 +++ b/client/X11/xf_rail.c
 @@ -241,13 +241,6 @@ BOOL xf_rail_schedule_workarea(xfContext* xfc)
@@ -296,6 +296,24 @@ index 0f14df6..1cfa221 100644
  			return FALSE;
  	}
  
+@@ -594,7 +672,7 @@ static BOOL xf_rail_window_common(rdpContext* context, const WINDOW_ORDER_INFO*
+ 		xf_rail_update_window_style(appWindow, windowState->style, windowState->extendedStyle);
+ 		window_state_log_style(xfc->log, windowState);
+ 
+-		/* Ensure window always gets a window title */
++		/* Keep untitled popups distinguishable at map time. */
+ 		if (fieldFlags & WINDOW_ORDER_FIELD_TITLE)
+ 		{
+ 			char* title = rail_string_to_utf8_string(&windowState->titleInfo);
+@@ -608,7 +686,7 @@ static BOOL xf_rail_window_common(rdpContext* context, const WINDOW_ORDER_INFO*
+ 		}
+ 		else
+ 		{
+-			if (!(appWindow->title = _strdup("RdpRailWindow")))
++			if (!(appWindow->title = _strdup("")))
+ 				WLog_Print(xfc->log, WLOG_ERROR, "failed to duplicate default window title string");
+ 		}
+ 
 @@ -627,6 +705,23 @@ static BOOL xf_rail_window_common(rdpContext* context, const WINDOW_ORDER_INFO*
  	surfaceId = appWindow->surfaceId;
  	windowId = appWindow->windowId;
@@ -392,3 +410,33 @@ index c130b9a..2f2a667 100644
  BOOL xf_rail_adjust_position(xfContext* xfc, xfAppWindow* appWindow);
  
  BOOL xf_rail_end_local_move(xfContext* xfc, xfAppWindow* appWindow);
+diff --git a/client/X11/xf_window.c b/client/X11/xf_window.c
+index 0cb85d2..6d9d038 100644
+--- a/client/X11/xf_window.c
++++ b/client/X11/xf_window.c
+@@ -1077,15 +1077,14 @@ BOOL xf_AppWindowInit(xfContext* xfc, xfAppWindow* appWindow, BOOL hidden)
+ 	xf_SetWindowPID(xfc, appWindow->handle, 0);
+ 	LogDynAndXClearWindow(xfc->log, xfc->display, appWindow->handle);
+ 
++	xf_SetWindowText(xfc, appWindow, appWindow->title);
++
+ 	/* A window the server creates hidden stays unmapped until the server shows it, see
+ 	 * xf_ShowWindow(). Mapping it here and withdrawing it right after races with the window
+ 	 * manager: the later map request can be lost, leaving a withdrawn window that is never
+ 	 * shown while the application waits on it, e.g. a modal dialog. */
+ 	if (hidden)
+-	{
+-		xf_SetWindowText(xfc, appWindow, appWindow->title);
+ 		return FALSE;
+-	}
+ 
+ 	if (xf_ShowWindow(xfc, appWindow, WINDOW_SHOW))
+ 		redraw = TRUE;
+@@ -1094,7 +1093,6 @@ BOOL xf_AppWindowInit(xfContext* xfc, xfAppWindow* appWindow, BOOL hidden)
+ 	if (xf_MoveWindow(xfc, appWindow, appWindow->x, appWindow->y, appWindow->width,
+ 	                  appWindow->height))
+ 		redraw = TRUE;
+-	xf_SetWindowText(xfc, appWindow, appWindow->title);
+ 	return redraw;
+ }
+ 
