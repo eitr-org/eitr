@@ -1,0 +1,40 @@
+# shellcheck shell=bash disable=SC2034,SC2154
+pkgname=eitr-freerdp-rail
+pkgver=3.35.0
+pkgrel=1
+pkgdesc='Private FreeRDP X11 client for Eitr Windows apps'
+arch=(x86_64)
+url='https://www.freerdp.com/'
+license=('Apache-2.0')
+depends=(ffmpeg fuse3 glibc libgcc icu jansson libpulse libx11 libxcursor libxext libxfixes libxi
+         libxinerama libxkbfile libxrandr libxrender openssl systemd-libs zlib)
+makedepends=(cmake ninja libxv)
+options=(!debug !lto)
+source=("https://pub.freerdp.com/releases/freerdp-$pkgver.tar.xz" rail-geometry.patch)
+sha256sums=('67fcd6a45d752fccfecdf098089ada262b448fd3bcede7da9d38219cf3f72313'
+            '4b7924e81d56a403c398bb0075d73ce19ec973a36e765225ea695b57d845822f')
+
+prepare() {
+  cd "freerdp-$pkgver" || return
+  patch -Np1 -i "$srcdir/rail-geometry.patch"
+}
+
+build() {
+  # The X11 keyboard and pointer handlers require ENCOMSP and RDPEI.
+  cmake -S "freerdp-$pkgver" -B build -G Ninja \
+    -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_SKIP_RPATH=ON \
+    -DBUILD_SHARED_LIBS=OFF -DBUILD_TESTING=OFF -DWITH_MANPAGES=OFF \
+    -DWITH_SERVER=OFF -DWITH_SERVER_INTERFACE=OFF -DWITH_SAMPLE=OFF \
+    -DWITH_X11=ON -DWITH_CLIENT_SDL=OFF -DWITH_WAYLAND=OFF \
+    -DWITH_PULSE=ON -DWITH_ALSA=OFF -DWITH_OSS=OFF -DWITH_SNDIO=OFF \
+    -DWITH_CUPS=OFF -DWITH_KRB5=OFF -DWITH_AAD=OFF -DWITH_PCSC=OFF \
+    -DWITH_PKCS11=OFF -DWITH_SMARTCARD_EMULATE=OFF -DWITH_SMARTCARD_PCSC=OFF \
+    -DCHANNEL_{AINPUT,AUDIN,ECHO,LOCATION,PARALLEL,PRINTER,RDPECAM}=OFF \
+    -DCHANNEL_{RDPECI,RDPEMSC,REMDESK,SERIAL,SMARTCARD,TELEMETRY,URBDRC,VIDEO}=OFF
+  cmake --build build --target xfreerdp
+}
+
+package() {
+  install -Dm755 build/client/X11/xfreerdp "$pkgdir/usr/lib/eitr/freerdp/xfreerdp3-eitr"
+  install -Dm644 "freerdp-$pkgver/LICENSE" "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+}

@@ -1,0 +1,330 @@
+Keep RemoteApp geometry local until X settles and Windows acknowledges it.
+Learn missing invisible frame margins once per window and refresh inherited
+windows on creation/show. The X11 wait loop owns the debounce timer.
+diff --git a/client/X11/xf_client.c b/client/X11/xf_client.c
+index d55b8f6..c79ea6f 100644
+--- a/client/X11/xf_client.c
++++ b/client/X11/xf_client.c
+@@ -1534,4 +1534,5 @@ static DWORD WINAPI xf_client_thread(LPVOID param)
+ 		}
+ 
++		timeout = xf_rail_flush_moves(xfc, timeout);
+ 		waitStatus = WaitForMultipleObjects(nCount, handles, FALSE, timeout);
+ 
+diff --git a/client/X11/xf_rail.c b/client/X11/xf_rail.c
+index 0f14df6..c60cd12 100644
+--- a/client/X11/xf_rail.c
++++ b/client/X11/xf_rail.c
+@@ -335,52 +335,160 @@ void xf_rail_update_window_style(xfAppWindow* appWindow, UINT32 style, UINT32 ex
+ }
+ 
+-/**
+- * The position of the X window can become out of sync with the RDP window
+- * if the X window is moved locally by the window manager.  In this event
+- * send an update to the RDP server informing it of the new window position
+- * and size.
+- */
+-BOOL xf_rail_adjust_position(xfContext* xfc, xfAppWindow* appWindow)
++static UINT64 rail_now(void)
+ {
+-	RAIL_WINDOW_MOVE_ORDER windowMove = WINPR_C_ARRAY_INIT;
++	return winpr_GetTickCount64NS() / 1000000ULL;
++}
+ 
+-	WINPR_ASSERT(xfc);
+-	WINPR_ASSERT(appWindow);
++static BOOL no_margins(const xfAppWindow* win)
++{
++	return !(win->resizeMarginLeft || win->resizeMarginRight ||
++	         win->resizeMarginTop || win->resizeMarginBottom);
++}
+ 
+-	if (!appWindow->is_mapped || appWindow->local_move.state != LMS_NOT_ACTIVE)
++static BOOL send_move(xfContext* xfc, xfAppWindow* win)
++{
++	const BOOL infer = no_margins(win);
++	const int left = infer ? win->frameWidth / 2 : clampu(win->resizeMarginLeft);
++	const int right = infer ? win->frameWidth - left : clampu(win->resizeMarginRight);
++	const int bottom = infer ? win->frameHeight : clampu(win->resizeMarginBottom);
++	const RAIL_WINDOW_MOVE_ORDER move = {
++		.windowId = WINPR_ASSERTING_INT_CAST(UINT32, win->windowId),
++		.left = clamp(win->x - left),
++		.top = clamp(win->y - clampu(win->resizeMarginTop)),
++		.right = clamp(win->x + win->width + right),
++		.bottom = clamp(win->y + win->height + bottom)
++	};
++	if (!xfc->rail || xfc->rail->ClientWindowMove(xfc->rail, &move) != CHANNEL_RC_OK)
+ 		return FALSE;
+ 
+-	/* Only the server places override-redirect windows. */
+-	if (appWindow->override_redirect)
++	win->moveDue = 0;
++	win->moveUntil = rail_now() + 1000;
++	win->learningFrame = infer && !win->frameWidth && !win->frameHeight;
++	win->targetX = win->x;
++	win->targetY = win->y;
++	win->targetWidth = win->width;
++	win->targetHeight = win->height;
++	return TRUE;
++}
++
++BOOL xf_rail_adjust_position(xfContext* xfc, xfAppWindow* win)
++{
++	WINPR_ASSERT(xfc);
++	if (!win->is_mapped || win->local_move.state != LMS_NOT_ACTIVE || win->override_redirect)
++		return TRUE;
++
++	const UINT64 now = rail_now();
++	if ((win->moveDue || win->moveUntil > now) &&
++	    win->targetX == win->x && win->targetY == win->y &&
++	    win->targetWidth == win->width && win->targetHeight == win->height)
+ 		return TRUE;
+ 
+-	/* NOTE: this geometry report is required - if it is dropped the server no
+-	 * longer knows where the window manager placed the window and all mouse
+-	 * events are routed to the wrong coordinates (buttons stop responding).
+-	 * The window size feedback loop is handled in xf_rail_window_common(). */
+-	if (appWindow->x != appWindow->windowOffsetX || appWindow->y != appWindow->windowOffsetY ||
+-	    appWindow->width != (INT64)appWindow->windowWidth ||
+-	    appWindow->height != (INT64)appWindow->windowHeight)
++	/* Returning to the original position still needs a final order if one is in flight. */
++	if (win->moveUntil <= now && win->x == win->windowOffsetX && win->y == win->windowOffsetY &&
++	    win->width == (INT64)win->windowWidth && win->height == (INT64)win->windowHeight)
+ 	{
+-		WINPR_ASSERT(appWindow->windowId <= UINT32_MAX);
+-		windowMove.windowId = (UINT32)appWindow->windowId;
+-		/*
+-		 * Calculate new size/position for the rail window(new values for
+-		 * windowOffsetX/windowOffsetY/windowWidth/windowHeight) on the server
+-		 */
+-		const INT16 left = clampu(appWindow->resizeMarginLeft);
+-		const INT16 right = clampu(appWindow->resizeMarginRight);
+-		const INT16 top = clampu(appWindow->resizeMarginTop);
+-		const INT16 bottom = clampu(appWindow->resizeMarginBottom);
+-		windowMove.left = clamp(appWindow->x - left);
+-		windowMove.top = clamp(appWindow->y - top);
+-		windowMove.right = clamp(appWindow->x + appWindow->width + right);
+-		windowMove.bottom = clamp(appWindow->y + appWindow->height + bottom);
+-		const UINT rc = xfc->rail->ClientWindowMove(xfc->rail, &windowMove);
+-		return rc == CHANNEL_RC_OK;
++		win->moveDue = 0;
++		return TRUE;
++	}
++	win->targetX = win->x;
++	win->targetY = win->y;
++	win->targetWidth = win->width;
++	win->targetHeight = win->height;
++	win->moveDue = now + 120;
++	return TRUE;
++}
++
++typedef struct
++{
++	xfContext* xfc;
++	UINT64 now;
++	DWORD timeout;
++} MoveWait;
++
++static BOOL flush_move(WINPR_ATTR_UNUSED const void* key, void* value, void* arg)
++{
++	xfAppWindow* win = value;
++	MoveWait* wait = arg;
++	if (!win->moveDue)
++		return TRUE;
++	if (!win->is_mapped || win->local_move.state != LMS_NOT_ACTIVE || win->override_redirect)
++		win->moveDue = 0;
++	else if (win->moveDue <= wait->now)
++	{
++		if (!send_move(wait->xfc, win))
++			win->moveDue = wait->now + 120;
+ 	}
++	if (win->moveDue)
++		wait->timeout = MIN(wait->timeout, (DWORD)(win->moveDue - wait->now));
+ 	return TRUE;
+ }
+ 
++DWORD xf_rail_flush_moves(xfContext* xfc, DWORD timeout)
++{
++	MoveWait wait = { xfc, rail_now(), timeout };
++	if (xfc->railWindows)
++	{
++		xf_AppWindowsLock(xfc, FALSE);
++		if (!HashTable_Foreach(xfc->railWindows, flush_move, &wait))
++			WLog_Print(xfc->log, WLOG_WARN, "Failed to flush RAIL moves");
++		xf_AppWindowsUnlock(xfc, FALSE);
++	}
++	return wait.timeout;
++}
++
++static BOOL hold_geometry(xfContext* xfc, xfAppWindow* win, UINT32 flags,
++                          const WINDOW_STATE_ORDER* state)
++{
++	if (win->moveDue)
++		return TRUE;
++	if (win->moveUntil <= rail_now())
++		return FALSE;
++
++	const BOOL offset = flags & WINDOW_ORDER_FIELD_WND_OFFSET;
++	const BOOL size = flags & WINDOW_ORDER_FIELD_WND_SIZE;
++	if (!offset && !size)
++		return TRUE;
++
++	if (size && win->learningFrame && no_margins(win))
++	{
++		const INT64 dw = win->targetWidth - (INT64)state->windowWidth;
++		const INT64 dh = win->targetHeight - (INT64)state->windowHeight;
++		/* Exclude minimized windows, animation frames and unrelated old positions. */
++		if (dw >= 0 && dw <= 64 && dh >= 0 && dh <= 32 && (dw || dh) &&
++		    state->windowWidth && state->windowHeight &&
++		    (!offset || ((state->windowOffsetX == win->targetX ||
++		                  state->windowOffsetX == win->targetX + dw / 2) &&
++		                 state->windowOffsetY == win->targetY)))
++		{
++			win->frameWidth = (int)dw;
++			win->frameHeight = (int)dh;
++			if (!send_move(xfc, win))
++				win->moveDue = rail_now() + 120;
++			return TRUE;
++		}
++	}
++	if ((offset && (state->windowOffsetX != win->targetX || state->windowOffsetY != win->targetY)) ||
++	    (size && (state->windowWidth != (INT64)win->targetWidth ||
++	              state->windowHeight != (INT64)win->targetHeight)))
++		return TRUE;
++
++	/* Offset and size can arrive separately. Never combine a match with old geometry. */
++	if (offset)
++	{
++		win->windowOffsetX = win->targetX;
++		win->windowOffsetY = win->targetY;
++	}
++	if (size)
++	{
++		win->windowWidth = (UINT32)win->targetWidth;
++		win->windowHeight = (UINT32)win->targetHeight;
++	}
++	if (win->windowOffsetX != win->targetX || win->windowOffsetY != win->targetY ||
++	    win->windowWidth != (INT64)win->targetWidth || win->windowHeight != (INT64)win->targetHeight)
++		return TRUE;
++	win->moveUntil = 0;
++	return FALSE;
++}
++
+ BOOL xf_rail_end_local_move(xfContext* xfc, xfAppWindow* appWindow)
+ {
+@@ -399,29 +507,5 @@ BOOL xf_rail_end_local_move(xfContext* xfc, xfAppWindow* appWindow)
+ 	    (appWindow->local_move.direction == NET_WM_MOVERESIZE_SIZE_KEYBOARD))
+ 	{
+-		RAIL_WINDOW_MOVE_ORDER windowMove = WINPR_C_ARRAY_INIT;
+-
+-		/*
+-		 * For keyboard moves send and explicit update to RDP server
+-		 */
+-		WINPR_ASSERT(appWindow->windowId <= UINT32_MAX);
+-		windowMove.windowId = (UINT32)appWindow->windowId;
+-		/*
+-		 * Calculate new size/position for the rail window(new values for
+-		 * windowOffsetX/windowOffsetY/windowWidth/windowHeight) on the server
+-		 *
+-		 */
+-		const INT16 left = clampu(appWindow->resizeMarginLeft);
+-		const INT16 right = clampu(appWindow->resizeMarginRight);
+-		const INT16 top = clampu(appWindow->resizeMarginTop);
+-		const INT16 bottom = clampu(appWindow->resizeMarginBottom);
+-		const INT16 w = clamp(appWindow->width + right);
+-		const INT16 h = clamp(appWindow->height + bottom);
+-		windowMove.left = clamp(appWindow->x - left);
+-		windowMove.top = clamp(appWindow->y - top);
+-		windowMove.right = clamp(appWindow->x + w); /* In the update to
+-		          RDP the position is one past the window */
+-		windowMove.bottom = clamp(appWindow->y + h);
+-		const UINT rc = xfc->rail->ClientWindowMove(xfc->rail, &windowMove);
+-		if (rc != CHANNEL_RC_OK)
++		if (!send_move(xfc, appWindow))
+ 			return FALSE;
+ 	}
+@@ -628,4 +712,20 @@ static BOOL xf_rail_window_common(rdpContext* context, const WINDOW_ORDER_INFO*
+ 	windowId = appWindow->windowId;
+ 
++	if (fieldFlags & WINDOW_ORDER_FIELD_RESIZE_MARGIN_X)
++	{
++		appWindow->resizeMarginLeft = windowState->resizeMarginLeft;
++		appWindow->resizeMarginRight = windowState->resizeMarginRight;
++	}
++
++	if (fieldFlags & WINDOW_ORDER_FIELD_RESIZE_MARGIN_Y)
++	{
++		appWindow->resizeMarginTop = windowState->resizeMarginTop;
++		appWindow->resizeMarginBottom = windowState->resizeMarginBottom;
++	}
++
++	const BOOL held = hold_geometry(xfc, appWindow, fieldFlags, windowState);
++	if (held)
++		fieldFlags &= ~(WINDOW_ORDER_FIELD_WND_OFFSET | WINDOW_ORDER_FIELD_WND_SIZE);
++
+ 	/* Keep track of any position/size update so that we can force a refresh of the window */
+ 	if ((fieldFlags & WINDOW_ORDER_FIELD_WND_OFFSET) ||
+@@ -685,16 +785,4 @@ static BOOL xf_rail_window_common(rdpContext* context, const WINDOW_ORDER_INFO*
+ 	}
+ 
+-	if (fieldFlags & WINDOW_ORDER_FIELD_RESIZE_MARGIN_X)
+-	{
+-		appWindow->resizeMarginLeft = windowState->resizeMarginLeft;
+-		appWindow->resizeMarginRight = windowState->resizeMarginRight;
+-	}
+-
+-	if (fieldFlags & WINDOW_ORDER_FIELD_RESIZE_MARGIN_Y)
+-	{
+-		appWindow->resizeMarginTop = windowState->resizeMarginTop;
+-		appWindow->resizeMarginBottom = windowState->resizeMarginBottom;
+-	}
+-
+ 	if (fieldFlags & WINDOW_ORDER_FIELD_OWNER)
+ 	{
+@@ -818,5 +906,24 @@ static BOOL xf_rail_window_common(rdpContext* context, const WINDOW_ORDER_INFO*
+ 	}
+ 
+-	if (position_or_size_updated)
++	if ((fieldFlags & (WINDOW_ORDER_STATE_NEW | WINDOW_ORDER_FIELD_SHOW)) &&
++	    (!(fieldFlags & WINDOW_ORDER_FIELD_SHOW) || windowState->showState != WINDOW_HIDE) &&
++	    context->update && context->update->RefreshRect)
++	{
++		/* RefreshRect uses inclusive desktop coordinates. */
++		const int width = (int)freerdp_settings_get_uint32(context->settings, FreeRDP_DesktopWidth);
++		const int height = (int)freerdp_settings_get_uint32(context->settings, FreeRDP_DesktopHeight);
++		const int left = MAX(0, appWindow->windowOffsetX);
++		const int top = MAX(0, appWindow->windowOffsetY);
++		const INT64 right = MIN(width, appWindow->windowOffsetX + (INT64)appWindow->windowWidth);
++		const INT64 bottom = MIN(height, appWindow->windowOffsetY + (INT64)appWindow->windowHeight);
++		if (right > left && bottom > top)
++		{
++			const RECTANGLE_16 area = { (UINT16)left, (UINT16)top, (UINT16)(right - 1),
++			                            (UINT16)(bottom - 1) };
++			(void)context->update->RefreshRect(context, 1, &area);
++		}
++	}
++
++	if (!held && position_or_size_updated)
+ 	{
+ 		const INT32 visibilityRectsOffsetX =
+diff --git a/client/X11/xf_rail.h b/client/X11/xf_rail.h
+index c130b9a..2f2a667 100644
+--- a/client/X11/xf_rail.h
++++ b/client/X11/xf_rail.h
+@@ -93,4 +93,10 @@ struct xf_app_window
+ 	UINT32 localWindowOffsetCorrY;
+ 
++	UINT64 moveDue;
++	UINT64 moveUntil;
++	int targetX, targetY, targetWidth, targetHeight;
++	int frameWidth, frameHeight;
++	BOOL learningFrame;
++
+ 	UINT32 resizeMarginLeft;
+ 	UINT32 resizeMarginTop;
+@@ -148,4 +154,5 @@ BOOL xf_rail_window_can_resize(const xfAppWindow* appWindow);
+ void xf_rail_update_window_style(xfAppWindow* appWindow, UINT32 style, UINT32 extendedStyle);
+ 
++DWORD xf_rail_flush_moves(xfContext* xfc, DWORD timeout);
+ BOOL xf_rail_adjust_position(xfContext* xfc, xfAppWindow* appWindow);
+ 
