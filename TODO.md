@@ -9,7 +9,7 @@ item says what decides the next step. Remove an item when it ships;
 3. Waiting on others
 4. Website and outreach
 5. Maintenance
-6. 0.8 release candidate and 1.0.0
+6. 0.9 release candidate and 1.0.0
 
 # 1. New features
 
@@ -116,7 +116,8 @@ Shipped features that still need hardware or a setup the VMs cannot give.
   Webmaster Tools. Bing reads the sitemap (2026-10-29); Google's sitemap entry was
   stuck on "Couldn't fetch" and the owner resubmitted it (2026-10-29): check it reads
   Success, then track impressions, queries and clicks there without site analytics.
-- **DistroWatch.** The submission was emailed (2026-11-02); expect a long waiting list.
+- **DistroWatch.** Listed since 2026-12-30 (`table.php?distribution=eitr`, showing 0.8.0): find
+  out how DistroWatch learns of new releases and make sure 0.8.1 and later reach it.
 
 # 4. Website and outreach
 
