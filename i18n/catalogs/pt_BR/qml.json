@@ -1451,5 +1451,11 @@
   "gaps corners rounded square shape animations effects tiling scrolling windowed floating title bars minimize maximize dock columns direction focus width": "espaços cantos arredondados quadrados forma animações efeitos ladrilhos rolagem colunas direção foco largura Modo janela flutuante barras de título minimizar maximizar dock",
   "Arrange windows in scrolling columns": "Organizar janelas em colunas com rolagem",
   "Move and resize windows freely, with title bars": "Mova e redimensione janelas livremente, com barras de título",
-  "Split windows into tiles": "Organizar janelas em ladrilhos"
+  "Split windows into tiles": "Organizar janelas em ladrilhos",
+  "Show snap layouts when dragging to the top": "Mostrar layouts de encaixe ao arrastar para o topo",
+  "Snap windows": "Encaixar janelas",
+  "Suggest windows to fill the free space": "Sugerir janelas para preencher o espaço livre",
+  "Drag to an edge or corner": "Arraste até uma borda ou um canto",
+  "Drop on a zone to set the window size and position.": "Solte em uma área para definir o tamanho e a posição da janela.",
+  "Pick a window for each open zone, or press Esc to stop.": "Escolha uma janela para cada espaço livre ou pressione Esc para encerrar."
 }

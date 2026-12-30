@@ -1444,6 +1444,9 @@
     "Drag the hand": [
       "quickshell/desktop-bar/clock/TimersPage.qml"
     ],
+    "Drag to an edge or corner": [
+      "quickshell/desktop-bar/settings/SettingsWindowedOptions.qml"
+    ],
     "Drag to any angle, or turn by 45°.": [
       "quickshell/desktop-bar/plugins/PluginWidgetControls.qml"
     ],
@@ -1462,6 +1465,9 @@
     ],
     "Drop looks up song lyrics on LRCLIB, sending each song's title, artist and album.": [
       "quickshell/desktop-bar/settings/SettingsBarPage.qml"
+    ],
+    "Drop on a zone to set the window size and position.": [
+      "quickshell/desktop-bar/settings/SettingsWindowedOptions.qml"
     ],
     "Duplicate": [
       "quickshell/desktop-bar/plugins/PluginWidgetControls.qml"
@@ -3039,6 +3045,9 @@
     "Pi": [
       "quickshell/desktop-bar/settings/SettingsCatalog.js"
     ],
+    "Pick a window for each open zone, or press Esc to stop.": [
+      "quickshell/desktop-bar/settings/SettingsWindowedOptions.qml"
+    ],
     "Pieces fall faster at each level.": [
       "quickshell/games/rules.json"
     ],
@@ -3830,6 +3839,10 @@
     "Show password": [
       "quickshell/lockscreen/imports/LockscreenComponents/PasswordControls.qml"
     ],
+    "Show snap layouts when dragging to the top": [
+      "quickshell/desktop-bar/settings/SettingsCatalog.js",
+      "quickshell/desktop-bar/settings/SettingsWindowedOptions.qml"
+    ],
     "Show the application dock.": [
       "quickshell/desktop-bar/settings/SettingsBarPage.qml"
     ],
@@ -3907,6 +3920,10 @@
     "Snake": [
       "quickshell/games/GamesView.qml",
       "quickshell/games/rules.json"
+    ],
+    "Snap windows": [
+      "quickshell/desktop-bar/settings/SettingsCatalog.js",
+      "quickshell/desktop-bar/settings/SettingsWindowedOptions.qml"
     ],
     "Snooze": [
       "quickshell/desktop-bar/clock/AlarmRingingContent.qml"
@@ -4069,6 +4086,10 @@
     "Sudoku": [
       "quickshell/games/GamesView.qml",
       "quickshell/games/rules.json"
+    ],
+    "Suggest windows to fill the free space": [
+      "quickshell/desktop-bar/settings/SettingsCatalog.js",
+      "quickshell/desktop-bar/settings/SettingsWindowedOptions.qml"
     ],
     "Supported enterprise methods: PEAP/MSCHAPv2 and TTLS/PAP": [
       "quickshell/desktop-bar/services/NetworkService.qml"
@@ -4662,7 +4683,8 @@
     "Window": [
       "quickshell/desktop-bar/dock/DockPreviewCard.qml",
       "quickshell/desktop-bar/overview/WorkspaceOverviewTile.qml",
-      "quickshell/desktop-bar/panels/ControlCenterTools.qml"
+      "quickshell/desktop-bar/panels/ControlCenterTools.qml",
+      "quickshell/desktop-bar/snap/SnapAssist.qml"
     ],
     "Window Info": [
       "quickshell/desktop-bar/panels/ControlCenterDetail.qml",
@@ -5697,6 +5719,9 @@
     "Down": [
       "tools/choice-lists.json"
     ],
+    "Drag to an edge or corner": [
+      "elephant/menus/windowed.lua"
+    ],
     "Drop": [
       "tools/choice-lists.json"
     ],
@@ -6294,6 +6319,9 @@
     ],
     "Match free pairs of tiles": [
       "elephant/menu-rows/games.json"
+    ],
+    "Maximize or restore (Windowed only)": [
+      "elephant/menu-rows/shortcuts.json"
     ],
     "Media style": [
       "elephant/menu-rows/bar.json",
@@ -7016,6 +7044,9 @@
     "SUPER + Ctrl + W": [
       "elephant/menu-rows/shortcuts.json"
     ],
+    "SUPER + Down": [
+      "elephant/menu-rows/shortcuts.json"
+    ],
     "SUPER + E": [
       "elephant/menu-rows/shortcuts.json"
     ],
@@ -7028,6 +7059,9 @@
     "SUPER + I": [
       "elephant/menu-rows/shortcuts.json"
     ],
+    "SUPER + Left": [
+      "elephant/menu-rows/shortcuts.json"
+    ],
     "SUPER + M": [
       "elephant/menu-rows/shortcuts.json"
     ],
@@ -7038,6 +7072,9 @@
       "elephant/menu-rows/shortcuts.json"
     ],
     "SUPER + Print": [
+      "elephant/menu-rows/shortcuts.json"
+    ],
+    "SUPER + Right": [
       "elephant/menu-rows/shortcuts.json"
     ],
     "SUPER + Shift + A": [
@@ -7068,6 +7105,9 @@
       "elephant/menu-rows/shortcuts.json"
     ],
     "SUPER + T": [
+      "elephant/menu-rows/shortcuts.json"
+    ],
+    "SUPER + Up": [
       "elephant/menu-rows/shortcuts.json"
     ],
     "SUPER + W": [
@@ -7290,6 +7330,9 @@
     "Show separate floating pills": [
       "tools/choice-lists.json"
     ],
+    "Show snap layouts when dragging to the top": [
+      "elephant/menus/windowed.lua"
+    ],
     "Show the bar on every display": [
       "elephant/menus/bar-screens.lua"
     ],
@@ -7348,6 +7391,24 @@
     ],
     "Snake": [
       "elephant/menu-rows/games.json"
+    ],
+    "Snap Assist": [
+      "elephant/menus/windowed.lua"
+    ],
+    "Snap layouts": [
+      "elephant/menus/windowed.lua"
+    ],
+    "Snap to bottom half (Windowed only)": [
+      "elephant/menu-rows/shortcuts.json"
+    ],
+    "Snap to left half (Windowed only)": [
+      "elephant/menu-rows/shortcuts.json"
+    ],
+    "Snap to right half (Windowed only)": [
+      "elephant/menu-rows/shortcuts.json"
+    ],
+    "Snap windows": [
+      "elephant/menus/windowed.lua"
     ],
     "Snapshot, then update Arch, AUR, Flatpak and Eitr": [
       "elephant/menu-rows/system.json"
@@ -7479,6 +7540,9 @@
     ],
     "Sudoku": [
       "elephant/menu-rows/games.json"
+    ],
+    "Suggest windows to fill the free space": [
+      "elephant/menus/windowed.lua"
     ],
     "Suspend": [
       "elephant/menu-rows/power.json"
@@ -8129,6 +8193,9 @@
     "Manual sbctl workflow, firmware keys, bootloader risks and undo": [
       "quickshell/desktop-bar/handbook/chapters.json"
     ],
+    "Maximize or restore (Windowed only)": [
+      "tools/handbook-build.py"
+    ],
     "Media And Hardware": [
       "tools/handbook-build.py"
     ],
@@ -8426,6 +8493,15 @@
       "tools/handbook-build.py"
     ],
     "Show shortcuts": [
+      "tools/handbook-build.py"
+    ],
+    "Snap to bottom half (Windowed only)": [
+      "tools/handbook-build.py"
+    ],
+    "Snap to left half (Windowed only)": [
+      "tools/handbook-build.py"
+    ],
+    "Snap to right half (Windowed only)": [
       "tools/handbook-build.py"
     ],
     "Split side by side": [

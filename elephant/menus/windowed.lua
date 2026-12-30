@@ -20,6 +20,12 @@ local function load_entries()
     row(i18n.mark("Auto-hide dock"), i18n.mark("Toggle edge reveal for the dock"), current.autoHide,
         helper .. "autohide " .. (current.autoHide and "off" or "on"))
     row(i18n.mark("Mac (left)"), i18n.mark("Place title bar buttons on the left"), current.mac, helper .. "buttons mac")
+    local function toggle(option, label, description)
+        row(label, description, current[option], helper .. option .. (current[option] and " off" or " on"))
+    end
+    toggle("snapAssist", i18n.mark("Snap Assist"), i18n.mark("Suggest windows to fill the free space"))
+    toggle("snapLayouts", i18n.mark("Snap layouts"), i18n.mark("Show snap layouts when dragging to the top"))
+    toggle("snap", i18n.mark("Snap windows"), i18n.mark("Drag to an edge or corner"))
     row(i18n.mark("Windows (right)"), i18n.mark("Place title bar buttons on the right"), not current.mac, helper .. "buttons windows")
     for number in pairs(current.numbers) do
         if type(number) == "number" and number > 0 and number % 1 == 0 then

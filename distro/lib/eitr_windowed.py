@@ -15,6 +15,7 @@ from eitr_paths import config, read_settings, state, write_settings
 PLUGIN = Path('/usr/lib/eitr/hyprbars')
 PREFERENCE = 'eitr/windowed.json'
 SESSION = 'eitr/windowed-session.json'
+SNAP_OPTIONS = ('snap', 'snapLayouts', 'snapAssist')
 
 
 def preferences():
@@ -25,7 +26,8 @@ def preferences():
         raise ValueError('Invalid Windowed workspace list')
     return dict(desktop=saved.get('desktop') is True, exceptions=sorted(set(exceptions)),
                 buttons='mac' if saved.get('buttons') == 'mac' else 'windows',
-                autoHide=saved.get('autoHide') is True)
+                autoHide=saved.get('autoHide') is True,
+                **{option: saved.get(option) is not False for option in SNAP_OPTIONS})
 
 
 def active(settings):
@@ -143,7 +145,7 @@ def bar_surface(appearance):
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('action', choices=['on', 'off', 'toggle', 'status', 'config', 'frames', 'probe', 'buttons', 'autohide'])
+    parser.add_argument('action', choices=['on', 'off', 'toggle', 'status', 'config', 'frames', 'probe', 'buttons', 'autohide', *SNAP_OPTIONS])
     parser.add_argument('value', nargs='?')
     scope = parser.add_mutually_exclusive_group()
     scope.add_argument('--workspace', type=int)
@@ -152,7 +154,7 @@ def main(argv=None):
     workspace = args.workspace
     if workspace is not None and not 0 < workspace <= 2147483647:
         parser.error('expected a positive workspace number')
-    choices = {'buttons': ('mac', 'windows'), 'autohide': ('on', 'off')}
+    choices = {'buttons': ('mac', 'windows'), **{name: ('on', 'off') for name in ('autohide', *SNAP_OPTIONS)}}
     if args.value not in choices.get(args.action, (None,)):
         parser.error('invalid Windowed option')
     if args.action == 'config':
@@ -184,6 +186,8 @@ def main(argv=None):
             settings['buttons'] = args.value
         elif args.action == 'autohide':
             settings['autoHide'] = args.value == 'on'
+        elif args.action in SNAP_OPTIONS:
+            settings[args.action] = args.value == 'on'
         elif workspace:
             enabled = selected(settings, workspace)
             if args.action == 'toggle' or enabled != (args.action == 'on'):
@@ -193,7 +197,7 @@ def main(argv=None):
             settings['desktop'] = not enabled if args.action == 'toggle' else args.action == 'on'
             settings['exceptions'] = []
         write_settings(config(PREFERENCE), settings)
-        if args.action == 'autohide' or (args.action == 'buttons' and not active(settings)):
+        if args.action == 'autohide' or (args.action in ('buttons', *SNAP_OPTIONS) and not active(settings)):
             return 0
         if active(settings):
             probe(hypr)

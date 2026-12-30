@@ -237,5 +237,9 @@
   "Floating windows, title bars and the dock": "浮动窗口、标题栏和快捷栏",
   "Minimize Window": "最小化窗口",
   "Toggle Windowed on this workspace": "切换此工作区的窗口模式",
-  "Windowed": "窗口模式"
+  "Windowed": "窗口模式",
+  "Maximize or restore (Windowed only)": "最大化或还原（仅限窗口模式）",
+  "Snap to bottom half (Windowed only)": "贴靠到下半屏（仅限窗口模式）",
+  "Snap to left half (Windowed only)": "贴靠到左半屏（仅限窗口模式）",
+  "Snap to right half (Windowed only)": "贴靠到右半屏（仅限窗口模式）"
 }

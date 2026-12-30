@@ -872,5 +872,19 @@
   "Workspace {number}": "Workspace {number}",
   "Keep this workspace tiled": "Keep this workspace tiled",
   "Move and resize windows freely, with title bars": "Move and resize windows freely, with title bars",
-  "Windowed options": "Windowed options"
+  "Windowed options": "Windowed options",
+  "Maximize or restore (Windowed only)": "Maximize or restore (Windowed only)",
+  "SUPER + Down": "SUPER + Down",
+  "SUPER + Left": "SUPER + Left",
+  "SUPER + Right": "SUPER + Right",
+  "SUPER + Up": "SUPER + Up",
+  "Snap to bottom half (Windowed only)": "Snap to bottom half (Windowed only)",
+  "Snap to left half (Windowed only)": "Snap to left half (Windowed only)",
+  "Snap to right half (Windowed only)": "Snap to right half (Windowed only)",
+  "Drag to an edge or corner": "Drag to an edge or corner",
+  "Show snap layouts when dragging to the top": "Show snap layouts when dragging to the top",
+  "Snap Assist": "Snap Assist",
+  "Snap layouts": "Snap layouts",
+  "Snap windows": "Snap windows",
+  "Suggest windows to fill the free space": "Suggest windows to fill the free space"
 }

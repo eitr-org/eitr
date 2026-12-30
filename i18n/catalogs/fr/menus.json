@@ -872,5 +872,19 @@
   "Workspace {number}": "Espace de travail {number}",
   "Keep this workspace tiled": "Garder cet espace en mosaïque",
   "Move and resize windows freely, with title bars": "Déplacer et redimensionner librement les fenêtres avec des barres de titre",
-  "Windowed options": "Options du mode fenêtré"
+  "Windowed options": "Options du mode fenêtré",
+  "Drag to an edge or corner": "Faire glisser vers un bord ou un coin",
+  "Maximize or restore (Windowed only)": "Agrandir ou restaurer (mode fenêtré uniquement)",
+  "SUPER + Down": "SUPER + Down",
+  "SUPER + Left": "SUPER + Left",
+  "SUPER + Right": "SUPER + Right",
+  "SUPER + Up": "SUPER + Up",
+  "Show snap layouts when dragging to the top": "Afficher les dispositions en faisant glisser une fenêtre vers le haut",
+  "Snap Assist": "Assistant d’ancrage",
+  "Snap layouts": "Dispositions d’ancrage",
+  "Snap to bottom half (Windowed only)": "Ancrer dans la moitié inférieure (mode fenêtré uniquement)",
+  "Snap to left half (Windowed only)": "Ancrer dans la moitié gauche (mode fenêtré uniquement)",
+  "Snap to right half (Windowed only)": "Ancrer dans la moitié droite (mode fenêtré uniquement)",
+  "Snap windows": "Ancrer les fenêtres",
+  "Suggest windows to fill the free space": "Suggérer des fenêtres pour remplir l’espace libre"
 }

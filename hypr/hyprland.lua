@@ -392,6 +392,11 @@ if not focus_bindings then
         end
     end)
     bind_key(mainMod .. " + CTRL + M", function() if eitr_windowed then eitr_windowed.minimize() end end)
+    if eitr_windowed and eitr_windowed.snap then
+        for _, direction in ipairs({"Left", "Right", "Down", "Up"}) do
+            bind_key(mainMod .. " + " .. direction, function() return eitr_windowed.snap.key(direction) end)
+        end
+    end
 end
 
 -- Desktop panels and Focus
@@ -652,6 +657,8 @@ hl.layer_rule({
 blurred_layer("desktop-notifications", 0.2)
 blurred_layer("desktop-reload-error", 0.2)
 blurred_layer("desktop-overview", 0.2)
+blurred_layer("desktop-snap", 0.2)
+hl.layer_rule({ match = { namespace = "desktop-snap" }, no_anim = true })
 -- The overview owns its preview animation; keep its blur and workspace jumps instant.
 hl.layer_rule({ match = { namespace = "desktop-overview" }, no_anim = true })
 -- The wallpaper reveal draws its own growing circle; a layer fade-in would hide it.

@@ -16,7 +16,7 @@ Eitr tiles windows by default. Open two windows and they share the screen. Prefe
 | Minimize | Cmd + M | Windowed · SUPER + Ctrl + M |
 | Maximize | Zoom | Windowed · Double-click the title bar. |
 | Full screen | Full screen | SUPER + Ctrl + F |
-| Snap | Split View | Open two windows on the same tiled workspace. |
+| Snap | Split View | In Windowed, drag to an edge or corner, or drag to the top and pick a zone. |
 | Virtual desktops | Spaces | SUPER + 2 goes to workspace 2. |
 | File Explorer | Finder | SUPER + E · Dolphin |
 | Settings | System Settings | SUPER + , |

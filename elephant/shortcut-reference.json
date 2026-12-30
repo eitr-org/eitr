@@ -122,6 +122,22 @@
     "row": "Minimize Window"
   },
   {
+    "description": "Maximize or restore (Windowed only)",
+    "row": "Maximize or restore (Windowed only)"
+  },
+  {
+    "description": "Snap to bottom half (Windowed only)",
+    "row": "Snap to bottom half (Windowed only)"
+  },
+  {
+    "description": "Snap to left half (Windowed only)",
+    "row": "Snap to left half (Windowed only)"
+  },
+  {
+    "description": "Snap to right half (Windowed only)",
+    "row": "Snap to right half (Windowed only)"
+  },
+  {
     "description": "Toggle fullscreen",
     "command": "hyprctl dispatch fullscreen",
     "row": "Toggle Fullscreen"

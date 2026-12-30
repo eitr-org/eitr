@@ -26,5 +26,6 @@ return function()
     end
     return {desktop = saved.desktop == true, enabled = saved.desktop == true or next(exceptions) ~= nil,
         mac = saved.buttons == "mac", autoHide = saved.autoHide == true, exceptions = exceptions,
+        snap = saved.snap ~= false, snapLayouts = saved.snapLayouts ~= false, snapAssist = saved.snapAssist ~= false,
         numbers = numbers, context = raw .. "\n" .. plan}
 end

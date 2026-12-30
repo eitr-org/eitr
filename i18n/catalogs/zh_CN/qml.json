@@ -1451,5 +1451,11 @@
   "gaps corners rounded square shape animations effects tiling scrolling windowed floating title bars minimize maximize dock columns direction focus width": "间隙 圆角 圆角 方形 形状 动画 特效 平铺 滚动 列 方向 焦点 宽度 窗口模式 浮动 标题栏 最小化 最大化 快捷栏",
   "Arrange windows in scrolling columns": "按滚动列排列窗口",
   "Move and resize windows freely, with title bars": "自由移动带标题栏的窗口并调整大小",
-  "Split windows into tiles": "将窗口分割平铺"
+  "Split windows into tiles": "将窗口分割平铺",
+  "Show snap layouts when dragging to the top": "拖到顶部时显示贴靠布局",
+  "Snap windows": "贴靠窗口",
+  "Suggest windows to fill the free space": "建议用其他窗口填充空白区域",
+  "Drag to an edge or corner": "拖到屏幕边缘或角落",
+  "Drop on a zone to set the window size and position.": "拖放到区域中即可设置窗口大小和位置。",
+  "Pick a window for each open zone, or press Esc to stop.": "为每个空白区域选择窗口，或按 Esc 结束。"
 }

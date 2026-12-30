@@ -237,5 +237,9 @@
   "Floating windows, title bars and the dock": "Schwebende Fenster, Titelleisten und Dock",
   "Minimize Window": "Fenster minimieren",
   "Toggle Windowed on this workspace": "Fenstermodus auf dieser Arbeitsfläche umschalten",
-  "Windowed": "Fenstermodus"
+  "Windowed": "Fenstermodus",
+  "Maximize or restore (Windowed only)": "Maximieren oder wiederherstellen (nur im Fenstermodus)",
+  "Snap to bottom half (Windowed only)": "Unten andocken (nur im Fenstermodus)",
+  "Snap to left half (Windowed only)": "Links andocken (nur im Fenstermodus)",
+  "Snap to right half (Windowed only)": "Rechts andocken (nur im Fenstermodus)"
 }

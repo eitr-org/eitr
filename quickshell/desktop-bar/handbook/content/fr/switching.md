@@ -16,7 +16,7 @@ Par défaut, Eitr dispose les fenêtres en mosaïque. Ouvrez deux fenêtres et e
 | Réduire | Cmd + M | Mode fenêtré · SUPER + Ctrl + M |
 | Agrandir | Zoom | Mode fenêtré · Double-cliquez sur la barre de titre. |
 | Plein écran | Plein écran | SUPER + Ctrl + F |
-| Ancrer | Split View | Ouvrez deux fenêtres dans le même espace de travail en mosaïque. |
+| Ancrer | Split View | En mode fenêtré, faites glisser la fenêtre vers un bord ou un coin, ou vers le haut pour choisir une zone. |
 | Bureaux virtuels | Spaces | SUPER + 2 passe à l’espace 2. |
 | Explorateur de fichiers | Finder | SUPER + E · Dolphin |
 | Paramètres | Réglages Système | SUPER + , |

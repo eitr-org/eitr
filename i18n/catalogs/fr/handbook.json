@@ -237,5 +237,9 @@
   "Floating windows, title bars and the dock": "Fenêtres flottantes, barres de titre et dock",
   "Minimize Window": "Réduire la fenêtre",
   "Toggle Windowed on this workspace": "Basculer le mode fenêtré sur cet espace",
-  "Windowed": "Mode fenêtré"
+  "Windowed": "Mode fenêtré",
+  "Maximize or restore (Windowed only)": "Agrandir ou restaurer (mode fenêtré uniquement)",
+  "Snap to bottom half (Windowed only)": "Ancrer dans la moitié inférieure (mode fenêtré uniquement)",
+  "Snap to left half (Windowed only)": "Ancrer dans la moitié gauche (mode fenêtré uniquement)",
+  "Snap to right half (Windowed only)": "Ancrer dans la moitié droite (mode fenêtré uniquement)"
 }

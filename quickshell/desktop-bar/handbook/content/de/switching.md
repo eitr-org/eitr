@@ -16,7 +16,7 @@ Eitr ordnet Fenster automatisch nebeneinander an. Zwei Fenster teilen sich den B
 | Minimieren | Cmd + M | Fenstermodus · SUPER + Ctrl + M |
 | Maximieren | Zoomen | Fenstermodus · Doppelklicke auf die Titelleiste. |
 | Vollbild | Vollbild | SUPER + Ctrl + F |
-| Andocken | Split View | Öffne zwei Fenster auf derselben gekachelten Arbeitsfläche. |
+| Andocken | Split View | Im Fenstermodus an einen Rand oder in eine Ecke ziehen oder oben eine Zone auswählen. |
 | Virtuelle Desktops | Spaces | SUPER + 2 wechselt zu Arbeitsfläche 2. |
 | Explorer | Finder | SUPER + E · Dolphin |
 | Einstellungen | Systemeinstellungen | SUPER + , |

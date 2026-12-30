@@ -9,6 +9,10 @@ close, minimize and maximize on the chosen side, for the whole desktop or chosen
 workspaces. Apps with their own frames, such as Chrome, get the same title bar and
 show no buttons of their own in any layout. The welcome tour shows the three layouts.
 
+In Windowed, drag to an edge or corner to snap a window or to the top to choose a
+layout. Snap Assist offers other windows on that workspace for each free zone.
+SUPER + Left, Right or Down fills a half. SUPER + Up maximizes or restores.
+
 Guided installation extracts a prebuilt system image from the ISO and uses
 the supplemental pool for machine-specific and selected optional packages.
 Each installation creates its own pacman keyring, built while the image is

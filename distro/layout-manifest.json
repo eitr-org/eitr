@@ -2,6 +2,13 @@
   "version": 1,
   "layout_version": 2,
   "rules": [
+    {"pattern": "hypr/snap-geometry.lua", "class": "C", "runtime": true},
+    {"pattern": "hypr/windowed-snap.lua", "class": "C", "runtime": true},
+    {"pattern": "quickshell/desktop-bar/snap/SnapAssist.qml", "class": "C", "runtime": true},
+    {"pattern": "quickshell/desktop-bar/snap/SnapBar.qml", "class": "C", "runtime": true},
+    {"pattern": "quickshell/desktop-bar/snap/SnapOverlay.qml", "class": "C", "runtime": true},
+    {"pattern": "distro/pkg/eitr-hyprbars/snap.hpp", "class": "C", "runtime": false},
+    {"pattern": "distro/pkg/eitr-hyprbars/snap.patch", "class": "C", "runtime": false},
     {"pattern": "quickshell/desktop-bar/handbook/assets/windowed.png", "class": "C", "runtime": true},
     {"pattern": "distro/lib/eitr_windowed.py", "class": "C", "runtime": true},
     {"pattern": "hypr/windowed.lua", "class": "C", "runtime": true},

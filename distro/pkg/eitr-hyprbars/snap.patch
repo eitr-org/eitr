@@ -1,0 +1,22 @@
+--- a/hyprbars/main.cpp
++++ b/hyprbars/main.cpp
+@@ -22,4 +22,5 @@
+ #include <lauxlib.h>
+ }
++#include "snap.hpp"
+ 
+ // Do NOT change this function.
+@@ -200,4 +201,7 @@
+     HyprlandAPI::addConfigValueV2(PHANDLE, g_pGlobalState->config.onDoubleClick);
+     HyprlandAPI::addLuaFunction(PHANDLE, "hyprbars", "add_button", ::newLuaButton);
++    HyprlandAPI::addLuaFunction(PHANDLE, "hyprbars", "snap_watch", Snap::watch);
++    HyprlandAPI::addLuaFunction(PHANDLE, "hyprbars", "snap_rebase", Snap::rebase);
++    HyprlandAPI::addLuaFunction(PHANDLE, "hyprbars", "snap_overlay", Snap::overlay);
+     HyprlandAPI::addLuaFunction(PHANDLE, "hyprbars", "set_title", ::setLuaTitle);
+ 
+@@ -218,4 +222,5 @@
+ 
+ APICALL EXPORT void PLUGIN_EXIT() {
++    Snap::stop();
+     for (auto& m : State::monitorState()->monitors())
+         m->m_scheduledRecalc = true;

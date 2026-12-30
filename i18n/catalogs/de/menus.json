@@ -872,5 +872,19 @@
   "Workspace {number}": "Arbeitsfläche {number}",
   "Keep this workspace tiled": "Diese Arbeitsfläche gekachelt lassen",
   "Move and resize windows freely, with title bars": "Fenster mit Titelleisten frei verschieben und ihre Größe ändern",
-  "Windowed options": "Optionen für den Fenstermodus"
+  "Windowed options": "Optionen für den Fenstermodus",
+  "Drag to an edge or corner": "An einen Rand oder in eine Ecke ziehen",
+  "Maximize or restore (Windowed only)": "Maximieren oder wiederherstellen (nur im Fenstermodus)",
+  "SUPER + Down": "SUPER + Down",
+  "SUPER + Left": "SUPER + Left",
+  "SUPER + Right": "SUPER + Right",
+  "SUPER + Up": "SUPER + Up",
+  "Show snap layouts when dragging to the top": "Andocklayouts beim Ziehen an den oberen Rand anzeigen",
+  "Snap Assist": "Andockhilfe",
+  "Snap layouts": "Andocklayouts",
+  "Snap to bottom half (Windowed only)": "Unten andocken (nur im Fenstermodus)",
+  "Snap to left half (Windowed only)": "Links andocken (nur im Fenstermodus)",
+  "Snap to right half (Windowed only)": "Rechts andocken (nur im Fenstermodus)",
+  "Snap windows": "Fenster andocken",
+  "Suggest windows to fill the free space": "Fenster für den freien Platz vorschlagen"
 }

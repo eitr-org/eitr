@@ -77,6 +77,9 @@ ThemedPopup components/ThemedPopup.qml
 WeatherMenu panels/WeatherMenu.qml
 WifiMenu panels/WifiMenu.qml
 WorkspaceMarker bar/WorkspaceMarker.qml
+SnapOverlay snap/SnapOverlay.qml
+SnapBar snap/SnapBar.qml
+SnapAssist snap/SnapAssist.qml
 WorkspaceOverview overview/WorkspaceOverview.qml
 WorkspaceOverviewTile overview/WorkspaceOverviewTile.qml
 WorkspaceStyleMenu panels/WorkspaceStyleMenu.qml

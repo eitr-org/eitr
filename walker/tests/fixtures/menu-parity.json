@@ -2445,6 +2445,14 @@
         }
       },
       {
+        "text": "Maximize or restore (Windowed only)",
+        "subtext": "SUPER + Up",
+        "icon": "󰖲",
+        "actions": {
+          "open": "hyprctl eval 'if eitr_windowed and eitr_windowed.snap then eitr_windowed.snap.key(\"Up\") end'"
+        }
+      },
+      {
         "text": "Minimize Window",
         "subtext": "SUPER + Ctrl + M",
         "icon": "󰖲",
@@ -2562,6 +2570,30 @@
         "icon": "󰒓",
         "actions": {
           "open": "eitr-shell desktop-bar ipc call -- settings toggle"
+        }
+      },
+      {
+        "text": "Snap to bottom half (Windowed only)",
+        "subtext": "SUPER + Down",
+        "icon": "󰖲",
+        "actions": {
+          "open": "hyprctl eval 'if eitr_windowed and eitr_windowed.snap then eitr_windowed.snap.key(\"Down\") end'"
+        }
+      },
+      {
+        "text": "Snap to left half (Windowed only)",
+        "subtext": "SUPER + Left",
+        "icon": "󰖲",
+        "actions": {
+          "open": "hyprctl eval 'if eitr_windowed and eitr_windowed.snap then eitr_windowed.snap.key(\"Left\") end'"
+        }
+      },
+      {
+        "text": "Snap to right half (Windowed only)",
+        "subtext": "SUPER + Right",
+        "icon": "󰖲",
+        "actions": {
+          "open": "hyprctl eval 'if eitr_windowed and eitr_windowed.snap then eitr_windowed.snap.key(\"Right\") end'"
         }
       },
       {
@@ -4005,6 +4037,26 @@
       "key": "SUPER + Ctrl + M",
       "command": "hyprctl eval 'if eitr_windowed then eitr_windowed.minimize() end'",
       "line": "  SUPER + Ctrl + M          Minimize Window"
+    },
+    {
+      "key": "SUPER + Up",
+      "command": "hyprctl eval 'if eitr_windowed and eitr_windowed.snap then eitr_windowed.snap.key(\"Up\") end'",
+      "line": "  SUPER + Up                Maximize or restore (Windowed only)"
+    },
+    {
+      "key": "SUPER + Down",
+      "command": "hyprctl eval 'if eitr_windowed and eitr_windowed.snap then eitr_windowed.snap.key(\"Down\") end'",
+      "line": "  SUPER + Down              Snap to bottom half (Windowed only)"
+    },
+    {
+      "key": "SUPER + Left",
+      "command": "hyprctl eval 'if eitr_windowed and eitr_windowed.snap then eitr_windowed.snap.key(\"Left\") end'",
+      "line": "  SUPER + Left              Snap to left half (Windowed only)"
+    },
+    {
+      "key": "SUPER + Right",
+      "command": "hyprctl eval 'if eitr_windowed and eitr_windowed.snap then eitr_windowed.snap.key(\"Right\") end'",
+      "line": "  SUPER + Right             Snap to right half (Windowed only)"
     },
     {
       "key": "SUPER + Ctrl + F",
@@ -9492,6 +9544,26 @@
       "key": "b0e2100e82a81cf09e9e4b1e156a6e27833e536aad46c797c8b901255431d724",
       "provider": "menus:shortcuts",
       "identifier": "shortcuts:23",
+      "text": "Maximize or restore (Windowed only)",
+      "subtext": "SUPER + Up",
+      "icon": "󰖲",
+      "actions": [
+        "open"
+      ],
+      "keywords": [
+        "Maximize or restore (Windowed only)",
+        "Maximize or restore (Windowed only)",
+        "SUPER + Up"
+      ],
+      "menus": [
+        "learn",
+        "main"
+      ]
+    },
+    {
+      "key": "8541c9a2842b905906c96d9c38e9be85b82af88df3544e2cba5a76e70f653bc1",
+      "provider": "menus:shortcuts",
+      "identifier": "shortcuts:24",
       "text": "Minimize Window",
       "subtext": "SUPER + Ctrl + M",
       "icon": "󰖲",
@@ -9509,9 +9581,9 @@
       ]
     },
     {
-      "key": "8541c9a2842b905906c96d9c38e9be85b82af88df3544e2cba5a76e70f653bc1",
+      "key": "f132cda0db2d3cb20de70ca3586825244c689fb1253ee5d0faad740ee5adeba8",
       "provider": "menus:shortcuts",
-      "identifier": "shortcuts:24",
+      "identifier": "shortcuts:25",
       "text": "Move column left (scrolling only)",
       "subtext": "SUPER + ALT + SHIFT + Left",
       "icon": "󰍹",
@@ -9529,9 +9601,9 @@
       ]
     },
     {
-      "key": "f132cda0db2d3cb20de70ca3586825244c689fb1253ee5d0faad740ee5adeba8",
+      "key": "2afe92cac5ca2d5591fd4ad1c54209b025ce8b11cd780fb8ffa5d4bd398669e7",
       "provider": "menus:shortcuts",
-      "identifier": "shortcuts:25",
+      "identifier": "shortcuts:26",
       "text": "Move column right (scrolling only)",
       "subtext": "SUPER + ALT + SHIFT + Right",
       "icon": "󰍹",
@@ -9549,9 +9621,9 @@
       ]
     },
     {
-      "key": "2afe92cac5ca2d5591fd4ad1c54209b025ce8b11cd780fb8ffa5d4bd398669e7",
+      "key": "1c8f4e239fa5e8c07d91c9273c3afcccb9836b08cb0861aadb2211cdfdee18c3",
       "provider": "menus:shortcuts",
-      "identifier": "shortcuts:26",
+      "identifier": "shortcuts:27",
       "text": "Next column width (scrolling only)",
       "subtext": "SUPER + ALT + Equal",
       "icon": "󰍹",
@@ -9569,9 +9641,9 @@
       ]
     },
     {
-      "key": "1c8f4e239fa5e8c07d91c9273c3afcccb9836b08cb0861aadb2211cdfdee18c3",
+      "key": "2c9651b8fb835db45c2ad9b33a795b184d34ba2cbd70373d2d8db115af5979ca",
       "provider": "menus:shortcuts",
-      "identifier": "shortcuts:27",
+      "identifier": "shortcuts:28",
       "text": "Next Wallpaper",
       "subtext": "SUPER + Shift + N",
       "icon": "🖻",
@@ -9589,9 +9661,9 @@
       ]
     },
     {
-      "key": "2c9651b8fb835db45c2ad9b33a795b184d34ba2cbd70373d2d8db115af5979ca",
+      "key": "bec9465f67411bbf1fc6a6533d4fd35a25a3d7b81c85c3a21daa1788fcbfc71d",
       "provider": "menus:shortcuts",
-      "identifier": "shortcuts:28",
+      "identifier": "shortcuts:29",
       "text": "Notification Center",
       "subtext": "SUPER + N",
       "icon": "󰂛",
@@ -9609,9 +9681,9 @@
       ]
     },
     {
-      "key": "bec9465f67411bbf1fc6a6533d4fd35a25a3d7b81c85c3a21daa1788fcbfc71d",
+      "key": "a94f52803acc4fa3d4ba5e1fe89f17584198eaaade8cd3ff249b74ab4b69a23f",
       "provider": "menus:shortcuts",
-      "identifier": "shortcuts:29",
+      "identifier": "shortcuts:30",
       "text": "Open Newest Notification",
       "subtext": "SUPER + Alt + N",
       "icon": "󰂞",
@@ -9629,9 +9701,9 @@
       ]
     },
     {
-      "key": "a94f52803acc4fa3d4ba5e1fe89f17584198eaaade8cd3ff249b74ab4b69a23f",
+      "key": "815d407fd4a91eda78bcf705aba59155c7f62e30e1ba5a90e167a96688a39c51",
       "provider": "menus:shortcuts",
-      "identifier": "shortcuts:30",
+      "identifier": "shortcuts:31",
       "text": "Open Terminal",
       "subtext": "SUPER + Enter",
       "icon": "",
@@ -9649,9 +9721,9 @@
       ]
     },
     {
-      "key": "815d407fd4a91eda78bcf705aba59155c7f62e30e1ba5a90e167a96688a39c51",
+      "key": "9aa7ae680f44af8d833988685984bd409fac86d3383e3ee7e02edd29f8902fd3",
       "provider": "menus:shortcuts",
-      "identifier": "shortcuts:31",
+      "identifier": "shortcuts:32",
       "text": "Previous column width (scrolling only)",
       "subtext": "SUPER + ALT + Minus",
       "icon": "󰍹",
@@ -9669,9 +9741,9 @@
       ]
     },
     {
-      "key": "9aa7ae680f44af8d833988685984bd409fac86d3383e3ee7e02edd29f8902fd3",
+      "key": "356ca3b1e5b539f66746eca8b2c7f541205f62649de6304a5c778b3ad60a9be1",
       "provider": "menus:shortcuts",
-      "identifier": "shortcuts:32",
+      "identifier": "shortcuts:33",
       "text": "Quit App",
       "subtext": "SUPER + Ctrl + W",
       "icon": "󰅖",
@@ -9689,9 +9761,9 @@
       ]
     },
     {
-      "key": "356ca3b1e5b539f66746eca8b2c7f541205f62649de6304a5c778b3ad60a9be1",
+      "key": "da59893b838032800111073e2015d5a88a052c69ff2b1f6050bdb4c5ea2c6c6d",
       "provider": "menus:shortcuts",
-      "identifier": "shortcuts:33",
+      "identifier": "shortcuts:34",
       "text": "Screenshot Full",
       "subtext": "Print",
       "icon": "",
@@ -9709,9 +9781,9 @@
       ]
     },
     {
-      "key": "da59893b838032800111073e2015d5a88a052c69ff2b1f6050bdb4c5ea2c6c6d",
+      "key": "3d3426368202215fe25a80b0357ec85d1a3fcf87ff2f36746dff121039bcf929",
       "provider": "menus:shortcuts",
-      "identifier": "shortcuts:34",
+      "identifier": "shortcuts:35",
       "text": "Screenshot Selection",
       "subtext": "SUPER + Print",
       "icon": "󰄀",
@@ -9729,9 +9801,9 @@
       ]
     },
     {
-      "key": "3d3426368202215fe25a80b0357ec85d1a3fcf87ff2f36746dff121039bcf929",
+      "key": "8fee0cdfad989f9e3298065e23af4741d74d34f783fdb6c4859aa98ce888d11a",
       "provider": "menus:shortcuts",
-      "identifier": "shortcuts:35",
+      "identifier": "shortcuts:36",
       "text": "Search Apps",
       "subtext": "SUPER + Space",
       "icon": "󰍉",
@@ -9749,9 +9821,9 @@
       ]
     },
     {
-      "key": "8fee0cdfad989f9e3298065e23af4741d74d34f783fdb6c4859aa98ce888d11a",
+      "key": "7f0af6194106985970c038da70e5722186a373843e69b46838f94b31d31005f1",
       "provider": "menus:shortcuts",
-      "identifier": "shortcuts:36",
+      "identifier": "shortcuts:37",
       "text": "Search Google",
       "subtext": "SUPER + G",
       "icon": "",
@@ -9769,9 +9841,9 @@
       ]
     },
     {
-      "key": "7f0af6194106985970c038da70e5722186a373843e69b46838f94b31d31005f1",
+      "key": "086ed717de804cc4013306973faeaca6abf65bc14f5b6ed421fd6dce5561149e",
       "provider": "menus:shortcuts",
-      "identifier": "shortcuts:37",
+      "identifier": "shortcuts:38",
       "text": "Settings",
       "subtext": "SUPER + ,",
       "icon": "󰒓",
@@ -9789,9 +9861,69 @@
       ]
     },
     {
-      "key": "086ed717de804cc4013306973faeaca6abf65bc14f5b6ed421fd6dce5561149e",
+      "key": "05ae4a9760d0b66d15a92994dfbd5b89f2bcb62799d6e9a85b9c7b5e1e140c22",
       "provider": "menus:shortcuts",
-      "identifier": "shortcuts:38",
+      "identifier": "shortcuts:39",
+      "text": "Snap to bottom half (Windowed only)",
+      "subtext": "SUPER + Down",
+      "icon": "󰖲",
+      "actions": [
+        "open"
+      ],
+      "keywords": [
+        "Snap to bottom half (Windowed only)",
+        "Snap to bottom half (Windowed only)",
+        "SUPER + Down"
+      ],
+      "menus": [
+        "learn",
+        "main"
+      ]
+    },
+    {
+      "key": "596bc0e187d2ea02542747d971edf9249d02e874ed8770cf519c61a8017c5d79",
+      "provider": "menus:shortcuts",
+      "identifier": "shortcuts:40",
+      "text": "Snap to left half (Windowed only)",
+      "subtext": "SUPER + Left",
+      "icon": "󰖲",
+      "actions": [
+        "open"
+      ],
+      "keywords": [
+        "Snap to left half (Windowed only)",
+        "Snap to left half (Windowed only)",
+        "SUPER + Left"
+      ],
+      "menus": [
+        "learn",
+        "main"
+      ]
+    },
+    {
+      "key": "1597e847c7858f49e02c18b917caff78b447db25d4467fed02975f23cb0212e3",
+      "provider": "menus:shortcuts",
+      "identifier": "shortcuts:41",
+      "text": "Snap to right half (Windowed only)",
+      "subtext": "SUPER + Right",
+      "icon": "󰖲",
+      "actions": [
+        "open"
+      ],
+      "keywords": [
+        "Snap to right half (Windowed only)",
+        "Snap to right half (Windowed only)",
+        "SUPER + Right"
+      ],
+      "menus": [
+        "learn",
+        "main"
+      ]
+    },
+    {
+      "key": "3e925f33a62e7ae4202ca0d58437b03823944276ca88e851104ef061b4ca40ea",
+      "provider": "menus:shortcuts",
+      "identifier": "shortcuts:42",
       "text": "Theme Picker",
       "subtext": "SUPER + Ctrl + Shift + N",
       "icon": "󰏘",
@@ -9809,9 +9941,9 @@
       ]
     },
     {
-      "key": "05ae4a9760d0b66d15a92994dfbd5b89f2bcb62799d6e9a85b9c7b5e1e140c22",
+      "key": "607603f02a726119a58e0ff43c9613cd8068e34413f7ba512ea5d7ea17439ba3",
       "provider": "menus:shortcuts",
-      "identifier": "shortcuts:39",
+      "identifier": "shortcuts:43",
       "text": "Toggle Bar Auto-Hide",
       "subtext": "SUPER + Shift + Space",
       "icon": "󰍜",
@@ -9829,9 +9961,9 @@
       ]
     },
     {
-      "key": "596bc0e187d2ea02542747d971edf9249d02e874ed8770cf519c61a8017c5d79",
+      "key": "63fd70c6c8be3a1053a76c11b9c586ff93d16e98bef8f93e790a249e0f0d8586",
       "provider": "menus:shortcuts",
-      "identifier": "shortcuts:40",
+      "identifier": "shortcuts:44",
       "text": "Toggle Floating And Pin",
       "subtext": "SUPER + T",
       "icon": "󰖲",
@@ -9849,9 +9981,9 @@
       ]
     },
     {
-      "key": "1597e847c7858f49e02c18b917caff78b447db25d4467fed02975f23cb0212e3",
+      "key": "2b7c26302a2d4ca47a490389d38b6437bb81f4c80beb0c15eb8681381b6aa5f3",
       "provider": "menus:shortcuts",
-      "identifier": "shortcuts:41",
+      "identifier": "shortcuts:45",
       "text": "Toggle Focus",
       "subtext": "SUPER + Shift + F",
       "icon": "󰍹",
@@ -9869,9 +10001,9 @@
       ]
     },
     {
-      "key": "3e925f33a62e7ae4202ca0d58437b03823944276ca88e851104ef061b4ca40ea",
+      "key": "ef39f7603e465c6f580a129ed3c9db41b1cd88df1ba8394a65d5e09e14375aec",
       "provider": "menus:shortcuts",
-      "identifier": "shortcuts:42",
+      "identifier": "shortcuts:46",
       "text": "Toggle Fullscreen",
       "subtext": "SUPER + Ctrl + F",
       "icon": "󰊓",
@@ -9889,9 +10021,9 @@
       ]
     },
     {
-      "key": "607603f02a726119a58e0ff43c9613cd8068e34413f7ba512ea5d7ea17439ba3",
+      "key": "09b2ab8f6c5a2e0f6741d1b4c28c1c46c078f2af1e64a3aca7594ee42c311858",
       "provider": "menus:shortcuts",
-      "identifier": "shortcuts:43",
+      "identifier": "shortcuts:47",
       "text": "Toggle Windowed",
       "subtext": "SUPER + Ctrl + Shift + W",
       "icon": "󰖲",
@@ -9909,9 +10041,9 @@
       ]
     },
     {
-      "key": "63fd70c6c8be3a1053a76c11b9c586ff93d16e98bef8f93e790a249e0f0d8586",
+      "key": "aa0e74d41d2dfe89fcca43da15e2b5c1cda2f8fb520e1786d53dc1b68eeee209",
       "provider": "menus:shortcuts",
-      "identifier": "shortcuts:44",
+      "identifier": "shortcuts:48",
       "text": "Uninstall Selected App",
       "subtext": "Delete in Apps / SUPER + Space · confirmation required",
       "icon": "󰆴",
@@ -9929,9 +10061,9 @@
       ]
     },
     {
-      "key": "2b7c26302a2d4ca47a490389d38b6437bb81f4c80beb0c15eb8681381b6aa5f3",
+      "key": "35e3c8b33df59df3d7035ac2496d2042e3201393574f3b2be23491a069598e66",
       "provider": "menus:shortcuts",
-      "identifier": "shortcuts:45",
+      "identifier": "shortcuts:49",
       "text": "Wallpaper Picker",
       "subtext": "SUPER + Ctrl + N",
       "icon": "🖻",
@@ -9952,9 +10084,9 @@
       ]
     },
     {
-      "key": "ef39f7603e465c6f580a129ed3c9db41b1cd88df1ba8394a65d5e09e14375aec",
+      "key": "24f897fbc875be17812948d48f845d3dd7c8666bea4d31171bc13e45133bd2e5",
       "provider": "menus:shortcuts",
-      "identifier": "shortcuts:46",
+      "identifier": "shortcuts:50",
       "text": "WiFi Panel",
       "subtext": "SUPER + Shift + W",
       "icon": "󰍹",

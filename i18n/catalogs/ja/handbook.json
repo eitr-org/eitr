@@ -237,5 +237,9 @@
   "Floating windows, title bars and the dock": "フローティングウィンドウ、タイトルバー、ドック",
   "Minimize Window": "ウィンドウを最小化",
   "Toggle Windowed on this workspace": "このワークスペースのウィンドウモードを切り替え",
-  "Windowed": "ウィンドウモード"
+  "Windowed": "ウィンドウモード",
+  "Maximize or restore (Windowed only)": "最大化または元に戻す（ウィンドウモードのみ）",
+  "Snap to bottom half (Windowed only)": "下半分にスナップ（ウィンドウモードのみ）",
+  "Snap to left half (Windowed only)": "左半分にスナップ（ウィンドウモードのみ）",
+  "Snap to right half (Windowed only)": "右半分にスナップ（ウィンドウモードのみ）"
 }

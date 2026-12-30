@@ -872,5 +872,19 @@
   "Workspace {number}": "ワークスペース {number}",
   "Keep this workspace tiled": "このワークスペースをタイル配置のままにする",
   "Move and resize windows freely, with title bars": "タイトルバー付きのウィンドウを自由に移動・サイズ変更",
-  "Windowed options": "ウィンドウモードのオプション"
+  "Windowed options": "ウィンドウモードのオプション",
+  "Drag to an edge or corner": "画面の端または隅にドラッグ",
+  "Maximize or restore (Windowed only)": "最大化または元に戻す（ウィンドウモードのみ）",
+  "SUPER + Down": "SUPER + Down",
+  "SUPER + Left": "SUPER + Left",
+  "SUPER + Right": "SUPER + Right",
+  "SUPER + Up": "SUPER + Up",
+  "Show snap layouts when dragging to the top": "上端にドラッグしたときにスナップレイアウトを表示",
+  "Snap Assist": "スナップアシスト",
+  "Snap layouts": "スナップレイアウト",
+  "Snap to bottom half (Windowed only)": "下半分にスナップ（ウィンドウモードのみ）",
+  "Snap to left half (Windowed only)": "左半分にスナップ（ウィンドウモードのみ）",
+  "Snap to right half (Windowed only)": "右半分にスナップ（ウィンドウモードのみ）",
+  "Snap windows": "ウィンドウをスナップ",
+  "Suggest windows to fill the free space": "空き領域に配置するウィンドウを提案"
 }

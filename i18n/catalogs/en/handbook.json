@@ -237,5 +237,9 @@
   "Floating windows, title bars and the dock": "Floating windows, title bars and the dock",
   "Minimize Window": "Minimize Window",
   "Toggle Windowed on this workspace": "Toggle Windowed on this workspace",
-  "Windowed": "Windowed"
+  "Windowed": "Windowed",
+  "Maximize or restore (Windowed only)": "Maximize or restore (Windowed only)",
+  "Snap to bottom half (Windowed only)": "Snap to bottom half (Windowed only)",
+  "Snap to left half (Windowed only)": "Snap to left half (Windowed only)",
+  "Snap to right half (Windowed only)": "Snap to right half (Windowed only)"
 }

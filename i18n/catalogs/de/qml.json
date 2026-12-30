@@ -1451,5 +1451,11 @@
   "gaps corners rounded square shape animations effects tiling scrolling windowed floating title bars minimize maximize dock columns direction focus width": "Abstände Ecken abgerundet eckig Form Animationen Effekte Kacheln Scrollen Spalten Richtung Fokus Breite Fenstermodus schwebend Titelleisten minimieren maximieren Dock",
   "Arrange windows in scrolling columns": "Fenster in scrollbaren Spalten anordnen",
   "Move and resize windows freely, with title bars": "Fenster mit Titelleisten frei verschieben und ihre Größe ändern",
-  "Split windows into tiles": "Fenster als Kacheln anordnen"
+  "Split windows into tiles": "Fenster als Kacheln anordnen",
+  "Show snap layouts when dragging to the top": "Andocklayouts beim Ziehen an den oberen Rand anzeigen",
+  "Snap windows": "Fenster andocken",
+  "Suggest windows to fill the free space": "Fenster für den freien Platz vorschlagen",
+  "Drag to an edge or corner": "An einen Rand oder in eine Ecke ziehen",
+  "Drop on a zone to set the window size and position.": "Lege das Fenster in einer Zone ab, um Größe und Position festzulegen.",
+  "Pick a window for each open zone, or press Esc to stop.": "Wähle für jede freie Zone ein Fenster oder beende die Auswahl mit Esc."
 }

@@ -16,7 +16,7 @@ Por padrão, o Eitr organiza as janelas em mosaico. Abra duas janelas e elas div
 | Minimizar | Cmd + M | Modo janela · SUPER + Ctrl + M |
 | Maximizar | Zoom | Modo janela · Clique duas vezes na barra de título. |
 | Tela cheia | Tela cheia | SUPER + Ctrl + F |
-| Encaixar | Split View | Abra duas janelas no mesmo espaço de trabalho em mosaico. |
+| Encaixar | Split View | No modo janela, arraste até uma borda ou um canto, ou até o topo para escolher uma área. |
 | Áreas de trabalho virtuais | Spaces | SUPER + 2 leva você ao espaço 2. |
 | Explorador de Arquivos | Finder | SUPER + E · Dolphin |
 | Configurações | Ajustes do Sistema | SUPER + , |

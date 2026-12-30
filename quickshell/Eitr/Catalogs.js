@@ -1488,7 +1488,13 @@ var qml = {
     "gaps corners rounded square shape animations effects tiling scrolling windowed floating title bars minimize maximize dock columns direction focus width": "gaps corners rounded square shape animations effects tiling scrolling windowed floating title bars minimize maximize dock columns direction focus width",
     "Arrange windows in scrolling columns": "Arrange windows in scrolling columns",
     "Move and resize windows freely, with title bars": "Move and resize windows freely, with title bars",
-    "Split windows into tiles": "Split windows into tiles"
+    "Split windows into tiles": "Split windows into tiles",
+    "Show snap layouts when dragging to the top": "Show snap layouts when dragging to the top",
+    "Snap windows": "Snap windows",
+    "Suggest windows to fill the free space": "Suggest windows to fill the free space",
+    "Drag to an edge or corner": "Drag to an edge or corner",
+    "Drop on a zone to set the window size and position.": "Drop on a zone to set the window size and position.",
+    "Pick a window for each open zone, or press Esc to stop.": "Pick a window for each open zone, or press Esc to stop."
   },
   "pt_BR": {
     "Eitr and Eitr Light are built in. Switch themes before removing your current Store theme.": "Eitr e Eitr Light vêm integrados. Troque de tema antes de remover o tema atual da loja.",
@@ -2943,7 +2949,13 @@ var qml = {
     "gaps corners rounded square shape animations effects tiling scrolling windowed floating title bars minimize maximize dock columns direction focus width": "espaços cantos arredondados quadrados forma animações efeitos ladrilhos rolagem colunas direção foco largura Modo janela flutuante barras de título minimizar maximizar dock",
     "Arrange windows in scrolling columns": "Organizar janelas em colunas com rolagem",
     "Move and resize windows freely, with title bars": "Mova e redimensione janelas livremente, com barras de título",
-    "Split windows into tiles": "Organizar janelas em ladrilhos"
+    "Split windows into tiles": "Organizar janelas em ladrilhos",
+    "Show snap layouts when dragging to the top": "Mostrar layouts de encaixe ao arrastar para o topo",
+    "Snap windows": "Encaixar janelas",
+    "Suggest windows to fill the free space": "Sugerir janelas para preencher o espaço livre",
+    "Drag to an edge or corner": "Arraste até uma borda ou um canto",
+    "Drop on a zone to set the window size and position.": "Solte em uma área para definir o tamanho e a posição da janela.",
+    "Pick a window for each open zone, or press Esc to stop.": "Escolha uma janela para cada espaço livre ou pressione Esc para encerrar."
   },
   "es": {
     "Eitr and Eitr Light are built in. Switch themes before removing your current Store theme.": "Eitr y Eitr Light vienen incluidos. Cambia de tema antes de eliminar el tema actual de la tienda.",
@@ -4398,7 +4410,13 @@ var qml = {
     "gaps corners rounded square shape animations effects tiling scrolling windowed floating title bars minimize maximize dock columns direction focus width": "separación esquinas redondeadas cuadradas forma animaciones efectos mosaico desplazamiento columnas dirección foco anchura Modo ventana flotante barras de título minimizar maximizar dock",
     "Arrange windows in scrolling columns": "Organizar ventanas en columnas desplazables",
     "Move and resize windows freely, with title bars": "Mover y redimensionar ventanas libremente con barras de título",
-    "Split windows into tiles": "Organizar ventanas en mosaico"
+    "Split windows into tiles": "Organizar ventanas en mosaico",
+    "Show snap layouts when dragging to the top": "Mostrar diseños al arrastrar al borde superior",
+    "Snap windows": "Acoplar ventanas",
+    "Suggest windows to fill the free space": "Sugerir ventanas para llenar el espacio libre",
+    "Drag to an edge or corner": "Arrastra a un borde o a una esquina",
+    "Drop on a zone to set the window size and position.": "Suelta en una zona para ajustar el tamaño y la posición de la ventana.",
+    "Pick a window for each open zone, or press Esc to stop.": "Elige una ventana para cada zona libre o pulsa Esc para terminar."
   },
   "de": {
     "Eitr and Eitr Light are built in. Switch themes before removing your current Store theme.": "Eitr und Eitr Light sind vorinstalliert. Wechsle das Theme, bevor du dein aktuelles Store-Theme entfernst.",
@@ -5853,7 +5871,13 @@ var qml = {
     "gaps corners rounded square shape animations effects tiling scrolling windowed floating title bars minimize maximize dock columns direction focus width": "Abstände Ecken abgerundet eckig Form Animationen Effekte Kacheln Scrollen Spalten Richtung Fokus Breite Fenstermodus schwebend Titelleisten minimieren maximieren Dock",
     "Arrange windows in scrolling columns": "Fenster in scrollbaren Spalten anordnen",
     "Move and resize windows freely, with title bars": "Fenster mit Titelleisten frei verschieben und ihre Größe ändern",
-    "Split windows into tiles": "Fenster als Kacheln anordnen"
+    "Split windows into tiles": "Fenster als Kacheln anordnen",
+    "Show snap layouts when dragging to the top": "Andocklayouts beim Ziehen an den oberen Rand anzeigen",
+    "Snap windows": "Fenster andocken",
+    "Suggest windows to fill the free space": "Fenster für den freien Platz vorschlagen",
+    "Drag to an edge or corner": "An einen Rand oder in eine Ecke ziehen",
+    "Drop on a zone to set the window size and position.": "Lege das Fenster in einer Zone ab, um Größe und Position festzulegen.",
+    "Pick a window for each open zone, or press Esc to stop.": "Wähle für jede freie Zone ein Fenster oder beende die Auswahl mit Esc."
   },
   "fr": {
     "Eitr and Eitr Light are built in. Switch themes before removing your current Store theme.": "Eitr et Eitr Light sont intégrés. Changez de thème avant de supprimer le thème actuel de la boutique.",
@@ -7308,7 +7332,13 @@ var qml = {
     "gaps corners rounded square shape animations effects tiling scrolling windowed floating title bars minimize maximize dock columns direction focus width": "espacements coins arrondis carrés forme animations effets mosaïque défilement colonnes direction focus largeur Mode fenêtré flottant barres de titre réduire agrandir dock",
     "Arrange windows in scrolling columns": "Organiser les fenêtres en colonnes défilantes",
     "Move and resize windows freely, with title bars": "Déplacer et redimensionner librement les fenêtres avec des barres de titre",
-    "Split windows into tiles": "Organiser les fenêtres en mosaïque"
+    "Split windows into tiles": "Organiser les fenêtres en mosaïque",
+    "Show snap layouts when dragging to the top": "Afficher les dispositions en faisant glisser une fenêtre vers le haut",
+    "Snap windows": "Ancrer les fenêtres",
+    "Suggest windows to fill the free space": "Suggérer des fenêtres pour remplir l’espace libre",
+    "Drag to an edge or corner": "Faire glisser vers un bord ou un coin",
+    "Drop on a zone to set the window size and position.": "Relâchez dans une zone pour définir la taille et la position de la fenêtre.",
+    "Pick a window for each open zone, or press Esc to stop.": "Choisissez une fenêtre par zone libre ou appuyez sur Échap pour arrêter."
   },
   "ja": {
     "Eitr and Eitr Light are built in. Switch themes before removing your current Store theme.": "Eitr と Eitr Light は組み込みです。現在のストアテーマを削除するには、先に別のテーマに切り替えてください。",
@@ -8763,7 +8793,13 @@ var qml = {
     "gaps corners rounded square shape animations effects tiling scrolling windowed floating title bars minimize maximize dock columns direction focus width": "間隔 角 丸み 四角 形状 アニメーション エフェクト タイル スクロール 列 方向 フォーカス 幅 ウィンドウモード フローティング タイトルバー 最小化 最大化 ドック",
     "Arrange windows in scrolling columns": "スクロール可能な列にウィンドウを配置",
     "Move and resize windows freely, with title bars": "タイトルバー付きのウィンドウを自由に移動・サイズ変更",
-    "Split windows into tiles": "ウィンドウをタイル状に分割"
+    "Split windows into tiles": "ウィンドウをタイル状に分割",
+    "Show snap layouts when dragging to the top": "上端にドラッグしたときにスナップレイアウトを表示",
+    "Snap windows": "ウィンドウをスナップ",
+    "Suggest windows to fill the free space": "空き領域に配置するウィンドウを提案",
+    "Drag to an edge or corner": "画面の端または隅にドラッグ",
+    "Drop on a zone to set the window size and position.": "領域にドロップするとウィンドウのサイズと位置が決まります。",
+    "Pick a window for each open zone, or press Esc to stop.": "空き領域ごとにウィンドウを選ぶか、Esc で終了します。"
   },
   "zh_CN": {
     "Eitr and Eitr Light are built in. Switch themes before removing your current Store theme.": "Eitr 和 Eitr Light 为内置主题。移除当前商店主题前，请先切换到其他主题。",
@@ -10218,7 +10254,13 @@ var qml = {
     "gaps corners rounded square shape animations effects tiling scrolling windowed floating title bars minimize maximize dock columns direction focus width": "间隙 圆角 圆角 方形 形状 动画 特效 平铺 滚动 列 方向 焦点 宽度 窗口模式 浮动 标题栏 最小化 最大化 快捷栏",
     "Arrange windows in scrolling columns": "按滚动列排列窗口",
     "Move and resize windows freely, with title bars": "自由移动带标题栏的窗口并调整大小",
-    "Split windows into tiles": "将窗口分割平铺"
+    "Split windows into tiles": "将窗口分割平铺",
+    "Show snap layouts when dragging to the top": "拖到顶部时显示贴靠布局",
+    "Snap windows": "贴靠窗口",
+    "Suggest windows to fill the free space": "建议用其他窗口填充空白区域",
+    "Drag to an edge or corner": "拖到屏幕边缘或角落",
+    "Drop on a zone to set the window size and position.": "拖放到区域中即可设置窗口大小和位置。",
+    "Pick a window for each open zone, or press Esc to stop.": "为每个空白区域选择窗口，或按 Esc 结束。"
   },
   "ko": {
     "Eitr and Eitr Light are built in. Switch themes before removing your current Store theme.": "Eitr와 Eitr Light는 기본 제공됩니다. 현재 스토어 테마를 제거하려면 먼저 다른 테마로 바꾸세요.",
@@ -11673,6 +11715,12 @@ var qml = {
     "gaps corners rounded square shape animations effects tiling scrolling windowed floating title bars minimize maximize dock columns direction focus width": "간격 모서리 둥근 사각형 모양 애니메이션 효과 타일링 스크롤 열 방향 포커스 너비 창 모드 플로팅 제목 표시줄 최소화 최대화 독",
     "Arrange windows in scrolling columns": "스크롤 열에 창 정렬",
     "Move and resize windows freely, with title bars": "제목 표시줄이 있는 창을 자유롭게 이동하고 크기 조절",
-    "Split windows into tiles": "창을 타일로 분할"
+    "Split windows into tiles": "창을 타일로 분할",
+    "Show snap layouts when dragging to the top": "위쪽 가장자리로 끌 때 맞춤 레이아웃 표시",
+    "Snap windows": "창 맞춤",
+    "Suggest windows to fill the free space": "빈 공간을 채울 창 제안",
+    "Drag to an edge or corner": "가장자리나 모서리로 끌기",
+    "Drop on a zone to set the window size and position.": "영역에 놓으면 창 크기와 위치가 정해집니다.",
+    "Pick a window for each open zone, or press Esc to stop.": "빈 영역마다 창을 고르거나 Esc를 눌러 종료하세요."
   }
 };

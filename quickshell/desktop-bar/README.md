@@ -997,6 +997,17 @@ four panes per monitor and a thin Quickshell tab strip. Turning it off restores
 the normal bar and effects, spreading windows two per workspace. See the
 [Focus Handbook chapter](handbook/content/focus.md) for keys, monitor behavior and recovery.
 
+### Windowed snapping
+
+The version-matched title bar plugin forwards actual move drags to
+`hypr/windowed-snap.lua`. The compositor computes hit targets, placements and
+free zones with `hypr/snap-geometry.lua`. Only changed previews and invitations
+go over Hyprland socket2 (`eitrsnap`) to the shell's single `SnapOverlay`.
+The overlay follows the pointer output even when that screen has no bar.
+Drag previews take no input. Assist uses the existing Hyprland toplevel model,
+one in-memory frame per visible card and a one-shot, revalidated choice through
+`hyprctl eval`. There is no background reader or cursor timer.
+
 ### Desktop data ownership
 
 One `NetworkService` in the shell supplies every screen, bar layout and Focus

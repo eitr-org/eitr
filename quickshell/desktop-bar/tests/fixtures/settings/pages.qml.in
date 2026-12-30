@@ -76,7 +76,7 @@ ShellRoot {
     system.accountPicture = {name: "Eitr Explorer", initial: "E", path: ""};
     if (pages[current] === "windows/windowed") {
      if (!fixture.find(content, "windowedOptions").visible) throw new Error("Missing Windowed controls");
-     fixture.find(content, "settings-desktop-page").contentY = 0;
+     fixture.find(content, "settings-desktop-page").contentY = 348;
     }
     if (pages[current] === "user") {
      // The crop editor lives in a sheet over the window, never inline on the page.

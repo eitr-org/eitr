@@ -16,7 +16,7 @@ Eitr organiza las ventanas en mosaico de forma predeterminada. Abre dos y compar
 | Minimizar | Cmd + M | Modo ventana · SUPER + Ctrl + M |
 | Maximizar | Zoom | Modo ventana · Haz doble clic en la barra de título. |
 | Pantalla completa | Pantalla completa | SUPER + Ctrl + F |
-| Acoplar | Split View | Abre dos ventanas en el mismo espacio de trabajo en mosaico. |
+| Acoplar | Split View | En modo ventana, arrastra a un borde o esquina, o al borde superior para elegir una zona. |
 | Escritorios virtuales | Spaces | SUPER + 2 te lleva al espacio 2. |
 | Explorador de archivos | Finder | SUPER + E · Dolphin |
 | Configuración | Ajustes del Sistema | SUPER + , |

@@ -237,5 +237,9 @@
   "Floating windows, title bars and the dock": "Ventanas flotantes, barras de título y dock",
   "Minimize Window": "Minimizar ventana",
   "Toggle Windowed on this workspace": "Alternar modo ventana en este espacio",
-  "Windowed": "Modo ventana"
+  "Windowed": "Modo ventana",
+  "Maximize or restore (Windowed only)": "Maximizar o restaurar (solo en modo ventana)",
+  "Snap to bottom half (Windowed only)": "Acoplar en la mitad inferior (solo en modo ventana)",
+  "Snap to left half (Windowed only)": "Acoplar en la mitad izquierda (solo en modo ventana)",
+  "Snap to right half (Windowed only)": "Acoplar en la mitad derecha (solo en modo ventana)"
 }

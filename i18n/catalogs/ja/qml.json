@@ -1451,5 +1451,11 @@
   "gaps corners rounded square shape animations effects tiling scrolling windowed floating title bars minimize maximize dock columns direction focus width": "間隔 角 丸み 四角 形状 アニメーション エフェクト タイル スクロール 列 方向 フォーカス 幅 ウィンドウモード フローティング タイトルバー 最小化 最大化 ドック",
   "Arrange windows in scrolling columns": "スクロール可能な列にウィンドウを配置",
   "Move and resize windows freely, with title bars": "タイトルバー付きのウィンドウを自由に移動・サイズ変更",
-  "Split windows into tiles": "ウィンドウをタイル状に分割"
+  "Split windows into tiles": "ウィンドウをタイル状に分割",
+  "Show snap layouts when dragging to the top": "上端にドラッグしたときにスナップレイアウトを表示",
+  "Snap windows": "ウィンドウをスナップ",
+  "Suggest windows to fill the free space": "空き領域に配置するウィンドウを提案",
+  "Drag to an edge or corner": "画面の端または隅にドラッグ",
+  "Drop on a zone to set the window size and position.": "領域にドロップするとウィンドウのサイズと位置が決まります。",
+  "Pick a window for each open zone, or press Esc to stop.": "空き領域ごとにウィンドウを選ぶか、Esc で終了します。"
 }

@@ -77,4 +77,31 @@ Column {
         available: !WindowedMode.busy
         onToggled: checked => { if (page.context.live) WindowedMode.apply(["autohide", checked ? "on" : "off"]); }
     }
+    ToggleRow {
+        SettingsTarget { objectName: "setting-windows-windowed-snap" }
+        text: Eitr.I18n.tr("Snap windows")
+        description: Eitr.I18n.tr("Drag to an edge or corner")
+        foreground: page.context.foreground; accent: page.context.accent
+        checked: WindowedMode.saved.snap !== false
+        available: !WindowedMode.busy
+        onToggled: checked => { if (page.context.live) WindowedMode.apply(["snap", checked ? "on" : "off"]); }
+    }
+    ToggleRow {
+        SettingsTarget { objectName: "setting-windows-windowed-snaplayouts" }
+        text: Eitr.I18n.tr("Show snap layouts when dragging to the top")
+        description: Eitr.I18n.tr("Drop on a zone to set the window size and position.")
+        foreground: page.context.foreground; accent: page.context.accent
+        checked: WindowedMode.saved.snapLayouts !== false
+        available: !WindowedMode.busy && WindowedMode.saved.snap !== false
+        onToggled: checked => { if (page.context.live) WindowedMode.apply(["snapLayouts", checked ? "on" : "off"]); }
+    }
+    ToggleRow {
+        SettingsTarget { objectName: "setting-windows-windowed-snapassist" }
+        text: Eitr.I18n.tr("Suggest windows to fill the free space")
+        description: Eitr.I18n.tr("Pick a window for each open zone, or press Esc to stop.")
+        foreground: page.context.foreground; accent: page.context.accent
+        checked: WindowedMode.saved.snapAssist !== false
+        available: !WindowedMode.busy
+        onToggled: checked => { if (page.context.live) WindowedMode.apply(["snapAssist", checked ? "on" : "off"]); }
+    }
 }

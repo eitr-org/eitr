@@ -1451,5 +1451,11 @@
   "gaps corners rounded square shape animations effects tiling scrolling windowed floating title bars minimize maximize dock columns direction focus width": "espacements coins arrondis carrés forme animations effets mosaïque défilement colonnes direction focus largeur Mode fenêtré flottant barres de titre réduire agrandir dock",
   "Arrange windows in scrolling columns": "Organiser les fenêtres en colonnes défilantes",
   "Move and resize windows freely, with title bars": "Déplacer et redimensionner librement les fenêtres avec des barres de titre",
-  "Split windows into tiles": "Organiser les fenêtres en mosaïque"
+  "Split windows into tiles": "Organiser les fenêtres en mosaïque",
+  "Show snap layouts when dragging to the top": "Afficher les dispositions en faisant glisser une fenêtre vers le haut",
+  "Snap windows": "Ancrer les fenêtres",
+  "Suggest windows to fill the free space": "Suggérer des fenêtres pour remplir l’espace libre",
+  "Drag to an edge or corner": "Faire glisser vers un bord ou un coin",
+  "Drop on a zone to set the window size and position.": "Relâchez dans une zone pour définir la taille et la position de la fenêtre.",
+  "Pick a window for each open zone, or press Esc to stop.": "Choisissez une fenêtre par zone libre ou appuyez sur Échap pour arrêter."
 }

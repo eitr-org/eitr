@@ -21,14 +21,19 @@ local function source(window)
     end
 end
 
-local function workarea(monitor)
-    local width, height = monitor.width, monitor.height
-    if monitor.transform % 2 == 1 then width, height = height, width end
-    local edges = monitor.reserved
-    local left, top = edges.left or edges[1] or 0, edges.top or edges[2] or 0
-    return monitor.x + left, monitor.y + top,
-        math.floor(width / monitor.scale) - left - (edges.right or edges[3] or 0),
-        math.floor(height / monitor.scale) - top - (edges.bottom or edges[4] or 0)
+local workarea
+
+local function maximized_tag(window)
+    for _, value in ipairs(window.tags or {}) do
+        if value:sub(1, #maximized) == maximized then return value end
+    end
+end
+
+local function release_tags(window)
+    for _, value in ipairs(window.tags or {}) do
+        if value:match("^eitr%-snapped%-") or value:match("^eitr%-maximized%-") then tag(window, "-" .. value) end
+    end
+    tag(window, "-" .. owned)
 end
 
 local function geometry(window, fresh, cascade, bar)
@@ -106,15 +111,15 @@ local function maximize(bar, window)
         unmaximize(window)
         window = hl.get_window("address:" .. window.address) or window
     end
-    for _, value in ipairs(window.tags or {}) do
-        local saved = value:sub(1, #maximized) == maximized and value:sub(#maximized + 1)
-        if saved then
-            local box = {}
-            for number in saved:gmatch("m?%d+") do table.insert(box, tonumber((number:gsub("^m", "-")))) end
-            tag(window, "-" .. value)
-            if #box == 4 then place(window, box) end
-            return
+    local value = maximized_tag(window)
+    if value then
+        local box = {}
+        for number in value:sub(#maximized + 1):gmatch("m?%d+") do
+            table.insert(box, tonumber((number:gsub("^m", "-"))))
         end
+        tag(window, "-" .. value)
+        if #box == 4 then place(window, box) end
+        return
     end
     local at, size = window.at, window.size
     local box = {at.x or at[1], at.y or at[2], size.x or size[1], size.y or size[2]}
@@ -124,7 +129,7 @@ local function maximize(bar, window)
     place(window, {left, top + bar, width, height - bar})
 end
 
-local function install(settings, bar)
+local function install(settings, bar, paths, layout)
     local exceptions, cascade = {}, {}
     -- The title bar marks the window in front, so Windowed windows need no focus border.
     hl.window_rule({name = "eitr-windowed-no-border", match = {tag = owned}, border_size = 0})
@@ -168,14 +173,14 @@ local function install(settings, bar)
             place(window, box)
         end
         for _, window in ipairs(release) do
-            tag(window, "-" .. owned)
+            release_tags(window)
             float(window, false)
         end
         restoring = true
         for _, window in ipairs(hidden) do
             restore(window, false)
             if window.workspace and (window.workspace.id or 0) > 0 and has(window, owned) then
-                tag(window, "-" .. owned)
+                release_tags(window)
                 float(window, false)
             end
         end
@@ -211,10 +216,18 @@ local function install(settings, bar)
     hl.on("window.pin", function(window)
         if window and has(window, owned) and not window.pinned then reconcile() end
     end)
-    return {minimize = minimize, maximize = function() maximize(bar) end, restore = function(address)
+    local actions = {minimize = minimize, maximize = function() maximize(bar) end, restore = function(address)
         local window = hl.get_window("address:" .. address)
         if window and window.mapped then restore(window, true) end
     end}
+    local bars = hl.plugin.hyprbars
+    if settings.enabled and settings.verified and bar > 0 and bars and bars.snap_watch and bars.snap_watch() then
+        actions.snap = dofile(paths.code("hypr/windowed-snap.lua"))(layout, settings, bar, {
+            enabled = enabled, owned = function(window) return has(window, owned) end,
+            tag = tag, place = place, maximize = actions.maximize, maximized = maximized_tag,
+        })
+    end
+    return actions
 end
 
 return function(paths, quote, focus, rounding)
@@ -238,5 +251,7 @@ return function(paths, quote, focus, rounding)
         local ok, result = pcall(dofile(paths.code("hypr/windowed-bars.lua")), settings, rounding)
         if ok then height = result else print("Windowed title bars: " .. tostring(result)) end
     end
-    return install(settings, height)
+    local layout = dofile(paths.code("hypr/snap-geometry.lua"))
+    workarea = layout.workarea
+    return install(settings, height, paths, layout)
 end

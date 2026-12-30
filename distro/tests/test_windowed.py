@@ -38,7 +38,8 @@ class WindowedTests(unittest.TestCase):
         mode.main(["on", "--workspace", "12"])
         mode.main(["buttons", "mac"])
         mode.main(["autohide", "on"])
-        self.assertEqual(mode.preferences(), dict(desktop=False, exceptions=[12], buttons="mac", autoHide=True))
+        self.assertEqual(mode.preferences(), dict(desktop=False, exceptions=[12], buttons="mac", autoHide=True,
+                                                  snap=True, snapLayouts=True, snapAssist=True))
         for arguments, expected in [([], "on"), (["--desktop"], "off"), (["--workspace", "12"], "on")]:
             with redirect_stdout(StringIO()) as output:
                 mode.main(["status", *arguments])
@@ -51,6 +52,19 @@ class WindowedTests(unittest.TestCase):
         self.assertFalse(mode.active(mode.preferences()))
         self.assertEqual(mode.preferences()["buttons"], "mac")
         self.hypr.run.assert_called_with("reload", "config-only")
+
+    def test_snap_switches_are_independent_and_default_on(self):
+        self.assertTrue(all(mode.preferences()[option] for option in mode.SNAP_OPTIONS))
+        for option in mode.SNAP_OPTIONS:
+            mode.main([option, "off"])
+        self.hypr.run.assert_not_called()
+        mode.main(["on", "--workspace", "3"])
+        mode.main(["snapAssist", "on"])
+        self.hypr.run.assert_called_with("reload", "config-only")
+        result = mode.projection(mode.preferences())
+        self.assertTrue(result["snapAssist"])
+        self.assertFalse(result["snap"] or result["snapLayouts"])
+        self.assertTrue(mode.selected(mode.preferences(), 3))
 
     def test_public_command_read_only_and_rejects_invalid_scope(self):
         for args, code in [(["status"], 0), (["on", "--workspace", "0"], 2),

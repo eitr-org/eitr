@@ -91,6 +91,7 @@ ShellRoot {
     readonly property var _focusTimerRef: FocusTimer
     LiveWallpaper {}
     ScreenshotPins { id: pins; foreground: shell.fg; background: shell.barBackground() }
+    SnapOverlay { foreground: shell.fg; background: shell.barBackground(); accent: shell.activeBg }
     BeautifyWindow { id: beautify; foreground: shell.fg; background: shell.barBackground(); accent: shell.activeBg }
     PluginDesktop {
         id: pluginDesktop
@@ -111,8 +112,7 @@ ShellRoot {
         foreground: shell.fg; background: shell.workspaceMenuBg; accent: shell.activeBg
     }
     ReloadErrorPopup {
-        foreground: shell.fg
-        background: shell.barBackground()
+        foreground: shell.fg; background: shell.barBackground()
         targetScreen: shell.targetScreens()[0] || null
         barEdge: shell.barEdge
     }

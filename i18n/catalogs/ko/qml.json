@@ -1451,5 +1451,11 @@
   "gaps corners rounded square shape animations effects tiling scrolling windowed floating title bars minimize maximize dock columns direction focus width": "간격 모서리 둥근 사각형 모양 애니메이션 효과 타일링 스크롤 열 방향 포커스 너비 창 모드 플로팅 제목 표시줄 최소화 최대화 독",
   "Arrange windows in scrolling columns": "스크롤 열에 창 정렬",
   "Move and resize windows freely, with title bars": "제목 표시줄이 있는 창을 자유롭게 이동하고 크기 조절",
-  "Split windows into tiles": "창을 타일로 분할"
+  "Split windows into tiles": "창을 타일로 분할",
+  "Show snap layouts when dragging to the top": "위쪽 가장자리로 끌 때 맞춤 레이아웃 표시",
+  "Snap windows": "창 맞춤",
+  "Suggest windows to fill the free space": "빈 공간을 채울 창 제안",
+  "Drag to an edge or corner": "가장자리나 모서리로 끌기",
+  "Drop on a zone to set the window size and position.": "영역에 놓으면 창 크기와 위치가 정해집니다.",
+  "Pick a window for each open zone, or press Esc to stop.": "빈 영역마다 창을 고르거나 Esc를 눌러 종료하세요."
 }

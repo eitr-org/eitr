@@ -190,6 +190,14 @@
     }
   },
   {
+    "text": "Maximize or restore (Windowed only)",
+    "subtext": "SUPER + Up",
+    "icon": "󰖲",
+    "actions": {
+      "open": "hyprctl eval 'if eitr_windowed and eitr_windowed.snap then eitr_windowed.snap.key(\"Up\") end'"
+    }
+  },
+  {
     "text": "Minimize Window",
     "subtext": "SUPER + Ctrl + M",
     "icon": "󰖲",
@@ -307,6 +315,30 @@
     "icon": "󰒓",
     "actions": {
       "open": "eitr-shell desktop-bar ipc call -- settings toggle"
+    }
+  },
+  {
+    "text": "Snap to bottom half (Windowed only)",
+    "subtext": "SUPER + Down",
+    "icon": "󰖲",
+    "actions": {
+      "open": "hyprctl eval 'if eitr_windowed and eitr_windowed.snap then eitr_windowed.snap.key(\"Down\") end'"
+    }
+  },
+  {
+    "text": "Snap to left half (Windowed only)",
+    "subtext": "SUPER + Left",
+    "icon": "󰖲",
+    "actions": {
+      "open": "hyprctl eval 'if eitr_windowed and eitr_windowed.snap then eitr_windowed.snap.key(\"Left\") end'"
+    }
+  },
+  {
+    "text": "Snap to right half (Windowed only)",
+    "subtext": "SUPER + Right",
+    "icon": "󰖲",
+    "actions": {
+      "open": "hyprctl eval 'if eitr_windowed and eitr_windowed.snap then eitr_windowed.snap.key(\"Right\") end'"
     }
   },
   {

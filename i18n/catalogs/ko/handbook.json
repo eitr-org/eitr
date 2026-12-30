@@ -237,5 +237,9 @@
   "Floating windows, title bars and the dock": "플로팅 창, 제목 표시줄과 독",
   "Minimize Window": "창 최소화",
   "Toggle Windowed on this workspace": "이 작업 공간의 창 모드 전환",
-  "Windowed": "창 모드"
+  "Windowed": "창 모드",
+  "Maximize or restore (Windowed only)": "최대화 또는 복원(창 모드 전용)",
+  "Snap to bottom half (Windowed only)": "아래쪽 절반에 맞춤(창 모드 전용)",
+  "Snap to left half (Windowed only)": "왼쪽 절반에 맞춤(창 모드 전용)",
+  "Snap to right half (Windowed only)": "오른쪽 절반에 맞춤(창 모드 전용)"
 }
