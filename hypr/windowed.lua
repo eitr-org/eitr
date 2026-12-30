@@ -219,6 +219,20 @@ local function install(settings, bar, paths, layout)
     hl.on("window.pin", function(window)
         if window and has(window, owned) and not window.pinned then reconcile() end
     end)
+    -- Borders resize windows only where Windowed floats them; tiled layouts keep SUPER + right drag.
+    local border_resize
+    local function follow_border_resize()
+        local monitor = hl.get_active_monitor()
+        local workspace = monitor and monitor.active_workspace
+        local wanted = workspace ~= nil and (workspace.id or 0) > 0 and enabled(workspace.id)
+        if wanted ~= border_resize then
+            border_resize = wanted
+            hl.config({general = {resize_on_border = wanted}})
+        end
+    end
+    hl.on("workspace.active", follow_border_resize)
+    hl.on("monitor.focused", follow_border_resize)
+    follow_border_resize()
     local actions = {minimize = minimize, maximize = function() maximize(bar) end, restore = function(address)
         local window = hl.get_window("address:" .. address)
         if window and window.mapped then restore(window, true) end

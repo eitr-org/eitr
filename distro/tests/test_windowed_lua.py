@@ -61,7 +61,9 @@ hl={on=function(name,callback) events[name]=callback end,
     get_active_window=function() return active end,
     get_window=function(address) for _,win in ipairs(windows) do if "address:"..win.address==address then return win end end end,
     get_windows=function() return windows end,
-    config=function(data) style=data.plugin.hyprbars end,
+    config=function(data) if data.plugin then style=data.plugin.hyprbars end
+        if data.general then border_resize=data.general.resize_on_border end end,
+    get_active_monitor=function() return {active_workspace=shown} end,
     exec_cmd=function(command) table.insert(launched,command) end,
     plugin={load=function(path) loaded=path end,hyprbars={add_button=function(data) table.insert(buttons,data) end}},
     window_rule=function(data) table.insert(rules,data) end,
@@ -80,7 +82,13 @@ local function reload(enabled,verified)
     events["config.reloaded"]()
     return actions
 end
+shown={id=1}
 local actions=reload(true,true)
+assert(border_resize==false,"tiling workspaces keep border resizing off")
+shown={id=2}; events["workspace.active"](shown)
+assert(border_resize==true,"Windowed workspaces resize from borders")
+shown={id=1}; events["monitor.focused"]()
+assert(border_resize==false,"focusing a tiling monitor turns it off again")
 assert(launched[1]:match("eitr_windowed.py.* frames$"),"frames run on every load")
 assert(loaded and #buttons==3 and style.bar_buttons_alignment=="left")
 assert(buttons[1].size==14 and style.icon_on_hover==true and style.inactive_button_color ~= nil)

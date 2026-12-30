@@ -3,8 +3,8 @@
 The main windows of Windows apps follow the workspace layout. Dialogs and popups float.
 
 Windows apps maximize within the focused monitor’s usable area and request a repaint
-after Windows confirms a move or resize. Drag a border to resize floating or tiled
-windows, including Windows apps and windows with title bars.
+after Windows confirms a move or resize. On Windowed workspaces, drag a border to
+resize any window, including Windows apps; tiling and scrolling layouts keep SUPER + right drag.
 
 Windows apps use Eitr’s FreeRDP X11 client to send one move after a drag settles,
 compensate for invisible Windows borders and request a repaint when reconnecting.
