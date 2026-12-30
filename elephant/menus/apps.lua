@@ -117,17 +117,22 @@ function GetEntries()
                     table.insert(keywords, app.GenericName)
                 end
 
+                local is_windows_app = id:match("^eitr%-windows%-app%-.+%.desktop$") ~= nil
+                local actions = {
+                    open = shell_quote(paths.code("walker/bin/app-launch")) .. " --desktop " .. shell_quote(id),
+                }
+                if not is_windows_app then
+                    actions.app_uninstall = "python3 " .. shell_quote(paths.code("walker/scripts/actions/install/software.py")) .. " uninstall " .. shell_quote(path)
+                end
+
                 table.insert(entries, {
                     Text = app.Name,
                     Subtext = app.GenericName or app.Comment or id,
                     Value = path,
                     Icon = app.Icon or "application-x-executable",
                     Keywords = keywords,
-                    Translate = id ~= "eitr-windows.desktop",
-                    Actions = {
-                        open = shell_quote(paths.code("walker/bin/app-launch")) .. " --desktop " .. shell_quote(id),
-                        app_uninstall = "python3 " .. shell_quote(paths.code("walker/scripts/actions/install/software.py")) .. " uninstall " .. shell_quote(path),
-                    },
+                    Translate = id ~= "eitr-windows.desktop" and not is_windows_app,
+                    Actions = actions,
                 })
             end
         end

@@ -78,7 +78,7 @@ ShellRoot {
         source = catalog.replace('var settings =', 'var Catalog = {settings:').replace('];', ']};') + source
         script = source + '''
 const assert = require('node:assert/strict');
-assert.equal(pages.length, 22);
+assert.equal(pages.length, 23);
 assert(!pages.some(page => ["themes", "plugins"].includes(page.id)));
 assert(pages.every(page => page.rune && page.description));
 assert.equal(pages[0].id, 'system');
@@ -87,7 +87,7 @@ assert.equal(new Set(pages.map(page => page.id)).size, pages.length);
 assert.equal(filter('cpu', text => text)[0].id, 'system');
 assert.equal(filter('nothing matches', text => text).length, 0);
 assert.equal(filter('profile avatar', text => text)[0].id, 'system');
-for (const [keyword, page] of [['gaps', 'windows'], ['cursor', 'appearance'], ['dnd', 'notifications'], ['rotation', 'displays'], ['wifi', 'connections'], ['workspaces', 'windows'], ['pdf', 'default-apps'], ['kernel', 'about'], ['password change', 'user'], ['sunshine', 'streaming'], ['moonlight', 'streaming'], ['remote game', 'streaming'], ['fido', 'security']]) assert.equal(filter(keyword, text => text)[0].id, page);
+for (const [keyword, page] of [['gaps', 'windows'], ['cursor', 'appearance'], ['dnd', 'notifications'], ['rotation', 'displays'], ['wifi', 'connections'], ['workspaces', 'windows'], ['pdf', 'default-apps'], ['remoteapp', 'windows-vm'], ['kernel', 'about'], ['password change', 'user'], ['sunshine', 'streaming'], ['moonlight', 'streaming'], ['remote game', 'streaming'], ['fido', 'security']]) assert.equal(filter(keyword, text => text)[0].id, page);
 assert.equal(resolve('network/bluetooth').page, 'connections');
 assert.equal(entry('network').id, 'connections');
 assert.equal(searchDestination('appearance', 'puntero', text => text === 'Cursor family' ? 'Familia del puntero' : text), 'appearance/fonts');
@@ -312,7 +312,7 @@ QtObject {
                 for diagnostic in ('TypeError:', 'ReferenceError:', 'Unable to assign', 'Binding loop', 'Error:', 'Required property'):
                     self.assertNotIn(diagnostic, output)
                 for page in ('appearance', 'bar', 'bar-icons', 'windows', 'windows-windowed', 'lockscreen', 'notifications', 'focus',
-                             'displays', 'sound', 'connections', 'input', 'keybinds', 'window-rules', 'default-apps', 'user', 'user-manage', 'user-users', 'security', 'assistants', 'updates', 'backup', 'check-pc', 'about'):
+                             'displays', 'sound', 'connections', 'input', 'keybinds', 'window-rules', 'default-apps', 'windows-vm', 'user', 'user-manage', 'user-users', 'security', 'assistants', 'updates', 'backup', 'check-pc', 'about'):
                     self.assertTrue((output_folder / f'{theme}-{page}.png').is_file(), page)
 
     def test_user_picture_sheet_and_overview_avatar(self):

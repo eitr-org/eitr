@@ -103,14 +103,8 @@ _XKB_TO_KEYBOARD = {
 }
 
 _RESERVED_USERNAMES = frozenset({
-    "administrator",
-    "guest",
-    "defaultaccount",
-    "wdagutilityaccount",
-    "con",
-    "prn",
-    "aux",
-    "nul",
+    "administrator", "guest", "defaultaccount", "wdagutilityaccount",
+    "con", "prn", "aux", "nul",
     *(f"com{index}" for index in range(1, 10)),
     *(f"lpt{index}" for index in range(1, 10)),
 })
@@ -337,6 +331,13 @@ def time_zone_script():
     return f'tzutil /s "{name}"\r\n' if name else ""
 
 
+def oem_install_script():
+    """Time zone plus RemoteApp registry keys applied during unattended Windows setup."""
+    from .apps import remoteapp_reg_commands
+
+    return time_zone_script() + remoteapp_reg_commands()
+
+
 def write_settings(settings, base=None):
     """Validate and save config.json and compose.yml; the container reads them at its next start."""
     root = Path(base) if base else data_dir()
@@ -355,9 +356,8 @@ def write_settings(settings, base=None):
         "keyboard": str(settings["keyboard"]),
         "shared_dir": str(settings["shared_dir"]),
         "idle_minutes": int(settings.get("idle_minutes", DEFAULT_IDLE_MINUTES)),
+        "remoteapp_enabled": bool(settings.get("remoteapp_enabled", False)),
     }
-    # Compose first: config.json is what every reader trusts, so it changes only once
-    # the container definition already matches it.
     write_private(compose_path(root), render_compose(safe_settings))
     write_private(config_path(root), json.dumps(safe_settings, ensure_ascii=False, indent=2) + "\n")
     return safe_settings
@@ -373,10 +373,10 @@ def write_installation(settings, password, base=None):
     Path(settings["shared_dir"]).mkdir(parents=True, exist_ok=True)
     if str(settings["edition"]) not in VALID_EDITIONS:
         raise ValueError(f"Unsupported Windows edition: {settings['edition']}")
-    write_private(root / "oem/install.bat", time_zone_script())
+    write_private(root / "oem/install.bat", oem_install_script())
     write_private(password_path(root), password + "\n")
     write_private(env_path(root), f"PASSWORD={password}\n")
-    return write_settings(settings, root)
+    return write_settings(dict(settings, remoteapp_enabled=settings.get("remoteapp_enabled", True)), root)
 
 
 def load_config(base=None):

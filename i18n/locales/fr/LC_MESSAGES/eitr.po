@@ -88,6 +88,9 @@ msgstr "  vous connecter, puis affiche les comptes et rôles disponibles."
 msgid "  same host never share a keyring entry. Never share that directory."
 msgstr "  même serveur ne partagent donc jamais une entrée du trousseau. Ne partagez jamais ce dossier."
 
+msgid "'{path}' is outside the Windows shared folder ({shared}). Move or copy it into {shared} to open it in a Windows app."
+msgstr "« {path} » est en dehors du dossier partagé Windows ({shared}). Déplacez-le ou copiez-le dans {shared} pour l'ouvrir dans une application Windows."
+
 msgid "'{spoken}' is not a time: try 10m, 1h30m or 18:30."
 msgstr "'{spoken}' n’est pas une heure valide : essayez 10m, 1h30m ou 18:30."
 
@@ -135,6 +138,9 @@ msgstr "Un point de réinitialisation d’usine existe déjà ; il n’est jamai
 
 msgid "A file such as ~/Pictures/lake.jpg, or an https address. Eitr downloads it (up to 50 MB) and checks that it is a picture."
 msgstr "Un fichier comme ~/Pictures/lake.jpg ou une adresse https. Eitr le télécharge (jusqu’à 50 Mo) et vérifie qu’il s’agit d’une image."
+
+msgid "A full Windows desktop session is already open. Close the Windows desktop window first, or pass --close-desktop to switch to app windows."
+msgstr "Une session complète du bureau Windows est déjà ouverte. Fermez d'abord la fenêtre du bureau Windows ou passez --close-desktop pour basculer vers les fenêtres d'applications."
 
 msgid "A graphics card has no driver, so the screen may be slow or limited; run System Update, restart, and report a problem if it stays."
 msgstr "Une carte graphique n’a pas de pilote, l’écran peut donc être lent ou limité ; lancez la Mise à jour du système, redémarrez et signalez un problème si cela persiste."
@@ -399,6 +405,12 @@ msgstr "Services d’applications"
 
 msgid "App clients"
 msgstr "Clients d’application"
+
+msgid "App identifier"
+msgstr "Identifiant de l'application"
+
+msgid "App identifier from 'eitr-windows apps list'"
+msgstr "Identifiant d'application issu de 'eitr-windows apps list'"
 
 msgid "App settings"
 msgstr "Réglages d’applications"
@@ -960,6 +972,15 @@ msgstr "Client"
 
 msgid "Close OBS once so Eitr can turn on its WebSocket, then try again"
 msgstr "Fermez OBS une fois pour qu’Eitr active WebSocket, puis réessayez"
+
+msgid "Close an open Windows desktop session before launching the app"
+msgstr "Fermer une session ouverte du bureau Windows avant de lancer l'application"
+
+msgid "Close an open Windows desktop session before scanning"
+msgstr "Fermer une session ouverte du bureau Windows avant la recherche"
+
+msgid "Close open Windows app windows before opening the full desktop"
+msgstr "Fermer les fenêtres d'applications Windows ouvertes avant d'ouvrir le bureau complet"
 
 msgid "Close the window to disconnect."
 msgstr "Fermez la fenêtre pour vous déconnecter."
@@ -1609,6 +1630,15 @@ msgstr "IP élastiques"
 msgid "Empty values and control characters are not allowed"
 msgstr "Les valeurs vides et les caractères de contrôle sont interdits"
 
+msgid "Enable Windows apps (RemoteApp) on an existing install"
+msgstr "Activer les applications Windows (RemoteApp) sur une installation existante"
+
+msgid "Enable, discover and manage Windows apps"
+msgstr "Activer, détecter et gérer les applications Windows"
+
+msgid "Enabled"
+msgstr "Activé"
+
 msgid "Enabled for: {services}"
 msgstr "Activé pour : {services}"
 
@@ -1816,6 +1846,12 @@ msgstr "Gestionnaire de fichiers"
 msgid "File or folder to restore (for example ~/Documents/report.odt)"
 msgstr "Fichier ou dossier à restaurer (par exemple ~/Documents/report.odt)"
 
+msgid "File path cannot be empty."
+msgstr "Le chemin du fichier ne peut pas être vide."
+
+msgid "File path contains invalid characters."
+msgstr "Le chemin du fichier contient des caractères non valides."
+
 msgid "Files: {count} ({size} uncompressed)"
 msgstr "Fichiers : {count} ({size} non compressés)"
 
@@ -1905,6 +1941,9 @@ msgstr "Format"
 
 msgid "Found in your Git configuration"
 msgstr "Trouvé dans votre configuration Git"
+
+msgid "Found {count} Windows apps."
+msgstr "{count} applications Windows trouvées."
 
 msgid "Free space: {free}"
 msgstr "Espace libre : {free}"
@@ -2019,6 +2058,12 @@ msgstr "Avez-vous défini l’identifiant et le mot de passe Sunshine dans le na
 
 msgid "Helpers only read: they cannot change files or run commands."
 msgstr "Les assistants sollicités lisent seulement : ils ne peuvent ni modifier des fichiers ni exécuter des commandes."
+
+msgid "Hidden '{name}' from the launcher."
+msgstr "« {name} » masquée du lanceur."
+
+msgid "Hide a Windows app from the launcher"
+msgstr "Masquer une application Windows du lanceur"
 
 msgid "Home snapshots are off, and the existing ones were deleted. The excluded folders stay as they are."
 msgstr "Les instantanés des dossiers personnels sont désactivés et les instantanés existants ont été supprimés. Les dossiers exclus restent inchangés."
@@ -2554,6 +2599,9 @@ msgstr "Derniers flux de journaux"
 msgid "Launch interactive terminal backup/restore wizard"
 msgstr "Lancer l’assistant interactif de sauvegarde/restauration"
 
+msgid "Launch one Windows app as its own window"
+msgstr "Lancer une application Windows dans sa propre fenêtre"
+
 msgid "Left"
 msgstr "Gauche"
 
@@ -2589,6 +2637,9 @@ msgstr "Lister les buckets"
 
 msgid "List clusters"
 msgstr "Lister les clusters"
+
+msgid "List detected Windows apps"
+msgstr "Lister les applications Windows détectées"
 
 msgid "List repositories"
 msgstr "Lister les dépôts"
@@ -2781,6 +2832,9 @@ msgstr "Aucune adresse Tailscale"
 
 msgid "No WiFi backend is running"
 msgstr "Aucun service WiFi n’est actif"
+
+msgid "No Windows apps found yet. Run 'eitr-windows apps refresh' while Windows is running."
+msgstr "Aucune application Windows trouvée. Exécutez 'eitr-windows apps refresh' pendant que Windows est en cours d'exécution."
 
 msgid "No account named {user}"
 msgstr "Aucun compte nommé {user}"
@@ -3079,6 +3133,9 @@ msgstr "L’opacité doit être entre 0.2 et 1.0"
 msgid "Open Console"
 msgstr "Ouvrir la console"
 
+msgid "Open File Explorer > This PC > Windows on <computer name>, double-click 'Enable Windows Apps.cmd', and accept the Administrator prompt."
+msgstr "Ouvrez Explorateur de fichiers > Ce PC > Windows sur <nom de l’ordinateur>, double-cliquez sur « Enable Windows Apps.cmd » et acceptez l'invite administrateur."
+
 msgid "Open directly into create or restore"
 msgstr "Ouvrir directement en création ou restauration"
 
@@ -3090,6 +3147,9 @@ msgstr "Ouvrir l’image"
 
 msgid "Open it from Plugins > Installed Plugins."
 msgstr "Ouvrez-le depuis Plugins > Plugins installés."
+
+msgid "Open the Windows desktop after placing the setup script in the shared folder"
+msgstr "Ouvrir le bureau Windows après avoir placé le script de configuration dans le dossier partagé"
 
 msgid "Open the full Windows desktop (or set up Windows if not installed)"
 msgstr "Ouvrir le bureau Windows complet (ou configurer Windows s'il n'est pas installé)"
@@ -3114,6 +3174,9 @@ msgstr "Option 1 (Docker système — note : le groupe docker équivaut aux droi
 
 msgid "Option 2 (rootless Docker — no root-equivalent group):"
 msgstr "Option 2 (Docker sans root — aucun groupe équivalent à root) :"
+
+msgid "Optional Linux files inside the shared folder"
+msgstr "Fichiers Linux facultatifs dans le dossier partagé"
 
 msgid "Optional display name."
 msgstr "Nom affiché facultatif."
@@ -3259,6 +3322,9 @@ msgstr "Image"
 msgid "Pin on screen"
 msgstr "Épingler à l’écran"
 
+msgid "Placed '{script}' in your shared Windows folder."
+msgstr "« {script} » a été placé dans votre dossier partagé Windows."
+
 msgid "Play recording"
 msgstr "Lire l’enregistrement"
 
@@ -3370,6 +3436,12 @@ msgstr "Appuyez sur Échap pour fermer."
 msgid "Primary IPs"
 msgstr "IP principales"
 
+msgid "Print apps as JSON"
+msgstr "Afficher les applications en JSON"
+
+msgid "Print discovered apps as JSON"
+msgstr "Afficher les applications détectées en JSON"
+
 msgid "Print manifest as JSON"
 msgstr "Afficher le manifeste en JSON"
 
@@ -3381,6 +3453,9 @@ msgstr "Afficher le résultat en JSON"
 
 msgid "Print status as JSON"
 msgstr "Afficher l’état en JSON"
+
+msgid "Print summary as JSON"
+msgstr "Afficher le résumé en JSON"
 
 msgid "Private SSH key"
 msgstr "Clé SSH privée"
@@ -3492,6 +3567,9 @@ msgstr "Recette désactivée par la politique : {name}"
 
 msgid "Recipe {name} requires an AUR build or an interactive per-user installer; use a stick package instead"
 msgstr "La recette {name} exige une compilation AUR ou un installateur utilisateur interactif ; utilisez un paquet sur la clé"
+
+msgid "Record RemoteApp as enabled after applying the registry keys manually"
+msgstr "Enregistrer RemoteApp comme activé après avoir appliqué les clés de registre manuellement"
 
 msgid "Recording saved"
 msgstr "Enregistrement sauvegardé"
@@ -3928,6 +4006,9 @@ msgstr "Enregistré. Windows utilisera les nouvelles ressources au prochain dém
 msgid "Saving the factory reset point"
 msgstr "Enregistrement du point de réinitialisation d’usine"
 
+msgid "Scan Windows for installed apps and icons"
+msgstr "Rechercher les applications et icônes installées dans Windows"
+
 msgid "Scheduling mirror ranking"
 msgstr "Planification du classement des miroirs"
 
@@ -4090,8 +4171,8 @@ msgstr "Le partage de l’écran de connexion est désactivé."
 msgid "Shared folder: {shared}"
 msgstr "Dossier partagé : {shared}"
 
-msgid "Shared folder: {shared} (mounted as drive Z: inside Windows)."
-msgstr "Dossier partagé : {shared} (monté en lecteur Z: dans Windows)."
+msgid "Shared folder: {shared} (File Explorer > This PC > Windows on <computer name>)."
+msgstr "Dossier partagé : {shared} (Explorateur de fichiers > Ce PC > Windows sur <nom de l’ordinateur>)."
 
 msgid "Shared numbers"
 msgstr "Numéros partagés"
@@ -4132,17 +4213,26 @@ msgstr "Les raccourcis suivent ~/.config/freerdp/sdl-freerdp.json."
 msgid "Show Windows installation and runtime status"
 msgstr "Afficher l'état d'installation et d'exécution de Windows"
 
+msgid "Show a Windows app in the launcher"
+msgstr "Afficher une application Windows dans le lanceur"
+
 msgid "Show above windows"
 msgstr "Afficher au-dessus des fenêtres"
 
 msgid "Show behind windows"
 msgstr "Afficher derrière les fenêtres"
 
+msgid "Show combined Windows and apps status"
+msgstr "Afficher l'état combiné de Windows et des applications"
+
 msgid "Show it with"
 msgstr "Afficher avec"
 
 msgid "Show last backup and available undo points"
 msgstr "Afficher la dernière sauvegarde et les points d’annulation"
+
+msgid "Shown '{name}' in the launcher."
+msgstr "« {name} » affichée dans le lanceur."
 
 msgid "Sign In"
 msgstr "Se connecter"
@@ -4314,6 +4404,9 @@ msgstr "Démarrer le conteneur Windows"
 
 msgid "Starting"
 msgstr "Démarrage"
+
+msgid "Starting Windows to open {app}."
+msgstr "Démarrage de Windows pour ouvrir {app}."
 
 msgid "Starting Windows..."
 msgstr "Démarrage de Windows..."
@@ -4942,6 +5035,9 @@ msgstr "Utilisez le format HH:MM (00:00-23:59)"
 msgid "Timed out waiting for Windows RDP on {address}."
 msgstr "Délai dépassé en attendant Windows RDP sur {address}."
 
+msgid "Timed out waiting for Windows app discovery. Sign out of the Windows desktop and make sure RemoteApp is enabled in Windows."
+msgstr "Délai dépassé pendant la détection des applications Windows. Déconnectez-vous du bureau Windows et vérifiez que RemoteApp est activé dans Windows."
+
 msgid "Timezone not detected yet: {error}"
 msgstr "Fuseau horaire pas encore détecté : {error}"
 
@@ -5136,6 +5232,9 @@ msgstr "Touche Hyprland inconnue : {key}"
 
 msgid "Unknown Store item type"
 msgstr "Type d’élément Store inconnu"
+
+msgid "Unknown Windows app '{app_id}'. Run 'eitr-windows apps refresh' to update the list."
+msgstr "Application Windows inconnue « {app_id} ». Exécutez 'eitr-windows apps refresh' pour mettre à jour la liste."
 
 msgid "Unknown account"
 msgstr "Compte inconnu"
@@ -5521,6 +5620,27 @@ msgstr "Configuration de Windows"
 msgid "Windows account username"
 msgstr "Nom d'utilisateur du compte Windows"
 
+msgid "Windows app discovery failed: {detail}"
+msgstr "Échec de la détection des applications Windows : {detail}"
+
+msgid "Windows apps (RemoteApp) are enabled."
+msgstr "Les applications Windows (RemoteApp) sont activées."
+
+msgid "Windows apps (RemoteApp) is not enabled in Windows yet. Run 'eitr-windows apps enable' first."
+msgstr "Les applications Windows (RemoteApp) ne sont pas encore activées dans Windows. Exécutez d'abord 'eitr-windows apps enable'."
+
+msgid "Windows apps are currently open ({apps}). Close them first before opening the full Windows desktop, or pass --close-apps."
+msgstr "Des applications Windows sont ouvertes ({apps}). Fermez-les avant d'ouvrir le bureau Windows complet, ou passez --close-apps."
+
+msgid "Windows apps are open"
+msgstr "Des applications Windows sont ouvertes"
+
+msgid "Windows apps need xfreerdp3 from the freerdp package. Install freerdp and try again."
+msgstr "Les applications Windows nécessitent xfreerdp3 du paquet freerdp. Installez freerdp et réessayez."
+
+msgid "Windows apps: {state}"
+msgstr "Applications Windows : {state}"
+
 msgid "Windows cannot be set up on this computer yet:"
 msgstr "Windows ne peut pas encore être configuré sur cet ordinateur :"
 
@@ -5529,6 +5649,9 @@ msgstr "Windows a changé pendant votre choix. Rien n’a été enregistré ; ro
 
 msgid "Windows desktop"
 msgstr "Bureau Windows"
+
+msgid "Windows desktop is open"
+msgstr "Le bureau Windows est ouvert"
 
 msgid "Windows display language"
 msgstr "Langue d'affichage de Windows"
@@ -5560,11 +5683,20 @@ msgstr "Windows redémarre avec les nouvelles ressources."
 msgid "Windows is running. It needs a restart to use the new resources; save your work in Windows first."
 msgstr "Windows est en cours d’exécution. Il doit redémarrer pour utiliser les nouvelles ressources ; enregistrez d’abord votre travail dans Windows."
 
+msgid "Windows is starting and RDP is not ready yet. Wait a moment and try again."
+msgstr "Windows démarre et RDP n'est pas encore prêt. Patientez un instant puis réessayez."
+
 msgid "Windows is still installing"
 msgstr "Windows est toujours en cours d'installation"
 
 msgid "Windows is still installing. Change its resources after the installation finishes."
 msgstr "Windows est encore en cours d’installation. Modifiez ses ressources une fois l’installation terminée."
+
+msgid "Windows is still installing. Refresh apps after installation finishes."
+msgstr "Windows est encore en cours d'installation. Actualisez les applications une fois l'installation terminée."
+
+msgid "Windows is stopped. Start Windows first with 'eitr-windows start'."
+msgstr "Windows est arrêté. Démarrez d'abord Windows avec 'eitr-windows start'."
 
 msgid "Windows keyboard layout"
 msgstr "Disposition du clavier Windows"

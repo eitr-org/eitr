@@ -41,19 +41,15 @@ item says what decides the next step. Remove an item when it ships;
   new index field or license form must reach stable before the index uses it: older
   desktops refuse the whole index over one entry they do not understand. Screensavers and other
   future kinds are a registry entry plus a backend (`distro/STORE.md`).
-- **Windows apps (requested 2026-11-24).** Run single Windows programs, such as Microsoft
-  Office (Excel, Word), as ordinary windows on the desktop, opening Linux files in place,
-  through RDP RemoteApp on the Windows VM that `eitr-windows` already runs (plan in the
-  owner's working notes): app discovery inside Windows, "Windows ·" launcher rows, opening
-  Linux files through the shared folder, and a Settings page choosing which apps show.
 - **Windowed session checks.** Verify title bars on the packaged compositor and the
   version-mismatch fallback, grouped windows, scaled displays and dock restore.
   See the [Windowed Handbook chapter](quickshell/desktop-bar/handbook/content/windowed.md).
-- **Windows desktop: owner's checks.** On stable since 2026-12-28 (dockur/windows +
+- **Windows desktop and apps: owner's checks.** On stable since 2026-12-28 (dockur/windows +
   FreeRDP 3, used on the owner's PC: clipboard, sound, shared folder, idle stop, Ctrl+Shift
   shortcuts and the Windows window work). Still to confirm: the time zone on a fresh install,
-  and Change Resources on the real VM (memory, cores, a disk grown then extended in Disk
-  Management) and Reinstall.
+  Change Resources on the real VM (memory, cores, a disk grown then extended in Disk
+  Management), Reinstall, and Windows RemoteApp enabling, discovery, a Character Map launch and
+  opening a Linux file from `~/Windows`.
 - **Several Windows installs.** Named installs ("Work", "Games"), searched and opened from
   the Windows window, each with its own container, ports, folder and password, one running at a
   time and `~/Windows` shared by default; the current install moves in as "Windows".

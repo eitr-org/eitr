@@ -312,7 +312,7 @@ Missing or broken Lua projections use defaults. Removing all changes removes the
 
 ## Windows on Eitr
 
-Eitr can run a local Windows virtual machine inside a `dockur/windows` QEMU/KVM container and display the full Windows desktop in a FreeRDP 3 window with dynamic resolution, clipboard sharing, sound and a shared folder (`~/Windows`, mounted as drive `Z:` inside Windows).
+Eitr can run a local Windows virtual machine inside a `dockur/windows` QEMU/KVM container and display the full Windows desktop in a FreeRDP 3 window with dynamic resolution, clipboard sharing, sound and a shared folder (`~/Windows` — **File Explorer > This PC > Windows on &lt;computer name&gt;**, `\\tsclient\Windows`).
 
 Start setup from **Walker > Install > Windows VM > Set Up Windows** or run `eitr-windows install`. After checking your PC, the wizard downloads Windows from Microsoft (several GB) and installs it in the background (usually 20–40 minutes). Track progress with `eitr-windows status` or at `http://127.0.0.1:8006`. Windows appears in `SUPER+Space` when installation starts. **Remove Windows** removes the entry.
 
@@ -321,6 +321,18 @@ Choose Windows in `SUPER+Space` to open the Windows window. It shows whether Win
 - While Windows has focus, Eitr shortcuts keep working. In FreeRDP’s SDL client, `Ctrl+Shift+G` hands every key to Windows, SUPER included, and gives them back to Eitr when pressed again; `Ctrl+Shift+Enter` toggles fullscreen and `Ctrl+Shift+D` disconnects.
 - New installs use Eitr’s time zone when recognized. For existing installs or unknown zones, open Windows Settings > Time & language > Date & time, turn off automatic time zone selection and choose your time zone.
 - FreeRDP logs to `$XDG_STATE_HOME/eitr/windows-rdp.log` (default `~/.local/state/eitr/windows-rdp.log`).
+
+### Windows apps
+
+Single Windows programs (such as Microsoft Excel, Word or Character Map) can run as their own windows on the Eitr desktop through RDP RemoteApp on the same VM, sharing clipboard, sound, dynamic resolution and `~/Windows`.
+
+- **Enabling:** new installs enable RemoteApp automatically during setup. For an existing install, open **Settings > Windows VM** and choose **Enable Windows apps** (or run `eitr-windows apps enable`), then open **File Explorer > This PC > Windows on &lt;computer name&gt;**, double-click `Enable Windows Apps.cmd` and accept the Administrator prompt. Save your work first. The script disables automatic sign-in and signs you out 15 seconds after enabling RemoteApp. Apps open only when no one is signed in to the Windows desktop.
+- If an app connects but no window appears, sign out of the Windows desktop (Start > account > Sign out) and try again.
+- Store apps such as the new Notepad appear greyed out in individual windows. Classic desktop programs such as Character Map, PowerShell ISE and Edge work.
+- Opening another app takes over the same Windows session and moves all app windows to the newest connection.
+- **Discovering and showing apps:** while Windows is running, choose **Refresh apps** in **Settings > Windows VM** (or run `eitr-windows apps refresh`) to scan installed programs and extract icons. Flip each app’s switch to add or remove a `Windows · <App>` entry in `SUPER+Space`. Hiding an app or removing Windows removes its launcher entries; uninstall actions are not offered for Windows app rows.
+- **Launching and opening files:** launching a Windows app starts the VM if needed and opens it directly (`eitr-windows app <id> [file...]`). Linux files inside `~/Windows` map to `\\tsclient\Windows\...`; files outside `~/Windows` are refused rather than copied behind your back. Active RemoteApp windows keep the idle-stop timer from shutting Windows down.
+- **Desktop vs. app sessions:** several Windows apps can run together in one RemoteApp session, while the full Windows desktop and RemoteApp sessions conflict for the same account. Close one before opening the other, or pass `--close-desktop` / `--close-apps`.
 
 ### Requirements and Docker access
 

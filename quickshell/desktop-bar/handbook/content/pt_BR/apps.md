@@ -229,7 +229,7 @@ arquivos. Projeções Lua ausentes ou inválidas usam os padrões. Remover todas
 
 ## Windows no Eitr
 
-O Eitr pode executar uma máquina virtual local do Windows dentro de um contêiner QEMU/KVM `dockur/windows` e exibir a área de trabalho completa do Windows em uma janela do FreeRDP 3 com resolução dinâmica, área de transferência compartilhada, som e uma pasta compartilhada (`~/Windows`, montada como unidade `Z:` dentro do Windows).
+O Eitr pode executar uma máquina virtual local do Windows dentro de um contêiner QEMU/KVM `dockur/windows` e exibir a área de trabalho completa do Windows em uma janela do FreeRDP 3 com resolução dinâmica, área de transferência compartilhada, som e uma pasta compartilhada (`~/Windows` — **Explorador de Arquivos > Este Computador > Windows em &lt;nome do computador&gt;**, `\\tsclient\Windows`).
 
 Inicie a configuração em **Walker > Instalar > VM do Windows > Configurar Windows** ou execute `eitr-windows install`. Depois de verificar o computador, o assistente baixa o Windows da Microsoft (vários GB) e o instala em segundo plano (geralmente de 20 a 40 minutos). Acompanhe o progresso com `eitr-windows status` ou em `http://127.0.0.1:8006`. O Windows aparece em `SUPER+Space` quando a instalação começa. **Remover Windows** exclui a entrada.
 
@@ -238,6 +238,18 @@ Escolha Windows no `SUPER+Space` para abrir a janela do Windows. Ela mostra se o
 - Com a janela do Windows em foco, os atalhos do Eitr continuam funcionando. No cliente SDL do FreeRDP, `Ctrl+Shift+G` envia todas as teclas ao Windows, inclusive SUPER, e as devolve ao Eitr ao pressionar de novo; `Ctrl+Shift+Enter` alterna a tela cheia e `Ctrl+Shift+D` desconecta.
 - Novas instalações usam o fuso horário do Eitr quando ele é reconhecido. Em instalações existentes ou se o fuso não for reconhecido, abra Configurações > Hora e idioma > Data e hora no Windows, desative a seleção automática de fuso horário e escolha o seu.
 - O FreeRDP grava o log em `$XDG_STATE_HOME/eitr/windows-rdp.log` (por padrão, `~/.local/state/eitr/windows-rdp.log`).
+
+### Aplicativos do Windows
+
+Programas individuais do Windows (como Microsoft Excel, Word ou Mapa de Caracteres) podem rodar como janelas próprias na área de trabalho do Eitr por meio de RDP RemoteApp na mesma VM, compartilhando área de transferência, som, resolução dinâmica e `~/Windows`.
+
+- **Ativação:** instalações novas ativam o RemoteApp automaticamente durante a configuração. Em uma instalação existente, abra **Configurações > VM do Windows** e escolha **Ativar aplicativos do Windows** (ou execute `eitr-windows apps enable`), abra **Explorador de Arquivos > Este Computador > Windows em &lt;nome do computador&gt;**, clique duas vezes em `Enable Windows Apps.cmd` e aceite o aviso de administrador. Salve seu trabalho antes de continuar. O script desativa a entrada automática e encerra sua sessão 15 segundos depois de ativar o RemoteApp. Os aplicativos só abrem quando ninguém está conectado à área de trabalho do Windows.
+- Se o aplicativo se conectar, mas nenhuma janela aparecer, saia da área de trabalho do Windows (Iniciar > conta > Sair) e tente novamente.
+- Aplicativos da Store como o novo Bloco de Notas ficam esmaecidos em janelas individuais. Programas clássicos como Mapa de Caracteres, PowerShell ISE e Edge funcionam.
+- Ao abrir outro aplicativo, ele assume a mesma sessão do Windows e todas as janelas passam para a conexão mais recente.
+- **Descobrir e mostrar aplicativos:** com o Windows em execução, escolha **Atualizar aplicativos** em **Configurações > VM do Windows** (ou execute `eitr-windows apps refresh`) para procurar programas instalados e extrair ícones. Use o interruptor de cada aplicativo para adicionar ou remover a entrada `Windows · <App>` em `SUPER+Space`. Ocultar um aplicativo ou remover o Windows remove seus atalhos; ações de desinstalação não são oferecidas para essas linhas.
+- **Abrir aplicativos e arquivos:** abrir um aplicativo do Windows inicia a VM se necessário e o abre diretamente (`eitr-windows app <id> [file...]`). Arquivos Linux dentro de `~/Windows` são mapeados para `\\tsclient\Windows\...`; arquivos fora de `~/Windows` são recusados em vez de copiados escondido. Janelas RemoteApp ativas impedem que o temporizador de ociosidade desligue o Windows.
+- **Sessões de área de trabalho e aplicativos:** vários aplicativos do Windows podem rodar juntos na mesma sessão RemoteApp, enquanto a área de trabalho completa do Windows e sessões RemoteApp entram em conflito na mesma conta. Feche uma antes de abrir a outra, ou passe `--close-desktop` / `--close-apps`.
 
 ### Requisitos e acesso ao Docker
 

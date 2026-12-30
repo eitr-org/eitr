@@ -115,6 +115,13 @@ var pages = [
         "keywords": "browser terminal files file manager text editor image viewer video player music mail pdf mime"
     },
     {
+        "group": "Apps & Keys",
+        "id": "windows-vm",
+        "title": "Windows VM",
+        "description": "Windows virtual machine and apps in your launcher.",
+        "keywords": "windows vm remoteapp excel word office notepad rdp freerdp apps"
+    },
+    {
         "group": "Accounts & Security",
         "id": "user",
         "title": "Users",

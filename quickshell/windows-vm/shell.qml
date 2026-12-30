@@ -93,6 +93,10 @@ ShellRoot {
                 Quickshell.execDetached(["eitr-windows", "desktop"])
                 Qt.quit()
             }
+            onAppsRequested: {
+                Quickshell.execDetached(["eitr-shell", "desktop-bar", "ipc", "call", "--", "settings", "show", "windows-vm"])
+                Qt.quit()
+            }
             onRefreshRequested: if (!statusReader.running) statusReader.running = true
             onSetupRequested: root.terminal("install")
             onTaskRequested: command => root.terminal(command)

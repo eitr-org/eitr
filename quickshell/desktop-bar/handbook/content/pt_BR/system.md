@@ -36,6 +36,7 @@ Use os nomes de página abaixo. Os capítulos vinculados explicam os passos.
 | Atalhos de teclado | [Atalhos de teclado](handbook:shortcuts) |
 | Regras de janelas | [Regras de janelas](handbook:apps) |
 | Apps padrão | [Apps padrão](handbook:apps) |
+| VM do Windows | [VM do Windows](handbook:apps) |
 | Usuários | [Usuários](handbook:security) |
 | Segurança | [Segurança](handbook:security) |
 | Atualizações | [Atualizações](handbook:maintenance) |

@@ -207,3 +207,12 @@ Preferences live in `$XDG_CONFIG_HOME/eitr/keybinds.json` and `window-rules.json
 the helpers atomically project them to `hypr/keybinds.lua` and `hypr/window-rules.lua`
 and reload Hyprland. Updates preserve these machine-local files. Resetting all shortcuts
 or removing the last rule deletes its projection. Broken/missing Lua files use defaults.
+
+### Windows VM and apps
+
+`eitr-windows` runs a local `dockur/windows` VM with FreeRDP 3 for both the full desktop
+(`eitr-windows desktop`) and individual Windows programs as ordinary Eitr windows via
+RDP RemoteApp (`eitr-windows apps enable`, `eitr-windows apps refresh`,
+`eitr-windows app <id> [file...]`). Settings > Windows VM toggles which detected apps
+appear as `Windows · <App>` entries in `SUPER+Space`, and Linux files inside `~/Windows`
+translate to `\\tsclient\Windows\...`. See the [Apps Handbook chapter](quickshell/desktop-bar/handbook/content/apps.md).

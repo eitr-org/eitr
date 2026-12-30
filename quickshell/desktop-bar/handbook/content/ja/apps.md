@@ -222,7 +222,7 @@ Lua がない場合や壊れている場合は既定値を使います。変更�
 
 ## Eitr 上の Windows
 
-Eitr では、`dockur/windows` の QEMU/KVM コンテナー上でローカルの Windows 仮想マシンを実行し、動的解像度・クリップボード共有・音声・共有フォルダー（`~/Windows`、Windows 内ではドライブ `Z:` としてマウント）を備えた FreeRDP 3 ウィンドウとして Windows デスクトップ全体を表示できます。
+Eitr では、`dockur/windows` の QEMU/KVM コンテナー上でローカルの Windows 仮想マシンを実行し、動的解像度・クリップボード共有・音声・共有フォルダー（`~/Windows` — **エクスプローラー > PC > &lt;コンピューター名&gt; 上の Windows**, `\\tsclient\Windows`）を備えた FreeRDP 3 ウィンドウとして Windows デスクトップ全体を表示できます。
 
 **Walker > インストール > Windows VM > Windows をセットアップ** または `eitr-windows install` でセットアップを開始します。ウィザードは PC を確認し、Microsoft から Windows（数 GB）をダウンロードしてバックグラウンドでインストールします（通常 20～40 分）。進行状況は `eitr-windows status` または `http://127.0.0.1:8006` で確認できます。インストールが始まると `SUPER+Space` に Windows が表示され、**Windows を削除** で項目が消えます。
 
@@ -231,6 +231,18 @@ Eitr では、`dockur/windows` の QEMU/KVM コンテナー上でローカルの
 - Windows にフォーカスがある間も、Eitr のショートカットはそのまま使えます。FreeRDP の SDL クライアントでは、`Ctrl+Shift+G` で SUPER を含むすべてのキーを Windows に送り、もう一度押すと Eitr に戻します。`Ctrl+Shift+Enter` で全画面表示の切り替え、`Ctrl+Shift+D` で切断ができます。
 - 新規インストール時は、Eitr のタイムゾーンを認識できればその設定を使います。既存の環境や認識できない場合は、Windows の「設定 > 時刻と言語 > 日付と時刻」でタイムゾーンの自動設定をオフにし、タイムゾーンを選びます。
 - FreeRDP のログは `$XDG_STATE_HOME/eitr/windows-rdp.log`（既定では `~/.local/state/eitr/windows-rdp.log`）に保存されます。
+
+### Windows アプリ
+
+Microsoft Excel、Word、文字コード表 などの個別の Windows プログラムは、同じ VM 上の RDP RemoteApp を使って Eitr デスクトップ上の独立したウィンドウとして実行でき、クリップボード、サウンド、動的解像度、`~/Windows` を共有します。
+
+- **有効化:** 新規インストールではセットアップ中に RemoteApp が自動で有効になります。既存のインストールでは **設定 > Windows VM** を開いて **Windows アプリを有効にする** を選ぶか `eitr-windows apps enable` を実行し、**エクスプローラー > PC > &lt;コンピューター名&gt; 上の Windows** から `Enable Windows Apps.cmd` をダブルクリックして管理者プロンプトを承認してください。 先に作業内容を保存してください。スクリプトは自動サインインを無効にし、RemoteApp を有効にしてから 15 秒後にサインアウトします。Windows デスクトップに誰もサインインしていないときだけアプリを開けます。
+- 接続してもウィンドウが表示されない場合は、Windows デスクトップからサインアウトし（スタート > アカウント > サインアウト）、再試行してください。
+- 新しいメモ帳などのストアアプリは個別のウィンドウで開くとグレー表示になります。文字コード表、PowerShell ISE、Edge などの従来のデスクトップアプリは動作します。
+- 別のアプリを開くと同じ Windows セッションが引き継がれ、すべてのアプリウィンドウが最新の接続に移ります。
+- **アプリの検出と表示:** Windows の実行中に **設定 > Windows VM** で **アプリを更新** を選ぶか `eitr-windows apps refresh` を実行すると、インストール済みプログラムとアイコンをスキャンします。各アプリのスイッチを切り替えると、`SUPER+Space` に `Windows · <App>` エントリーが追加または削除されます。アプリを非表示にするか Windows を削除するとランチャーエントリーも削除され、これらの行にはアンインストール操作は表示されません。
+- **起動とファイルを開く:** Windows アプリを起動すると必要に応じて VM が起動し、直接開きます（`eitr-windows app <id> [file...]`）。`~/Windows` 内の Linux ファイルは `\\tsclient\Windows\...` に変換され、`~/Windows` 外のファイルは勝手にコピーせず拒否されます。アクティブな RemoteApp ウィンドウがある間はアイドル自動停止タイマーは Windows を停止しません。
+- **デスクトップとアプリのセッション:** 複数の Windows アプリは同じ RemoteApp セッションで同時に実行できますが、フル Windows デスクトップと RemoteApp セッションは同じアカウントでは競合します。もう一方を開く前に閉じるか、`--close-desktop` / `--close-apps` を指定してください。
 
 ### 要件と Docker アクセス
 

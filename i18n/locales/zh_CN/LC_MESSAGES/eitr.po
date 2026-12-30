@@ -88,6 +88,9 @@ msgstr "  登录，随后列出可供选择的账户和角色。"
 msgid "  same host never share a keyring entry. Never share that directory."
 msgstr "  各个账户绝不共享密钥环条目。绝不要共享该目录。"
 
+msgid "'{path}' is outside the Windows shared folder ({shared}). Move or copy it into {shared} to open it in a Windows app."
+msgstr "“{path}”不在 Windows 共享文件夹（{shared}）内。请先将其移动或复制到 {shared} 再用 Windows 应用打开。"
+
 msgid "'{spoken}' is not a time: try 10m, 1h30m or 18:30."
 msgstr "'{spoken}' 不是有效时间：请尝试 10m、1h30m 或 18:30。"
 
@@ -135,6 +138,9 @@ msgstr "出厂重置还原点已存在；绝不会被替换"
 
 msgid "A file such as ~/Pictures/lake.jpg, or an https address. Eitr downloads it (up to 50 MB) and checks that it is a picture."
 msgstr "文件（例如 ~/Pictures/lake.jpg）或 https 地址。Eitr 会下载该文件（最大 50 MB）并检查其是否为图片。"
+
+msgid "A full Windows desktop session is already open. Close the Windows desktop window first, or pass --close-desktop to switch to app windows."
+msgstr "已打开完整的 Windows 桌面会话。请先关闭 Windows 桌面窗口，或传入 --close-desktop 以切换到应用窗口。"
 
 msgid "A graphics card has no driver, so the screen may be slow or limited; run System Update, restart, and report a problem if it stays."
 msgstr "显卡缺少驱动程序，屏幕响应可能较慢或功能受限；请运行“系统更新”并重启，若问题仍然存在请报告问题。"
@@ -399,6 +405,12 @@ msgstr "应用服务"
 
 msgid "App clients"
 msgstr "应用客户端"
+
+msgid "App identifier"
+msgstr "应用标识符"
+
+msgid "App identifier from 'eitr-windows apps list'"
+msgstr "来自 'eitr-windows apps list' 的应用标识符"
 
 msgid "App settings"
 msgstr "应用设置"
@@ -960,6 +972,15 @@ msgstr "客户端"
 
 msgid "Close OBS once so Eitr can turn on its WebSocket, then try again"
 msgstr "请关闭 OBS 一次以便 Eitr 启用其 WebSocket，然后再试"
+
+msgid "Close an open Windows desktop session before launching the app"
+msgstr "启动应用前先关闭已打开的 Windows 桌面会话"
+
+msgid "Close an open Windows desktop session before scanning"
+msgstr "扫描前先关闭已打开的 Windows 桌面会话"
+
+msgid "Close open Windows app windows before opening the full desktop"
+msgstr "打开完整桌面前先关闭已打开的 Windows 应用窗口"
 
 msgid "Close the window to disconnect."
 msgstr "关闭窗口即可断开连接。"
@@ -1609,6 +1630,15 @@ msgstr "弹性 IP"
 msgid "Empty values and control characters are not allowed"
 msgstr "不允许为空值或控制字符"
 
+msgid "Enable Windows apps (RemoteApp) on an existing install"
+msgstr "在现有安装中启用 Windows 应用（RemoteApp）"
+
+msgid "Enable, discover and manage Windows apps"
+msgstr "启用、发现和管理 Windows 应用"
+
+msgid "Enabled"
+msgstr "已启用"
+
 msgid "Enabled for: {services}"
 msgstr "已针对以下项启用：{services}"
 
@@ -1816,6 +1846,12 @@ msgstr "文件管理器"
 msgid "File or folder to restore (for example ~/Documents/report.odt)"
 msgstr "要恢复的文件或文件夹（例如 ~/Documents/report.odt）"
 
+msgid "File path cannot be empty."
+msgstr "文件路径不能为空。"
+
+msgid "File path contains invalid characters."
+msgstr "文件路径包含无效字符。"
+
 msgid "Files: {count} ({size} uncompressed)"
 msgstr "文件：{count} 个（未压缩 {size}）"
 
@@ -1905,6 +1941,9 @@ msgstr "格式"
 
 msgid "Found in your Git configuration"
 msgstr "在您的 Git 配置中找到"
+
+msgid "Found {count} Windows apps."
+msgstr "找到 {count} 个 Windows 应用。"
 
 msgid "Free space: {free}"
 msgstr "可用空间：{free}"
@@ -2019,6 +2058,12 @@ msgstr "您是否已在浏览器中设置了 Sunshine 的用户名和密码？"
 
 msgid "Helpers only read: they cannot change files or run commands."
 msgstr "辅助工具仅可读取：它们无法更改文件或运行命令。"
+
+msgid "Hidden '{name}' from the launcher."
+msgstr "已从启动器隐藏“{name}”。"
+
+msgid "Hide a Windows app from the launcher"
+msgstr "从启动器隐藏 Windows 应用"
 
 msgid "Home snapshots are off, and the existing ones were deleted. The excluded folders stay as they are."
 msgstr "主文件夹快照已关闭，现有快照已被删除。已排除的文件夹保持不变。"
@@ -2554,6 +2599,9 @@ msgstr "最新日志流"
 msgid "Launch interactive terminal backup/restore wizard"
 msgstr "启动交互式终端备份与还原向导"
 
+msgid "Launch one Windows app as its own window"
+msgstr "将单个 Windows 应用作为独立窗口启动"
+
 msgid "Left"
 msgstr "左"
 
@@ -2589,6 +2637,9 @@ msgstr "列出存储桶"
 
 msgid "List clusters"
 msgstr "列出集群"
+
+msgid "List detected Windows apps"
+msgstr "列出检测到的 Windows 应用"
 
 msgid "List repositories"
 msgstr "列出仓库"
@@ -2781,6 +2832,9 @@ msgstr "无 Tailscale 地址"
 
 msgid "No WiFi backend is running"
 msgstr "没有正在运行的 WiFi 后端"
+
+msgid "No Windows apps found yet. Run 'eitr-windows apps refresh' while Windows is running."
+msgstr "尚未找到 Windows 应用。请在 Windows 运行时执行 'eitr-windows apps refresh'。"
 
 msgid "No account named {user}"
 msgstr "没有名为 {user} 的账户"
@@ -3079,6 +3133,9 @@ msgstr "不透明度必须在0.2到1.0之间"
 msgid "Open Console"
 msgstr "打开控制台"
 
+msgid "Open File Explorer > This PC > Windows on <computer name>, double-click 'Enable Windows Apps.cmd', and accept the Administrator prompt."
+msgstr "在 Windows 中打开 文件资源管理器 > 此电脑 > <计算机名> 上的 Windows，双击“Enable Windows Apps.cmd”，并确认管理员权限提示。"
+
 msgid "Open directly into create or restore"
 msgstr "直接打开创建或还原模式"
 
@@ -3090,6 +3147,9 @@ msgstr "打开图片"
 
 msgid "Open it from Plugins > Installed Plugins."
 msgstr "请从“插件 > 已安装插件”中打开。"
+
+msgid "Open the Windows desktop after placing the setup script in the shared folder"
+msgstr "在共享文件夹中放置设置脚本后打开 Windows 桌面"
 
 msgid "Open the full Windows desktop (or set up Windows if not installed)"
 msgstr "打开完整 Windows 桌面（未安装时启动设置向导）"
@@ -3114,6 +3174,9 @@ msgstr "方式 1（系统 Docker — 注意：加入 docker 组等同于 root �
 
 msgid "Option 2 (rootless Docker — no root-equivalent group):"
 msgstr "方式 2（无 root Docker — 无需加入等效 root 组）："
+
+msgid "Optional Linux files inside the shared folder"
+msgstr "共享文件夹内可选的 Linux 文件"
 
 msgid "Optional display name."
 msgstr "可选的显示名称。"
@@ -3259,6 +3322,9 @@ msgstr "图片"
 msgid "Pin on screen"
 msgstr "固定在屏幕上"
 
+msgid "Placed '{script}' in your shared Windows folder."
+msgstr "已在 Windows 共享文件夹中放置“{script}”。"
+
 msgid "Play recording"
 msgstr "播放录音"
 
@@ -3370,6 +3436,12 @@ msgstr "按 Esc 关闭。"
 msgid "Primary IPs"
 msgstr "主 IP"
 
+msgid "Print apps as JSON"
+msgstr "以 JSON 输出应用列表"
+
+msgid "Print discovered apps as JSON"
+msgstr "以 JSON 输出发现的应用"
+
 msgid "Print manifest as JSON"
 msgstr "以 JSON 输出清单"
 
@@ -3381,6 +3453,9 @@ msgstr "以 JSON 输出结果"
 
 msgid "Print status as JSON"
 msgstr "以 JSON 输出状态"
+
+msgid "Print summary as JSON"
+msgstr "以 JSON 输出摘要"
 
 msgid "Private SSH key"
 msgstr "SSH 私钥"
@@ -3492,6 +3567,9 @@ msgstr "配方已被策略禁用：{name}"
 
 msgid "Recipe {name} requires an AUR build or an interactive per-user installer; use a stick package instead"
 msgstr "配方 {name} 需要 AUR 构建或交互式单用户安装程序；请改用 U 盘软件包"
+
+msgid "Record RemoteApp as enabled after applying the registry keys manually"
+msgstr "手动应用注册表项后将 RemoteApp 记录为已启用"
 
 msgid "Recording saved"
 msgstr "录音已保存"
@@ -3928,6 +4006,9 @@ msgstr "已保存。Windows 下次启动时使用新资源。"
 msgid "Saving the factory reset point"
 msgstr "正在保存出厂恢复点"
 
+msgid "Scan Windows for installed apps and icons"
+msgstr "扫描 Windows 中已安装的应用和图标"
+
 msgid "Scheduling mirror ranking"
 msgstr "正在安排镜像源测速排序"
 
@@ -4090,8 +4171,8 @@ msgstr "共享登录界面已关闭。"
 msgid "Shared folder: {shared}"
 msgstr "共享文件夹：{shared}"
 
-msgid "Shared folder: {shared} (mounted as drive Z: inside Windows)."
-msgstr "共享文件夹：{shared}（在 Windows 中挂载为 Z: 盘）。"
+msgid "Shared folder: {shared} (File Explorer > This PC > Windows on <computer name>)."
+msgstr "共享文件夹：{shared}（文件资源管理器 > 此电脑 > <计算机名> 上的 Windows）。"
 
 msgid "Shared numbers"
 msgstr "共享编号"
@@ -4132,17 +4213,26 @@ msgstr "快捷键遵循 ~/.config/freerdp/sdl-freerdp.json。"
 msgid "Show Windows installation and runtime status"
 msgstr "显示 Windows 安装和运行状态"
 
+msgid "Show a Windows app in the launcher"
+msgstr "在启动器中显示 Windows 应用"
+
 msgid "Show above windows"
 msgstr "在窗口上方显示"
 
 msgid "Show behind windows"
 msgstr "在窗口后方显示"
 
+msgid "Show combined Windows and apps status"
+msgstr "显示 Windows 和应用的综合状态"
+
 msgid "Show it with"
 msgstr "显示方式"
 
 msgid "Show last backup and available undo points"
 msgstr "显示上次备份及可用的撤销点"
+
+msgid "Shown '{name}' in the launcher."
+msgstr "已在启动器显示“{name}”。"
 
 msgid "Sign In"
 msgstr "登录"
@@ -4314,6 +4404,9 @@ msgstr "启动 Windows 容器"
 
 msgid "Starting"
 msgstr "正在启动"
+
+msgid "Starting Windows to open {app}."
+msgstr "正在启动 Windows 以打开 {app}。"
 
 msgid "Starting Windows..."
 msgstr "正在启动 Windows..."
@@ -4942,6 +5035,9 @@ msgstr "时间必须使用 HH:MM (00:00-23:59)"
 msgid "Timed out waiting for Windows RDP on {address}."
 msgstr "等待 {address} 上的 Windows RDP 超时。"
 
+msgid "Timed out waiting for Windows app discovery. Sign out of the Windows desktop and make sure RemoteApp is enabled in Windows."
+msgstr "等待 Windows 应用检测超时。请注销 Windows 桌面，并确认 Windows 中已启用 RemoteApp。"
+
 msgid "Timezone not detected yet: {error}"
 msgstr "尚未检测到时区：{error}"
 
@@ -5136,6 +5232,9 @@ msgstr "未知的 Hyprland 按键：{key}"
 
 msgid "Unknown Store item type"
 msgstr "未知的商店项目类型"
+
+msgid "Unknown Windows app '{app_id}'. Run 'eitr-windows apps refresh' to update the list."
+msgstr "未知的 Windows 应用“{app_id}”。请运行 'eitr-windows apps refresh' 更新列表。"
 
 msgid "Unknown account"
 msgstr "未知账户"
@@ -5521,6 +5620,27 @@ msgstr "Windows 设置"
 msgid "Windows account username"
 msgstr "Windows 账户用户名"
 
+msgid "Windows app discovery failed: {detail}"
+msgstr "Windows 应用扫描失败：{detail}"
+
+msgid "Windows apps (RemoteApp) are enabled."
+msgstr "Windows 应用（RemoteApp）已启用。"
+
+msgid "Windows apps (RemoteApp) is not enabled in Windows yet. Run 'eitr-windows apps enable' first."
+msgstr "Windows 中尚未启用 Windows 应用（RemoteApp）。请先运行 'eitr-windows apps enable'。"
+
+msgid "Windows apps are currently open ({apps}). Close them first before opening the full Windows desktop, or pass --close-apps."
+msgstr "当前有打开的 Windows 应用（{apps}）。打开完整 Windows 桌面前请先关闭它们，或传入 --close-apps。"
+
+msgid "Windows apps are open"
+msgstr "Windows 应用已打开"
+
+msgid "Windows apps need xfreerdp3 from the freerdp package. Install freerdp and try again."
+msgstr "Windows 应用需要 freerdp 软件包中的 xfreerdp3。请安装 freerdp 后重试。"
+
+msgid "Windows apps: {state}"
+msgstr "Windows 应用：{state}"
+
 msgid "Windows cannot be set up on this computer yet:"
 msgstr "当前尚无法在此电脑上设置 Windows："
 
@@ -5529,6 +5649,9 @@ msgstr "你选择期间 Windows 发生了变化。未保存任何内容；请重
 
 msgid "Windows desktop"
 msgstr "Windows 桌面"
+
+msgid "Windows desktop is open"
+msgstr "Windows 桌面已打开"
 
 msgid "Windows display language"
 msgstr "Windows 显示语言"
@@ -5560,11 +5683,20 @@ msgstr "Windows 正在使用新资源重启。"
 msgid "Windows is running. It needs a restart to use the new resources; save your work in Windows first."
 msgstr "Windows 正在运行。需要重启才能使用新资源；请先在 Windows 中保存工作。"
 
+msgid "Windows is starting and RDP is not ready yet. Wait a moment and try again."
+msgstr "Windows 正在启动，RDP 尚未就绪。请稍候再试。"
+
 msgid "Windows is still installing"
 msgstr "Windows 仍在安装中"
 
 msgid "Windows is still installing. Change its resources after the installation finishes."
 msgstr "Windows 仍在安装。请在安装完成后再更改资源。"
+
+msgid "Windows is still installing. Refresh apps after installation finishes."
+msgstr "Windows 仍在安装中。请等待安装完成后再刷新应用。"
+
+msgid "Windows is stopped. Start Windows first with 'eitr-windows start'."
+msgstr "Windows 已停止。请先运行 'eitr-windows start' 启动 Windows。"
 
 msgid "Windows keyboard layout"
 msgstr "Windows 键盘布局"

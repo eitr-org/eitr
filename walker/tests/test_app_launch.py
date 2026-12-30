@@ -114,6 +114,61 @@ print(entries[1].Actions.app_uninstall)
         self.assertIn('software.py', commands[1])
         self.assertNotIn('app-launch', commands[1])
 
+    def test_apps_lua_omits_uninstall_and_translation_for_windows_apps(self):
+        harness = r'''local original_dofile = dofile
+function dofile(path)
+    if path:match("/elephant/i18n.lua$") then
+        return {tr = function(value) return value end, entries = function(entries) return entries end,
+            language = function() return "English" end}
+    end
+    return original_dofile(path)
+end
+local original_open = io.open
+io.open = function(path, mode)
+    if path == "/mock/eitr-windows-app-notepad.desktop" then
+        return {lines = function()
+            local rows = {
+                "[Desktop Entry]",
+                "Type=Application",
+                "Name=Windows · Notepad",
+                "Comment=Text editor",
+                "Exec=/usr/share/eitr/walker/bin/app-launch eitr-windows app notepad %F",
+                "Icon=/tmp/notepad.png",
+                "X-Eitr-Windows-App=notepad",
+            }
+            local index = 0
+            return function() index = index + 1; return rows[index] end
+        end, close = function() end}
+    end
+    return original_open(path, mode)
+end
+io.popen = function(command)
+    return {lines = function()
+        local emitted = false
+        return function()
+            if emitted then return nil end
+            emitted = true
+            return "/mock/eitr-windows-app-notepad.desktop"
+        end
+    end, close = function() end}
+end
+dofile(os.getenv("EITR_CODE_ROOT") .. "/elephant/menus/apps.lua")
+local entries = GetEntries()
+assert(#entries == 1)
+print(entries[1].Text)
+print(entries[1].Actions.open or "NONE")
+print(entries[1].Actions.app_uninstall or "NONE")
+print(tostring(entries[1].Translate))
+'''
+        result = subprocess.run(['lua', '-'], input=harness, text=True, capture_output=True,
+                                env=dict(os.environ, EITR_CODE_ROOT=str(ROOT),
+                                         EITR_LIBRARY_ROOT=str(ROOT / 'distro/lib')), check=True)
+        lines = result.stdout.splitlines()
+        self.assertEqual(lines[0], "Windows · Notepad")
+        self.assertIn("walker/bin/app-launch' --desktop 'eitr-windows-app-notepad.desktop'", lines[1])
+        self.assertEqual(lines[2], "NONE")
+        self.assertEqual(lines[3], "false")
+
     def test_helpers_stay_direct_and_bar_apps_share_terminal_shim(self):
         hypr = (ROOT / 'hypr/hyprland.lua').read_text()
         self.assertIn('hl.dsp.exec_cmd("playerctl play-pause")', hypr)

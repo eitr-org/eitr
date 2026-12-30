@@ -116,26 +116,30 @@ def desktop_shortcuts(client, eitr_shortcuts=True):
     return tr("Windows desktop"), tr("Close the window to disconnect.")
 
 
+def launch_freerdp_argv(argv, password, popen=subprocess.Popen, log_name="eitr/windows-rdp.log"):
+    read_fd, write_fd = os.pipe()
+    try:
+        os.write(write_fd, (password + "\n").encode("utf-8"))
+    finally:
+        os.close(write_fd)
+    log = state(log_name)
+    log.parent.mkdir(mode=0o700, parents=True, exist_ok=True)
+    # FreeRDP's diagnostics go to a private log instead of the terminal that launched it.
+    log_fd = os.open(log, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)
+    try:
+        return popen(argv, stdin=read_fd, stdout=log_fd, stderr=log_fd, start_new_session=True)
+    finally:
+        os.close(read_fd)
+        os.close(log_fd)
+
+
 def launch_freerdp(settings, password, client=None, popen=subprocess.Popen, which=shutil.which, notifier=None):
     selected = client or freerdp_binary(which=which)
     if not selected:
         raise RuntimeError(tr("FreeRDP 3 is not installed. Install the freerdp package and try again."))
     argv = freerdp_command(settings, client=selected)
     eitr_shortcuts = ensure_sdl_shortcuts() if selected == "sdl-freerdp3" else True
-    read_fd, write_fd = os.pipe()
-    try:
-        os.write(write_fd, (password + "\n").encode("utf-8"))
-    finally:
-        os.close(write_fd)
-    log = state("eitr/windows-rdp.log")
-    log.parent.mkdir(mode=0o700, parents=True, exist_ok=True)
-    # FreeRDP's diagnostics go to a private log instead of the terminal that launched it.
-    log_fd = os.open(log, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)
-    try:
-        process = popen(argv, stdin=read_fd, stdout=log_fd, stderr=log_fd, start_new_session=True)
-    finally:
-        os.close(read_fd)
-        os.close(log_fd)
+    process = launch_freerdp_argv(argv, password, popen=popen, log_name="eitr/windows-rdp.log")
     if notifier is not None:
         notifier(*desktop_shortcuts(selected, eitr_shortcuts))
     return process
@@ -170,6 +174,7 @@ def launch_install_terminal(popen=subprocess.Popen, which=shutil.which):
 
 def open_desktop(
     base=None,
+    close_apps=False,
     runner=subprocess.run,
     popen=subprocess.Popen,
     rdp_probe=None,
@@ -178,10 +183,33 @@ def open_desktop(
     kvm_device=Path("/dev/kvm"),
     wait_timeout=120,
     sleeper=time.sleep,
+    pid_probe=None,
+    killer=os.kill,
 ):
+    from .remoteapp import load_sessions, record_session, terminate_pids
+
     root = Path(base) if base else data_dir()
     if not is_installed(root):
         return "not_installed"
+
+    sessions = load_sessions(root, pid_probe=pid_probe)
+    if sessions["apps"]:
+        if close_apps:
+            terminate_pids(
+                [entry["pid"] for entry in sessions["apps"]],
+                killer=killer,
+                pid_probe=pid_probe,
+                sleeper=sleeper,
+            )
+        else:
+            names = ", ".join(entry.get("name") or entry.get("id") or "app" for entry in sessions["apps"])
+            message = tr(
+                "Windows apps are currently open ({apps}). Close them first before opening the full "
+                "Windows desktop, or pass --close-apps.",
+                apps=names,
+            )
+            notifier(tr("Windows apps are open"), message)
+            raise RuntimeError(message)
 
     current = get_status(root, runner=runner, rdp_probe=rdp_probe, which=which)
     if current["state"] == "error":
@@ -205,5 +233,8 @@ def open_desktop(
     settings = load_config(root)
     password = read_password(root)
     record_active(root)
-    launch_freerdp(settings, password, popen=popen, which=which, notifier=notifier)
+    process = launch_freerdp(settings, password, popen=popen, which=which, notifier=notifier)
+    pid = getattr(process, "pid", None)
+    if isinstance(pid, int):
+        record_session("desktop", pid, base=root, pid_probe=pid_probe)
     return "launched"

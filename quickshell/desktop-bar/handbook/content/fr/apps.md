@@ -247,7 +247,7 @@ Supprimer tous les changements supprime la projection.
 
 ## Windows sur Eitr
 
-Eitr peut exécuter une machine virtuelle Windows locale dans un conteneur QEMU/KVM `dockur/windows` et afficher le bureau Windows complet dans une fenêtre FreeRDP 3 avec résolution dynamique, presse-papiers partagé, son et dossier partagé (`~/Windows`, monté comme lecteur `Z:` dans Windows).
+Eitr peut exécuter une machine virtuelle Windows locale dans un conteneur QEMU/KVM `dockur/windows` et afficher le bureau Windows complet dans une fenêtre FreeRDP 3 avec résolution dynamique, presse-papiers partagé, son et dossier partagé (`~/Windows` — **Explorateur de fichiers > Ce PC > Windows sur &lt;nom de l’ordinateur&gt;**, `\\tsclient\Windows`).
 
 Lancez la configuration depuis **Walker > Installer > VM Windows > Configurer Windows** ou avec `eitr-windows install`. Après avoir vérifié votre PC, l’assistant télécharge Windows depuis Microsoft (plusieurs Go) et l’installe en arrière-plan (généralement 20 à 40 minutes). Suivez la progression avec `eitr-windows status` ou sur `http://127.0.0.1:8006`. Windows apparaît dans `SUPER+Space` dès le début de l’installation. **Supprimer Windows** retire cette entrée.
 
@@ -256,6 +256,18 @@ Choisissez Windows dans `SUPER+Space` pour ouvrir la fenêtre Windows. Elle indi
 - Quand la fenêtre Windows est active, les raccourcis d’Eitr continuent de fonctionner. Dans le client SDL de FreeRDP, `Ctrl+Shift+G` envoie toutes les touches à Windows, SUPER compris, et les rend à Eitr à la pression suivante ; `Ctrl+Shift+Enter` active ou quitte le plein écran et `Ctrl+Shift+D` déconnecte.
 - Les nouvelles installations reprennent le fuseau horaire d’Eitr s’il est reconnu. Pour une installation existante ou un fuseau inconnu, ouvrez Paramètres > Heure et langue > Date et heure dans Windows, désactivez la sélection automatique du fuseau horaire et choisissez le vôtre.
 - FreeRDP enregistre son journal dans `$XDG_STATE_HOME/eitr/windows-rdp.log` (par défaut, `~/.local/state/eitr/windows-rdp.log`).
+
+### Applications Windows
+
+Des programmes Windows individuels (comme Microsoft Excel, Word ou Table des caractères) peuvent s'exécuter dans leurs propres fenêtres sur le bureau Eitr via RDP RemoteApp sur la même VM, en partageant presse-papiers, son, résolution dynamique et `~/Windows`.
+
+- **Activation :** les nouvelles installations activent RemoteApp automatiquement pendant la configuration. Sur une installation existante, ouvrez **Paramètres > VM Windows** et choisissez **Activer les applications Windows** (ou exécutez `eitr-windows apps enable`), puis ouvrez **Explorateur de fichiers > Ce PC > Windows sur &lt;nom de l’ordinateur&gt;**, double-cliquez sur `Enable Windows Apps.cmd` et acceptez l'invite administrateur. Enregistrez d’abord votre travail. Le script désactive la connexion automatique et ferme votre session 15 secondes après l’activation de RemoteApp. Les applications ne s’ouvrent que si personne n’est connecté au bureau Windows.
+- Si la connexion aboutit sans qu’une fenêtre apparaisse, déconnectez-vous du bureau Windows (Démarrer > compte > Se déconnecter) et réessayez.
+- Les applications du Store comme le nouveau Bloc-notes apparaissent grisées dans une fenêtre individuelle. Les programmes classiques comme la Table des caractères, PowerShell ISE et Edge fonctionnent.
+- Chaque nouvelle application reprend la même session Windows et déplace toutes les fenêtres vers la dernière connexion.
+- **Détecter et afficher les applications :** pendant que Windows est en cours d'exécution, choisissez **Actualiser les applications** dans **Paramètres > VM Windows** (ou exécutez `eitr-windows apps refresh`) pour analyser les programmes installés et extraire les icônes. Activez l'interrupteur de chaque application pour ajouter ou retirer une entrée `Windows · <App>` dans `SUPER+Space`. Masquer une application ou supprimer Windows retire ses lanceurs ; aucune action de désinstallation n'est proposée pour ces lignes.
+- **Lancer et ouvrir des fichiers :** lancer une application Windows démarre la VM si nécessaire et l'ouvre directement (`eitr-windows app <id> [file...]`). Les fichiers Linux dans `~/Windows` sont traduits vers `\\tsclient\Windows\...` ; les fichiers hors de `~/Windows` sont refusés sans être copiés à votre insu. Les fenêtres RemoteApp actives empêchent le minuteur d'inactivité d'arrêter Windows.
+- **Sessions bureau et applications :** plusieurs applications Windows peuvent tourner ensemble dans une même session RemoteApp, alors que le bureau Windows complet et une session RemoteApp entrent en conflit pour le même compte. Fermez l'une avant d'ouvrir l'autre, ou passez `--close-desktop` / `--close-apps`.
 
 ### Prérequis et accès à Docker
 

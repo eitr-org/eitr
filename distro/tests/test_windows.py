@@ -58,7 +58,19 @@ class WindowsConfigTests(unittest.TestCase):
             oem = base / "oem"
             self.assertEqual(stat.S_IMODE(oem.stat().st_mode), 0o700)
             self.assertEqual(list(oem.iterdir()), [oem / "install.bat"])
-            self.assertEqual((oem / "install.bat").read_bytes(), b'tzutil /s "E. South America Standard Time"\r\n')
+            self.assertEqual(
+                (oem / "install.bat").read_bytes(),
+                (
+                    'tzutil /s "E. South America Standard Time"\r\n'
+                    'reg add "HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Terminal Server\\TSAppAllowList" '
+                    '/v fDisabledAllowList /t REG_DWORD /d 1 /f\r\n'
+                    'reg add "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows NT\\Terminal Services" '
+                    '/v fAllowUnlistedRemotePrograms /t REG_DWORD /d 1 /f\r\n'
+                    'reg add "HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Winlogon" '
+                    '/v AutoAdminLogon /t REG_SZ /d 0 /f\r\n'
+                ).encode("utf-8"),
+            )
+            self.assertTrue(config.load_config(base)["remoteapp_enabled"])
             self.assertTrue(shared.is_dir())
             for filename in ("compose.yml", "windows.env", "password", "config.json", "oem/install.bat"):
                 target = base / filename
@@ -91,7 +103,9 @@ class WindowsConfigTests(unittest.TestCase):
                        keyboard="en-US", shared_dir=home / "Windows")
         config.write_installation(dict(answers, disk_gb=64, region="en-US"), "secret", base)
         script = base / "oem/install.bat"
-        self.assertEqual(script.read_bytes(), b"")
+        self.assertNotIn(b"tzutil", script.read_bytes())
+        self.assertIn(b"fDisabledAllowList", script.read_bytes())
+        self.assertIn(b"fAllowUnlistedRemotePrograms", script.read_bytes())
         script.unlink()
         compose = base / "compose.yml"
         compose.write_text("existing compose file\n")

@@ -36,6 +36,7 @@ Verwende die folgenden Seitennamen. Anleitungen stehen in den verlinkten Kapitel
 | Tastenbelegungen | [Tastenbelegungen](handbook:shortcuts) |
 | Fensterregeln | [Fensterregeln](handbook:apps) |
 | Standard-Apps | [Standard-Apps](handbook:apps) |
+| Windows-VM | [Windows-VM](handbook:apps) |
 | Benutzer | [Benutzer](handbook:security) |
 | Sicherheit | [Sicherheit](handbook:security) |
 | Aktualisierungen | [Aktualisierungen](handbook:maintenance) |

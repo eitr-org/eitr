@@ -94,6 +94,7 @@
     "EC2",
     "ECR",
     "ECS",
+    "Error",
     "FIDO2 registration must be a regular file owned by the desktop user",
     "Google Calendar",
     "Grafana",
@@ -133,7 +134,6 @@
     "pacman.conf has no [eitr] repository to add the testing channel before",
     "the theme colours must be a small regular file owned by the desktop user",
     "{label}  {text}  (id {id})",
-    "Error",
     "{size} GB"
   ],
   "de": [
@@ -159,6 +159,8 @@
     "Cursor Fire preference must be true or false",
     "Cyan",
     "Design",
+    "Detail: {detail}",
+    "Details",
     "DocumentDB",
     "Domains",
     "Droplets",
@@ -166,6 +168,7 @@
     "EC2",
     "ECR",
     "ECS",
+    "Edition",
     "FIDO2 registration must be a regular file owned by the desktop user",
     "Firewalls",
     "Format",
@@ -194,6 +197,7 @@
     "Software",
     "Standard",
     "Status",
+    "Status: {state}",
     "Symlinks are not allowed in login designs",
     "Template partition sizes must be in MiB",
     "Terminal",
@@ -220,10 +224,6 @@
     "pacman.conf has no [eitr] repository to add the testing channel before",
     "the theme colours must be a small regular file owned by the desktop user",
     "{label}  {text}  (id {id})",
-    "Details",
-    "Detail: {detail}",
-    "Edition",
-    "Status: {state}",
     "{size} GB"
   ],
   "fr": [

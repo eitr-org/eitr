@@ -181,6 +181,21 @@ Ctrl+Shift+R, M and I stay with Windows apps. FreeRDP reads them only from
 `~/.config/freerdp/sdl-freerdp.json` and only with SDL3 names, so opening Windows writes
 that file when it is missing or was written by an earlier Eitr (the user's own is kept). Installs made before the launcher existed get it at the next login.
 
+## Windows apps
+
+Single Windows programs (Excel, Word, Character Map and other installed desktop apps) can now
+run as ordinary Eitr windows via RDP RemoteApp on the existing `eitr-windows` VM, through
+FreeRDP's X11 client. New installs apply the RemoteApp registry keys and turn off automatic
+sign-in during unattended setup (`oem/install.bat`); existing
+installs get a one-time `Enable Windows Apps.cmd` helper in `~/Windows`
+(`File Explorer > This PC > Windows on <computer name>`, `\\tsclient\Windows`).
+`eitr-windows apps refresh` scans Start Menu shortcuts and icons inside Windows,
+Settings > Windows VM lets you pick which detected apps appear as `Windows · <App>` rows
+in `SUPER+Space` (without uninstall actions), and `eitr-windows app <id> [file...]`
+translates files inside `~/Windows` to `\\tsclient\Windows\...`, refuses files outside
+it, detects desktop vs. RemoteApp session conflicts, and keeps the idle-stop timer active
+while RemoteApp windows are open.
+
 ## Lockscreen power and wrong-password feedback
 
 Every lockscreen design offers Restart and Shut Down on the lock as well as at login;

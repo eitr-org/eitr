@@ -36,6 +36,7 @@
 | キーバインド | [キーバインド](handbook:shortcuts) |
 | ウィンドウルール | [ウィンドウルール](handbook:apps) |
 | 既定のアプリ | [既定のアプリ](handbook:apps) |
+| Windows VM | [Windows VM](handbook:apps) |
 | ユーザー | [ユーザー](handbook:security) |
 | セキュリティ | [セキュリティ](handbook:security) |
 | アップデート | [アップデート](handbook:maintenance) |

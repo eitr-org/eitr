@@ -36,6 +36,7 @@ Usa los siguientes nombres de página. Los capítulos enlazados explican los pas
 | Atajos de teclado | [Atajos de teclado](handbook:shortcuts) |
 | Reglas de ventanas | [Reglas de ventanas](handbook:apps) |
 | Apps predeterminadas | [Apps predeterminadas](handbook:apps) |
+| VM de Windows | [VM de Windows](handbook:apps) |
 | Usuarios | [Usuarios](handbook:security) |
 | Seguridad | [Seguridad](handbook:security) |
 | Actualizaciones | [Actualizaciones](handbook:maintenance) |

@@ -596,6 +596,38 @@ hl.window_rule({
 	no_auto_hdr = true,
 })
 
+-- Windows RemoteApp windows via FreeRDP 3: opaque, unblurred, native color, and free of
+-- extra FreeRDP decorations. Each window keeps the Windows app's own title; common dialogs float.
+hl.window_rule({
+	name = "eitr-windows-remoteapp",
+	match = { class = "^(eitr-windows-app(-.*)?|RdpRailWL|RdpRailWindow|RAIL:[0-9A-Fa-f]+)$" },
+	opacity = "1 1",
+	no_blur = true,
+	no_auto_hdr = true,
+	decorate = false,
+})
+
+hl.window_rule({
+	name = "eitr-windows-remoteapp-dialogs",
+	match = {
+		class = "^(eitr-windows-app(-.*)?|RdpRailWL|RdpRailWindow|RAIL:[0-9A-Fa-f]+)$",
+		title = "(?i)^(Open|Save( As)?|Print|Page Setup|Find( and Replace)?|Replace|Font|Properties|Confirm.*|Warning|Error|About .*|User Account Control)$",
+	},
+	float = true,
+	center = true,
+})
+
+hl.window_rule({
+	name = "eitr-windows-remoteapp-popups",
+	match = {
+		class = "^(eitr-windows-app(-.*)?|RdpRailWL|RdpRailWindow|RAIL:[0-9A-Fa-f]+)$",
+		title = "^$",
+	},
+	float = true,
+	no_focus = true,
+	no_shadow = true,
+})
+
 -- App opacity
 opacity_rule("set-dolphin-transparency", "^(org.kde.dolphin)$", "1 0.94")
 opacity_rule("set-google-chrome-transparency", "^(google-chrome)$", "1 0.96")

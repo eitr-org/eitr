@@ -168,6 +168,7 @@ def get_status(base=None, runner=subprocess.run, rdp_probe=None, which=shutil.wh
         "shared_dir": settings["shared_dir"],
         "idle_minutes": settings.get("idle_minutes", DEFAULT_IDLE_MINUTES),
         "pending": pending_marker(root).exists(),
+        "remoteapp_enabled": bool(settings.get("remoteapp_enabled", False)),
     })
 
     docker_state, exit_code, error_text = container_state(runner=runner)
@@ -288,6 +289,7 @@ def idle_check(
     which=shutil.which,
 ):
     from .rdp import has_active_rdp_session
+    from .remoteapp import has_live_tracked_session
 
     root = Path(base) if base else data_dir()
     if not is_installed(root):
@@ -304,7 +306,10 @@ def idle_check(
         idle_path(root).unlink(missing_ok=True)
         return "stopped"
 
-    active = (session_probe or has_active_rdp_session)()
+    if session_probe is not None:
+        active = session_probe()
+    else:
+        active = has_active_rdp_session() or has_live_tracked_session(root)
     if active:
         record_active(root, now=stamp)
         return "active"

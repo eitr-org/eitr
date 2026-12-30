@@ -27,6 +27,28 @@ Flickable {
     property var updates: DesktopData.topics["updates.status"] || ({})
     property var backupStatus: ({hasBackup: false, lastBackup: null, lastBackupExists: false, lastRestore: null, undoPoints: []})
     property string backupError: ""
+    property var windowsSummary: ({state: "not_installed", installed: false, detail: "", remoteapp_enabled: false, remoteapp_pending: false, enable_script: "", apps: []})
+    property string windowsError: ""
+    property bool windowsBusy: windowsActionProcess.running
+    property bool windowsRefreshing: false
+    function refreshWindowsSummary() {
+        if (live && !windowsQueryProcess.running)
+            windowsQueryProcess.running = true;
+    }
+    function runWindowsDesktop() {
+        if (!live)
+            return;
+        windowsError = "";
+        Quickshell.execDetached(["eitr-windows", "desktop"]);
+    }
+    function runWindowsAction(arguments, isRefresh) {
+        if (!live || windowsActionProcess.running)
+            return;
+        windowsError = "";
+        windowsRefreshing = !!isRefresh;
+        windowsActionProcess.command = ["eitr-windows"].concat(arguments);
+        windowsActionProcess.running = true;
+    }
     function dismiss() {
         if (page === "user" && pageLoader.item && pageLoader.item.managementSheet.opened) { pageLoader.item.managementSheet.close(); return true; }
         if (removeSheet && removeSheet.opened) { removeSheet.close(); return true; }
@@ -89,6 +111,8 @@ Flickable {
         }
         if (page === "backup")
             backupQueryProcess.running = true;
+        if (page === "windows-vm")
+            windowsQueryProcess.running = true;
     }
     onActiveChanged: demand()
     onPageChanged: {
@@ -122,6 +146,7 @@ Flickable {
         function onActiveChanged() {
             if (hostView.Window.window.active && hostView.page === "user") helper.refresh();
             if (hostView.live && hostView.Window.window.active && hostView.page === "backup") backupQueryProcess.running = true;
+            if (hostView.live && hostView.Window.window.active && hostView.page === "windows-vm") hostView.refreshWindowsSummary();
         }
     }
     SettingsHelper {
@@ -197,6 +222,36 @@ Flickable {
                 hostView.backupStatus = result.data;
         }
     }
+    Process {
+        id: windowsQueryProcess
+        command: ["eitr-windows", "apps", "summary", "--json"]
+        stdout: StdioCollector {
+            id: windowsOutput
+        }
+        onExited: function (code) {
+            const result = JsonState.parse(windowsOutput.text, code, {
+                state: "string",
+                installed: "boolean",
+                apps: "array"
+            });
+            if (result.ok) {
+                hostView.windowsSummary = result.data;
+            } else {
+                hostView.windowsError = result.error;
+            }
+        }
+    }
+    Process {
+        id: windowsActionProcess
+        stderr: StdioCollector {
+            id: windowsActionStderr
+        }
+        onExited: function (code) {
+            hostView.windowsRefreshing = false;
+            hostView.windowsError = code === 0 ? "" : (windowsActionStderr.text.trim() || Eitr.I18n.tr("Windows action failed."));
+            hostView.refreshWindowsSummary();
+        }
+    }
     component Label: Text {
         width: parent.width
         color: hostView.foreground
@@ -212,6 +267,7 @@ Flickable {
     Component { id: windowrulesComponent; SettingsWindowRulesPage { context: hostView } }
     Component { id: keybindsComponent; SettingsKeybindsPage { context: hostView } }
     Component { id: defaultappsComponent; SettingsDefaultAppsPage { context: hostView } }
+    Component { id: windowsvmComponent; SettingsWindowsVmPage { context: hostView } }
     Component { id: userComponent; SettingsUserPage { context: hostView } }
     Component { id: securityComponent; SettingsSecurityPage { context: hostView } }
     Component { id: assistantsComponent; SettingsAssistantPage { context: hostView } }
@@ -239,7 +295,7 @@ Flickable {
             id: pageLoader
             width: parent.width
             height: item ? item.implicitHeight : 0
-            sourceComponent: ({"window-rules": windowrulesComponent, "keybinds": keybindsComponent, "default-apps": defaultappsComponent, "user": userComponent, "security": securityComponent, "assistant": assistantsComponent, "updates": updatesComponent, "backup": backupComponent, "check-pc": checkpcComponent, "about": aboutComponent})[hostView.page] || null
+            sourceComponent: ({"window-rules": windowrulesComponent, "keybinds": keybindsComponent, "default-apps": defaultappsComponent, "windows-vm": windowsvmComponent, "user": userComponent, "security": securityComponent, "assistant": assistantsComponent, "updates": updatesComponent, "backup": backupComponent, "check-pc": checkpcComponent, "about": aboutComponent})[hostView.page] || null
         }
         Label {
             visible: helper.active && helper.error !== ""
@@ -255,7 +311,7 @@ Flickable {
             text: Eitr.I18n.tr("Learn more")
             foreground: hostView.foreground
             onClicked: if (hostView.live)
-                Quickshell.execDetached(["bash", Eitr.Paths.code("quickshell/desktop-bar/scripts/handbook.sh"), "open", hostView.page === "keybinds" ? "shortcuts" : hostView.page === "security" || hostView.page === "user" ? "security" : hostView.page === "updates" || hostView.page === "check-pc" ? "maintenance" : hostView.page === "backup" ? "backup-restore" : hostView.page === "about" ? "information" : hostView.page === "assistant" ? "development" : "control-center"])
+                Quickshell.execDetached(["bash", Eitr.Paths.code("quickshell/desktop-bar/scripts/handbook.sh"), "open", hostView.page === "keybinds" ? "shortcuts" : hostView.page === "windows-vm" ? "apps" : hostView.page === "security" || hostView.page === "user" ? "security" : hostView.page === "updates" || hostView.page === "check-pc" ? "maintenance" : hostView.page === "backup" ? "backup-restore" : hostView.page === "about" ? "information" : hostView.page === "assistant" ? "development" : "control-center"])
         }
     }
 }

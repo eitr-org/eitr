@@ -36,6 +36,7 @@
 | 按键绑定 | [按键绑定](handbook:shortcuts) |
 | 窗口规则 | [窗口规则](handbook:apps) |
 | 默认应用 | [默认应用](handbook:apps) |
+| Windows 虚拟机 | [Windows 虚拟机](handbook:apps) |
 | 用户 | [用户](handbook:security) |
 | 安全 | [安全](handbook:security) |
 | 更新 | [更新](handbook:maintenance) |

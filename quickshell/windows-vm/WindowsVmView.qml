@@ -37,6 +37,7 @@ Item {
         : !status ? "" : vmState === "installing" && status.progress !== null && status.progress !== undefined
         ? status.progress + "%" + (status.detail ? "  " + status.detail : "") : (status.detail || "")
     signal openRequested()
+    signal appsRequested()
     signal refreshRequested()
     signal setupRequested()
     signal stopRequested()
@@ -195,6 +196,14 @@ Item {
                 text: Eitr.I18n.tr("Stop Windows")
                 shortcut: "S"
                 onClicked: view.stopRequested()
+            }
+            Games.GameAction {
+                app: view
+                visible: view.installed
+                available: view.canManage
+                leadingIcon: "\u{F003B}"
+                text: Eitr.I18n.tr("Windows Apps")
+                onClicked: view.appsRequested()
             }
             Games.GameAction {
                 app: view

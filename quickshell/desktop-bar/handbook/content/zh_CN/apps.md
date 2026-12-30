@@ -221,7 +221,7 @@ Lua 文件缺失或损坏时使用默认设置。删除所有更改也会删除�
 
 ## 在 Eitr 上运行 Windows
 
-Eitr 可以在 `dockur/windows` QEMU/KVM 容器中运行本地 Windows 虚拟机，并通过 FreeRDP 3 窗口显示完整的 Windows 桌面，支持动态分辨率、剪贴板共享、音频以及共享文件夹（`~/Windows`，在 Windows 内挂载为 `Z:` 盘）。
+Eitr 可以在 `dockur/windows` QEMU/KVM 容器中运行本地 Windows 虚拟机，并通过 FreeRDP 3 窗口显示完整的 Windows 桌面，支持动态分辨率、剪贴板共享、音频以及共享文件夹（`~/Windows` — **文件资源管理器 > 此电脑 > &lt;计算机名&gt; 上的 Windows**, `\\tsclient\Windows`）。
 
 通过 **Walker > 安装 > Windows 虚拟机 > 设置 Windows** 或运行 `eitr-windows install` 开始设置。向导会检查电脑，从 Microsoft 下载 Windows（数 GB）并在后台安装（通常需要 20–40 分钟）。可通过 `eitr-windows status` 或 `http://127.0.0.1:8006` 查看进度。安装开始后，Windows 就会出现在 `SUPER+Space` 中。选择 **移除 Windows** 后，该条目会消失。
 
@@ -230,6 +230,18 @@ Eitr 可以在 `dockur/windows` QEMU/KVM 容器中运行本地 Windows 虚拟机
 - Windows 窗口获得焦点时，Eitr 快捷键仍然可用。在 FreeRDP 的 SDL 客户端中，按 `Ctrl+Shift+G` 将包括 SUPER 在内的所有按键发给 Windows，再按一次交还给 Eitr；按 `Ctrl+Shift+Enter` 切换全屏，按 `Ctrl+Shift+D` 断开连接。
 - 新安装的 Windows 会使用可识别的 Eitr 时区。如果已安装 Windows 或时区无法识别，请打开 Windows 设置 > 时间和语言 > 日期和时间，关闭自动设置时区，然后选择所在时区。
 - FreeRDP 日志保存在 `$XDG_STATE_HOME/eitr/windows-rdp.log`（默认为 `~/.local/state/eitr/windows-rdp.log`）。
+
+### Windows 应用
+
+单个 Windows 程序（例如 Microsoft Excel、Word 或字符映射表）可以通过同一台虚拟机上的 RDP RemoteApp 作为独立窗口运行在 Eitr 桌面上，共享剪贴板、音频、动态分辨率和 `~/Windows`。
+
+- **启用：** 新安装会在向导设置期间自动启用 RemoteApp。对于现有安装，打开 **设置 > Windows 虚拟机** 并选择 **启用 Windows 应用**（或运行 `eitr-windows apps enable`），然后在 Windows 内打开 **文件资源管理器 > 此电脑 > &lt;计算机名&gt; 上的 Windows**，双击 `Enable Windows Apps.cmd` 并确认管理员提示。 请先保存工作。脚本会关闭自动登录，并在启用 RemoteApp 15 秒后注销当前用户。只有在无人登录 Windows 桌面时才能打开应用。
+- 如果应用已连接但没有出现窗口，请先从 Windows 桌面注销（开始 > 帐户 > 注销），然后重试。
+- 新版记事本等商店应用在单独的窗口中打开时会显示为灰色。字符映射表、PowerShell ISE 和 Edge 等传统桌面程序可以正常运行。
+- 打开另一个应用时，它会接管同一个 Windows 会话，所有应用窗口都会移到最新的连接。
+- **发现与显示应用：** 在 Windows 运行时，于 **设置 > Windows 虚拟机** 中选择 **刷新应用**（或运行 `eitr-windows apps refresh`）即可扫描已安装程序并提取图标。切换每个应用的开关可在 `SUPER+Space` 中添加或移除 `Windows · <App>` 条目。隐藏应用或移除 Windows 会删除对应启动器条目；Windows 应用条目不提供卸载操作。
+- **启动与打开文件：** 启动 Windows 应用时会自动启动虚拟机（如尚未运行）并直接打开程序（`eitr-windows app <id> [file...]`）。位于 `~/Windows` 内的 Linux 文件会映射为 `\\tsclient\Windows\...`；位于 `~/Windows` 之外的文件会被直接拒绝，不会在后台复制。存在活动 RemoteApp 窗口时，空闲自动停止计时器不会关闭 Windows。
+- **桌面会话与应用会话：** 多个 Windows 应用可以在同一个 RemoteApp 会话中同时运行，但完整 Windows 桌面与 RemoteApp 会话对同一账户互斥。打开另一种前请先关闭当前会话，或传入 `--close-desktop` / `--close-apps`。
 
 ### 运行要求与 Docker 访问
 

@@ -342,3 +342,6 @@ AlarmEditor 1.0 clock/AlarmEditor.qml
 AlarmOverlay 1.0 clock/AlarmOverlay.qml
 AlarmRingingContent 1.0 clock/AlarmRingingContent.qml
 AlarmEffect 1.0 clock/AlarmEffect.qml
+SettingsWindowsVmPage settings/SettingsWindowsVmPage.qml
+SettingsWindowsAppsCard components/SettingsWindowsAppsCard.qml
+WindowsAppRow components/WindowsAppRow.qml

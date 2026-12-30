@@ -88,6 +88,9 @@ msgstr "  インした後、選択可能なアカウントとロールを一覧�
 msgid "  same host never share a keyring entry. Never share that directory."
 msgstr "  ホスト上のアカウント間でキーリングのエントリが共有されることはありません。そのディレクトリを絶対に共有しないでください。"
 
+msgid "'{path}' is outside the Windows shared folder ({shared}). Move or copy it into {shared} to open it in a Windows app."
+msgstr "「{path}」は Windows 共有フォルダー（{shared}）の外にあります。Windows アプリで開くには {shared} に移動またはコピーしてください。"
+
 msgid "'{spoken}' is not a time: try 10m, 1h30m or 18:30."
 msgstr "'{spoken}' は有効な時刻形式ではありません。10m、1h30m、18:30 のようにお試しください。"
 
@@ -135,6 +138,9 @@ msgstr "出荷時リセットポイントは既に存在します。上書きさ
 
 msgid "A file such as ~/Pictures/lake.jpg, or an https address. Eitr downloads it (up to 50 MB) and checks that it is a picture."
 msgstr "~/Pictures/lake.jpg などのファイル、または https アドレス。Eitrがダウンロード（最大50MB）し、画像であることを確認します。"
+
+msgid "A full Windows desktop session is already open. Close the Windows desktop window first, or pass --close-desktop to switch to app windows."
+msgstr "Windows デスクトップセッションがすでに開いています。先にデスクトップウィンドウを閉じるか、--close-desktop を指定してアプリウィンドウに切り替えてください。"
 
 msgid "A graphics card has no driver, so the screen may be slow or limited; run System Update, restart, and report a problem if it stays."
 msgstr "グラフィックカードにドライバーがないため、画面の動作が遅いか制限されている可能性があります。システムアップデートを実行して再起動し、解決しない場合は問題を報告してください。"
@@ -399,6 +405,12 @@ msgstr "App Services"
 
 msgid "App clients"
 msgstr "アプリクライアント"
+
+msgid "App identifier"
+msgstr "アプリ識別子"
+
+msgid "App identifier from 'eitr-windows apps list'"
+msgstr "'eitr-windows apps list' のアプリ識別子"
 
 msgid "App settings"
 msgstr "アプリ設定"
@@ -960,6 +972,15 @@ msgstr "クライアント"
 
 msgid "Close OBS once so Eitr can turn on its WebSocket, then try again"
 msgstr "EitrがWebSocketを有効にできるようにOBSを一度閉じてから、再試行してください"
+
+msgid "Close an open Windows desktop session before launching the app"
+msgstr "アプリ起動前に開いている Windows デスクトップセッションを閉じる"
+
+msgid "Close an open Windows desktop session before scanning"
+msgstr "スキャン前に開いている Windows デスクトップセッションを閉じる"
+
+msgid "Close open Windows app windows before opening the full desktop"
+msgstr "デスクトップを開く前に開いている Windows アプリウィンドウを閉じる"
 
 msgid "Close the window to disconnect."
 msgstr "ウィンドウを閉じると切断されます。"
@@ -1609,6 +1630,15 @@ msgstr "Elastic IP"
 msgid "Empty values and control characters are not allowed"
 msgstr "空の値および制御文字は許可されていません"
 
+msgid "Enable Windows apps (RemoteApp) on an existing install"
+msgstr "既存のインストールで Windows アプリ（RemoteApp）を有効にする"
+
+msgid "Enable, discover and manage Windows apps"
+msgstr "Windows アプリの有効化、検出、管理"
+
+msgid "Enabled"
+msgstr "有効"
+
 msgid "Enabled for: {services}"
 msgstr "有効: {services}"
 
@@ -1816,6 +1846,12 @@ msgstr "ファイルマネージャー"
 msgid "File or folder to restore (for example ~/Documents/report.odt)"
 msgstr "復元するファイルまたはフォルダ（例: ~/Documents/report.odt）"
 
+msgid "File path cannot be empty."
+msgstr "ファイルパスは空にできません。"
+
+msgid "File path contains invalid characters."
+msgstr "ファイルパスに無効な文字が含まれています。"
+
 msgid "Files: {count} ({size} uncompressed)"
 msgstr "ファイル数: {count}（非圧縮 {size}）"
 
@@ -1905,6 +1941,9 @@ msgstr "フォーマット"
 
 msgid "Found in your Git configuration"
 msgstr "Git設定内に見つかりました"
+
+msgid "Found {count} Windows apps."
+msgstr "{count} 個の Windows アプリが見つかりました。"
 
 msgid "Free space: {free}"
 msgstr "空き容量: {free}"
@@ -2019,6 +2058,12 @@ msgstr "ブラウザでSunshineのユーザー名とパスワードを設定し�
 
 msgid "Helpers only read: they cannot change files or run commands."
 msgstr "ヘルパーは読み取り専用です。ファイルの変更やコマンドの実行は行いません。"
+
+msgid "Hidden '{name}' from the launcher."
+msgstr "「{name}」をランチャーから非表示にしました。"
+
+msgid "Hide a Windows app from the launcher"
+msgstr "Windows アプリをランチャーから非表示にする"
 
 msgid "Home snapshots are off, and the existing ones were deleted. The excluded folders stay as they are."
 msgstr "ホームフォルダーのスナップショットはオフになり、既存のものは削除されました。除外フォルダーはそのまま保持されます。"
@@ -2554,6 +2599,9 @@ msgstr "最新のログストリーム"
 msgid "Launch interactive terminal backup/restore wizard"
 msgstr "対話式のバックアップ/復元ウィザードを起動"
 
+msgid "Launch one Windows app as its own window"
+msgstr "Windows アプリを独立したウィンドウで起動する"
+
 msgid "Left"
 msgstr "左"
 
@@ -2589,6 +2637,9 @@ msgstr "バケットを一覧表示"
 
 msgid "List clusters"
 msgstr "クラスターを一覧表示"
+
+msgid "List detected Windows apps"
+msgstr "検出された Windows アプリを一覧表示する"
 
 msgid "List repositories"
 msgstr "リポジトリを一覧表示"
@@ -2781,6 +2832,9 @@ msgstr "Tailscaleアドレスがありません"
 
 msgid "No WiFi backend is running"
 msgstr "WiFiバックエンドが実行されていません"
+
+msgid "No Windows apps found yet. Run 'eitr-windows apps refresh' while Windows is running."
+msgstr "Windows アプリはまだ見つかっていません。Windows の実行中に 'eitr-windows apps refresh' を実行してください。"
 
 msgid "No account named {user}"
 msgstr "{user} という名前のアカウントはありません"
@@ -3079,6 +3133,9 @@ msgstr "不透明度は0.2から1.0の間で指定してください"
 msgid "Open Console"
 msgstr "コンソールを開く"
 
+msgid "Open File Explorer > This PC > Windows on <computer name>, double-click 'Enable Windows Apps.cmd', and accept the Administrator prompt."
+msgstr "エクスプローラー > PC > <コンピューター名> 上の Windows を開き、「Enable Windows Apps.cmd」をダブルクリックして管理者権限のプロンプトを承認してください。"
+
 msgid "Open directly into create or restore"
 msgstr "作成または復元モードを直接開く"
 
@@ -3090,6 +3147,9 @@ msgstr "画像を開く"
 
 msgid "Open it from Plugins > Installed Plugins."
 msgstr "「プラグイン」>「インストール済みプラグイン」から開いてください。"
+
+msgid "Open the Windows desktop after placing the setup script in the shared folder"
+msgstr "セットアップスクリプトを共有フォルダーに配置した後、Windows デスクトップを開く"
 
 msgid "Open the full Windows desktop (or set up Windows if not installed)"
 msgstr "Windows デスクトップ全体を開く（未インストール時はセットアップを開始）"
@@ -3114,6 +3174,9 @@ msgstr "方法 1（システム Docker — 注意: docker グループ所属は 
 
 msgid "Option 2 (rootless Docker — no root-equivalent group):"
 msgstr "方法 2（ルートレス Docker — root 同等グループ不要）:"
+
+msgid "Optional Linux files inside the shared folder"
+msgstr "共有フォルダー内の任意の Linux ファイル"
 
 msgid "Optional display name."
 msgstr "任意の表示名。"
@@ -3259,6 +3322,9 @@ msgstr "画像"
 msgid "Pin on screen"
 msgstr "画面に固定"
 
+msgid "Placed '{script}' in your shared Windows folder."
+msgstr "「{script}」を Windows 共有フォルダーに配置しました。"
+
 msgid "Play recording"
 msgstr "録画を再生"
 
@@ -3370,6 +3436,12 @@ msgstr "Escで閉じます。"
 msgid "Primary IPs"
 msgstr "プライマリIP"
 
+msgid "Print apps as JSON"
+msgstr "アプリ一覧を JSON で出力"
+
+msgid "Print discovered apps as JSON"
+msgstr "検出されたアプリを JSON で出力"
+
 msgid "Print manifest as JSON"
 msgstr "マニフェストをJSONで出力"
 
@@ -3381,6 +3453,9 @@ msgstr "結果をJSONで出力"
 
 msgid "Print status as JSON"
 msgstr "状態をJSONで出力"
+
+msgid "Print summary as JSON"
+msgstr "概要を JSON で出力"
 
 msgid "Private SSH key"
 msgstr "SSH秘密鍵"
@@ -3492,6 +3567,9 @@ msgstr "ポリシーにより無効化されたレシピ: {name}"
 
 msgid "Recipe {name} requires an AUR build or an interactive per-user installer; use a stick package instead"
 msgstr "レシピ {name} にはAURビルドまたは対話型のユーザー別インストーラーが必要です。代わりにUSBメモリ内のパッケージを使用してください"
+
+msgid "Record RemoteApp as enabled after applying the registry keys manually"
+msgstr "レジストリキーを手動適用した後に RemoteApp を有効として記録する"
 
 msgid "Recording saved"
 msgstr "録画を保存しました"
@@ -3928,6 +4006,9 @@ msgstr "保存しました。次回の起動時から新しいリソースを使
 msgid "Saving the factory reset point"
 msgstr "初期状態への復元ポイントを保存しています"
 
+msgid "Scan Windows for installed apps and icons"
+msgstr "Windows にインストールされたアプリとアイコンをスキャンする"
+
 msgid "Scheduling mirror ranking"
 msgstr "ミラーの順位付けを予約しています"
 
@@ -4090,8 +4171,8 @@ msgstr "ログイン画面の共有はオフです。"
 msgid "Shared folder: {shared}"
 msgstr "共有フォルダー: {shared}"
 
-msgid "Shared folder: {shared} (mounted as drive Z: inside Windows)."
-msgstr "共有フォルダー: {shared}（Windows 内ではドライブ Z: としてマウント）。"
+msgid "Shared folder: {shared} (File Explorer > This PC > Windows on <computer name>)."
+msgstr "共有フォルダー: {shared}（エクスプローラー > PC > <コンピューター名> 上の Windows）。"
 
 msgid "Shared numbers"
 msgstr "共有番号"
@@ -4132,17 +4213,26 @@ msgstr "ショートカットは ~/.config/freerdp/sdl-freerdp.json に従いま
 msgid "Show Windows installation and runtime status"
 msgstr "Windows のインストール状態と実行状態を表示"
 
+msgid "Show a Windows app in the launcher"
+msgstr "Windows アプリをランチャーに表示する"
+
 msgid "Show above windows"
 msgstr "ウィンドウの前面に表示"
 
 msgid "Show behind windows"
 msgstr "ウィンドウの背面に表示"
 
+msgid "Show combined Windows and apps status"
+msgstr "Windows とアプリの統合ステータスを表示する"
+
 msgid "Show it with"
 msgstr "表示方法"
 
 msgid "Show last backup and available undo points"
 msgstr "最新のバックアップと取り消しポイントを表示"
+
+msgid "Shown '{name}' in the launcher."
+msgstr "「{name}」をランチャーに表示しました。"
 
 msgid "Sign In"
 msgstr "サインイン"
@@ -4314,6 +4404,9 @@ msgstr "Windows コンテナーを起動"
 
 msgid "Starting"
 msgstr "起動中"
+
+msgid "Starting Windows to open {app}."
+msgstr "{app} を開くために Windows を起動しています。"
 
 msgid "Starting Windows..."
 msgstr "Windows を起動中..."
@@ -4942,6 +5035,9 @@ msgstr "時刻はHH:MM形式 (00:00〜23:59) である必要があります"
 msgid "Timed out waiting for Windows RDP on {address}."
 msgstr "{address} での Windows RDP 待機がタイムアウトしました。"
 
+msgid "Timed out waiting for Windows app discovery. Sign out of the Windows desktop and make sure RemoteApp is enabled in Windows."
+msgstr "Windows アプリの検出がタイムアウトしました。Windows デスクトップからサインアウトし、Windows で RemoteApp が有効になっていることを確認してください。"
+
 msgid "Timezone not detected yet: {error}"
 msgstr "タイムゾーンがまだ検出されていません: {error}"
 
@@ -5136,6 +5232,9 @@ msgstr "不明な Hyprland キー: {key}"
 
 msgid "Unknown Store item type"
 msgstr "不明なStore項目タイプ"
+
+msgid "Unknown Windows app '{app_id}'. Run 'eitr-windows apps refresh' to update the list."
+msgstr "不明な Windows アプリ「{app_id}」です。'eitr-windows apps refresh' を実行して一覧を更新してください。"
 
 msgid "Unknown account"
 msgstr "不明なアカウント"
@@ -5521,6 +5620,27 @@ msgstr "Windows セットアップ"
 msgid "Windows account username"
 msgstr "Windows アカウントのユーザー名"
 
+msgid "Windows app discovery failed: {detail}"
+msgstr "Windows アプリの検出に失敗しました: {detail}"
+
+msgid "Windows apps (RemoteApp) are enabled."
+msgstr "Windows アプリ（RemoteApp）は有効です。"
+
+msgid "Windows apps (RemoteApp) is not enabled in Windows yet. Run 'eitr-windows apps enable' first."
+msgstr "Windows で Windows アプリ（RemoteApp）がまだ有効になっていません。先に 'eitr-windows apps enable' を実行してください。"
+
+msgid "Windows apps are currently open ({apps}). Close them first before opening the full Windows desktop, or pass --close-apps."
+msgstr "Windows アプリが開いています（{apps}）。デスクトップを開く前にそれらを閉じるか、--close-apps を指定してください。"
+
+msgid "Windows apps are open"
+msgstr "Windows アプリが開いています"
+
+msgid "Windows apps need xfreerdp3 from the freerdp package. Install freerdp and try again."
+msgstr "Windows アプリには freerdp パッケージの xfreerdp3 が必要です。freerdp をインストールして再試行してください。"
+
+msgid "Windows apps: {state}"
+msgstr "Windows アプリ: {state}"
+
 msgid "Windows cannot be set up on this computer yet:"
 msgstr "この PC ではまだ Windows をセットアップできません:"
 
@@ -5529,6 +5649,9 @@ msgstr "選択中に Windows が変更されました。何も保存されてい
 
 msgid "Windows desktop"
 msgstr "Windows デスクトップ"
+
+msgid "Windows desktop is open"
+msgstr "Windows デスクトップが開いています"
 
 msgid "Windows display language"
 msgstr "Windows の表示言語"
@@ -5560,11 +5683,20 @@ msgstr "新しいリソースで Windows を再起動しています。"
 msgid "Windows is running. It needs a restart to use the new resources; save your work in Windows first."
 msgstr "Windows は実行中です。新しいリソースを使うには再起動が必要です。先に Windows で作業を保存してください。"
 
+msgid "Windows is starting and RDP is not ready yet. Wait a moment and try again."
+msgstr "Windows を起動中で RDP の準備がまだできていません。少し待ってから再試行してください。"
+
 msgid "Windows is still installing"
 msgstr "Windows をインストール中です"
 
 msgid "Windows is still installing. Change its resources after the installation finishes."
 msgstr "Windows はまだインストール中です。インストール完了後にリソースを変更してください。"
+
+msgid "Windows is still installing. Refresh apps after installation finishes."
+msgstr "Windows はインストール中です。インストール完了後にアプリを更新してください。"
+
+msgid "Windows is stopped. Start Windows first with 'eitr-windows start'."
+msgstr "Windows は停止中です。先に 'eitr-windows start' で起動してください。"
 
 msgid "Windows keyboard layout"
 msgstr "Windows のキーボードレイアウト"

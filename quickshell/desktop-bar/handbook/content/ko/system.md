@@ -36,6 +36,7 @@
 | 키 바인딩 | [키 바인딩](handbook:shortcuts) |
 | 창 규칙 | [창 규칙](handbook:apps) |
 | 기본 앱 | [기본 앱](handbook:apps) |
+| Windows VM | [Windows VM](handbook:apps) |
 | 사용자 | [사용자](handbook:security) |
 | 보안 | [보안](handbook:security) |
 | 업데이트 | [업데이트](handbook:maintenance) |

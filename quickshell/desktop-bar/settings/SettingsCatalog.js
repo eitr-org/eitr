@@ -174,5 +174,7 @@ var settings = [
     {"id": "displays-schedule-end", "label": "End", "page": "displays", "tab": "nightlight", "keywords": "night light schedule end"},
     {"id": "displays-schedule-auto", "label": "Auto", "page": "displays", "tab": "nightlight", "keywords": "night light schedule auto"},
     {"id": "backup-create", "label": "Create backup", "page": "backup", "tab": "", "keywords": "backup create archive export"},
-    {"id": "backup-restore", "label": "Restore from backup", "page": "backup", "tab": "", "keywords": "backup restore import undo"}
+    {"id": "backup-restore", "label": "Restore from backup", "page": "backup", "tab": "", "keywords": "backup restore import undo"},
+    {"id": "windows-vm-enable-apps", "label": "Enable Windows apps", "page": "windows-vm", "tab": "", "keywords": "windows remoteapp enable registry apps"},
+    {"id": "windows-vm-apps-refresh", "label": "Refresh apps", "page": "windows-vm", "tab": "", "keywords": "windows apps remoteapp refresh scan excel word notepad"}
 ];

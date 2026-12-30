@@ -206,7 +206,7 @@ def run_install_wizard(
     print(tr("Windows installation started in the background."))
     print(tr("This downloads Windows from Microsoft (several GB) and takes 20–40 minutes."))
     print(tr("Check progress with 'eitr-windows status' or open {url} in a browser.", url=web_url))
-    print(tr("Shared folder: {shared} (mounted as drive Z: inside Windows).", shared=saved["shared_dir"]))
+    print(tr("Shared folder: {shared} (File Explorer > This PC > Windows on <computer name>).", shared=saved["shared_dir"]))
     return 0
 
 
@@ -242,6 +242,8 @@ def run_remove(base=None, runner=subprocess.run, confirm_fn=confirm, prompt_fn=r
             return 1
     disable_idle_timer(runner=runner)
     show_launcher(False)
+    from .launchers import remove_all_app_launchers
+    remove_all_app_launchers()
     if root.exists():
         shutil.rmtree(root)
     print(tr("Windows was removed. Your shared folder ({shared}) was kept.", shared=shared))

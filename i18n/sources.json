@@ -4,6 +4,9 @@
       "quickshell/desktop-bar/panels/SystemMonitorMenu.qml",
       "quickshell/desktop-bar/settings/SettingsOverview.qml"
     ],
+    "%1 GB RAM · %2 CPU cores · %3 GB disk": [
+      "quickshell/desktop-bar/settings/SettingsWindowsVmPage.qml"
+    ],
     "%1 GB/s": [
       "quickshell/desktop-bar/panels/SystemMonitorMenu.qml",
       "quickshell/desktop-bar/settings/SettingsOverview.qml"
@@ -288,6 +291,9 @@
     "All themes": [
       "quickshell/desktop-bar/panels/AppearancePicker.qml"
     ],
+    "Allow single Windows programs to open as their own windows via RDP RemoteApp.": [
+      "quickshell/desktop-bar/components/SettingsWindowsAppsCard.qml"
+    ],
     "Already up to date.": [
       "quickshell/desktop-bar/store/StoreState.qml"
     ],
@@ -341,6 +347,9 @@
     ],
     "Applying…": [
       "quickshell/desktop-bar/store/StoreCatalogCard.qml"
+    ],
+    "Apps": [
+      "quickshell/desktop-bar/components/SettingsWindowsAppsCard.qml"
     ],
     "Apps & Keys": [
       "quickshell/desktop-bar/figures/LauncherFigure.qml",
@@ -720,6 +729,9 @@
       "quickshell/desktop-bar/settings/SettingsCatalog.js",
       "quickshell/desktop-bar/settings/SettingsCheckPage.qml",
       "quickshell/desktop-bar/settings/SettingsIndex.js"
+    ],
+    "Check again": [
+      "quickshell/desktop-bar/components/SettingsWindowsAppsCard.qml"
     ],
     "Check for updates": [
       "quickshell/desktop-bar/store/StoreUpdatesPage.qml"
@@ -1572,6 +1584,10 @@
     "Enable Fingerprint Authentication": [
       "quickshell/desktop-bar/settings/SettingsCatalog.js"
     ],
+    "Enable Windows apps": [
+      "quickshell/desktop-bar/components/SettingsWindowsAppsCard.qml",
+      "quickshell/desktop-bar/settings/SettingsCatalog.js"
+    ],
     "Enable plugin": [
       "quickshell/desktop-bar/plugins/PluginDetails.qml",
       "quickshell/desktop-bar/plugins/PluginManager.qml"
@@ -1624,6 +1640,7 @@
       "quickshell/games/SudokuView.qml"
     ],
     "Error": [
+      "quickshell/desktop-bar/settings/SettingsWindowsVmPage.qml",
       "quickshell/windows-vm/WindowsVmView.qml"
     ],
     "Event sounds": [
@@ -2001,6 +2018,7 @@
       "quickshell/desktop-bar/components/SettingsInputMethodsCard.qml"
     ],
     "Installing": [
+      "quickshell/desktop-bar/settings/SettingsWindowsVmPage.qml",
       "quickshell/windows-vm/WindowsVmView.qml"
     ],
     "Installs packages": [
@@ -2546,6 +2564,9 @@
     "No WiFi backend is running": [
       "quickshell/desktop-bar/services/NetworkService.qml"
     ],
+    "No Windows apps found yet. Click Refresh apps while Windows is running.": [
+      "quickshell/desktop-bar/components/SettingsWindowsAppsCard.qml"
+    ],
     "No active displays": [
       "quickshell/desktop-bar/panels/DisplayListSection.qml"
     ],
@@ -2667,6 +2688,7 @@
     ],
     "Not installed": [
       "quickshell/desktop-bar/settings/SettingsStreamingPage.qml",
+      "quickshell/desktop-bar/settings/SettingsWindowsVmPage.qml",
       "quickshell/windows-vm/WindowsVmView.qml"
     ],
     "Not now": [
@@ -2841,6 +2863,9 @@
     "Open Clock": [
       "quickshell/desktop-bar/components/FocusTimerControls.qml"
     ],
+    "Open File Explorer > This PC > Windows on <computer name>, double-click 'Enable Windows Apps.cmd', then check again.": [
+      "quickshell/desktop-bar/components/SettingsWindowsAppsCard.qml"
+    ],
     "Open OBS": [
       "quickshell/desktop-bar/panels/ObsMenu.qml"
     ],
@@ -2851,6 +2876,8 @@
       "quickshell/desktop-bar/panels/SystemMonitorMenu.qml"
     ],
     "Open Windows": [
+      "quickshell/desktop-bar/components/SettingsWindowsAppsCard.qml",
+      "quickshell/desktop-bar/settings/SettingsWindowsVmPage.qml",
       "quickshell/windows-vm/WindowsVmView.qml"
     ],
     "Open every safe square.": [
@@ -3286,9 +3313,16 @@
       "quickshell/desktop-bar/settings/SettingsBackupPage.qml",
       "quickshell/desktop-bar/settings/SettingsUpdatesPage.qml"
     ],
+    "Refresh apps": [
+      "quickshell/desktop-bar/components/SettingsWindowsAppsCard.qml",
+      "quickshell/desktop-bar/settings/SettingsCatalog.js"
+    ],
     "Refresh rate": [
       "quickshell/desktop-bar/panels/DisplaySettingsEditor.qml",
       "quickshell/desktop-bar/settings/SettingsCatalog.js"
+    ],
+    "Refreshing…": [
+      "quickshell/desktop-bar/components/SettingsWindowsAppsCard.qml"
     ],
     "Reinstall Windows": [
       "quickshell/windows-vm/WindowsVmView.qml"
@@ -3532,6 +3566,9 @@
     "Run Network Test": [
       "quickshell/desktop-bar/panels/ControlCenterSpeedTest.qml"
     ],
+    "Run Windows in a local virtual machine with a shared folder and app windows.": [
+      "quickshell/desktop-bar/settings/SettingsWindowsVmPage.qml"
+    ],
     "Run the enabled idle steps automatically.": [
       "quickshell/desktop-bar/settings/SettingsLockscreenPage.qml"
     ],
@@ -3543,6 +3580,7 @@
     ],
     "Running": [
       "quickshell/desktop-bar/clock/StopwatchPage.qml",
+      "quickshell/desktop-bar/settings/SettingsWindowsVmPage.qml",
       "quickshell/windows-vm/WindowsVmView.qml"
     ],
     "Runs a background service": [
@@ -3607,6 +3645,9 @@
       "quickshell/desktop-bar/settings/SettingsBluetoothPage.qml",
       "quickshell/desktop-bar/settings/SettingsCatalog.js",
       "quickshell/desktop-bar/settings/SettingsWifiPage.qml"
+    ],
+    "Scan Windows for installed programs and icons, then choose which show in the launcher.": [
+      "quickshell/desktop-bar/components/SettingsWindowsAppsCard.qml"
     ],
     "Scanning": [
       "quickshell/desktop-bar/panels/WifiMenu.qml"
@@ -3729,6 +3770,7 @@
       "quickshell/desktop-bar/settings/SettingsCatalog.js"
     ],
     "Set Up Windows": [
+      "quickshell/desktop-bar/settings/SettingsWindowsVmPage.qml",
       "quickshell/windows-vm/WindowsVmView.qml"
     ],
     "Set a size": [
@@ -3747,6 +3789,9 @@
     ],
     "Set the total number of numbered workspaces.": [
       "quickshell/desktop-bar/settings/SettingsWorkspacesCard.qml"
+    ],
+    "Set up Windows first to run single Windows programs as ordinary desktop windows.": [
+      "quickshell/desktop-bar/components/SettingsWindowsAppsCard.qml"
     ],
     "Settings": [
       "quickshell/desktop-bar/figures/SettingsWindowFigure.qml",
@@ -3785,6 +3830,9 @@
     "Shared folder": [
       "quickshell/windows-vm/WindowsVmView.qml"
     ],
+    "Shared folder: %1": [
+      "quickshell/desktop-bar/settings/SettingsWindowsVmPage.qml"
+    ],
     "Shared numbers": [
       "tools/choice-lists.json"
     ],
@@ -3793,6 +3841,9 @@
     ],
     "Sharing Status": [
       "quickshell/desktop-bar/settings/SettingsCatalog.js"
+    ],
+    "Show %1 in launcher": [
+      "quickshell/desktop-bar/components/WindowsAppRow.qml"
     ],
     "Show Disk Unlock Methods": [
       "quickshell/desktop-bar/settings/SettingsCatalog.js"
@@ -3983,6 +4034,9 @@
     "Start Screensaver": [
       "quickshell/desktop-bar/panels/ControlCenterConnectivity.qml"
     ],
+    "Start Windows": [
+      "quickshell/desktop-bar/components/SettingsWindowsAppsCard.qml"
+    ],
     "Start a 5-minute timer or {focus}-minute focus": [
       "quickshell/desktop-bar/components/FocusTimerControls.qml"
     ],
@@ -4009,6 +4063,7 @@
       "quickshell/desktop-bar/panels/ControlCenterConnectivity.qml"
     ],
     "Starting": [
+      "quickshell/desktop-bar/settings/SettingsWindowsVmPage.qml",
       "quickshell/windows-vm/WindowsVmView.qml"
     ],
     "Starts on first use": [
@@ -4039,7 +4094,8 @@
       "quickshell/desktop-bar/components/FocusTimerControls.qml",
       "quickshell/desktop-bar/drop/DropObsPage.qml",
       "quickshell/desktop-bar/media/MediaStrip.qml",
-      "quickshell/desktop-bar/settings/SettingsBluetoothPage.qml"
+      "quickshell/desktop-bar/settings/SettingsBluetoothPage.qml",
+      "quickshell/desktop-bar/settings/SettingsWindowsVmPage.qml"
     ],
     "Stop Recording": [
       "quickshell/desktop-bar/panels/ControlCenterTools.qml"
@@ -4060,6 +4116,7 @@
       "quickshell/desktop-bar/panels/RecordingMenu.qml"
     ],
     "Stopped": [
+      "quickshell/desktop-bar/settings/SettingsWindowsVmPage.qml",
       "quickshell/windows-vm/WindowsVmView.qml"
     ],
     "Stopping…": [
@@ -4572,6 +4629,9 @@
     "WPA3 Personal": [
       "quickshell/desktop-bar/settings/SettingsWifiPage.qml"
     ],
+    "Waiting for Windows to finish starting before scanning.": [
+      "quickshell/desktop-bar/components/SettingsWindowsAppsCard.qml"
+    ],
     "Walker rows": [
       "distro/store-kinds.json"
     ],
@@ -4723,11 +4783,33 @@
     "Windows (right)": [
       "quickshell/desktop-bar/settings/SettingsWindowedOptions.qml"
     ],
+    "Windows Apps": [
+      "quickshell/windows-vm/WindowsVmView.qml"
+    ],
+    "Windows VM": [
+      "quickshell/desktop-bar/settings/SettingsIndex.js",
+      "quickshell/desktop-bar/settings/SettingsWindowsVmPage.qml"
+    ],
+    "Windows action failed.": [
+      "quickshell/desktop-bar/settings/SettingsSystemHost.qml"
+    ],
     "Windows did not stop. Try again, or shut it down from inside Windows.": [
       "quickshell/windows-vm/WindowsVmView.qml"
     ],
+    "Windows is still installing. Windows apps become available once installation finishes.": [
+      "quickshell/desktop-bar/components/SettingsWindowsAppsCard.qml"
+    ],
+    "Windows is stopped. Start Windows to scan for installed programs.": [
+      "quickshell/desktop-bar/components/SettingsWindowsAppsCard.qml"
+    ],
+    "Windows is unavailable.": [
+      "quickshell/desktop-bar/components/SettingsWindowsAppsCard.qml"
+    ],
     "Windows runs in a virtual machine on this computer. Setup asks a few questions, then downloads and installs it in the background (20–40 minutes).": [
       "quickshell/windows-vm/WindowsVmView.qml"
+    ],
+    "Windows virtual machine and apps in your launcher.": [
+      "quickshell/desktop-bar/settings/SettingsIndex.js"
     ],
     "Wired": [
       "quickshell/desktop-bar/panels/SystemMonitorMenu.qml"
@@ -4914,6 +4996,9 @@
       "quickshell/desktop-bar/settings/SettingsIndex.js"
     ],
     "window rules float workspace size opacity": [
+      "quickshell/desktop-bar/settings/SettingsIndex.js"
+    ],
+    "windows vm remoteapp excel word office notepad rdp freerdp apps": [
       "quickshell/desktop-bar/settings/SettingsIndex.js"
     ],
     "wrong password": [
@@ -8751,6 +8836,9 @@
     "  same host never share a keyring entry. Never share that directory.": [
       "walker/scripts/actions/development/git-accounts.py"
     ],
+    "'{path}' is outside the Windows shared folder ({shared}). Move or copy it into {shared} to open it in a Windows app.": [
+      "distro/lib/eitr_windows/apps.py"
+    ],
     "'{spoken}' is not a time: try 10m, 1h30m or 18:30.": [
       "walker/scripts/actions/tools/reminders.py"
     ],
@@ -8798,6 +8886,9 @@
     ],
     "A file such as ~/Pictures/lake.jpg, or an https address. Eitr downloads it (up to 50 MB) and checks that it is a picture.": [
       "walker/scripts/actions/style/own.py"
+    ],
+    "A full Windows desktop session is already open. Close the Windows desktop window first, or pass --close-desktop to switch to app windows.": [
+      "distro/lib/eitr_windows/remoteapp.py"
     ],
     "A graphics card has no driver, so the screen may be slow or limited; run System Update, restart, and report a problem if it stays.": [
       "distro/lib/eitr_selfcheck.py"
@@ -9069,6 +9160,12 @@
     ],
     "App clients": [
       "walker/scripts/menus/cloud/navigation.py"
+    ],
+    "App identifier": [
+      "distro/lib/eitr_windows/cli.py"
+    ],
+    "App identifier from 'eitr-windows apps list'": [
+      "distro/lib/eitr_windows/cli.py"
     ],
     "App settings": [
       "distro/lib/eitr_backup/catalog.py"
@@ -9640,6 +9737,15 @@
     ],
     "Close OBS once so Eitr can turn on its WebSocket, then try again": [
       "quickshell/desktop-bar/scripts/obs-control.py"
+    ],
+    "Close an open Windows desktop session before launching the app": [
+      "distro/lib/eitr_windows/cli.py"
+    ],
+    "Close an open Windows desktop session before scanning": [
+      "distro/lib/eitr_windows/cli.py"
+    ],
+    "Close open Windows app windows before opening the full desktop": [
+      "distro/lib/eitr_windows/cli.py"
     ],
     "Close the window to disconnect.": [
       "distro/lib/eitr_windows/rdp.py"
@@ -10305,6 +10411,15 @@
     "Empty values and control characters are not allowed": [
       "walker/scripts/actions/development/git_accounts_model.py"
     ],
+    "Enable Windows apps (RemoteApp) on an existing install": [
+      "distro/lib/eitr_windows/cli.py"
+    ],
+    "Enable, discover and manage Windows apps": [
+      "distro/lib/eitr_windows/cli.py"
+    ],
+    "Enabled": [
+      "distro/lib/eitr_windows/cli.py"
+    ],
     "Enabled for: {services}": [
       "quickshell/desktop-bar/scripts/settings-system.py"
     ],
@@ -10515,6 +10630,12 @@
     "File or folder to restore (for example ~/Documents/report.odt)": [
       "walker/scripts/actions/system/restore-file.py"
     ],
+    "File path cannot be empty.": [
+      "distro/lib/eitr_windows/apps.py"
+    ],
+    "File path contains invalid characters.": [
+      "distro/lib/eitr_windows/apps.py"
+    ],
     "Files: {count} ({size} uncompressed)": [
       "distro/lib/eitr_backup/cli.py"
     ],
@@ -10606,6 +10727,9 @@
     ],
     "Found in your Git configuration": [
       "walker/scripts/actions/development/git-accounts.py"
+    ],
+    "Found {count} Windows apps.": [
+      "distro/lib/eitr_windows/cli.py"
     ],
     "Free space: {free}": [
       "distro/lib/eitr_backup/wizard.py"
@@ -10720,6 +10844,12 @@
     ],
     "Helpers only read: they cannot change files or run commands.": [
       "walker/scripts/actions/assistant-collaboration.py"
+    ],
+    "Hidden '{name}' from the launcher.": [
+      "distro/lib/eitr_windows/cli.py"
+    ],
+    "Hide a Windows app from the launcher": [
+      "distro/lib/eitr_windows/cli.py"
     ],
     "Home snapshots are off, and the existing ones were deleted. The excluded folders stay as they are.": [
       "distro/system/home-snapshots.py"
@@ -10911,7 +11041,8 @@
       "distro/lib/eitr_windows/cli.py"
     ],
     "Installation takes 20–40 minutes. Check progress at {url}.": [
-      "distro/lib/eitr_windows/rdp.py"
+      "distro/lib/eitr_windows/rdp.py",
+      "distro/lib/eitr_windows/remoteapp.py"
     ],
     "Installed": [
       "walker/scripts/actions/install/plugins.py"
@@ -11279,6 +11410,9 @@
     "Launch interactive terminal backup/restore wizard": [
       "distro/lib/eitr_backup/cli.py"
     ],
+    "Launch one Windows app as its own window": [
+      "distro/lib/eitr_windows/cli.py"
+    ],
     "Left": [
       "tools/choice-lists.json"
     ],
@@ -11314,6 +11448,9 @@
     ],
     "List clusters": [
       "walker/scripts/menus/cloud/navigation.py"
+    ],
+    "List detected Windows apps": [
+      "distro/lib/eitr_windows/cli.py"
     ],
     "List repositories": [
       "walker/scripts/menus/cloud/navigation.py"
@@ -11519,6 +11656,9 @@
     "No WiFi backend is running": [
       "quickshell/desktop-bar/scripts/wifi-popup.py"
     ],
+    "No Windows apps found yet. Run 'eitr-windows apps refresh' while Windows is running.": [
+      "distro/lib/eitr_windows/cli.py"
+    ],
     "No account named {user}": [
       "distro/system/home-snapshots.py"
     ],
@@ -11644,6 +11784,7 @@
       "walker/scripts/actions/install/software.py"
     ],
     "Not enabled": [
+      "distro/lib/eitr_windows/cli.py",
       "quickshell/desktop-bar/scripts/settings-system.py"
     ],
     "Not enough free disk space: {available} GB available, need at least {required} GB ({disk} GB for Windows plus a {reserve} GB reserve).": [
@@ -11827,6 +11968,9 @@
     "Open Console": [
       "walker/scripts/menus/cloud/providers.py"
     ],
+    "Open File Explorer > This PC > Windows on <computer name>, double-click 'Enable Windows Apps.cmd', and accept the Administrator prompt.": [
+      "distro/lib/eitr_windows/cli.py"
+    ],
     "Open directly into create or restore": [
       "distro/lib/eitr_backup/cli.py"
     ],
@@ -11838,6 +11982,9 @@
     ],
     "Open it from Plugins > Installed Plugins.": [
       "walker/scripts/actions/install/plugins.py"
+    ],
+    "Open the Windows desktop after placing the setup script in the shared folder": [
+      "distro/lib/eitr_windows/cli.py"
     ],
     "Open the full Windows desktop (or set up Windows if not installed)": [
       "distro/lib/eitr_windows/cli.py"
@@ -11862,6 +12009,9 @@
     ],
     "Option 2 (rootless Docker — no root-equivalent group):": [
       "distro/lib/eitr_windows/preflight.py"
+    ],
+    "Optional Linux files inside the shared folder": [
+      "distro/lib/eitr_windows/cli.py"
     ],
     "Optional display name.": [
       "walker/scripts/actions/system/users.py"
@@ -12012,6 +12162,9 @@
     "Pin on screen": [
       "quickshell/desktop-bar/scripts/obs-control.py"
     ],
+    "Placed '{script}' in your shared Windows folder.": [
+      "distro/lib/eitr_windows/cli.py"
+    ],
     "Play recording": [
       "quickshell/desktop-bar/scripts/obs-control.py"
     ],
@@ -12126,6 +12279,12 @@
     "Primary IPs": [
       "walker/scripts/menus/cloud/providers.py"
     ],
+    "Print apps as JSON": [
+      "distro/lib/eitr_windows/cli.py"
+    ],
+    "Print discovered apps as JSON": [
+      "distro/lib/eitr_windows/cli.py"
+    ],
     "Print manifest as JSON": [
       "distro/lib/eitr_backup/cli.py"
     ],
@@ -12137,6 +12296,9 @@
     ],
     "Print status as JSON": [
       "distro/lib/eitr_backup/cli.py",
+      "distro/lib/eitr_windows/cli.py"
+    ],
+    "Print summary as JSON": [
       "distro/lib/eitr_windows/cli.py"
     ],
     "Private SSH key": [
@@ -12251,6 +12413,9 @@
     ],
     "Recipe {name} requires an AUR build or an interactive per-user installer; use a stick package instead": [
       "distro/lib/eitr_profile.py"
+    ],
+    "Record RemoteApp as enabled after applying the registry keys manually": [
+      "distro/lib/eitr_windows/cli.py"
     ],
     "Recording saved": [
       "quickshell/desktop-bar/scripts/obs-control.py"
@@ -12694,6 +12859,9 @@
     "Saving the factory reset point": [
       "distro/archinstall/eitr-guided-install"
     ],
+    "Scan Windows for installed apps and icons": [
+      "distro/lib/eitr_windows/cli.py"
+    ],
     "Scheduling mirror ranking": [
       "distro/archinstall/eitr-guided-install"
     ],
@@ -12860,7 +13028,7 @@
     "Shared folder: {shared}": [
       "distro/lib/eitr_windows/cli.py"
     ],
-    "Shared folder: {shared} (mounted as drive Z: inside Windows).": [
+    "Shared folder: {shared} (File Explorer > This PC > Windows on <computer name>).": [
       "distro/lib/eitr_windows/wizard.py"
     ],
     "Shared numbers": [
@@ -12902,17 +13070,26 @@
     "Show Windows installation and runtime status": [
       "distro/lib/eitr_windows/cli.py"
     ],
+    "Show a Windows app in the launcher": [
+      "distro/lib/eitr_windows/cli.py"
+    ],
     "Show above windows": [
       "walker/scripts/actions/install/plugins.py"
     ],
     "Show behind windows": [
       "walker/scripts/actions/install/plugins.py"
     ],
+    "Show combined Windows and apps status": [
+      "distro/lib/eitr_windows/cli.py"
+    ],
     "Show it with": [
       "walker/scripts/actions/style/own.py"
     ],
     "Show last backup and available undo points": [
       "distro/lib/eitr_backup/cli.py"
+    ],
+    "Shown '{name}' in the launcher.": [
+      "distro/lib/eitr_windows/cli.py"
     ],
     "Sign In": [
       "walker/scripts/menus/cloud/providers.py"
@@ -13087,8 +13264,12 @@
     "Starting": [
       "distro/lib/eitr_windows/cli.py"
     ],
+    "Starting Windows to open {app}.": [
+      "distro/lib/eitr_windows/remoteapp.py"
+    ],
     "Starting Windows...": [
       "distro/lib/eitr_windows/rdp.py",
+      "distro/lib/eitr_windows/remoteapp.py",
       "distro/lib/eitr_windows/runtime.py"
     ],
     "Starts a background service at every login: {command}": [
@@ -13729,7 +13910,11 @@
       "walker/scripts/actions/toggle/nightlight.py"
     ],
     "Timed out waiting for Windows RDP on {address}.": [
-      "distro/lib/eitr_windows/rdp.py"
+      "distro/lib/eitr_windows/rdp.py",
+      "distro/lib/eitr_windows/remoteapp.py"
+    ],
+    "Timed out waiting for Windows app discovery. Sign out of the Windows desktop and make sure RemoteApp is enabled in Windows.": [
+      "distro/lib/eitr_windows/remoteapp.py"
     ],
     "Timezone not detected yet: {error}": [
       "distro/system/eitr-timezone.py"
@@ -13926,6 +14111,9 @@
     ],
     "Unknown Store item type": [
       "distro/lib/eitr_backup/packages.py"
+    ],
+    "Unknown Windows app '{app_id}'. Run 'eitr-windows apps refresh' to update the list.": [
+      "distro/lib/eitr_windows/launchers.py"
     ],
     "Unknown account": [
       "walker/scripts/menus/cloud/providers.py"
@@ -14321,6 +14509,27 @@
     "Windows account username": [
       "distro/lib/eitr_windows/wizard.py"
     ],
+    "Windows app discovery failed: {detail}": [
+      "distro/lib/eitr_windows/remoteapp.py"
+    ],
+    "Windows apps (RemoteApp) are enabled.": [
+      "distro/lib/eitr_windows/cli.py"
+    ],
+    "Windows apps (RemoteApp) is not enabled in Windows yet. Run 'eitr-windows apps enable' first.": [
+      "distro/lib/eitr_windows/remoteapp.py"
+    ],
+    "Windows apps are currently open ({apps}). Close them first before opening the full Windows desktop, or pass --close-apps.": [
+      "distro/lib/eitr_windows/rdp.py"
+    ],
+    "Windows apps are open": [
+      "distro/lib/eitr_windows/rdp.py"
+    ],
+    "Windows apps need xfreerdp3 from the freerdp package. Install freerdp and try again.": [
+      "distro/lib/eitr_windows/remoteapp.py"
+    ],
+    "Windows apps: {state}": [
+      "distro/lib/eitr_windows/cli.py"
+    ],
     "Windows cannot be set up on this computer yet:": [
       "distro/lib/eitr_windows/wizard.py"
     ],
@@ -14329,6 +14538,9 @@
     ],
     "Windows desktop": [
       "distro/lib/eitr_windows/rdp.py"
+    ],
+    "Windows desktop is open": [
+      "distro/lib/eitr_windows/remoteapp.py"
     ],
     "Windows display language": [
       "distro/lib/eitr_windows/wizard.py"
@@ -14343,7 +14555,8 @@
       "distro/lib/eitr_windows/wizard.py"
     ],
     "Windows is in an error state.": [
-      "distro/lib/eitr_windows/rdp.py"
+      "distro/lib/eitr_windows/rdp.py",
+      "distro/lib/eitr_windows/remoteapp.py"
     ],
     "Windows is not installed.": [
       "distro/lib/eitr_windows/resources.py",
@@ -14353,6 +14566,9 @@
       "distro/lib/eitr_windows/cli.py"
     ],
     "Windows is not set up yet. Run eitr-windows install first.": [
+      "distro/lib/eitr_windows/apps.py",
+      "distro/lib/eitr_windows/launchers.py",
+      "distro/lib/eitr_windows/remoteapp.py",
       "distro/lib/eitr_windows/runtime.py"
     ],
     "Windows is restarting with the new resources.": [
@@ -14361,11 +14577,21 @@
     "Windows is running. It needs a restart to use the new resources; save your work in Windows first.": [
       "distro/lib/eitr_windows/resources.py"
     ],
+    "Windows is starting and RDP is not ready yet. Wait a moment and try again.": [
+      "distro/lib/eitr_windows/remoteapp.py"
+    ],
     "Windows is still installing": [
-      "distro/lib/eitr_windows/rdp.py"
+      "distro/lib/eitr_windows/rdp.py",
+      "distro/lib/eitr_windows/remoteapp.py"
     ],
     "Windows is still installing. Change its resources after the installation finishes.": [
       "distro/lib/eitr_windows/resources.py"
+    ],
+    "Windows is still installing. Refresh apps after installation finishes.": [
+      "distro/lib/eitr_windows/remoteapp.py"
+    ],
+    "Windows is stopped. Start Windows first with 'eitr-windows start'.": [
+      "distro/lib/eitr_windows/remoteapp.py"
     ],
     "Windows keyboard layout": [
       "distro/lib/eitr_windows/wizard.py"
@@ -14615,7 +14841,8 @@
       "walker/scripts/actions/install/webapps.py"
     ],
     "unknown error": [
-      "distro/lib/eitr_windows/preflight.py"
+      "distro/lib/eitr_windows/preflight.py",
+      "distro/lib/eitr_windows/remoteapp.py"
     ],
     "untangling fate": [
       "distro/lib/spinner.sh"

@@ -36,6 +36,7 @@ Use the page names below. See the linked chapters for instructions.
 | Keybinds | [Keybinds](handbook:shortcuts) |
 | Window Rules | [Window Rules](handbook:apps) |
 | Default apps | [Default apps](handbook:apps) |
+| Windows VM | [Windows VM](handbook:apps) |
 | Users | [Users](handbook:security) |
 | Security | [Security](handbook:security) |
 | Updates | [Updates](handbook:maintenance) |
