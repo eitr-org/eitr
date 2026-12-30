@@ -46,7 +46,7 @@ index 0f4a9f1..aae662a 100644
  
  		if (appWindow)
 diff --git a/client/X11/xf_rail.c b/client/X11/xf_rail.c
-index 0f14df6..d62b539 100644
+index 0f14df6..d83b60b 100644
 --- a/client/X11/xf_rail.c
 +++ b/client/X11/xf_rail.c
 @@ -241,13 +241,6 @@ BOOL xf_rail_schedule_workarea(xfContext* xfc)
@@ -357,7 +357,19 @@ index 0f14df6..d62b539 100644
  	if (fieldFlags & WINDOW_ORDER_FIELD_OWNER)
  	{
  		appWindow->ownerWindowId = windowState->ownerWindowId;
-@@ -817,7 +900,26 @@ static BOOL xf_rail_window_common(rdpContext* context, const WINDOW_ORDER_INFO*
+@@ -801,9 +884,8 @@ static BOOL xf_rail_window_common(rdpContext* context, const WINDOW_ORDER_INFO*
+ 	                  WINDOW_ORDER_FIELD_WND_SIZE | WINDOW_ORDER_FIELD_SHOW))
+ 		xf_UpdateWindowSizeHints(xfc, appWindow);
+ 
+-	if (fieldFlags & WINDOW_ORDER_FIELD_STYLE)
+-	{
+-	}
++	if (fieldFlags & (WINDOW_ORDER_STATE_NEW | WINDOW_ORDER_FIELD_STYLE))
++		xf_SetWindowStyle(xfc, appWindow, appWindow->dwStyle, appWindow->dwExStyle);
+ 
+ 	if (fieldFlags & WINDOW_ORDER_FIELD_SHOW)
+ 	{
+@@ -817,7 +899,26 @@ static BOOL xf_rail_window_common(rdpContext* context, const WINDOW_ORDER_INFO*
  			xf_SetWindowText(xfc, appWindow, appWindow->title);
  	}
  
@@ -385,6 +397,16 @@ index 0f14df6..d62b539 100644
  	{
  		const INT32 visibilityRectsOffsetX =
  		    (appWindow->visibleOffsetX -
+@@ -871,9 +972,6 @@ static BOOL xf_rail_window_common(rdpContext* context, const WINDOW_ORDER_INFO*
+ 		}
+ 	}
+ 
+-	if (fieldFlags & (WINDOW_ORDER_STATE_NEW | WINDOW_ORDER_FIELD_STYLE))
+-		xf_SetWindowStyle(xfc, appWindow, appWindow->dwStyle, appWindow->dwExStyle);
+-
+ 	/* We should only be using the visibility rects for shaping the window */
+ 	/*if (fieldFlags & WINDOW_ORDER_FIELD_WND_RECTS)
+ 	{
 diff --git a/client/X11/xf_rail.h b/client/X11/xf_rail.h
 index c130b9a..2f2a667 100644
 --- a/client/X11/xf_rail.h
@@ -411,10 +433,33 @@ index c130b9a..2f2a667 100644
  
  BOOL xf_rail_end_local_move(xfContext* xfc, xfAppWindow* appWindow);
 diff --git a/client/X11/xf_window.c b/client/X11/xf_window.c
-index 0cb85d2..6d9d038 100644
+index 0cb85d2..bd8990f 100644
 --- a/client/X11/xf_window.c
 +++ b/client/X11/xf_window.c
-@@ -1077,15 +1077,14 @@ BOOL xf_AppWindowInit(xfContext* xfc, xfAppWindow* appWindow, BOOL hidden)
+@@ -965,6 +965,22 @@ void xf_SetWindowStyle(xfContext* xfc, xfAppWindow* appWindow, UINT32 style, UIN
+ 	LogDynAndXChangeProperty(xfc->log, xfc->display, appWindow->handle, xfc->NET_WM_WINDOW_TYPE,
+ 	                         XA_ATOM, 32, PropModeReplace, (BYTE*)&window_type, 1);
+ 
++	/* Publish the style-derived class before the first map and on later style updates. */
++	const char* wmClass = freerdp_settings_get_string(xfc->common.context.settings, FreeRDP_WmClass);
++	const char* suffix = window_type == xfc->NET_WM_WINDOW_TYPE_NORMAL ? "" : "-popup";
++	char* name = nullptr;
++	size_t size = 0;
++	if (wmClass)
++		winpr_asprintf(&name, &size, "%s%s", wmClass, suffix);
++	else
++		winpr_asprintf(&name, &size, "RAIL:%08" PRIX64, appWindow->windowId);
++	if (name)
++	{
++		XClassHint hints = { "RAIL", name };
++		XSetClassHint(xfc->display, appWindow->handle, &hints);
++		free(name);
++	}
++
+ 	const BOOL above = (ex_style & WS_EX_TOPMOST) != 0;
+ 	const BOOL transient = (style & WS_CHILD) == 0;
+ 
+@@ -1077,15 +1093,14 @@ BOOL xf_AppWindowInit(xfContext* xfc, xfAppWindow* appWindow, BOOL hidden)
  	xf_SetWindowPID(xfc, appWindow->handle, 0);
  	LogDynAndXClearWindow(xfc->log, xfc->display, appWindow->handle);
  
@@ -432,7 +477,7 @@ index 0cb85d2..6d9d038 100644
  
  	if (xf_ShowWindow(xfc, appWindow, WINDOW_SHOW))
  		redraw = TRUE;
-@@ -1094,7 +1093,6 @@ BOOL xf_AppWindowInit(xfContext* xfc, xfAppWindow* appWindow, BOOL hidden)
+@@ -1094,7 +1109,6 @@ BOOL xf_AppWindowInit(xfContext* xfc, xfAppWindow* appWindow, BOOL hidden)
  	if (xf_MoveWindow(xfc, appWindow, appWindow->x, appWindow->y, appWindow->width,
  	                  appWindow->height))
  		redraw = TRUE;
@@ -440,3 +485,47 @@ index 0cb85d2..6d9d038 100644
  	return redraw;
  }
  
+@@ -1103,15 +1117,10 @@ BOOL xf_AppWindowCreate(xfContext* xfc, xfAppWindow* appWindow)
+ 	XGCValues gcv = WINPR_C_ARRAY_INIT;
+ 	int input_mask = 0;
+ 	XWMHints* InputModeHint = nullptr;
+-	XClassHint* class_hints = nullptr;
+-	const rdpSettings* settings = nullptr;
+ 
+ 	WINPR_ASSERT(xfc);
+ 	WINPR_ASSERT(appWindow);
+ 
+-	settings = xfc->common.context.settings;
+-	WINPR_ASSERT(settings);
+-
+ 	xf_FixWindowCoordinates(xfc, &appWindow->x, &appWindow->y, &appWindow->width,
+ 	                        &appWindow->height);
+ 	appWindow->shmid = -1;
+@@ -1150,27 +1159,6 @@ BOOL xf_AppWindowCreate(xfContext* xfc, xfAppWindow* appWindow)
+ 	if (!xf_AppWindowResize(xfc, appWindow))
+ 		return FALSE;
+ 
+-	class_hints = XAllocClassHint();
+-
+-	if (class_hints)
+-	{
+-		char* strclass = nullptr;
+-
+-		const char* WmClass = freerdp_settings_get_string(settings, FreeRDP_WmClass);
+-		if (WmClass)
+-			strclass = _strdup(WmClass);
+-		else
+-		{
+-			size_t size = 0;
+-			winpr_asprintf(&strclass, &size, "RAIL:%08" PRIX64 "", appWindow->windowId);
+-		}
+-		class_hints->res_class = strclass;
+-		class_hints->res_name = "RAIL";
+-		XSetClassHint(xfc->display, appWindow->handle, class_hints);
+-		XFree(class_hints);
+-		free(strclass);
+-	}
+-
+ 	/* Set the input mode hint for the WM */
+ 	InputModeHint = XAllocWMHints();
+ 	InputModeHint->flags = (1L << 0);
