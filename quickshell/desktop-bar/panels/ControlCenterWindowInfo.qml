@@ -1,6 +1,7 @@
 import ".."
 pragma ComponentBehavior: Bound
 import QtQuick
+import "../DockModel.js" as DockModel
 import QtQuick.Layouts
 import Eitr as Eitr
 import Quickshell
@@ -20,7 +21,7 @@ Column {
     property string errorText: ""
     property string queryId: ""
 
-    readonly property string appId: windowData ? (windowData.class || windowData.initialClass || "") : ""
+    readonly property string appId: windowData ? (DockModel.applicationClass(windowData.class || windowData.initialClass || "")) : ""
     readonly property var desktopEntry: {
         if (!appId) return null;
         return DesktopEntries.heuristicLookup(appId)

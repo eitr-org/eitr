@@ -1,12 +1,12 @@
 //@ pragma AppId eitr-catalog
 import "bar/AppearancePlacement.js" as AppearancePlacement
 import QtQuick
+import "DockModel.js" as DockModel
 import Eitr as Eitr
 import Quickshell
 import Quickshell.Hyprland
 import Quickshell.Io
 import "WorkspaceModel.js" as WorkspaceModel
-
 ShellRoot {
     Component.onCompleted: {
         Quickshell.watchFiles = Quickshell.env("EITR_LIVE_RELOAD") === "1";
@@ -295,7 +295,7 @@ ShellRoot {
             if (!window.workspace || window.workspace.id !== workspaceId) continue;
             var info = window.lastIpcObject;
             if (info.mapped === false) continue;
-            var appId = (window.wayland && window.wayland.appId) || info.class || info.initialClass || "";
+            var appId = DockModel.applicationClass((window.wayland && window.wayland.appId) || info.class || info.initialClass || "");
             var entry = desktopApplications.find(app => app.id === appId || app.startupClass === appId)
                 || DesktopEntries.heuristicLookup(appId);
             var name = entry ? entry.name : appId;

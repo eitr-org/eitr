@@ -1,5 +1,10 @@
 .pragma library
 
+// RemoteApp popups share their application's desktop entry and icon.
+function applicationClass(value) {
+    return value.startsWith("eitr-windows-app-") ? value.replace(/-popup$/, "") : value;
+}
+
 function desktopId(value) {
     return String(value || "").replace(/\.desktop$/i, "").toLowerCase();
 }
@@ -56,7 +61,7 @@ function groups(clients, workspaceId, pinnedEntries, application) {
     // Preserve Hyprland's client order; focus history selects the activation target only.
     for (var client of clients) {
         if (client.mapped === false || !client.address) continue;
-        var entry = entryFor(client.class || client.initialClass || client.address, false);
+        var entry = entryFor(applicationClass(client.class || client.initialClass || client.address), false);
         entry.windows.push(client);
         if (client.workspace && client.workspace.id === workspaceId) entry.onCurrentWorkspace = true;
         var rank = client.focusHistoryID >= 0 ? client.focusHistoryID : Infinity;

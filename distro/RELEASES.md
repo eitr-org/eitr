@@ -1,6 +1,7 @@
 # Releases
 
-The main windows of Windows apps follow the workspace layout. Dialogs and popups float.
+Windows apps follow the workspace layout even when their title arrives late. Eitr’s
+FreeRDP client identifies dialogs and popups by window style so they can float immediately.
 
 Windows apps maximize within the focused monitor’s usable area and request a repaint
 after Windows confirms a move or resize. On Windowed workspaces, drag a border to

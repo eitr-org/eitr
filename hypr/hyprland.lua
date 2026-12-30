@@ -599,6 +599,7 @@ hl.window_rule({
 -- Windows RemoteApp windows via FreeRDP 3: opaque, unblurred, native color, and free of
 -- extra FreeRDP decorations. Each window keeps the Windows app's own title; common dialogs float.
 local remoteAppClass = "^(eitr-windows-app(-.*)?|RdpRailWL|RdpRailWindow|RAIL:[0-9A-Fa-f]+)$"
+local popupClass = "^eitr-windows-app(-.*)?-popup$"
 local dialogTitle = "(Open|Save( As)?|Print|Page Setup|Find( and Replace)?|Replace|Font|Properties|Confirm.*|Warning|Error|About .*|User Account Control)"
 
 hl.window_rule({
@@ -610,29 +611,31 @@ hl.window_rule({
 	decorate = false,
 })
 
--- Exclude both floating cases so tile and float never compete at map time.
+-- At map time both class fields carry the same value. Exclude popups and known dialogs from tile.
 hl.window_rule({
 	name = "eitr-windows-remoteapp-main",
-	match = { class = "^eitr-windows-app-.*$", title = "negative:(?i)^" .. dialogTitle .. "?$" },
+	match = { initial_class = "^eitr-windows-app(-.*)?$", class = "negative:" .. popupClass,
+		title = "negative:(?i)^" .. dialogTitle .. "$" },
 	tile = true,
 })
 
 hl.window_rule({
 	name = "eitr-windows-remoteapp-dialogs",
-	match = {
-		class = remoteAppClass,
-		title = "(?i)^" .. dialogTitle .. "$",
-	},
+	match = { initial_class = remoteAppClass, class = "negative:" .. popupClass, title = "(?i)^" .. dialogTitle .. "$" },
+	float = true,
+	center = true,
+})
+
+hl.window_rule({
+	name = "eitr-windows-remoteapp-titled-popups",
+	match = { class = popupClass, title = "negative:^$" },
 	float = true,
 	center = true,
 })
 
 hl.window_rule({
 	name = "eitr-windows-remoteapp-popups",
-	match = {
-		class = remoteAppClass,
-		title = "^$",
-	},
+	match = { class = popupClass, title = "^$" },
 	float = true,
 	no_focus = true,
 	no_shadow = true,

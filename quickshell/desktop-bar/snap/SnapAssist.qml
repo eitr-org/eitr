@@ -1,5 +1,6 @@
 import ".."
 import QtQuick
+import "../DockModel.js" as DockModel
 import Quickshell
 import Quickshell.Wayland
 import Eitr as Eitr
@@ -51,7 +52,7 @@ Rectangle {
             required property int index
             width: grid.cellWidth; height: grid.cellHeight
             readonly property bool selected: GridView.isCurrentItem
-            readonly property string app: (modelData.lastIpcObject || {}).class || ""
+            readonly property string app: DockModel.applicationClass((modelData.lastIpcObject || {}).class || "")
             Rectangle {
                 anchors.fill: parent
                 anchors.margins: PanelStyle.selectionRowGap / 2

@@ -38,7 +38,7 @@
       "reason": "One destructive transaction, kept together so it can be reviewed in one place."
     },
     "hypr/hyprland.lua": {
-      "lines": 727,
+      "lines": 730,
       "reason": "One compositor configuration, including preference-backed layout options, Windowed snap bindings, overlay rules and utility window rules (games, Windows window, FreeRDP Windows desktop and RemoteApp windows); machine-specific settings live in local.lua."
     },
     "quickshell/desktop-bar/bar/BarWindow.qml": {

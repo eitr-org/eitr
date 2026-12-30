@@ -349,31 +349,36 @@ class LauncherAndRefreshTests(unittest.TestCase):
         capture = """
         hl = { window_rule = function(rule)
             if not rule.match.title then
-                assert(rule.decorate == false)
+                assert(rule.decorate == false and rule.opacity == "1 1" and rule.no_blur and rule.no_auto_hdr)
+                print(rule.match.class, ".*", ".*", "appearance")
                 return
             end
             assert(not (rule.tile and rule.float))
-            print(rule.match.class, rule.match.title, rule.tile and "tile" or
+            print(rule.match.class, rule.match.initial_class or ".*", rule.match.title, rule.tile and "tile" or
                 (rule.float and rule.center and "dialog") or
                 (rule.float and rule.no_focus and rule.no_shadow and "popup") or "unknown")
         end }
         """
         output = subprocess.check_output(["lua", "-"], input=capture + "--" + rules, text=True)
-        for title, expected in (
-            ("New tab - Microsoft Edge", "tile"), ("Open document", "tile"),
-            ("Open", "dialog"), ("SAVE AS", "dialog"), ("Confirm deletion", "dialog"),
-            ("", "popup"),
+        def matches(pattern, value):
+            return bool(re.fullmatch(pattern.removeprefix("negative:"), value)) != pattern.startswith("negative:")
+
+        for suffix, title, expected in (
+            ("", "", "tile"), ("-edge", "", "tile"), ("-edge", "New tab - Microsoft Edge", "tile"),
+            ("-edge", "Open document", "tile"), ("-edge", "Open", "dialog"),
+            ("-edge", "SAVE AS", "dialog"), ("-edge", "Confirm deletion", "dialog"),
+            ("-popup", "", "popup"), ("-edge-popup", "", "popup"),
+            ("-edge-popup", "Speichern", "dialog"), ("-edge-popup", "Open", "dialog"),
+            ("-popup-editor", "", "tile"),
         ):
-            with self.subTest(title=title):
-                matches = []
+            with self.subTest(suffix=suffix, title=title):
+                wm_class = "eitr-windows-app" + suffix
+                actions = []
                 for line in output.splitlines():
-                    window_class, pattern, action = line.split("\t")
-                    if not re.fullmatch(window_class, "eitr-windows-app-edge"):
-                        continue
-                    negative = pattern.startswith("negative:")
-                    if bool(re.fullmatch(pattern.removeprefix("negative:"), title)) != negative:
-                        matches.append(action)
-                self.assertEqual(matches, [expected])
+                    current, initial, pattern, action = line.split("\t")
+                    if matches(current, wm_class) and matches(initial, wm_class) and matches(pattern, title):
+                        actions.append(action)
+                self.assertCountEqual(actions, ["appearance", expected])
 
 
 if __name__ == "__main__":
