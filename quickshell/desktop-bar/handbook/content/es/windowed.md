@@ -10,7 +10,7 @@ SUPER + Ctrl + Shift + W cambia el modo del espacio numerado actual. Focus tiene
 
 Arrastra la barra de título para mover la ventana. Con SUPER, arrastra con el botón izquierdo para mover o con el derecho para redimensionar, incluso sin barra. Elige Mac a la izquierda o Windows a la derecha. Desde ese borde, los botones cierran, minimizan y maximizan. Haz doble clic para maximizar o restaurar. Una ventana maximizada ocupa la pantalla, y al hacer clic en otra ventana esta pasa al frente. Las aplicaciones con marco propio, como Chrome, reciben la misma barra de título y sus propios botones quedan ocultos en todas las distribuciones.
 
-Arrastra al borde izquierdo, derecho o inferior para ocupar la mitad de la pantalla, o a una esquina para ocupar un cuarto. Suelta sobre la vista previa. En el borde superior, suelta en una zona de la barra de diseños. Si sueltas fuera, la ventana queda libre. Arrástrala de nuevo para recuperar su tamaño.
+Arrastra al borde izquierdo, derecho o inferior para ocupar la mitad de la pantalla, o a una esquina para ocupar un cuarto. Suelta sobre la vista previa. En el borde superior, suelta en una zona de la barra de diseños. Si sueltas fuera, la ventana queda libre. Arrástrala de nuevo para recuperar su tamaño. Si una ventana acoplada ya ocupa esa mitad, ese lado se divide: la nueva ventana ocupa el cuarto superior o inferior, según dónde la sueltes, y la otra pasa al cuarto restante.
 
 El asistente propone otras ventanas del mismo espacio de trabajo para cada zona libre. Haz clic en una o usa las flechas y Enter. Pulsa Esc o haz clic fuera para terminar. Esc también cancela el acoplamiento al arrastrar.
 

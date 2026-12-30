@@ -76,6 +76,8 @@ class SnapTests(unittest.TestCase):
         hl.plugin.hyprbars.snap_watch=function() return true end
         hl.plugin.hyprbars.snap_overlay=print
         hl.plugin.hyprbars.snap_rebase=function() rebased=rebased+1 end
+        -- A window a rule floats (Settings, the Handbook) is never tagged by Windowed.
+        dialog.at={x=-600,y=300}; dialog.size={x=300,y=200}
         local actions=reload(true,true)
         active=first
         local function motion(x,y,ended)
@@ -84,7 +86,7 @@ class SnapTests(unittest.TestCase):
         end
         ''' + script)
 
-    def test_drop_and_continue_with_only_other_owned_windows(self):
+    def test_drop_and_continue_with_other_windows_including_rule_floated_ones(self):
         messages = self.session('''
         motion(-800,0); motion(-800,1); motion(-800,1,true)
         assert(first.at.x==-780 and first.at.y==80 and first.size.x==375 and first.size.y==430)
@@ -94,11 +96,14 @@ class SnapTests(unittest.TestCase):
         assert(second.at.x==-395 and second.at.y==80 and raised==second)
         actions.snap.choose(2,large.address)
         assert(large.at.x==-780 and large.at.y==550)
+        actions.snap.choose(3,dialog.address)
+        assert(dialog.at.x==-395 and dialog.at.y==550)
         ''')
         self.assertEqual(messages[0][:3], [8, [20, 50, 375, 460], 0])
-        self.assertEqual(messages[1], [8, [405, 50, 375, 460], 1, ['0x2', '0x3']])
-        self.assertEqual(messages[2][3], ['0x3'])
-        self.assertEqual(messages[3:], [[]])
+        self.assertEqual(messages[1], [8, [405, 50, 375, 460], 1, ['0x2', '0x3', '0x4']])
+        self.assertEqual(messages[2][3], ['0x3', '0x4'])
+        self.assertEqual(messages[3], [8, [405, 520, 375, 460], 3, ['0x4']])
+        self.assertEqual(messages[4:], [[]])
 
     def test_resnap_maximize_reload_restore_and_escape(self):
         messages = self.session('''
@@ -114,7 +119,7 @@ class SnapTests(unittest.TestCase):
         motion(-800,500); motion(-800,500,true)
         assert(first.size.x==330)
         active=normal; assert(actions.snap.key("Down").pass_event)
-        active=dialog; assert(actions.snap.key("Up").pass_event)
+        active=dialog; actions.snap.key("Up"); assert(dialog.size.x==780)
         assert(not reload(true,false).snap and not reload(false,true).snap)
         ''')
         self.assertEqual(len(messages[-2][4]), 14)
@@ -177,8 +182,20 @@ class SnapTests(unittest.TestCase):
         active=second
         actions.snap.key("Left")
         ''')
-        self.assertEqual(len(messages[0][3]), 122)
+        self.assertEqual(len(messages[0][3]), 123)
         self.assertEqual(messages[1:], [[]])
+
+    def test_third_window_splits_an_occupied_side_into_quarters(self):
+        messages = self.session('''
+        active=second; actions.snap.key("Left")
+        assert(second.at.x==-780 and second.size.y==900)
+        motion(-800,700); motion(-800,700,true)
+        assert(first.at.x==-780 and first.at.y==550 and first.size.x==375 and first.size.y==430)
+        assert(second.at.x==-780 and second.at.y==80 and second.size.y==430)
+        motion(-1,300); motion(-1,300,true)
+        assert(first.at.x==-395 and first.size.y==900)
+        ''', 'snap=true,snapLayouts=true,snapAssist=false')
+        self.assertEqual(messages[0][:3], [8, [20, 520, 375, 460], 0])
 
     def test_close_and_workspace_switch_dismiss(self):
         messages = self.session('''

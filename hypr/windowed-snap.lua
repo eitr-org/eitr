@@ -39,10 +39,12 @@ return function(geometry, settings, title, api)
         end
     end
 
+    -- Every float on a Windowed workspace has a title bar, including windows a rule floats
+    -- before Windowed sees them (Settings, the Handbook), so all of them snap.
     local function eligible(window)
         return window and window.mapped and not window.hidden and window.floating and not window.pinned
             and (window.fullscreen or 0) == 0 and window.monitor and window.workspace
-            and (window.workspace.id or 0) > 0 and api.enabled(window.workspace.id) and api.owned(window)
+            and (window.workspace.id or 0) > 0 and api.enabled(window.workspace.id)
     end
 
     local function plan(monitor)
@@ -131,6 +133,23 @@ return function(geometry, settings, title, api)
         snap(window, session, session.index)
     end
 
+    -- The snapped window filling one half of the output, so a third window dropped on that
+    -- side splits it into quarters instead of covering it.
+    local function occupant(window, monitor, workspace, half)
+        if not half then return end
+        local expected = geometry.client(monitor, half, title)
+        for _, other in ipairs(hl.get_windows()) do
+            if other.address ~= window.address and eligible(other) and saved(other)
+                and other.workspace.id == workspace and other.monitor.id == monitor.id then
+                local bounds, match = {box(other)}, true
+                for index = 1, 4 do
+                    if math.abs(bounds[index] - expected[index]) > 4 then match = false end
+                end
+                if match then return other end
+            end
+        end
+    end
+
     local function start(monitor, zones)
         return {monitor = monitor, workspace = monitor.active_workspace.id, zones = zones, placed = {}}
     end
@@ -171,16 +190,35 @@ return function(geometry, settings, title, api)
             return dismiss()
         end
         if monitor.id ~= state.output then
-            state.output, state.plan, state.open = monitor.id, plan(monitor), false
+            state.output, state.plan, state.open, state.holders = monitor.id, plan(monitor), false, nil
         end
         local layout = state.plan
         if not layout then return dismiss() end
         local choice, index, open = geometry.hit(layout, pointer.x - monitor.x, pointer.y - monitor.y, settings.snapLayouts, state.open)
+        local holder
+        if (choice == 1 or choice == 4) and layout.zones[1] and layout.zones[4] then
+            local side = choice == 1 and index or (index - 1) % 2 + 1
+            state.holders = state.holders or {}
+            if state.holders[side] == nil then
+                state.holders[side] = occupant(window, monitor, workspace.id, layout.zones[1][side]) or false
+            end
+            holder = state.holders[side] or nil
+            if holder and choice == 1 then
+                local half = layout.zones[1][side]
+                choice, index = 4, side + (pointer.y - monitor.y >= half[2] + half[4] / 2 and 2 or 0)
+            end
+        end
         local zones = layout.zones[choice]
         local zone = zones and zones[index]
         if ended then
-            if zone then return snap(window, start(monitor, zones), index) end
-            return dismiss()
+            if not zone then return dismiss() end
+            local session = start(monitor, zones)
+            if holder then
+                local sibling = index <= 2 and index + 2 or index - 2
+                api.place(holder, geometry.client(monitor, zones[sibling], title))
+                session.placed[holder.address] = zones[sibling]
+            end
+            return snap(window, session, index)
         end
         if state.open == open and state.zone == zone then return end
         state.open, state.zone = open, zone

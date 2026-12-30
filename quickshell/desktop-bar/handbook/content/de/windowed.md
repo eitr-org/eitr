@@ -10,7 +10,7 @@ SUPER + Ctrl + Shift + W schaltet die aktuelle Arbeitsfläche um. Focus hat vor�
 
 Ziehe ein Fenster an der Titelleiste. Mit SUPER und der linken Maustaste verschiebst du es, mit der rechten änderst du die Größe, auch ohne Titelleiste. Wähle Mac links oder Windows rechts. Vom Rand aus schließen, minimieren und maximieren die Schaltflächen das Fenster. Ein Doppelklick maximiert es oder stellt es wieder her. Ein maximiertes Fenster füllt den Bildschirm, und ein Klick auf ein anderes Fenster holt dieses trotzdem nach vorn. Anwendungen mit eigenem Rahmen, etwa Chrome, erhalten dieselbe Titelleiste, und ihre eigenen Schaltflächen bleiben in jedem Layout ausgeblendet.
 
-Ziehe ein Fenster an den linken, rechten oder unteren Rand für eine Hälfte oder in eine Ecke für ein Viertel. Lass es über der Vorschau los. Am oberen Rand ziehst du es auf eine Zone der Layoutleiste. Anderswo kannst du es frei ablegen. Ziehe es wieder weg, um die vorherige Größe wiederherzustellen.
+Ziehe ein Fenster an den linken, rechten oder unteren Rand für eine Hälfte oder in eine Ecke für ein Viertel. Lass es über der Vorschau los. Am oberen Rand ziehst du es auf eine Zone der Layoutleiste. Anderswo kannst du es frei ablegen. Ziehe es wieder weg, um die vorherige Größe wiederherzustellen. Füllt dort schon ein angedocktes Fenster die Hälfte, wird diese Seite geteilt: Das neue Fenster nimmt das obere oder untere Viertel, je nachdem, wo du es loslässt, und das andere rückt ins verbleibende Viertel.
 
 Die Andockhilfe schlägt für jede freie Zone andere Fenster dieser Arbeitsfläche vor. Klicke auf ein Fenster oder wähle es mit den Pfeiltasten und Enter. Esc oder ein Klick außerhalb beendet die Auswahl. Esc bricht auch das Andocken beim Ziehen ab.
 

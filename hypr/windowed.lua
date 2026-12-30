@@ -223,7 +223,7 @@ local function install(settings, bar, paths, layout)
     local bars = hl.plugin.hyprbars
     if settings.enabled and settings.verified and bar > 0 and bars and bars.snap_watch and bars.snap_watch() then
         actions.snap = dofile(paths.code("hypr/windowed-snap.lua"))(layout, settings, bar, {
-            enabled = enabled, owned = function(window) return has(window, owned) end,
+            enabled = enabled,
             tag = tag, place = place, maximize = actions.maximize, maximized = maximized_tag,
         })
     end
