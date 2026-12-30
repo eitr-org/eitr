@@ -9,6 +9,7 @@ import subprocess
 import time
 
 from eitr_i18n import tr
+from . import agent
 from .apps import (
     DISCOVERY_DIR_REL,
     DISCOVERY_SCRIPT_REL,
@@ -276,24 +277,21 @@ def open_remoteapp(
 
     _check_desktop_conflict(root, close_desktop=close_desktop, pid_probe=pid_probe, killer=killer, sleeper=sleeper, notifier=notifier)
 
-    client = remoteapp_binary(which=which)
-
-    password = read_password(root)
-    argv = freerdp_remoteapp_command(
-        settings,
-        app["exe"],
-        app["name"],
-        cmd=cmd,
-        app_id=app["id"],
-        client=client,
-        interactive=True,
-    )
+    _refuse_control_characters("cmd", cmd)
     record_active(root)
-    process = launch_freerdp_argv(argv, password, popen=popen, log_name="eitr/windows-apps-rdp.log")
-    pid = getattr(process, "pid", None)
-    if isinstance(pid, int):
-        record_session("app", pid, base=root, app_id=app["id"], name=app["name"], pid_probe=pid_probe)
-    return process
+
+    def connect(program, command):
+        argv = freerdp_remoteapp_command(
+            settings, program, app["name"], cmd=command, app_id=app["id"],
+            client=remoteapp_binary(which=which),
+        )
+        process = launch_freerdp_argv(argv, read_password(root), popen=popen, log_name=agent.LOG)
+        record_session("app", getattr(process, "pid", None), base=root, app_id=app["id"],
+                       name=app["name"], pid_probe=pid_probe)
+        return process
+
+    return agent.dispatch(root, settings["shared_dir"], app["exe"], cmd,
+                          lambda: load_sessions(root, pid_probe=pid_probe)["apps"], connect, sleeper)
 
 
 def refresh_apps(

@@ -239,7 +239,7 @@ Microsoft Excel, Word, 문자표 같은 개별 Windows 프로그램은 동일한
 - **활성화:** 새 설치에서는 설정 중 RemoteApp이 자동으로 활성화됩니다. 기존 설치에서는 **설정 > Windows VM**에서 **Windows 앱 활성화**를 선택하거나 `eitr-windows apps enable`을 실행한 뒤, **파일 탐색기 > 내 PC > &lt;컴퓨터 이름&gt;의 Windows**에서 `Enable Windows Apps.cmd`를 두 번 클릭하고 관리자 프롬프트를 승인하세요. 먼저 작업 내용을 저장하세요. 스크립트는 자동 로그인을 끄고 RemoteApp을 활성화한 뒤 15초 후에 로그아웃합니다. Windows 데스크톱에 로그인한 사람이 없어야 앱이 열립니다.
 - 연결 후 창이 나타나지 않으면 Windows 데스크톱에서 로그아웃한 뒤(시작 > 계정 > 로그아웃) 다시 시도하세요.
 - 새 메모장 같은 스토어 앱은 개별 창으로 열면 회색으로 표시됩니다. 문자표, PowerShell ISE, Edge 같은 기존 데스크톱 프로그램은 정상 작동합니다.
-- 다른 앱을 열면 같은 Windows 세션을 이어받아 모든 앱 창이 가장 최근 연결로 이동합니다.
+- Windows 앱은 하나의 연결을 공유합니다. 다른 앱을 열어도 기존 창은 그대로 유지됩니다.
 - **앱 검색 및 표시:** Windows가 실행 중일 때 **설정 > Windows VM**에서 **앱 새로고침**을 선택하거나 `eitr-windows apps refresh`를 실행하면 설치된 프로그램과 아이콘을 스캔합니다. 각 앱의 스위치를 전환해 `SUPER+Space`에 `Windows · <App>` 항목을 추가하거나 제거할 수 있습니다. 앱을 숨기거나 Windows를 제거하면 런처 항목도 삭제되며, 이 항목에는 제거(언인스톨) 동작이 표시되지 않습니다.
 - **실행 및 파일 열기:** Windows 앱을 실행하면 필요 시 VM을 시작하고 바로 엽니다(`eitr-windows app <id> [file...]`). `~/Windows` 안의 Linux 파일은 `\\tsclient\Windows\...` 경로로 변환되며, `~/Windows` 밖의 파일은 몰래 복사하지 않고 거부됩니다. 활성 RemoteApp 창이 있으면 유휴 자동 중지 타이머가 Windows를 종료하지 않습니다.
 - **데스크톱 대 앱 세션:** 여러 Windows 앱은 하나의 RemoteApp 세션에서 함께 실행할 수 있지만, 전체 Windows 데스크톱과 RemoteApp 세션은 같은 계정에서 충돌합니다. 다른 세션을 열기 전에 먼저 닫거나 `--close-desktop` / `--close-apps`를 전달하세요.
