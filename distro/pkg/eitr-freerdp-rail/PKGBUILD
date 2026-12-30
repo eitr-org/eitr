@@ -1,7 +1,7 @@
 # shellcheck shell=bash disable=SC2034,SC2154
 pkgname=eitr-freerdp-rail
 pkgver=3.35.0
-pkgrel=1
+pkgrel=2
 pkgdesc='Private FreeRDP X11 client for Eitr Windows apps'
 arch=(x86_64)
 url='https://www.freerdp.com/'
@@ -12,7 +12,7 @@ makedepends=(cmake ninja libxv)
 options=(!debug !lto)
 source=("https://pub.freerdp.com/releases/freerdp-$pkgver.tar.xz" rail-geometry.patch)
 sha256sums=('67fcd6a45d752fccfecdf098089ada262b448fd3bcede7da9d38219cf3f72313'
-            '4b7924e81d56a403c398bb0075d73ce19ec973a36e765225ea695b57d845822f')
+            '4ff8af45e409bc56812405910254e147705de6d17edc17a36242554c92bbab4b')
 
 prepare() {
   cd "freerdp-$pkgver" || return

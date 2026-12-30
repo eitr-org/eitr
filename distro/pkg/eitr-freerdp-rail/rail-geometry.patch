@@ -5,17 +5,66 @@ diff --git a/client/X11/xf_client.c b/client/X11/xf_client.c
 index d55b8f6..c79ea6f 100644
 --- a/client/X11/xf_client.c
 +++ b/client/X11/xf_client.c
-@@ -1534,4 +1534,5 @@ static DWORD WINAPI xf_client_thread(LPVOID param)
+@@ -1533,6 +1533,7 @@ static DWORD WINAPI xf_client_thread(LPVOID param)
+ 			timeout = xf_floatbar_get_wait_timeout(xfc->window->floatbar);
  		}
  
 +		timeout = xf_rail_flush_moves(xfc, timeout);
  		waitStatus = WaitForMultipleObjects(nCount, handles, FALSE, timeout);
  
+ 		if (waitStatus == WAIT_FAILED)
+diff --git a/client/X11/xf_event.c b/client/X11/xf_event.c
+index 0f4a9f1..aae662a 100644
+--- a/client/X11/xf_event.c
++++ b/client/X11/xf_event.c
+@@ -1003,14 +1003,6 @@ static BOOL xf_event_PropertyNotify(xfContext* xfc, const XPropertyEvent* event,
+ 	WINPR_ASSERT(xfc);
+ 	WINPR_ASSERT(event);
+ 
+-	const Window root = DefaultRootWindow(xfc->display);
+-	if ((event->window == root) &&
+-	    ((event->atom == xfc->NET_WORKAREA) || (event->atom == xfc->NET_CURRENT_DESKTOP)))
+-	{
+-		if (xfc->remote_app && xfc->rail)
+-			return xf_rail_schedule_workarea(xfc);
+-	}
+-
+ 	/*
+ 	 * This section handles sending the appropriate commands to the rail server
+ 	 * when the window has been minimized, maximized, restored locally
+@@ -1290,6 +1282,12 @@ BOOL xf_event_process(freerdp* instance, const XEvent* event)
+ 
+ 	if (xfc->remote_app)
+ 	{
++		/* Root notifications belong to the connection, not an application window. */
++		if (event->type == PropertyNotify && event->xproperty.window == DefaultRootWindow(xfc->display) &&
++		    (event->xproperty.atom == xfc->NET_WORKAREA ||
++		     event->xproperty.atom == xfc->NET_CURRENT_DESKTOP))
++			return xf_rail_schedule_workarea(xfc);
++
+ 		xfAppWindow* appWindow = xf_AppWindowFromX11Window(xfc, event->xany.window, TRUE);
+ 
+ 		if (appWindow)
 diff --git a/client/X11/xf_rail.c b/client/X11/xf_rail.c
-index 0f14df6..c60cd12 100644
+index 0f14df6..1cfa221 100644
 --- a/client/X11/xf_rail.c
 +++ b/client/X11/xf_rail.c
-@@ -335,52 +335,160 @@ void xf_rail_update_window_style(xfAppWindow* appWindow, UINT32 style, UINT32 ex
+@@ -241,13 +241,6 @@ BOOL xf_rail_schedule_workarea(xfContext* xfc)
+ {
+ 	WINPR_ASSERT(xfc);
+ 
+-	xfWorkArea current = WINPR_C_ARRAY_INIT;
+-	if (!xf_rail_get_workarea(xfc, &current))
+-	{
+-		WLog_Print(xfc->log, WLOG_DEBUG, "Suppressing work area update: current value unavailable");
+-		return TRUE;
+-	}
+-
+ 	return xf_rail_send_workarea(xfc) == CHANNEL_RC_OK;
+ }
+ 
+@@ -334,54 +327,163 @@ void xf_rail_update_window_style(xfAppWindow* appWindow, UINT32 style, UINT32 ex
+ 	appWindow->windowStyleKnown = TRUE;
  }
  
 -/**
@@ -109,15 +158,15 @@ index 0f14df6..c60cd12 100644
 -		return rc == CHANNEL_RC_OK;
 +		win->moveDue = 0;
 +		return TRUE;
-+	}
+ 	}
 +	win->targetX = win->x;
 +	win->targetY = win->y;
 +	win->targetWidth = win->width;
 +	win->targetHeight = win->height;
 +	win->moveDue = now + 120;
-+	return TRUE;
-+}
-+
+ 	return TRUE;
+ }
+ 
 +typedef struct
 +{
 +	xfContext* xfc;
@@ -137,12 +186,12 @@ index 0f14df6..c60cd12 100644
 +	{
 +		if (!send_move(wait->xfc, win))
 +			win->moveDue = wait->now + 120;
- 	}
++	}
 +	if (win->moveDue)
 +		wait->timeout = MIN(wait->timeout, (DWORD)(win->moveDue - wait->now));
- 	return TRUE;
- }
- 
++	return TRUE;
++}
++
 +DWORD xf_rail_flush_moves(xfContext* xfc, DWORD timeout)
 +{
 +	MoveWait wait = { xfc, rail_now(), timeout };
@@ -157,7 +206,7 @@ index 0f14df6..c60cd12 100644
 +}
 +
 +static BOOL hold_geometry(xfContext* xfc, xfAppWindow* win, UINT32 flags,
-+                          const WINDOW_STATE_ORDER* state)
++                          const WINDOW_STATE_ORDER* state, BOOL* acknowledged)
 +{
 +	if (win->moveDue)
 +		return TRUE;
@@ -207,12 +256,15 @@ index 0f14df6..c60cd12 100644
 +	    win->windowWidth != (INT64)win->targetWidth || win->windowHeight != (INT64)win->targetHeight)
 +		return TRUE;
 +	win->moveUntil = 0;
++	*acknowledged = TRUE;
 +	return FALSE;
 +}
 +
  BOOL xf_rail_end_local_move(xfContext* xfc, xfAppWindow* appWindow)
  {
-@@ -399,29 +507,5 @@ BOOL xf_rail_end_local_move(xfContext* xfc, xfAppWindow* appWindow)
+ 	int x = 0;
+@@ -398,31 +500,7 @@ BOOL xf_rail_end_local_move(xfContext* xfc, xfAppWindow* appWindow)
+ 	if ((appWindow->local_move.direction == NET_WM_MOVERESIZE_MOVE_KEYBOARD) ||
  	    (appWindow->local_move.direction == NET_WM_MOVERESIZE_SIZE_KEYBOARD))
  	{
 -		RAIL_WINDOW_MOVE_ORDER windowMove = WINPR_C_ARRAY_INIT;
@@ -243,7 +295,9 @@ index 0f14df6..c60cd12 100644
 +		if (!send_move(xfc, appWindow))
  			return FALSE;
  	}
-@@ -628,4 +712,20 @@ static BOOL xf_rail_window_common(rdpContext* context, const WINDOW_ORDER_INFO*
+ 
+@@ -627,6 +705,23 @@ static BOOL xf_rail_window_common(rdpContext* context, const WINDOW_ORDER_INFO*
+ 	surfaceId = appWindow->surfaceId;
  	windowId = appWindow->windowId;
  
 +	if (fieldFlags & WINDOW_ORDER_FIELD_RESIZE_MARGIN_X)
@@ -258,13 +312,16 @@ index 0f14df6..c60cd12 100644
 +		appWindow->resizeMarginBottom = windowState->resizeMarginBottom;
 +	}
 +
-+	const BOOL held = hold_geometry(xfc, appWindow, fieldFlags, windowState);
++	BOOL acknowledged = FALSE;
++	const BOOL held = hold_geometry(xfc, appWindow, fieldFlags, windowState, &acknowledged);
 +	if (held)
 +		fieldFlags &= ~(WINDOW_ORDER_FIELD_WND_OFFSET | WINDOW_ORDER_FIELD_WND_SIZE);
 +
  	/* Keep track of any position/size update so that we can force a refresh of the window */
  	if ((fieldFlags & WINDOW_ORDER_FIELD_WND_OFFSET) ||
-@@ -685,16 +785,4 @@ static BOOL xf_rail_window_common(rdpContext* context, const WINDOW_ORDER_INFO*
+ 	    (fieldFlags & WINDOW_ORDER_FIELD_WND_SIZE) ||
+@@ -684,18 +779,6 @@ static BOOL xf_rail_window_common(rdpContext* context, const WINDOW_ORDER_INFO*
+ 		}
  	}
  
 -	if (fieldFlags & WINDOW_ORDER_FIELD_RESIZE_MARGIN_X)
@@ -281,11 +338,13 @@ index 0f14df6..c60cd12 100644
 -
  	if (fieldFlags & WINDOW_ORDER_FIELD_OWNER)
  	{
-@@ -818,5 +906,24 @@ static BOOL xf_rail_window_common(rdpContext* context, const WINDOW_ORDER_INFO*
+ 		appWindow->ownerWindowId = windowState->ownerWindowId;
+@@ -817,7 +900,26 @@ static BOOL xf_rail_window_common(rdpContext* context, const WINDOW_ORDER_INFO*
+ 			xf_SetWindowText(xfc, appWindow, appWindow->title);
  	}
  
 -	if (position_or_size_updated)
-+	if ((fieldFlags & (WINDOW_ORDER_STATE_NEW | WINDOW_ORDER_FIELD_SHOW)) &&
++	if ((acknowledged || (fieldFlags & (WINDOW_ORDER_STATE_NEW | WINDOW_ORDER_FIELD_SHOW))) &&
 +	    (!(fieldFlags & WINDOW_ORDER_FIELD_SHOW) || windowState->showState != WINDOW_HIDE) &&
 +	    context->update && context->update->RefreshRect)
 +	{
@@ -307,11 +366,13 @@ index 0f14df6..c60cd12 100644
 +	if (!held && position_or_size_updated)
  	{
  		const INT32 visibilityRectsOffsetX =
+ 		    (appWindow->visibleOffsetX -
 diff --git a/client/X11/xf_rail.h b/client/X11/xf_rail.h
 index c130b9a..2f2a667 100644
 --- a/client/X11/xf_rail.h
 +++ b/client/X11/xf_rail.h
-@@ -93,4 +93,10 @@ struct xf_app_window
+@@ -92,6 +92,12 @@ struct xf_app_window
+ 	UINT32 localWindowOffsetCorrX;
  	UINT32 localWindowOffsetCorrY;
  
 +	UINT64 moveDue;
@@ -322,9 +383,12 @@ index c130b9a..2f2a667 100644
 +
  	UINT32 resizeMarginLeft;
  	UINT32 resizeMarginTop;
-@@ -148,4 +154,5 @@ BOOL xf_rail_window_can_resize(const xfAppWindow* appWindow);
+ 	UINT32 resizeMarginRight;
+@@ -147,6 +153,7 @@ BOOL xf_rail_window_can_resize(const xfAppWindow* appWindow);
+ 
  void xf_rail_update_window_style(xfAppWindow* appWindow, UINT32 style, UINT32 extendedStyle);
  
 +DWORD xf_rail_flush_moves(xfContext* xfc, DWORD timeout);
  BOOL xf_rail_adjust_position(xfContext* xfc, xfAppWindow* appWindow);
  
+ BOOL xf_rail_end_local_move(xfContext* xfc, xfAppWindow* appWindow);
