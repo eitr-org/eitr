@@ -114,6 +114,17 @@ actions=reload(true,false)
 assert(not loaded and fresh.workspace.name=="special:minimized" and first.at.x==-770)
 actions.restore(fresh.address)
 assert(focused==fresh and raised==fresh and fresh.workspace.id==2 and not tagged(fresh,"eitr-minimized-2"))
+-- A window a rule floats (Settings) minimizes from its title bar; a bare float never does.
+local ruled=add(2,0,0,320,220); ruled.floating=true
+events["window.open"](ruled)
+assert(not tagged(ruled,"eitr-windowed"))
+active=ruled; actions.minimize()
+assert(ruled.workspace.name=="special:minimized" and tagged(ruled,"eitr-minimized-2"))
+actions.restore(ruled.address)
+assert(ruled.workspace.id==2 and not tagged(ruled,"eitr-minimized-2"))
+active=loose; actions.minimize()
+assert(loose.workspace.id==3)
+active=fresh
 -- Maximize fills the work area below the title bar and a second press, even after a
 -- reload, puts the window back, negative coordinates included.
 local before={fresh.at.x,fresh.at.y,fresh.size.x,fresh.size.y}

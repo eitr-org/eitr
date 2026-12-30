@@ -75,7 +75,10 @@ end
 local function active()
     local window = hl.get_active_window()
     if window and window.mapped and not window.pinned and window.workspace
-        and (window.workspace.id or 0) > 0 and has(window, owned) then return window end
+        and (window.workspace.id or 0) > 0 and (has(window, owned) or window.floating and not has(window, bare)) then
+        -- Floats a rule opened (Settings) carry the title bar without being tagged.
+        return window
+    end
 end
 
 local function unmaximize(window)
