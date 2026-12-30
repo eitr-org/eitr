@@ -4,6 +4,7 @@ import io
 import json
 import os
 from pathlib import Path
+import re
 import subprocess
 import sys
 import tempfile
@@ -344,9 +345,35 @@ class LauncherAndRefreshTests(unittest.TestCase):
         self.assertEqual(parser.parse_args(["apps", "summary", "--json"]).apps_command, "summary")
 
         hypr = (ROOT / "hypr/hyprland.lua").read_text(encoding="utf-8")
-        self.assertIn('name = "eitr-windows-remoteapp"', hypr)
-        self.assertIn('name = "eitr-windows-remoteapp-dialogs"', hypr)
-        self.assertIn("decorate = false", hypr)
+        rules = hypr.split("-- Windows RemoteApp windows", 1)[1].split("-- App opacity", 1)[0]
+        capture = """
+        hl = { window_rule = function(rule)
+            if not rule.match.title then
+                assert(rule.decorate == false)
+                return
+            end
+            assert(not (rule.tile and rule.float))
+            print(rule.match.class, rule.match.title, rule.tile and "tile" or
+                (rule.float and rule.center and "dialog") or
+                (rule.float and rule.no_focus and rule.no_shadow and "popup") or "unknown")
+        end }
+        """
+        output = subprocess.check_output(["lua", "-"], input=capture + "--" + rules, text=True)
+        for title, expected in (
+            ("New tab - Microsoft Edge", "tile"), ("Open document", "tile"),
+            ("Open", "dialog"), ("SAVE AS", "dialog"), ("Confirm deletion", "dialog"),
+            ("", "popup"),
+        ):
+            with self.subTest(title=title):
+                matches = []
+                for line in output.splitlines():
+                    window_class, pattern, action = line.split("\t")
+                    if not re.fullmatch(window_class, "eitr-windows-app-edge"):
+                        continue
+                    negative = pattern.startswith("negative:")
+                    if bool(re.fullmatch(pattern.removeprefix("negative:"), title)) != negative:
+                        matches.append(action)
+                self.assertEqual(matches, [expected])
 
 
 if __name__ == "__main__":

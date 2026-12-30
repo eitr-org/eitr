@@ -249,7 +249,7 @@ Microsoft Excel、Word、文字コード表 などの個別の Windows プログ
 - **仮想化:** ハードウェア仮想化（`/dev/kvm`、Intel VT-x または AMD-V/SVM）がファームウェアで有効である必要があります。`/dev/kvm` がない、または読み書きできない場合はセットアップを拒否します。
 - **ディスク容量:** Windows 用 64 GB に加えて 10 GB の空き余裕が必要です（`~/.local/share/eitr/windows/` に最低 74 GB の空き容量）。
 - **Docker:** Eitr は `docker` と `docker-compose` を含みますが、`docker` グループへの所属は root 権限と同等であるため、既定では `docker.service` を無効のままにしています。Windows のセットアップ前に、ルートレス Docker（`dockerd-rootless-setuptool.sh install`）を設定するか、`docker.service` を有効にしてユーザーを `docker` グループへ追加し、再ログインしてください。
-- **表示クライアント:** FreeRDP 3（`freerdp`）は Eitr のデスクトップパッケージに含まれています。 個別の Windows アプリでは `eitr-freerdp-rail` の X11 クライアントを優先し、利用できない場合は `freerdp` の `xfreerdp3` を使用します。ウィンドウの端をドラッグしてサイズを変更できます。最大化すると、アプリの起動時にフォーカスがあった画面のデスクトップバー用にスペースが残ります。
+- **表示クライアント:** FreeRDP 3（`freerdp`）は Eitr のデスクトップパッケージに含まれています。 個別の Windows アプリでは `eitr-freerdp-rail` の X11 クライアントを優先し、利用できない場合は `freerdp` の `xfreerdp3` を使用します。ウィンドウの端をドラッグしてサイズを変更できます。最大化すると、アプリの起動時にフォーカスがあった画面のデスクトップバー用にスペースが残ります。メインウィンドウは他のアプリと同じようにタイル状に並び、ダイアログとポップアップはフローティング表示されます。
 
 ### ライセンス、RAM 使用量、自動停止
 

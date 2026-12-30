@@ -244,7 +244,7 @@ Einzelne Windows-Programme (wie Microsoft Excel, Word oder Zeichentabelle) laufe
 - **Virtualisierung:** Hardware-Virtualisierung (`/dev/kvm`, Intel VT-x oder AMD-V/SVM) muss in der Firmware aktiviert sein. Fehlt `/dev/kvm` oder die Zugriffsberechtigung, bricht die Einrichtung ab.
 - **Speicherplatz:** 64 GB für Windows plus 10 GB Reserve (mindestens 74 GB frei in `~/.local/share/eitr/windows/`).
 - **Docker:** Eitr enthält `docker` und `docker-compose`, lässt `docker.service` jedoch standardmäßig aus, da die Mitgliedschaft in der Gruppe `docker` Root-Rechten entspricht. Richten Sie vor der Windows-Einrichtung entweder Rootless-Docker (`dockerd-rootless-setuptool.sh install`) ein oder aktivieren Sie `docker.service`, fügen Ihren Benutzer der Gruppe `docker` hinzu und melden sich neu an.
-- **Anzeigeclient:** FreeRDP 3 (`freerdp`) ist in den Desktop-Paketen von Eitr enthalten. Einzelne Windows-Apps verwenden bevorzugt den X11-Client aus `eitr-freerdp-rail`. Ist er nicht verfügbar, nutzen sie `xfreerdp3` aus `freerdp`. Ziehe am Fensterrand, um die Größe zu ändern. Beim Maximieren bleibt auf dem beim App-Start aktiven Monitor Platz für die Desktop-Leiste.
+- **Anzeigeclient:** FreeRDP 3 (`freerdp`) ist in den Desktop-Paketen von Eitr enthalten. Einzelne Windows-Apps verwenden bevorzugt den X11-Client aus `eitr-freerdp-rail`. Ist er nicht verfügbar, nutzen sie `xfreerdp3` aus `freerdp`. Ziehe am Fensterrand, um die Größe zu ändern. Beim Maximieren bleibt auf dem beim App-Start aktiven Monitor Platz für die Desktop-Leiste. Hauptfenster werden wie bei anderen Apps gekachelt, Dialoge und Pop-ups schweben.
 
 ### Lizenz, RAM-Verbrauch und automatischer Stopp
 

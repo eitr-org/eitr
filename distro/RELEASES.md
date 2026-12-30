@@ -1,5 +1,7 @@
 # Releases
 
+The main windows of Windows apps follow the workspace layout. Dialogs and popups float.
+
 Windows apps maximize within the focused monitor’s usable area and request a repaint
 after Windows confirms a move or resize. Drag a border to resize floating or tiled
 windows, including Windows apps and windows with title bars.
