@@ -538,7 +538,7 @@
     "privacy_title": "Eitr Linuxのプライバシー — 問題レポートとウェブサイトデータ",
     "privacy_description": "Eitr Linuxにおけるオプションの問題レポートの取り扱い方法と、Eitrウェブサイトが収集するデータについて。",
     "whatsnew_label": "新着情報",
-    "whatsnew_title": "Eitr Linux 0.8.0 Muninn の新機能",
+    "whatsnew_title": "Eitr Linux 0.8.1 Muninn の新機能",
     "whatsnew_description": "Muninn で Eitr はみんなのデスクトップに。タイトルバー付きのウィンドウモード、ウィンドウの中の Windows、12 のオフラインゲーム、フォルダーごとの AI アカウント。"
   },
   "gallery": {
@@ -653,7 +653,8 @@
     "The Eitr Store, Backup and Restore, the Clock app, editors for keybinds and window rules, sharing the login screen, Clean My Eitr, window previews in the dock, and typing Japanese, Chinese and Korean": "Eitr Store、バックアップと復元、時計アプリ、キーバインドとウィンドウルールのエディター、ログイン画面の共有、Eitrを掃除、Dockのウィンドウプレビュー、日本語・中国語・韓国語の入力",
     "A lighter ISO: only Eitr and Eitr Light inside, with starter themes downloaded at first login; themes removable from the Store, which got faster with sorting; the GitHub plugin; the bar reloads itself after updates": "Eitr と Eitr Light だけを含む軽量な ISO、初回サインイン後の入門テーマ、高速化したストアでの並べ替えとテーマの削除、GitHub プラグイン、更新後のバーの自動再読み込み",
     "Installation in about a minute from a prebuilt system image, tested beside Windows 11": "あらかじめ構築したシステムイメージから約1分でインストール、Windows 11 との共存もテスト済み",
-    "Eitr for everyone: the Windowed layout with title bars, Windows in a window, twelve offline games, AI accounts by folder, Store ratings, idle timings in Settings and Restart and Shut Down on every lockscreen": "みんなの Eitr:タイトルバー付きのウィンドウモード、ウィンドウの中の Windows、12 のオフラインゲーム、フォルダーごとの AI アカウント、Store の評価、設定でのアイドル時間、すべてのロック画面での再起動とシャットダウン"
+    "Eitr for everyone: the Windowed layout with title bars, Windows in a window, twelve offline games, AI accounts by folder, Store ratings, idle timings in Settings and Restart and Shut Down on every lockscreen": "みんなの Eitr:タイトルバー付きのウィンドウモード、ウィンドウの中の Windows、12 のオフラインゲーム、フォルダーごとの AI アカウント、Store の評価、設定でのアイドル時間、すべてのロック画面での再起動とシャットダウン",
+    "Snap layouts and Snap Assist in Windowed, and Windows apps in their own windows beside Linux apps": "ウィンドウモードのスナップレイアウトとスナップアシスト、Linux アプリと並ぶ独立ウィンドウの Windows アプリ"
   },
   "client": {
     "day": "昼",
@@ -713,10 +714,10 @@
     "lead": "Muninn で Eitr はみんなのデスクトップになります。ウィンドウの動き方を選び、アプリの隣で Windows を動かし、オフラインで遊び、仕事と個人の AI アカウントを分けておけます。",
     "windowed_eyebrow": "ウィンドウ",
     "windowed_title": "タイル型、スクロール、ウィンドウモード",
-    "windowed_text": "設定 > デスクトップ > ウィンドウ に、タイル型とスクロールに加えてウィンドウモードが登場しました。ウィンドウは置いた場所にとどまり、バーの色に合わせたタイトルバーと、Mac 側または Windows 側の閉じる・最小化・最大化ボタンが付きます。デスクトップ全体でも、選んだワークスペースだけでも使えます。Chrome のように独自の枠を描くアプリにも同じタイトルバーが付き、ウェルカムツアーで 3 つのレイアウトを紹介します。",
+    "windowed_text": "設定 > デスクトップ > ウィンドウ に、タイル型とスクロールに加えてウィンドウモードが登場しました。ウィンドウは置いた場所にとどまり、バーの色に合わせたタイトルバーと、Mac 側または Windows 側の閉じる・最小化・最大化ボタンが付きます。デスクトップ全体でも、選んだワークスペースだけでも使えます。Chrome のように独自の枠を描くアプリにも同じタイトルバーが付き、ウェルカムツアーで 3 つのレイアウトを紹介します。0.8.1 からは、ウィンドウを端や隅にドラッグするとスナップし、上端にドラッグするとレイアウトを選べます。空いた場所にはスナップアシストがほかのウィンドウを提案します。",
     "windows_eyebrow": "Windows アプリ",
     "windows_title": "ウィンドウの中の Windows",
-    "windows_text": "Walker > Install > Windows VM で、Windows 11 Pro または Windows 10 Pro をこのコンピューター上の仮想マシンに用意し、そのデスクトップをウィンドウに表示します。クリップボード、サウンド、~/Windows フォルダーのドライブ共有に対応。小さなウィンドウで状態を確認し、停止、メモリー・コア・ディスクの変更、再インストールができます。15 分使わないと自動で停止します。Windows はライセンス認証されていません。",
+    "windows_text": "Walker > Install > Windows VM で、Windows 11 Pro または Windows 10 Pro をこのコンピューター上の仮想マシンに用意し、そのデスクトップをウィンドウに表示します。クリップボード、サウンド、~/Windows フォルダーのドライブ共有に対応。小さなウィンドウで状態を確認し、停止、メモリー・コア・ディスクの変更、再インストールができます。15 分使わないと自動で停止します。Windows はライセンス認証されていません。0.8.1 からは、Excel やメモ帳などの Windows アプリも Linux アプリと並んで独立したウィンドウで開き、レイアウトに従います。",
     "games_eyebrow": "ゲーム",
     "games_title": "オフラインで遊べる 12 のゲーム",
     "games_text": "Walker > Games から、Stockfish と対戦するチェス、ダーマまたはイングリッシュ・チェッカー、囲碁、リバーシ、四目並べ、バックギャモン、マインスイーパー、ソリティア、数独、麻雀ソリティア、スネーク、落ち物ブロックを開けます。それぞれ 4 段階の難易度があり、初回にルールを説明し、途中のゲームを再開でき、結果はこのコンピューターに保存されます。",

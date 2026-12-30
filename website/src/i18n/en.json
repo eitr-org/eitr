@@ -538,7 +538,7 @@
     "privacy_title": "Eitr Linux privacy — Reports and website data",
     "privacy_description": "How Eitr Linux handles optional problem reports and what the Eitr website collects.",
     "whatsnew_label": "What's new",
-    "whatsnew_title": "What's new in Eitr Linux 0.8.0 Muninn",
+    "whatsnew_title": "What's new in Eitr Linux 0.8.1 Muninn",
     "whatsnew_description": "Muninn makes Eitr a desktop for everyone: a Windowed layout with title bars, Windows in a window, twelve offline games and AI accounts by folder."
   },
   "gallery": {
@@ -653,7 +653,8 @@
     "The Eitr Store, Backup and Restore, the Clock app, editors for keybinds and window rules, sharing the login screen, Clean My Eitr, window previews in the dock, and typing Japanese, Chinese and Korean": "The Eitr Store, Backup and Restore, the Clock app, editors for keybinds and window rules, sharing the login screen, Clean My Eitr, window previews in the dock, and typing Japanese, Chinese and Korean",
     "A lighter ISO: only Eitr and Eitr Light inside, with starter themes downloaded at first login; themes removable from the Store, which got faster with sorting; the GitHub plugin; the bar reloads itself after updates": "A lighter ISO with Eitr and Eitr Light, starter themes after first login, a faster Store with sorting and theme removal, the GitHub plugin, and automatic bar reloads after updates",
     "Installation in about a minute from a prebuilt system image, tested beside Windows 11": "Installation in about a minute from a prebuilt system image, tested beside Windows 11",
-    "Eitr for everyone: the Windowed layout with title bars, Windows in a window, twelve offline games, AI accounts by folder, Store ratings, idle timings in Settings and Restart and Shut Down on every lockscreen": "Eitr for everyone: the Windowed layout with title bars, Windows in a window, twelve offline games, AI accounts by folder, Store ratings, idle timings in Settings and Restart and Shut Down on every lockscreen"
+    "Eitr for everyone: the Windowed layout with title bars, Windows in a window, twelve offline games, AI accounts by folder, Store ratings, idle timings in Settings and Restart and Shut Down on every lockscreen": "Eitr for everyone: the Windowed layout with title bars, Windows in a window, twelve offline games, AI accounts by folder, Store ratings, idle timings in Settings and Restart and Shut Down on every lockscreen",
+    "Snap layouts and Snap Assist in Windowed, and Windows apps in their own windows beside Linux apps": "Snap layouts and Snap Assist in Windowed, and Windows apps in their own windows beside Linux apps"
   },
   "client": {
     "day": "Day",
@@ -713,10 +714,10 @@
     "lead": "Muninn makes Eitr a desktop for everyone. Choose how your windows behave, run Windows beside your own apps, play offline, and keep work and personal AI accounts apart.",
     "windowed_eyebrow": "Windows",
     "windowed_title": "Tiling, Scrolling or Windowed",
-    "windowed_text": "Settings > Desktop > Windows now offers Windowed beside Tiling and Scrolling: windows stay where you put them, with title bars in your desktop bar's colours and close, minimize and maximize on the Mac or Windows side. Use it for the whole desktop or only on chosen workspaces. Apps that draw their own frame, such as Chrome, get the same title bar, and the welcome tour shows all three layouts.",
+    "windowed_text": "Settings > Desktop > Windows now offers Windowed beside Tiling and Scrolling: windows stay where you put them, with title bars in your desktop bar's colours and close, minimize and maximize on the Mac or Windows side. Use it for the whole desktop or only on chosen workspaces. Apps that draw their own frame, such as Chrome, get the same title bar, and the welcome tour shows all three layouts. Since 0.8.1, drag a window to an edge or corner to snap it, or to the top to choose a layout; Snap Assist then offers your other windows for the free space.",
     "windows_eyebrow": "Windows apps",
     "windows_title": "Windows in a window",
-    "windows_text": "Walker > Install > Windows VM sets up Windows 11 Pro, or Windows 10 Pro, in a virtual machine on your computer and shows its desktop in a window, with clipboard, sound and your ~/Windows folder as a drive. A small window shows its state and lets you stop it, change its memory, cores and disk, or reinstall it. It stops by itself after 15 idle minutes. Windows is not activated.",
+    "windows_text": "Walker > Install > Windows VM sets up Windows 11 Pro, or Windows 10 Pro, in a virtual machine on your computer and shows its desktop in a window, with clipboard, sound and your ~/Windows folder as a drive. A small window shows its state and lets you stop it, change its memory, cores and disk, or reinstall it. It stops by itself after 15 idle minutes. Windows is not activated. Since 0.8.1, Windows apps such as Excel or Notepad can also open in their own windows beside your Linux apps and follow your layout.",
     "games_eyebrow": "Games",
     "games_title": "Twelve games, offline",
     "games_text": "Walker > Games opens Chess against Stockfish, Dama or English checkers, Go, Reversi, Four in a Row, Backgammon, Minesweeper, Solitaire, Sudoku, Mahjong Solitaire, Snake and Falling blocks. Each has four difficulty levels, explains its rules the first time, resumes unfinished games and keeps results on your computer.",

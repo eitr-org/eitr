@@ -538,7 +538,7 @@
     "privacy_title": "Eitr Linux 개인정보 보호 — 보고서 및 웹사이트 데이터",
     "privacy_description": "Eitr Linux가 선택적 문제 보고서를 처리하는 방식과 Eitr 웹사이트가 수집하는 정보를 안내합니다.",
     "whatsnew_label": "새로운 기능",
-    "whatsnew_title": "Eitr Linux 0.8.0 Muninn의 새로운 기능",
+    "whatsnew_title": "Eitr Linux 0.8.1 Muninn의 새로운 기능",
     "whatsnew_description": "Muninn은 Eitr를 모두를 위한 데스크톱으로 만듭니다: 제목 표시줄이 있는 창 모드, 창 속의 Windows, 오프라인 게임 12개, 폴더별 AI 계정."
   },
   "gallery": {
@@ -653,7 +653,8 @@
     "The Eitr Store, Backup and Restore, the Clock app, editors for keybinds and window rules, sharing the login screen, Clean My Eitr, window previews in the dock, and typing Japanese, Chinese and Korean": "Eitr Store, 백업 및 복원, 시계 앱, 키 바인딩 및 창 규칙 편집기, 로그인 화면 공유, 내 Eitr 청소, 독의 창 미리보기 및 일본어·중국어·한국어 입력",
     "A lighter ISO: only Eitr and Eitr Light inside, with starter themes downloaded at first login; themes removable from the Store, which got faster with sorting; the GitHub plugin; the bar reloads itself after updates": "Eitr와 Eitr Light만 담은 가벼운 ISO, 첫 로그인 후 받는 입문 테마, 정렬과 테마 제거를 지원하는 더 빠른 스토어, GitHub 플러그인, 업데이트 후 바 자동 새로고침",
     "Installation in about a minute from a prebuilt system image, tested beside Windows 11": "미리 만들어진 시스템 이미지로 약 1분 만에 설치, Windows 11과 함께 설치하는 것도 테스트 완료",
-    "Eitr for everyone: the Windowed layout with title bars, Windows in a window, twelve offline games, AI accounts by folder, Store ratings, idle timings in Settings and Restart and Shut Down on every lockscreen": "모두를 위한 Eitr: 제목 표시줄이 있는 창 모드, 창 속의 Windows, 오프라인 게임 12개, 폴더별 AI 계정, Store 평가, 설정의 유휴 시간, 모든 잠금 화면의 다시 시작과 종료"
+    "Eitr for everyone: the Windowed layout with title bars, Windows in a window, twelve offline games, AI accounts by folder, Store ratings, idle timings in Settings and Restart and Shut Down on every lockscreen": "모두를 위한 Eitr: 제목 표시줄이 있는 창 모드, 창 속의 Windows, 오프라인 게임 12개, 폴더별 AI 계정, Store 평가, 설정의 유휴 시간, 모든 잠금 화면의 다시 시작과 종료",
+    "Snap layouts and Snap Assist in Windowed, and Windows apps in their own windows beside Linux apps": "창 모드의 스냅 레이아웃과 스냅 도우미, Linux 앱 옆에서 각자의 창으로 열리는 Windows 앱"
   },
   "client": {
     "day": "주간",
@@ -713,10 +714,10 @@
     "lead": "Muninn은 Eitr를 모두를 위한 데스크톱으로 만듭니다. 창이 동작하는 방식을 고르고, 앱 옆에서 Windows를 실행하고, 오프라인으로 게임을 즐기고, 업무용과 개인용 AI 계정을 분리하세요.",
     "windowed_eyebrow": "창",
     "windowed_title": "Tiling, Scrolling 또는 창 모드",
-    "windowed_text": "설정 > 데스크톱 > 창에 Tiling과 Scrolling 외에 창 모드가 추가되었습니다. 창은 놓은 자리에 머물고, 바의 색을 따르는 제목 표시줄과 Mac 쪽 또는 Windows 쪽의 닫기, 최소화, 최대화 버튼이 붙습니다. 데스크톱 전체나 선택한 작업 공간에서만 사용할 수 있습니다. Chrome처럼 자체 테두리를 그리는 앱도 같은 제목 표시줄을 받으며, 환영 투어에서 세 가지 레이아웃을 보여 줍니다.",
+    "windowed_text": "설정 > 데스크톱 > 창에 Tiling과 Scrolling 외에 창 모드가 추가되었습니다. 창은 놓은 자리에 머물고, 바의 색을 따르는 제목 표시줄과 Mac 쪽 또는 Windows 쪽의 닫기, 최소화, 최대화 버튼이 붙습니다. 데스크톱 전체나 선택한 작업 공간에서만 사용할 수 있습니다. Chrome처럼 자체 테두리를 그리는 앱도 같은 제목 표시줄을 받으며, 환영 투어에서 세 가지 레이아웃을 보여 줍니다. 0.8.1부터는 창을 가장자리나 모서리로 끌어 스냅하거나 위쪽으로 끌어 레이아웃을 고를 수 있습니다. 빈 공간에는 스냅 도우미가 다른 창을 제안합니다.",
     "windows_eyebrow": "Windows 앱",
     "windows_title": "창 속의 Windows",
-    "windows_text": "Walker > Install > Windows VM은 이 컴퓨터의 가상 머신에 Windows 11 Pro 또는 Windows 10 Pro를 설치하고 그 데스크톱을 창으로 보여 줍니다. 클립보드, 소리, ~/Windows 폴더를 드라이브로 쓸 수 있습니다. 작은 창에서 상태를 보고 중지하거나, 메모리·코어·디스크를 바꾸거나, 다시 설치할 수 있습니다. 15분 동안 쓰지 않으면 스스로 멈춥니다. Windows는 정품 인증되어 있지 않습니다.",
+    "windows_text": "Walker > Install > Windows VM은 이 컴퓨터의 가상 머신에 Windows 11 Pro 또는 Windows 10 Pro를 설치하고 그 데스크톱을 창으로 보여 줍니다. 클립보드, 소리, ~/Windows 폴더를 드라이브로 쓸 수 있습니다. 작은 창에서 상태를 보고 중지하거나, 메모리·코어·디스크를 바꾸거나, 다시 설치할 수 있습니다. 15분 동안 쓰지 않으면 스스로 멈춥니다. Windows는 정품 인증되어 있지 않습니다. 0.8.1부터는 Excel이나 메모장 같은 Windows 앱도 Linux 앱 옆에서 각자의 창으로 열리며 레이아웃을 따릅니다.",
     "games_eyebrow": "게임",
     "games_title": "오프라인 게임 12개",
     "games_text": "Walker > Games에서 Stockfish와 두는 체스, 다마 또는 잉글리시 체커, 바둑, 리버시, 사목, 백개먼, 지뢰 찾기, 솔리테어, 스도쿠, 마작 솔리테어, 스네이크, 떨어지는 블록을 엽니다. 각 게임은 난이도 4단계가 있고, 처음에 규칙을 설명하며, 끝나지 않은 게임을 이어 하고, 결과를 이 컴퓨터에 저장합니다.",

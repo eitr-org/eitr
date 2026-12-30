@@ -538,7 +538,7 @@
     "privacy_title": "Confidentialité Eitr Linux — Rapports et données du site",
     "privacy_description": "Comment Eitr Linux traite les rapports facultatifs et ce que collecte le site.",
     "whatsnew_label": "Nouveautés",
-    "whatsnew_title": "Nouveautés d’Eitr Linux 0.8.0 Muninn",
+    "whatsnew_title": "Nouveautés d’Eitr Linux 0.8.1 Muninn",
     "whatsnew_description": "Muninn fait d’Eitr un bureau pour tous : le mode fenêtré avec barres de titre, Windows dans une fenêtre, douze jeux hors ligne et des comptes d’IA par dossier."
   },
   "gallery": {
@@ -653,7 +653,8 @@
     "The Eitr Store, Backup and Restore, the Clock app, editors for keybinds and window rules, sharing the login screen, Clean My Eitr, window previews in the dock, and typing Japanese, Chinese and Korean": "L’Eitr Store, Sauvegarde et restauration, l’application Horloge, des éditeurs pour les raccourcis et les règles de fenêtre, le partage de l’écran de connexion, Nettoyer mon Eitr, les aperçus de fenêtres dans le dock et la saisie du japonais, du chinois et du coréen",
     "A lighter ISO: only Eitr and Eitr Light inside, with starter themes downloaded at first login; themes removable from the Store, which got faster with sorting; the GitHub plugin; the bar reloads itself after updates": "Une ISO allégée avec Eitr et Eitr Light, des thèmes téléchargés après la première connexion, un Store plus rapide avec tri et suppression de thèmes, l’extension GitHub et le rechargement automatique de la barre après les mises à jour",
     "Installation in about a minute from a prebuilt system image, tested beside Windows 11": "Installation en une minute environ depuis une image système prête à l’emploi, testée à côté de Windows 11",
-    "Eitr for everyone: the Windowed layout with title bars, Windows in a window, twelve offline games, AI accounts by folder, Store ratings, idle timings in Settings and Restart and Shut Down on every lockscreen": "Eitr pour tous : le mode fenêtré avec barres de titre, Windows dans une fenêtre, douze jeux hors ligne, des comptes d’IA par dossier, les notes de la Store, les délais d’inactivité dans les Paramètres et Redémarrer et Éteindre sur chaque écran de verrouillage"
+    "Eitr for everyone: the Windowed layout with title bars, Windows in a window, twelve offline games, AI accounts by folder, Store ratings, idle timings in Settings and Restart and Shut Down on every lockscreen": "Eitr pour tous : le mode fenêtré avec barres de titre, Windows dans une fenêtre, douze jeux hors ligne, des comptes d’IA par dossier, les notes de la Store, les délais d’inactivité dans les Paramètres et Redémarrer et Éteindre sur chaque écran de verrouillage",
+    "Snap layouts and Snap Assist in Windowed, and Windows apps in their own windows beside Linux apps": "Dispositions d'ancrage et Assistant d'ancrage en mode Fenêtré, et applications Windows dans leurs propres fenêtres à côté des applications Linux"
   },
   "client": {
     "day": "Jour",
@@ -713,10 +714,10 @@
     "lead": "Muninn fait d’Eitr un bureau pour tous. Choisissez le comportement de vos fenêtres, lancez Windows à côté de vos applications, jouez hors ligne et séparez vos comptes d’IA professionnels et personnels.",
     "windowed_eyebrow": "Fenêtres",
     "windowed_title": "Mosaïque, Défilement ou Mode fenêtré",
-    "windowed_text": "Paramètres > Bureau > Fenêtres propose désormais le Mode fenêtré à côté de Mosaïque et Défilement : les fenêtres restent là où vous les placez, avec des barres de titre aux couleurs de votre barre et fermer, réduire et agrandir du côté Mac ou Windows. Pour tout le bureau ou seulement les espaces de travail choisis. Les applications qui dessinent leur propre cadre, comme Chrome, reçoivent la même barre de titre, et la visite d’accueil montre les trois dispositions.",
+    "windowed_text": "Paramètres > Bureau > Fenêtres propose désormais le Mode fenêtré à côté de Mosaïque et Défilement : les fenêtres restent là où vous les placez, avec des barres de titre aux couleurs de votre barre et fermer, réduire et agrandir du côté Mac ou Windows. Pour tout le bureau ou seulement les espaces de travail choisis. Les applications qui dessinent leur propre cadre, comme Chrome, reçoivent la même barre de titre, et la visite d’accueil montre les trois dispositions. Depuis la 0.8.1, faites glisser une fenêtre vers un bord ou un coin pour l'ancrer, ou vers le haut pour choisir une disposition ; l'Assistant d'ancrage propose alors vos autres fenêtres pour l'espace libre.",
     "windows_eyebrow": "Applications Windows",
     "windows_title": "Windows dans une fenêtre",
-    "windows_text": "Walker > Install > Windows VM installe Windows 11 Pro, ou Windows 10 Pro, dans une machine virtuelle sur votre ordinateur et affiche son bureau dans une fenêtre, avec presse-papiers, son et votre dossier ~/Windows comme lecteur. Une petite fenêtre montre son état et permet de l’arrêter, de changer sa mémoire, ses cœurs et son disque ou de le réinstaller. Il s’arrête seul après 15 minutes d’inactivité. Windows n’est pas activé.",
+    "windows_text": "Walker > Install > Windows VM installe Windows 11 Pro, ou Windows 10 Pro, dans une machine virtuelle sur votre ordinateur et affiche son bureau dans une fenêtre, avec presse-papiers, son et votre dossier ~/Windows comme lecteur. Une petite fenêtre montre son état et permet de l’arrêter, de changer sa mémoire, ses cœurs et son disque ou de le réinstaller. Il s’arrête seul après 15 minutes d’inactivité. Windows n’est pas activé. Depuis la 0.8.1, les applications Windows comme Excel ou le Bloc-notes peuvent aussi s'ouvrir dans leurs propres fenêtres à côté de vos applications Linux et suivent votre disposition.",
     "games_eyebrow": "Jeux",
     "games_title": "Douze jeux, hors ligne",
     "games_text": "Walker > Games ouvre les Échecs contre Stockfish, la Dama ou les dames anglaises, le Go, Reversi, Puissance 4, le Backgammon, le Démineur, le Solitaire, le Sudoku, le Mahjong Solitaire, Snake et Blocs qui tombent. Chacun a quatre niveaux, explique ses règles la première fois, reprend les parties inachevées et garde les résultats sur votre ordinateur.",

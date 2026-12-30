@@ -538,7 +538,7 @@
     "privacy_title": "Eitr Linux 隐私政策 — 错误报告与网站数据",
     "privacy_description": "了解 Eitr Linux 如何处理可选的问题报告，以及 Eitr 官方网站收集哪些数据。",
     "whatsnew_label": "新变化",
-    "whatsnew_title": "Eitr Linux 0.8.0 Muninn 新功能",
+    "whatsnew_title": "Eitr Linux 0.8.1 Muninn 新功能",
     "whatsnew_description": "Muninn 让 Eitr 成为人人可用的桌面：带标题栏的窗口模式、窗口中的 Windows、十二款离线游戏以及按文件夹区分的 AI 账户。"
   },
   "gallery": {
@@ -653,7 +653,8 @@
     "The Eitr Store, Backup and Restore, the Clock app, editors for keybinds and window rules, sharing the login screen, Clean My Eitr, window previews in the dock, and typing Japanese, Chinese and Korean": "Eitr Store、备份与还原、“时钟”应用、快捷键与窗口规则编辑器、共享登录界面、“清理我的 Eitr”、Dock 窗口预览，以及日语、中文与韩语输入支持",
     "A lighter ISO: only Eitr and Eitr Light inside, with starter themes downloaded at first login; themes removable from the Store, which got faster with sorting; the GitHub plugin; the bar reloads itself after updates": "仅包含 Eitr 和 Eitr Light 的轻量 ISO、首次登录后下载的入门主题、支持排序和移除主题的更快商店、GitHub 插件，以及更新后自动重载桌面栏",
     "Installation in about a minute from a prebuilt system image, tested beside Windows 11": "基于预构建系统映像，约一分钟完成安装，并已与 Windows 11 并存安装测试",
-    "Eitr for everyone: the Windowed layout with title bars, Windows in a window, twelve offline games, AI accounts by folder, Store ratings, idle timings in Settings and Restart and Shut Down on every lockscreen": "人人可用的 Eitr：带标题栏的窗口模式、窗口中的 Windows、十二款离线游戏、按文件夹区分的 AI 账户、Store 评分、设置中的空闲时间，以及所有锁屏上的重启和关机"
+    "Eitr for everyone: the Windowed layout with title bars, Windows in a window, twelve offline games, AI accounts by folder, Store ratings, idle timings in Settings and Restart and Shut Down on every lockscreen": "人人可用的 Eitr：带标题栏的窗口模式、窗口中的 Windows、十二款离线游戏、按文件夹区分的 AI 账户、Store 评分、设置中的空闲时间，以及所有锁屏上的重启和关机",
+    "Snap layouts and Snap Assist in Windowed, and Windows apps in their own windows beside Linux apps": "窗口模式中的贴靠布局和贴靠助手，以及在 Linux 应用旁以独立窗口运行的 Windows 应用"
   },
   "client": {
     "day": "白昼",
@@ -713,10 +714,10 @@
     "lead": "Muninn 让 Eitr 成为人人可用的桌面。选择窗口的行为方式，在应用旁运行 Windows，离线畅玩游戏，并将工作和个人的 AI 账户分开。",
     "windowed_eyebrow": "窗口",
     "windowed_title": "平铺、滚动或窗口模式",
-    "windowed_text": "设置 > 桌面 > 窗口 现在在平铺和滚动之外提供窗口模式：窗口停留在您放置的位置，带有与桌面栏配色一致的标题栏，关闭、最小化和最大化按钮位于 Mac 侧或 Windows 侧。可用于整个桌面，或只用于选定的工作区。像 Chrome 这样自绘边框的应用也会获得相同的标题栏，欢迎导览会展示这三种布局。",
+    "windowed_text": "设置 > 桌面 > 窗口 现在在平铺和滚动之外提供窗口模式：窗口停留在您放置的位置，带有与桌面栏配色一致的标题栏，关闭、最小化和最大化按钮位于 Mac 侧或 Windows 侧。可用于整个桌面，或只用于选定的工作区。像 Chrome 这样自绘边框的应用也会获得相同的标题栏，欢迎导览会展示这三种布局。从 0.8.1 起，将窗口拖到边缘或角落即可贴靠，拖到顶部可选择布局；贴靠助手会为空余区域推荐其他窗口。",
     "windows_eyebrow": "Windows 应用",
     "windows_title": "窗口中的 Windows",
-    "windows_text": "Walker > Install > Windows VM 会在您电脑上的虚拟机中安装 Windows 11 Pro 或 Windows 10 Pro，并在窗口中显示其桌面，支持剪贴板、声音，并将 ~/Windows 文件夹作为驱动器。一个小窗口显示其状态，可停止它、更改内存、核心和磁盘，或重新安装。闲置 15 分钟后会自动停止。Windows 未激活。",
+    "windows_text": "Walker > Install > Windows VM 会在您电脑上的虚拟机中安装 Windows 11 Pro 或 Windows 10 Pro，并在窗口中显示其桌面，支持剪贴板、声音，并将 ~/Windows 文件夹作为驱动器。一个小窗口显示其状态，可停止它、更改内存、核心和磁盘，或重新安装。闲置 15 分钟后会自动停止。Windows 未激活。从 0.8.1 起，Excel、记事本等 Windows 应用也能在 Linux 应用旁以独立窗口打开，并遵循您的布局。",
     "games_eyebrow": "游戏",
     "games_title": "十二款离线游戏",
     "games_text": "Walker > Games 可打开与 Stockfish 对弈的国际象棋、巴西跳棋或英式跳棋、围棋、黑白棋、四子棋、双陆棋、扫雷、纸牌、数独、麻将接龙、贪吃蛇和下落方块。每款游戏有四个难度，首次游玩时讲解规则，可继续未完成的对局，成绩保存在您的电脑上。",

@@ -538,7 +538,7 @@
     "privacy_title": "Privacidade do Eitr Linux — Relatos e dados do site",
     "privacy_description": "Como Eitr Linux trata relatos opcionais de problemas e o que o site coleta.",
     "whatsnew_label": "Novidades",
-    "whatsnew_title": "Novidades do Eitr Linux 0.8.0 Muninn",
+    "whatsnew_title": "Novidades do Eitr Linux 0.8.1 Muninn",
     "whatsnew_description": "Muninn torna o Eitr um desktop para todos: o layout Janela com barras de título, o Windows numa janela, doze jogos offline e contas de IA por pasta."
   },
   "gallery": {
@@ -653,7 +653,8 @@
     "The Eitr Store, Backup and Restore, the Clock app, editors for keybinds and window rules, sharing the login screen, Clean My Eitr, window previews in the dock, and typing Japanese, Chinese and Korean": "A Eitr Store, Backup e restauração, o app de Relógio, editores para atalhos e regras de janela, compartilhamento da tela de login, Limpar meu Eitr, pré-visualizações de janelas no dock e digitação em japonês, chinês e coreano",
     "A lighter ISO: only Eitr and Eitr Light inside, with starter themes downloaded at first login; themes removable from the Store, which got faster with sorting; the GitHub plugin; the bar reloads itself after updates": "Uma ISO mais leve com Eitr e Eitr Light, temas iniciais após o primeiro login, uma loja mais rápida com ordenação e remoção de temas, o plugin do GitHub e recarga automática da barra após atualizações",
     "Installation in about a minute from a prebuilt system image, tested beside Windows 11": "Instalação em cerca de um minuto a partir de uma imagem de sistema pronta, testada ao lado do Windows 11",
-    "Eitr for everyone: the Windowed layout with title bars, Windows in a window, twelve offline games, AI accounts by folder, Store ratings, idle timings in Settings and Restart and Shut Down on every lockscreen": "Eitr para todos: o layout Janela com barras de título, o Windows numa janela, doze jogos offline, contas de IA por pasta, avaliações na Store, tempos de inatividade nas Configurações e Reiniciar e Desligar em todas as telas de bloqueio"
+    "Eitr for everyone: the Windowed layout with title bars, Windows in a window, twelve offline games, AI accounts by folder, Store ratings, idle timings in Settings and Restart and Shut Down on every lockscreen": "Eitr para todos: o layout Janela com barras de título, o Windows numa janela, doze jogos offline, contas de IA por pasta, avaliações na Store, tempos de inatividade nas Configurações e Reiniciar e Desligar em todas as telas de bloqueio",
+    "Snap layouts and Snap Assist in Windowed, and Windows apps in their own windows beside Linux apps": "Layouts de encaixe e Assistente de encaixe no Modo janela, e apps do Windows em janelas próprias ao lado dos apps Linux"
   },
   "client": {
     "day": "Dia",
@@ -713,10 +714,10 @@
     "lead": "Muninn torna o Eitr um desktop para todos. Escolha como as janelas se comportam, rode o Windows ao lado dos seus apps, jogue offline e mantenha separadas as contas de IA do trabalho e pessoais.",
     "windowed_eyebrow": "Janelas",
     "windowed_title": "Ladrilhos, Rolagem ou Modo janela",
-    "windowed_text": "Configurações > Área de trabalho > Janelas agora oferece o Modo janela ao lado de Ladrilhos e Rolagem: as janelas ficam onde você as coloca, com barras de título nas cores da sua barra e fechar, minimizar e maximizar do lado do Mac ou do Windows. Use no desktop inteiro ou só nas áreas de trabalho escolhidas. Apps que desenham a própria moldura, como o Chrome, ganham a mesma barra de título, e o tour de boas-vindas mostra os três layouts.",
+    "windowed_text": "Configurações > Área de trabalho > Janelas agora oferece o Modo janela ao lado de Ladrilhos e Rolagem: as janelas ficam onde você as coloca, com barras de título nas cores da sua barra e fechar, minimizar e maximizar do lado do Mac ou do Windows. Use no desktop inteiro ou só nas áreas de trabalho escolhidas. Apps que desenham a própria moldura, como o Chrome, ganham a mesma barra de título, e o tour de boas-vindas mostra os três layouts. Desde a 0.8.1, arraste uma janela até uma borda ou canto para encaixá-la, ou até o topo para escolher um layout; o Assistente de encaixe oferece suas outras janelas para o espaço livre.",
     "windows_eyebrow": "Apps do Windows",
     "windows_title": "O Windows numa janela",
-    "windows_text": "Walker > Install > Windows VM instala o Windows 11 Pro, ou o Windows 10 Pro, numa máquina virtual no seu computador e mostra a área de trabalho dele numa janela, com área de transferência, som e sua pasta ~/Windows como unidade. Uma janela pequena mostra o estado e permite pará-lo, mudar memória, núcleos e disco ou reinstalá-lo. Ele para sozinho após 15 minutos ocioso. O Windows não vem ativado.",
+    "windows_text": "Walker > Install > Windows VM instala o Windows 11 Pro, ou o Windows 10 Pro, numa máquina virtual no seu computador e mostra a área de trabalho dele numa janela, com área de transferência, som e sua pasta ~/Windows como unidade. Uma janela pequena mostra o estado e permite pará-lo, mudar memória, núcleos e disco ou reinstalá-lo. Ele para sozinho após 15 minutos ocioso. O Windows não vem ativado. Desde a 0.8.1, apps do Windows como Excel ou Bloco de Notas também podem abrir em janelas próprias ao lado dos seus apps Linux e seguem o seu layout.",
     "games_eyebrow": "Jogos",
     "games_title": "Doze jogos, offline",
     "games_text": "Walker > Games abre Xadrez contra o Stockfish, Dama ou damas inglesas, Go, Reversi, Quatro em Linha, Gamão, Campo Minado, Paciência, Sudoku, Mahjong Paciência, Snake e Blocos caindo. Cada um tem quatro níveis, explica as regras na primeira vez, retoma partidas inacabadas e guarda os resultados no seu computador.",

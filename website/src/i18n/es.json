@@ -538,7 +538,7 @@
     "privacy_title": "Privacidad de Eitr Linux — Informes y datos del sitio",
     "privacy_description": "Cómo trata Eitr Linux los informes opcionales de problemas y qué recoge el sitio.",
     "whatsnew_label": "Novedades",
-    "whatsnew_title": "Novedades de Eitr Linux 0.8.0 Muninn",
+    "whatsnew_title": "Novedades de Eitr Linux 0.8.1 Muninn",
     "whatsnew_description": "Muninn convierte Eitr en un escritorio para todos: la distribución Modo ventana con barras de título, Windows en una ventana, doce juegos sin conexión y cuentas de IA por carpeta."
   },
   "gallery": {
@@ -653,7 +653,8 @@
     "The Eitr Store, Backup and Restore, the Clock app, editors for keybinds and window rules, sharing the login screen, Clean My Eitr, window previews in the dock, and typing Japanese, Chinese and Korean": "La Eitr Store, Copia y restauración, la app de Reloj, editores para atajos y reglas de ventana, compartir la pantalla de inicio de sesión, Limpiar mi Eitr, vistas previas de ventanas en el dock y escritura en japonés, chino y coreano",
     "A lighter ISO: only Eitr and Eitr Light inside, with starter themes downloaded at first login; themes removable from the Store, which got faster with sorting; the GitHub plugin; the bar reloads itself after updates": "Una ISO más ligera con Eitr y Eitr Light, temas iniciales tras el primer inicio de sesión, una tienda más rápida con ordenación y eliminación de temas, el complemento de GitHub y recarga automática de la barra tras las actualizaciones",
     "Installation in about a minute from a prebuilt system image, tested beside Windows 11": "Instalación en alrededor de un minuto desde una imagen del sistema ya preparada, probada junto a Windows 11",
-    "Eitr for everyone: the Windowed layout with title bars, Windows in a window, twelve offline games, AI accounts by folder, Store ratings, idle timings in Settings and Restart and Shut Down on every lockscreen": "Eitr para todos: la distribución Modo ventana con barras de título, Windows en una ventana, doce juegos sin conexión, cuentas de IA por carpeta, valoraciones en la Store, tiempos de inactividad en Configuración y Reiniciar y Apagar en todas las pantallas de bloqueo"
+    "Eitr for everyone: the Windowed layout with title bars, Windows in a window, twelve offline games, AI accounts by folder, Store ratings, idle timings in Settings and Restart and Shut Down on every lockscreen": "Eitr para todos: la distribución Modo ventana con barras de título, Windows en una ventana, doce juegos sin conexión, cuentas de IA por carpeta, valoraciones en la Store, tiempos de inactividad en Configuración y Reiniciar y Apagar en todas las pantallas de bloqueo",
+    "Snap layouts and Snap Assist in Windowed, and Windows apps in their own windows beside Linux apps": "Diseños de acoplamiento y Asistente de acoplamiento en Modo ventana, y apps de Windows en sus propias ventanas junto a las apps de Linux"
   },
   "client": {
     "day": "Día",
@@ -713,10 +714,10 @@
     "lead": "Muninn convierte Eitr en un escritorio para todos. Elige cómo se comportan tus ventanas, ejecuta Windows junto a tus aplicaciones, juega sin conexión y separa las cuentas de IA del trabajo y personales.",
     "windowed_eyebrow": "Ventanas",
     "windowed_title": "Mosaico, Desplazamiento o Modo ventana",
-    "windowed_text": "Configuración > Escritorio > Ventanas ofrece ahora Modo ventana junto a Mosaico y Desplazamiento: las ventanas se quedan donde las pones, con barras de título en los colores de tu barra y cerrar, minimizar y maximizar al lado de Mac o de Windows. Úsalo en todo el escritorio o solo en los espacios de trabajo que elijas. Las aplicaciones que dibujan su propio marco, como Chrome, reciben la misma barra de título, y el recorrido de bienvenida muestra las tres distribuciones.",
+    "windowed_text": "Configuración > Escritorio > Ventanas ofrece ahora Modo ventana junto a Mosaico y Desplazamiento: las ventanas se quedan donde las pones, con barras de título en los colores de tu barra y cerrar, minimizar y maximizar al lado de Mac o de Windows. Úsalo en todo el escritorio o solo en los espacios de trabajo que elijas. Las aplicaciones que dibujan su propio marco, como Chrome, reciben la misma barra de título, y el recorrido de bienvenida muestra las tres distribuciones. Desde la 0.8.1, arrastra una ventana a un borde o esquina para acoplarla, o arriba para elegir un diseño; el Asistente de acoplamiento ofrece tus otras ventanas para el espacio libre.",
     "windows_eyebrow": "Aplicaciones de Windows",
     "windows_title": "Windows en una ventana",
-    "windows_text": "Walker > Install > Windows VM instala Windows 11 Pro, o Windows 10 Pro, en una máquina virtual de tu ordenador y muestra su escritorio en una ventana, con portapapeles, sonido y tu carpeta ~/Windows como unidad. Una ventana pequeña muestra su estado y permite detenerlo, cambiar su memoria, núcleos y disco o reinstalarlo. Se detiene solo tras 15 minutos de inactividad. Windows no viene activado.",
+    "windows_text": "Walker > Install > Windows VM instala Windows 11 Pro, o Windows 10 Pro, en una máquina virtual de tu ordenador y muestra su escritorio en una ventana, con portapapeles, sonido y tu carpeta ~/Windows como unidad. Una ventana pequeña muestra su estado y permite detenerlo, cambiar su memoria, núcleos y disco o reinstalarlo. Se detiene solo tras 15 minutos de inactividad. Windows no viene activado. Desde la 0.8.1, las apps de Windows como Excel o el Bloc de notas también pueden abrirse en sus propias ventanas junto a tus apps de Linux y siguen tu diseño.",
     "games_eyebrow": "Juegos",
     "games_title": "Doce juegos sin conexión",
     "games_text": "Walker > Games abre Ajedrez contra Stockfish, Dama o damas inglesas, Go, Reversi, Cuatro en raya, Backgammon, Buscaminas, Solitario, Sudoku, Mahjong Solitario, Snake y Bloques que caen. Cada uno tiene cuatro niveles, explica sus reglas la primera vez, retoma partidas sin terminar y guarda los resultados en tu ordenador.",

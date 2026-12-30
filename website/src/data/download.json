@@ -1,7 +1,7 @@
 {
-  "version": "0.8.0",
-  "file": "eitr-0.8.0.iso",
-  "url": "https://download.eitr.info/eitr-0.8.0.iso",
-  "checksum_url": "https://download.eitr.info/eitr-0.8.0.iso.sha256",
-  "sha256": "3faff56b0c1835e747aafb28532e0cbb4c1ad8f83242e67a6a3ca49f8ecc39d5"
+  "version": "0.8.1",
+  "file": "eitr-0.8.1.iso",
+  "url": "https://download.eitr.info/eitr-0.8.1.iso",
+  "checksum_url": "https://download.eitr.info/eitr-0.8.1.iso.sha256",
+  "sha256": "c606a3ee787333bb28325642ad2eee94b56c2ab20a013dac2c618fe7a59841d9"
 }

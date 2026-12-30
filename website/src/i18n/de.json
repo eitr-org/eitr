@@ -538,7 +538,7 @@
     "privacy_title": "Eitr-Linux-Datenschutz — Berichte und Website-Daten",
     "privacy_description": "Wie Eitr Linux optionale Problemberichte behandelt und welche Daten die Website erfasst.",
     "whatsnew_label": "Neuigkeiten",
-    "whatsnew_title": "Neu in Eitr Linux 0.8.0 Muninn",
+    "whatsnew_title": "Neu in Eitr Linux 0.8.1 Muninn",
     "whatsnew_description": "Muninn macht Eitr zum Desktop für alle: der Fenstermodus mit Titelleisten, Windows in einem Fenster, zwölf Offline-Spiele und KI-Konten nach Ordner."
   },
   "gallery": {
@@ -653,7 +653,8 @@
     "The Eitr Store, Backup and Restore, the Clock app, editors for keybinds and window rules, sharing the login screen, Clean My Eitr, window previews in the dock, and typing Japanese, Chinese and Korean": "Der Eitr Store, Sicherung und Wiederherstellung, die Uhr-App, Editoren für Tastenkürzel und Fensterregeln, Freigabe des Anmeldebildschirms, Mein Eitr reinigen, Dock-Vorschauen und die Eingabe von Japanisch, Chinesisch und Koreanisch",
     "A lighter ISO: only Eitr and Eitr Light inside, with starter themes downloaded at first login; themes removable from the Store, which got faster with sorting; the GitHub plugin; the bar reloads itself after updates": "Ein schlankeres ISO mit Eitr und Eitr Light, zusätzliche Designs nach der ersten Anmeldung, ein schnellerer Store mit Sortierung und Design-Entfernung, das GitHub-Plugin und automatisches Neuladen der Leiste nach Updates",
     "Installation in about a minute from a prebuilt system image, tested beside Windows 11": "Installation in etwa einer Minute aus einem fertigen Systemabbild, getestet neben Windows 11",
-    "Eitr for everyone: the Windowed layout with title bars, Windows in a window, twelve offline games, AI accounts by folder, Store ratings, idle timings in Settings and Restart and Shut Down on every lockscreen": "Eitr für alle: der Fenstermodus mit Titelleisten, Windows in einem Fenster, zwölf Offline-Spiele, KI-Konten nach Ordner, Store-Bewertungen, Leerlaufzeiten in den Einstellungen sowie Neustart und Herunterfahren auf jedem Sperrbildschirm"
+    "Eitr for everyone: the Windowed layout with title bars, Windows in a window, twelve offline games, AI accounts by folder, Store ratings, idle timings in Settings and Restart and Shut Down on every lockscreen": "Eitr für alle: der Fenstermodus mit Titelleisten, Windows in einem Fenster, zwölf Offline-Spiele, KI-Konten nach Ordner, Store-Bewertungen, Leerlaufzeiten in den Einstellungen sowie Neustart und Herunterfahren auf jedem Sperrbildschirm",
+    "Snap layouts and Snap Assist in Windowed, and Windows apps in their own windows beside Linux apps": "Andocklayouts und Andock-Assistent im Fenstermodus sowie Windows-Apps in eigenen Fenstern neben Linux-Apps"
   },
   "client": {
     "day": "Tag",
@@ -713,10 +714,10 @@
     "lead": "Muninn macht Eitr zum Desktop für alle. Wähle, wie sich deine Fenster verhalten, nutze Windows neben deinen Apps, spiele offline und halte berufliche und private KI-Konten getrennt.",
     "windowed_eyebrow": "Fenster",
     "windowed_title": "Kacheln, Scrollen oder Fenstermodus",
-    "windowed_text": "Einstellungen > Desktop > Fenster bietet jetzt neben Kacheln und Scrollen den Fenstermodus: Fenster bleiben, wo du sie hinlegst, mit Titelleisten in den Farben deiner Leiste und Schließen, Minimieren und Maximieren auf der Mac- oder Windows-Seite. Für den ganzen Desktop oder nur für ausgewählte Arbeitsflächen. Apps mit eigenem Rahmen wie Chrome bekommen dieselbe Titelleiste, und die Willkommenstour zeigt alle drei Layouts.",
+    "windowed_text": "Einstellungen > Desktop > Fenster bietet jetzt neben Kacheln und Scrollen den Fenstermodus: Fenster bleiben, wo du sie hinlegst, mit Titelleisten in den Farben deiner Leiste und Schließen, Minimieren und Maximieren auf der Mac- oder Windows-Seite. Für den ganzen Desktop oder nur für ausgewählte Arbeitsflächen. Apps mit eigenem Rahmen wie Chrome bekommen dieselbe Titelleiste, und die Willkommenstour zeigt alle drei Layouts. Seit 0.8.1 dockst du ein Fenster an, indem du es an einen Rand oder eine Ecke ziehst, oder wählst oben ein Layout; der Andock-Assistent bietet dann deine anderen Fenster für den freien Platz an.",
     "windows_eyebrow": "Windows-Apps",
     "windows_title": "Windows in einem Fenster",
-    "windows_text": "Walker > Install > Windows VM richtet Windows 11 Pro oder Windows 10 Pro in einer virtuellen Maschine auf deinem Computer ein und zeigt seinen Desktop in einem Fenster, mit Zwischenablage, Ton und deinem Ordner ~/Windows als Laufwerk. Ein kleines Fenster zeigt seinen Zustand und lässt dich es anhalten, Speicher, Kerne und Festplatte ändern oder neu installieren. Nach 15 Minuten ohne Nutzung hält es von selbst an. Windows ist nicht aktiviert.",
+    "windows_text": "Walker > Install > Windows VM richtet Windows 11 Pro oder Windows 10 Pro in einer virtuellen Maschine auf deinem Computer ein und zeigt seinen Desktop in einem Fenster, mit Zwischenablage, Ton und deinem Ordner ~/Windows als Laufwerk. Ein kleines Fenster zeigt seinen Zustand und lässt dich es anhalten, Speicher, Kerne und Festplatte ändern oder neu installieren. Nach 15 Minuten ohne Nutzung hält es von selbst an. Windows ist nicht aktiviert. Seit 0.8.1 öffnen sich Windows-Apps wie Excel oder Editor auch in eigenen Fenstern neben deinen Linux-Apps und folgen deinem Layout.",
     "games_eyebrow": "Spiele",
     "games_title": "Zwölf Spiele, offline",
     "games_text": "Walker > Games öffnet Schach gegen Stockfish, Dama oder englische Dame, Go, Reversi, Vier gewinnt, Backgammon, Minesweeper, Solitär, Sudoku, Mahjong-Solitär, Snake und Fallende Blöcke. Jedes hat vier Schwierigkeitsstufen, erklärt beim ersten Mal seine Regeln, setzt unfertige Partien fort und speichert Ergebnisse auf deinem Computer.",
