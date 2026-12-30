@@ -259,7 +259,7 @@ Programas individuales de Windows (como Microsoft Excel, Word o Mapa de caracter
 - **Virtualización:** la virtualización por hardware (`/dev/kvm`, Intel VT-x o AMD-V/SVM) debe estar activada en el firmware. La configuración se detiene si falta `/dev/kvm` o no tiene permisos.
 - **Espacio en disco:** 64 GB para Windows más 10 GB de reserva libre (al menos 74 GB libres en `~/.local/share/eitr/windows/`).
 - **Docker:** Eitr incluye `docker` y `docker-compose`, pero deja `docker.service` desactivado por defecto porque pertenecer al grupo `docker` equivale a tener acceso root. Antes de configurar Windows, instala Docker sin root (`dockerd-rootless-setuptool.sh install`) o activa `docker.service`, añade tu usuario al grupo `docker` y vuelve a iniciar sesión.
-- **Cliente de pantalla:** FreeRDP 3 (`freerdp`) viene incluido en los paquetes de escritorio de Eitr.
+- **Cliente de pantalla:** FreeRDP 3 (`freerdp`) viene incluido en los paquetes de escritorio de Eitr. Las aplicaciones individuales de Windows usan preferentemente el cliente X11 de `eitr-freerdp-rail`. Si no está disponible, usan `xfreerdp3` de `freerdp`.
 
 ### Licencia, uso de RAM y apagado por inactividad
 

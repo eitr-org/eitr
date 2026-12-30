@@ -248,7 +248,7 @@ Eitr 可以在 `dockur/windows` QEMU/KVM 容器中运行本地 Windows 虚拟机
 - **虚拟化：** 必须在固件中启用硬件虚拟化（`/dev/kvm`、Intel VT-x 或 AMD-V/SVM）。若 `/dev/kvm` 不存在或无读写权限，安装向导会拒绝继续。
 - **磁盘空间：** Windows 需要 64 GB，另加 10 GB 可用预留空间（`~/.local/share/eitr/windows/` 所在磁盘至少需 74 GB 可用空间）。
 - **Docker：** Eitr 预装了 `docker` 和 `docker-compose`，但默认不启用 `docker.service`，因为加入 `docker` 组等同于拥有 root 权限。运行 Windows 设置前，请配置无 root 的 Docker（`dockerd-rootless-setuptool.sh install`），或启用 `docker.service` 并将用户加入 `docker` 组后重新登录。
-- **显示客户端：** FreeRDP 3（`freerdp`）已包含在 Eitr 桌面软件包中。
+- **显示客户端：** FreeRDP 3（`freerdp`）已包含在 Eitr 桌面软件包中。 单独运行 Windows 应用时，优先使用 `eitr-freerdp-rail` 的 X11 客户端。如果不可用，则使用 `freerdp` 的 `xfreerdp3`。
 
 ### 许可证、内存占用与空闲自动停止
 

@@ -1,5 +1,9 @@
 # Releases
 
+Windows apps use Eitr’s FreeRDP X11 client to send one move after a drag settles,
+compensate for invisible Windows borders and request a repaint when reconnecting.
+The full Windows desktop keeps its existing client.
+
 The Eitr lockscreen shows the time, in its Norse numerals, inside the turning gold
 rune ring in place of the EITR wordmark; the password card moves up beneath it.
 

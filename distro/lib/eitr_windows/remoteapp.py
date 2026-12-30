@@ -39,12 +39,17 @@ POWERSHELL_EXE = r"C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe"
 # FreeRDP's SDL client connects for RemoteApp but never maps the app windows (its RAIL
 # support is experimental), so single apps always use the X11 client.
 REMOTEAPP_CLIENT = "xfreerdp3"
+EITR_CLIENT = "/usr/lib/eitr/freerdp/xfreerdp3-eitr"
 
 
 def remoteapp_binary(which=shutil.which):
+    if which(EITR_CLIENT):
+        return EITR_CLIENT
     if not which(REMOTEAPP_CLIENT):
         raise RuntimeError(tr("Windows apps need xfreerdp3 from the freerdp package. Install freerdp and try again."))
     return REMOTEAPP_CLIENT
+
+
 DISCOVERY_SCRIPT_SOURCE = Path(__file__).with_name("discover-apps.ps1")
 
 
@@ -186,7 +191,7 @@ def freerdp_remoteapp_command(
         "/d:",
         "/from-stdin:force",
     ]
-    if client in ("sdl-freerdp3", "xfreerdp3"):
+    if client in ("sdl-freerdp3", REMOTEAPP_CLIENT, EITR_CLIENT):
         wm_class = f"eitr-windows-app-{app_id}" if app_id else "eitr-windows-app"
         argv.append(f"/wm-class:{wm_class}")
     argv.extend([

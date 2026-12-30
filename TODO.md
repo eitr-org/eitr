@@ -103,6 +103,10 @@ Shipped features that still need hardware or a setup the VMs cannot give.
 
 # 3. Waiting on others
 
+- **FreeRDP RemoteApp.** Once upstream fixes dragging, invisible frame shrinkage
+  and repainting after session takeover, verify all three on Windows 11 with Arch’s
+  client, then retire `eitr-freerdp-rail` and its patch.
+
 - **hyprpaper crash without a GPU.** hyprpaper segfaults in VMs without 3D
   acceleration (hyprwm/hyprtoolkit#144); the bar draws the still wallpaper on any
   screen hyprpaper does not answer for. The fix from the owner's diagnosis merged as

@@ -339,7 +339,7 @@ Single Windows programs (such as Microsoft Excel, Word or Character Map) can run
 - **Virtualization:** hardware virtualization (`/dev/kvm`, Intel VT-x or AMD-V/SVM) must be enabled in firmware. Setup refuses to continue when `/dev/kvm` is missing or unreadable.
 - **Disk space:** 64 GB for Windows plus a 10 GB free reserve (at least 74 GB free in `~/.local/share/eitr/windows/`).
 - **Docker:** Eitr ships `docker` and `docker-compose` but leaves `docker.service` off by default because `docker` group membership is root-equivalent. Before running Windows setup, either set up rootless Docker (`dockerd-rootless-setuptool.sh install`) or enable `docker.service` and add your user to the `docker` group, then log out and back in.
-- **Display client:** FreeRDP 3 (`freerdp`) is included in Eitr's desktop packages.
+- **Display client:** FreeRDP 3 (`freerdp`) is included in Eitr's desktop packages. Individual Windows apps prefer the X11 client from `eitr-freerdp-rail` and fall back to `xfreerdp3` from `freerdp`.
 
 ### Licence, RAM use and idle shutdown
 
