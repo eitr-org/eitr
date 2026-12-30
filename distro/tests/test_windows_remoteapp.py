@@ -20,6 +20,7 @@ from test_windows_apps import completed, install_vm
 
 class RemoteAppArgvAndLaunchTests(unittest.TestCase):
     def setUp(self):
+        self.sync_area = self.enterContext(patch.object(remoteapp.workarea, "sync"))
         home = self.enterContext(tempfile.TemporaryDirectory())
         self.enterContext(patch.dict(os.environ, {"HOME": home, "XDG_DATA_HOME": str(Path(home) / ".local/share")}))
 
@@ -125,6 +126,7 @@ class RemoteAppArgvAndLaunchTests(unittest.TestCase):
                 pid_probe=lambda pid: pid == 424242,
             )
 
+        self.assertEqual(self.sync_area.call_count, 2)
         self.assertEqual(notices[0][0], "Starting Windows...")
         self.assertFalse(any("SuperSecretPass" in item for item in captured["argv"]))
         self.assertEqual(captured["stdin"], "SuperSecretPass123456789\n")
@@ -182,6 +184,7 @@ class RemoteAppArgvAndLaunchTests(unittest.TestCase):
             self.assertEqual(killed, [1001])
 
         # Opening a second RemoteApp while Notepad is open succeeds without conflict.
+        self.sync_area.reset_mock()
         def acknowledge(seconds):
             requests = list((root / "Windows/.eitr/launch").glob("*.json"))
             for request in requests:
@@ -198,6 +201,7 @@ class RemoteAppArgvAndLaunchTests(unittest.TestCase):
                 notifier=Mock(),
                 pid_probe=lambda pid: pid in alive,
             )
+        self.sync_area.assert_called_once_with()
         sessions = remoteapp.load_sessions(base, pid_probe=lambda pid: pid in alive)
         self.assertEqual({entry["pid"] for entry in sessions["apps"]}, {2002})
 

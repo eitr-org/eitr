@@ -249,7 +249,7 @@ Microsoft Excel, Word, 문자표 같은 개별 Windows 프로그램은 동일한
 - **가상화:** 펌웨어에서 하드웨어 가상화(`/dev/kvm`, Intel VT-x 또는 AMD-V/SVM)가 활성화되어 있어야 합니다. `/dev/kvm`이 없거나 읽고 쓸 수 없으면 설정을 거부합니다.
 - **디스크 공간:** Windows용 64 GB와 여유 공간 10 GB가 필요합니다(`~/.local/share/eitr/windows/`에 최소 74 GB 여유 필요).
 - **Docker:** Eitr는 `docker`와 `docker-compose`를 포함하지만, `docker` 그룹 권한이 root와 동일하므로 기본값으로 `docker.service`를 꺼 둡니다. Windows를 설정하기 전에 루트리스 Docker(`dockerd-rootless-setuptool.sh install`)를 구성하거나 `docker.service`를 켜고 사용자를 `docker` 그룹에 추가한 뒤 다시 로그인하세요.
-- **디스플레이 클라이언트:** FreeRDP 3(`freerdp`)가 Eitr 데스크톱 패키지에 포함되어 있습니다. 개별 Windows 앱은 `eitr-freerdp-rail`의 X11 클라이언트를 우선 사용하며, 사용할 수 없으면 `freerdp`의 `xfreerdp3`를 사용합니다.
+- **디스플레이 클라이언트:** FreeRDP 3(`freerdp`)가 Eitr 데스크톱 패키지에 포함되어 있습니다. 개별 Windows 앱은 `eitr-freerdp-rail`의 X11 클라이언트를 우선 사용하며, 사용할 수 없으면 `freerdp`의 `xfreerdp3`를 사용합니다. 창 가장자리를 끌어 크기를 조절하세요. 최대화하면 앱을 실행할 때 활성화된 모니터의 데스크톱 바 영역이 비워집니다.
 
 ### 라이선스, RAM 사용량 및 자동 유휴 중지
 

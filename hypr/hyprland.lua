@@ -168,7 +168,7 @@ hl.config({
 			},
 			inactive_border = "rgba(595959aa)",
 		},
-		resize_on_border = false,
+		resize_on_border = true,
 		allow_tearing = false,
 		layout = window_layout.layout,
 	},

@@ -8,7 +8,7 @@ Select workspace numbers to keep them tiled. Choosing Tiling or Scrolling turns 
 
 SUPER + Ctrl + Shift + W toggles the current numbered workspace. Focus temporarily takes precedence.
 
-Drag a title bar to move a window. SUPER + left drag moves it and SUPER + right drag resizes it, even without a title bar. Choose Mac on the left or Windows on the right. From that edge the buttons close, minimize and maximize. Double-click to maximize or restore. A maximized window fills the screen, and clicking another window still brings it forward. Apps with their own frames, such as Chrome, get the same title bar, and their own buttons stay hidden in every layout.
+Drag a border to resize a floating or tiled window. Drag a title bar to move a window. SUPER + left drag moves it and SUPER + right drag resizes it, even without a title bar. Choose Mac on the left or Windows on the right. From that edge the buttons close, minimize and maximize. Double-click to maximize or restore. A maximized window fills the screen, and clicking another window still brings it forward. Apps with their own frames, such as Chrome, get the same title bar, and their own buttons stay hidden in every layout.
 
 Drag to the left, right or bottom edge for a half, or to a corner for a quarter. Release over the preview. At the top, move into a zone on the layout bar and release. Drop elsewhere to move freely. Drag a snapped window away to restore its size. If a snapped window already fills that half, the side splits: the new window takes the top or bottom quarter, wherever you release it, and the other moves to the remaining quarter.
 

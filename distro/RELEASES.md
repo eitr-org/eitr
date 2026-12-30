@@ -1,5 +1,9 @@
 # Releases
 
+Windows apps maximize within the focused monitor’s usable area and request a repaint
+after Windows confirms a move or resize. Drag a border to resize floating or tiled
+windows, including Windows apps and windows with title bars.
+
 Windows apps use Eitr’s FreeRDP X11 client to send one move after a drag settles,
 compensate for invisible Windows borders and request a repaint when reconnecting.
 The full Windows desktop keeps its existing client.

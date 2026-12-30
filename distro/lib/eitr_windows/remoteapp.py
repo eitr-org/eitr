@@ -9,7 +9,7 @@ import subprocess
 import time
 
 from eitr_i18n import tr
-from . import agent
+from . import agent, workarea
 from .apps import (
     DISCOVERY_DIR_REL,
     DISCOVERY_SCRIPT_REL,
@@ -290,11 +290,15 @@ def open_remoteapp(
             settings, program, app["name"], cmd=command, app_id=app["id"],
             client=remoteapp_binary(which=which),
         )
+        # A stale agent can delay reconnection by five seconds.
+        workarea.sync()
         process = launch_freerdp_argv(argv, read_password(root), popen=popen, log_name=agent.LOG)
         record_session("app", getattr(process, "pid", None), base=root, app_id=app["id"],
                        name=app["name"], pid_probe=pid_probe)
         return process
 
+    # Dispatch starts the connection itself when no agent is running.
+    workarea.sync()
     return agent.dispatch(root, settings["shared_dir"], app["exe"], cmd,
                           lambda: load_sessions(root, pid_probe=pid_probe)["apps"], connect, sleeper)
 
