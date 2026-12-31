@@ -52,12 +52,17 @@ Item {
     Item {
         id: disc
         width: 268; height: page.height
-        // A soft halo behind the ring, painted once (and again only when the colour changes).
+        // A soft halo behind the ring, painted once (and again only when the colour changes);
+        // it swells and brightens with the music's loudness without repainting.
         Canvas {
             id: halo
             anchors.centerIn: parent
             width: 268; height: 268
             readonly property color tint: page.accent
+            scale: 1 + 0.08 * ring.energy
+            opacity: 0.55 + 0.45 * ring.energy
+            Behavior on scale { NumberAnimation { duration: 120 } }
+            Behavior on opacity { NumberAnimation { duration: 120 } }
             onTintChanged: requestPaint()
             onPaint: {
                 const context = getContext("2d");
@@ -80,6 +85,8 @@ Item {
             // Rounded stubs set against the cover; neighbouring bars rise together in smooth
             // clusters, at most about half the cover's radius.
             readonly property real reach: 34
+            // Average loudness of the last frame (0..1), which the halo follows.
+            property real energy: 0
             onPaint: {
                 const context = getContext("2d");
                 context.reset();
@@ -89,11 +96,36 @@ Item {
                 const sampled = Array.from({length: count}, (unused, index) => audio.active && levels.length ? levels[Math.floor(index * levels.length / count)] : 0);
                 const peak = Math.max(0.3, ...sampled);
                 const raw = sampled.map(level => Math.pow(level / peak, 1.8) * Math.min(1, peak * 1.6));
-                context.strokeStyle = page.accent;
+                const smoothed = raw.map((unused, index) => (raw[(index + count - 1) % count] + 2 * raw[index] + raw[(index + 1) % count]) / 4);
+                energy = smoothed.reduce((sum, level) => sum + level, 0) / count;
                 context.lineCap = "round";
+                // Glow first: three faint layers through points past the bar tips, each a little
+                // further out, so the halo swells where the bars rise and fades softly. The cover
+                // area stays clear.
+                context.fillRule = Qt.OddEvenFill;
+                for (const [offset, alpha] of [[24, 0.05], [14, 0.07], [6, 0.1]]) {
+                    const tip = index => {
+                        const angle = Math.PI / 2 + (index + 0.5) / count * Math.PI * 2;
+                        const distance = radius + offset + Math.min(1, smoothed[index] * 1.1) * reach;
+                        return [centre + Math.cos(angle) * distance, centre + Math.sin(angle) * distance];
+                    };
+                    context.fillStyle = Qt.alpha(page.accent, alpha);
+                    context.beginPath();
+                    const last = tip(count - 1), first = tip(0);
+                    context.moveTo((last[0] + first[0]) / 2, (last[1] + first[1]) / 2);
+                    for (let index = 0; index < count; index++) {
+                        const point = tip(index), next = tip((index + 1) % count);
+                        context.quadraticCurveTo(point[0], point[1], (point[0] + next[0]) / 2, (point[1] + next[1]) / 2);
+                    }
+                    context.closePath();
+                    context.moveTo(centre + radius, centre);
+                    context.arc(centre, centre, radius, 0, Math.PI * 2, true);
+                    context.fill();
+                }
+                context.strokeStyle = page.accent;
                 context.lineWidth = 4.5;
                 for (let index = 0; index < count; index++) {
-                    const level = (raw[(index + count - 1) % count] + 2 * raw[index] + raw[(index + 1) % count]) / 4;
+                    const level = smoothed[index];
                     const angle = Math.PI / 2 + (index + 0.5) / count * Math.PI * 2;
                     const inner = radius + 5, outer = inner + 3 + Math.min(1, level * 1.1) * reach;
                     context.beginPath();
@@ -153,6 +185,7 @@ Item {
             text: lyricsSource.text; position: page.position
             foreground: page.foreground; accent: page.accent
             canSeek: seek.canSeek
+            playing: page.playing
             onSeekRequested: time => { page.player.position = time; page.position = time; }
         }
         Text {

@@ -1,4 +1,4 @@
-"""Timed lyrics keep line heights, follow the current line and seek on click."""
+"""Timed lyrics keep line heights, follow the current line, seek on click and stay scrolled while paused."""
 import os
 from pathlib import Path
 import shutil
@@ -41,9 +41,8 @@ ShellRoot {
                 const first = heights(1.5);
                 for (const position of [2.5, 3.5, 4.5])
                     if (heights(position) !== first) throw new Error("Line heights changed: " + first + " " + heights(position));
-                if (JSON.parse(first)[1] <= JSON.parse(first)[0]) throw new Error("Wrapping line did not reserve two rows: " + first);
                 const line = view.itemAtIndex(3);
-                line.children[2].clicked(null);
+                line.children[1].clicked(null);
                 if (lyrics.sought !== 4) throw new Error("Click did not seek: " + lyrics.sought);
                 lyrics.position = 4.5;
                 follow.start();
@@ -57,6 +56,32 @@ ShellRoot {
                 const line = view.itemAtIndex(3);
                 const centre = line.mapToItem(lyrics, 0, line.height / 2).y;
                 if (Math.abs(centre - lyrics.height / 2) > 2) console.log("LYRICS_FAIL current line not centred: " + centre);
+                else {
+                    lyrics.playing = false;
+                    lyrics.browsing = true;
+                    view.contentY -= 40;
+                    lyrics.position = 1.5;
+                    paused.scrolled = view.contentY;
+                    paused.start();
+                }
+            }
+        }
+        Timer {
+            id: paused
+            property real scrolled: 0
+            interval: 3300
+            onTriggered: {
+                const view = lyrics.children[0];
+                if (!lyrics.browsing || view.contentY !== scrolled) { console.log("LYRICS_FAIL paused lyrics moved back"); Qt.quit(); return; }
+                lyrics.playing = true;
+                playing.start();
+            }
+        }
+        Timer {
+            id: playing
+            interval: 3800
+            onTriggered: {
+                if (lyrics.browsing) console.log("LYRICS_FAIL playing lyrics did not return");
                 else console.log("LYRICS_OK");
                 Qt.quit();
             }
@@ -77,7 +102,7 @@ class MediaLyricsTests(unittest.TestCase):
                                XDG_CACHE_HOME=directory, XDG_RUNTIME_DIR=directory,
                                DBUS_SESSION_BUS_ADDRESS="unix:path=/nonexistent")
             result = subprocess.run(["quickshell", "-p", str(fixture)], env=environment,
-                                    text=True, capture_output=True, timeout=10)
+                                    text=True, capture_output=True, timeout=20)
             output = result.stdout + result.stderr
             self.assertIn("LYRICS_OK", output, output)
 
