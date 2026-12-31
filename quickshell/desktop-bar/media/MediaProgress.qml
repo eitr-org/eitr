@@ -4,8 +4,8 @@ import Eitr as Eitr
 import "../PanelStyle.js" as PanelStyle
 
 // The Media page's progress bar: drag or click to seek. While the song plays, the played
-// part is a held note: a glowing string that wobbles with the music's loudness, throwing
-// sparks off the knob. Paused, live or with Reduce motion it is a plain bar.
+// part is a held note: two glowing strands twisting round each other, wider when the music
+// is loud, with a few small sparks off the knob. Paused, live or with Reduce motion it is a plain bar.
 Item {
     id: seek
     required property var player
@@ -68,13 +68,13 @@ Item {
             const alive = sparks.filter(spark => (spark.life -= seconds) > 0);
             for (const spark of alive) {
                 spark.x += spark.dx * seconds; spark.y += spark.dy * seconds;
-                spark.dy += 60 * seconds;
+                spark.dy += 40 * seconds;
             }
-            const spawn = 1 + Math.round(seek.energy * 3);
-            for (let index = 0; index < spawn && alive.length < 40; index++) {
-                const angle = -Math.PI / 2 + (Math.random() - 0.5) * 2.4;
-                const speed = 25 + Math.random() * 45;
-                alive.push({x: knob, y: height / 2, dx: Math.cos(angle) * speed - 18, dy: Math.sin(angle) * speed, life: 0.25 + Math.random() * 0.35});
+            // A few small sparks, a little livelier when the music is loud.
+            if (alive.length < 12 && Math.random() < 0.25 + 0.5 * seek.energy) {
+                const angle = -Math.PI / 2 + (Math.random() - 0.5) * 2;
+                const speed = 12 + Math.random() * 20;
+                alive.push({x: knob, y: height / 2, dx: Math.cos(angle) * speed - 10, dy: Math.sin(angle) * speed, life: 0.15 + Math.random() * 0.25});
             }
             sparks = alive;
         }
@@ -83,27 +83,31 @@ Item {
             context.reset();
             const start = 6, end = 6 + track.width * seek.fraction, middle = height / 2;
             if (end - start < 1) return;
-            const shake = 0.6 + 2.2 * seek.energy;
-            const wave = position => {
-                const along = (position - start) / Math.max(1, end - start);
-                // The string is pinned at the start and shakes most near the knob, like a held note's tail.
-                return middle + Math.sin(position * 0.35 - time * 18) * shake * along
-                    + Math.sin(position * 0.9 + time * 11) * shake * 0.35 * along;
-            };
+            // Two thin strands twisting round each other, like a held note's tail: they cross
+            // at regular points that travel along the string, and twist wider with the music.
+            const twist = 2 + 1.5 * seek.energy;
+            const strand = (position, side) => middle + side * Math.sin(position * 0.15 - time * 9) * twist;
             context.lineCap = "round"; context.lineJoin = "round";
-            for (const [width, alpha] of [[8, 0.12], [5, 0.22], [2.5, 1]]) {
-                context.strokeStyle = Qt.alpha(seek.accent, alpha);
-                context.lineWidth = width;
-                context.beginPath();
-                context.moveTo(start, wave(start));
-                for (let position = start + 2; position < end; position += 2) context.lineTo(position, wave(position));
-                context.lineTo(end, middle);
-                context.stroke();
+            context.strokeStyle = Qt.alpha(seek.accent, 0.18);
+            context.lineWidth = 7;
+            context.beginPath();
+            context.moveTo(start, middle); context.lineTo(end, middle);
+            context.stroke();
+            for (const side of [1, -1]) {
+                for (const [width, alpha] of [[3.5, 0.3], [1.3, 1]]) {
+                    context.strokeStyle = Qt.alpha(seek.accent, alpha);
+                    context.lineWidth = width;
+                    context.beginPath();
+                    context.moveTo(start, strand(start, side));
+                    for (let position = start + 1.5; position < end; position += 1.5) context.lineTo(position, strand(position, side));
+                    context.lineTo(end, strand(end, side));
+                    context.stroke();
+                }
             }
             for (const spark of sparks) {
-                context.fillStyle = Qt.alpha(seek.accent, Math.min(1, spark.life * 3));
+                context.fillStyle = Qt.alpha(seek.accent, Math.min(0.8, spark.life * 3));
                 context.beginPath();
-                context.arc(spark.x, spark.y, 1.2, 0, Math.PI * 2);
+                context.arc(spark.x, spark.y, 0.7, 0, Math.PI * 2);
                 context.fill();
             }
         }

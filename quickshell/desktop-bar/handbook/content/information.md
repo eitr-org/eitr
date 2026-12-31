@@ -43,7 +43,7 @@ timed lyrics to read ahead (while playing they return to the sung line after thr
 seconds; while paused they stay put) and click a line to jump there when the player can
 seek. The sung line is italic in the accent colour. The
 controls and progress bar run along the bottom; while a song plays, the played part
-glows and wobbles like a held note, throwing sparks off the knob. It hides
+glows like a held note, two strands twisting round each other, with small sparks at the knob. It hides
 without an eligible player and excludes recognized meetings. The bar's equalizer follows
 live system audio through a private cava process only while playback and the strip are
 visible. Drag the equalizer to the left to swap it for the line being sung; drag the line
