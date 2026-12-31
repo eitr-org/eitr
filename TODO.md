@@ -42,9 +42,6 @@ item says what decides the next step. Remove an item when it ships;
   shortcuts and the Windows window work). Still to confirm: the time zone on a fresh install,
   Change Resources on the real VM (memory, cores, a disk grown then extended in Disk
   Management) and Reinstall. Windows apps (RemoteApp) passed the owner's checks on 2026-12-30.
-- **Several Windows installs.** Named installs ("Work", "Games"), searched and opened from
-  the Windows window, each with its own container, ports, folder and password, one running at a
-  time and `~/Windows` shared by default; the current install moves in as "Windows".
 - **Faster installation.** The guided install
   takes 138.5 s in the 4-vCPU release VM (0.7.6): 52 s base system, 78 s desktop (817 packages),
   8 s for the rest. Packages are already offline, so the time is package extraction and pacman
