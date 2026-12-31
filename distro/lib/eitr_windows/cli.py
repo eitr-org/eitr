@@ -5,8 +5,9 @@ import sys
 
 from eitr_i18n import tr
 from .apps import enable_remoteapp
+from .config import RDP_HOST, WEB_PORT, is_installed
 from .launchers import apps_summary, load_apps, set_app_enabled
-from .rdp import launch_install_terminal, open_desktop
+from .rdp import launch_install_terminal, open_desktop, open_viewer
 from .remoteapp import open_remoteapp, refresh_apps
 from .resources import run_reinstall, run_resources
 from .runtime import get_status, idle_check, start_vm, stop_vm
@@ -33,6 +34,7 @@ def build_parser():
         action="store_true",
         help=tr("Close open Windows app windows before opening the full desktop"),
     )
+    subcommands.add_parser("watch", help=tr("Show the Windows screen in the browser, such as to follow the installation"))
     app_parser = subcommands.add_parser("app", help=tr("Launch one Windows app as its own window"))
     app_parser.add_argument("app_id", help=tr("App identifier from 'eitr-windows apps list'"))
     app_parser.add_argument("files", nargs="*", help=tr("Optional Linux files inside the shared folder"))
@@ -193,6 +195,12 @@ def main(argv=None):
                     return 0
                 print(tr("Windows is not set up yet. Run 'eitr-windows install' in a terminal."), file=sys.stderr)
                 return 1
+            return 0
+        if arguments.command == "watch":
+            if not is_installed():
+                print(tr("Windows is not set up yet. Run 'eitr-windows install' in a terminal."), file=sys.stderr)
+                return 1
+            open_viewer(f"http://{RDP_HOST}:{WEB_PORT}")
             return 0
         if arguments.command == "app":
             open_remoteapp(arguments.app_id, files=arguments.files, close_desktop=arguments.close_desktop)

@@ -282,7 +282,6 @@
   "Check Auth": "인증 확인",
   "Check This PC": "이 PC 확인",
   "Check for updates again": "업데이트를 다시 확인하세요",
-  "Check progress with 'eitr-windows status' or open {url} in a browser.": "'eitr-windows status'로 진행 상황을 확인하거나 브라우저에서 {url}을 여세요.",
   "Checking AUR updates…": "AUR 업데이트 확인 중…",
   "Checking Arch Linux news…": "Arch Linux 소식 확인 중…",
   "Checking Flatpak updates…": "Flatpak 업데이트 확인 중…",
@@ -512,7 +511,6 @@
   "Domains": "도메인",
   "Down": "아래",
   "Download this plugin for review?": "검토를 위해 이 플러그인을 다운로드하시겠습니까?",
-  "Downloading Windows from Microsoft and installing in the background (20–40 minutes). View progress at {url}.": "Microsoft에서 Windows를 내려받아 백그라운드에서 설치 중입니다(20–40분). {url}에서 진행 상황을 확인하세요.",
   "Downloading the plugin": "플러그인 다운로드 중",
   "Downloading the plugin for review…": "검토를 위해 플러그인 다운로드 중…",
   "Downloading {model}…": "{model} 다운로드 중…",
@@ -2067,5 +2065,9 @@
   "{unit} is enabled; snapshot entries are written to {entries_path} from the next boot.": "{unit}이(가) 활성화되었습니다. 다음 부팅부터 스냅샷 항목이 {entries_path}에 기록됩니다.",
   "{unit} manages networking; review that custom setup first.": "{unit}이(가) 네트워크를 관리합니다. 먼저 해당 사용자 지정 구성을 검토하세요.",
   "… and {count} more": "… 및 추가 {count}개",
-  "Windows apps need xfreerdp3 from the freerdp package. Install freerdp and try again.": "Windows 앱에는 freerdp 패키지의 xfreerdp3가 필요합니다. freerdp를 설치하고 다시 시도하세요."
+  "Windows apps need xfreerdp3 from the freerdp package. Install freerdp and try again.": "Windows 앱에는 freerdp 패키지의 xfreerdp3가 필요합니다. freerdp를 설치하고 다시 시도하세요.",
+  "Downloading and installing in the background (20–40 minutes). To watch it, open Windows from the apps menu or Settings > Windows VM.": "백그라운드에서 내려받아 설치하는 중입니다(20–40분). 지켜보려면 앱 메뉴나 설정 > Windows VM에서 Windows를 여세요.",
+  "Its screen opens in your browser. Installation takes 20–40 minutes.": "화면이 브라우저에서 열립니다. 설치에는 20–40분이 걸립니다.",
+  "Opening the installation in your browser. To watch it later, open Windows from the apps menu or Settings > Windows VM.": "설치 화면을 브라우저에서 엽니다. 나중에 보려면 앱 메뉴나 설정 > Windows VM에서 Windows를 여세요.",
+  "Show the Windows screen in the browser, such as to follow the installation": "Windows 화면을 브라우저에 표시합니다(예: 설치 과정을 지켜볼 때)"
 }

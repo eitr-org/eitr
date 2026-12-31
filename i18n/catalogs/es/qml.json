@@ -1482,5 +1482,7 @@
   "Windows is unavailable.": "Windows no está disponible.",
   "Windows virtual machine and apps in your launcher.": "Máquina virtual de Windows y aplicaciones en el lanzador.",
   "windows vm remoteapp excel word office notepad rdp freerdp apps": "windows vm remoteapp excel word office notepad rdp freerdp aplicaciones programas",
-  "Ethernet": "Ethernet"
+  "Ethernet": "Ethernet",
+  "Watch Installation": "Ver instalación",
+  "Downloading and installing Windows. This takes 20–40 minutes.": "Descargando e instalando Windows. Tarda 20–40 minutos."
 }

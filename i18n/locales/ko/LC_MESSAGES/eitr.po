@@ -850,9 +850,6 @@ msgstr "이 PC 확인"
 msgid "Check for updates again"
 msgstr "업데이트를 다시 확인하세요"
 
-msgid "Check progress with 'eitr-windows status' or open {url} in a browser."
-msgstr "'eitr-windows status'로 진행 상황을 확인하거나 브라우저에서 {url}을 여세요."
-
 msgid "Checking AUR updates…"
 msgstr "AUR 업데이트 확인 중…"
 
@@ -1540,8 +1537,8 @@ msgstr "아래"
 msgid "Download this plugin for review?"
 msgstr "검토를 위해 이 플러그인을 다운로드하시겠습니까?"
 
-msgid "Downloading Windows from Microsoft and installing in the background (20–40 minutes). View progress at {url}."
-msgstr "Microsoft에서 Windows를 내려받아 백그라운드에서 설치 중입니다(20–40분). {url}에서 진행 상황을 확인하세요."
+msgid "Downloading and installing in the background (20–40 minutes). To watch it, open Windows from the apps menu or Settings > Windows VM."
+msgstr "백그라운드에서 내려받아 설치하는 중입니다(20–40분). 지켜보려면 앱 메뉴나 설정 > Windows VM에서 Windows를 여세요."
 
 msgid "Downloading the plugin"
 msgstr "플러그인 다운로드 중"
@@ -2488,6 +2485,9 @@ msgstr "다음 부팅 시 표시되며 이후 테마를 따릅니다. 부팅 항
 msgid "Its icon and panel come from the official Tailscale plugin. Hide or remove it in Control Center > Plugins."
 msgstr "해당 아이콘과 패널은 공식 Tailscale 플러그인에서 제공됩니다. 제어 센터 > 플러그인에서 숨기거나 제거하세요."
 
+msgid "Its screen opens in your browser. Installation takes 20–40 minutes."
+msgstr "화면이 브라우저에서 열립니다. 설치에는 20–40분이 걸립니다."
+
 msgid "Japanese (Mozc)"
 msgstr "일본어 (Mozc)"
 
@@ -3168,6 +3168,9 @@ msgstr "{path}을(를) 열어 확인하세요."
 
 msgid "Opened the complete build repository: review PKGBUILD, .install files and patches."
 msgstr "전체 빌드 저장소가 열렸습니다. PKGBUILD, .install 파일 및 패치를 검토하세요."
+
+msgid "Opening the installation in your browser. To watch it later, open Windows from the apps menu or Settings > Windows VM."
+msgstr "설치 화면을 브라우저에서 엽니다. 나중에 보려면 앱 메뉴나 설정 > Windows VM에서 Windows를 여세요."
 
 msgid "Option 1 (system Docker — note: docker group membership is root-equivalent):"
 msgstr "옵션 1(시스템 Docker — 참고: docker 그룹 권한은 root와 동일함):"
@@ -4230,6 +4233,9 @@ msgstr "다음으로 표시"
 
 msgid "Show last backup and available undo points"
 msgstr "최근 백업 및 사용 가능한 실행 취소 지점 표시"
+
+msgid "Show the Windows screen in the browser, such as to follow the installation"
+msgstr "Windows 화면을 브라우저에 표시합니다(예: 설치 과정을 지켜볼 때)"
 
 msgid "Shown '{name}' in the launcher."
 msgstr "런처에 '{name}'을(를) 표시했습니다."

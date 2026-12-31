@@ -850,9 +850,6 @@ msgstr "检查此电脑"
 msgid "Check for updates again"
 msgstr "请重新检查更新"
 
-msgid "Check progress with 'eitr-windows status' or open {url} in a browser."
-msgstr "运行 'eitr-windows status' 查看进度，或在浏览器中打开 {url}。"
-
 msgid "Checking AUR updates…"
 msgstr "正在检查 AUR 更新…"
 
@@ -1540,8 +1537,8 @@ msgstr "向下"
 msgid "Download this plugin for review?"
 msgstr "下载此插件以供审查？"
 
-msgid "Downloading Windows from Microsoft and installing in the background (20–40 minutes). View progress at {url}."
-msgstr "正在从 Microsoft 下载 Windows 并在后台安装（约 20–40 分钟）。可在 {url} 查看进度。"
+msgid "Downloading and installing in the background (20–40 minutes). To watch it, open Windows from the apps menu or Settings > Windows VM."
+msgstr "正在后台下载并安装（约 20–40 分钟）。如需查看，请从应用菜单或“设置 > Windows 虚拟机”打开 Windows。"
 
 msgid "Downloading the plugin"
 msgstr "正在下载插件"
@@ -2488,6 +2485,9 @@ msgstr "它将在下次启动时显示，并从此沿用您的主题。您的引
 msgid "Its icon and panel come from the official Tailscale plugin. Hide or remove it in Control Center > Plugins."
 msgstr "其图标和面板来自官方 Tailscale 插件。请在“控制中心 > 插件”中隐藏或移除它。"
 
+msgid "Its screen opens in your browser. Installation takes 20–40 minutes."
+msgstr "其画面将在浏览器中打开。安装约需 20–40 分钟。"
+
 msgid "Japanese (Mozc)"
 msgstr "日语 (Mozc)"
 
@@ -3168,6 +3168,9 @@ msgstr "打开 {path} 阅读。"
 
 msgid "Opened the complete build repository: review PKGBUILD, .install files and patches."
 msgstr "已打开完整构建仓库：审查 PKGBUILD、.install 文件和补丁。"
+
+msgid "Opening the installation in your browser. To watch it later, open Windows from the apps menu or Settings > Windows VM."
+msgstr "正在浏览器中打开安装画面。之后如需查看，请从应用菜单或“设置 > Windows 虚拟机”打开 Windows。"
 
 msgid "Option 1 (system Docker — note: docker group membership is root-equivalent):"
 msgstr "方式 1（系统 Docker — 注意：加入 docker 组等同于 root 权限）："
@@ -4230,6 +4233,9 @@ msgstr "显示方式"
 
 msgid "Show last backup and available undo points"
 msgstr "显示上次备份及可用的撤销点"
+
+msgid "Show the Windows screen in the browser, such as to follow the installation"
+msgstr "在浏览器中显示 Windows 画面，例如查看安装进度"
 
 msgid "Shown '{name}' in the launcher."
 msgstr "已在启动器显示“{name}”。"

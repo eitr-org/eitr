@@ -282,7 +282,6 @@
   "Check Auth": "認証を確認",
   "Check This PC": "このPCを確認",
   "Check for updates again": "更新をもう一度確認してください",
-  "Check progress with 'eitr-windows status' or open {url} in a browser.": "'eitr-windows status' で進行状況を確認するか、ブラウザーで {url} を開いてください。",
   "Checking AUR updates…": "AURアップデートを確認中…",
   "Checking Arch Linux news…": "Arch Linuxニュースを確認中…",
   "Checking Flatpak updates…": "Flatpakアップデートを確認中…",
@@ -512,7 +511,6 @@
   "Domains": "ドメイン",
   "Down": "下",
   "Download this plugin for review?": "確認のためにこのプラグインをダウンロードしますか？",
-  "Downloading Windows from Microsoft and installing in the background (20–40 minutes). View progress at {url}.": "Microsoft から Windows をダウンロードし、バックグラウンドでインストールしています（20〜40 分）。進行状況は {url} で確認できます。",
   "Downloading the plugin": "プラグインをダウンロード中",
   "Downloading the plugin for review…": "確認のためにプラグインをダウンロード中…",
   "Downloading {model}…": "{model} をダウンロード中…",
@@ -2067,5 +2065,9 @@
   "{unit} is enabled; snapshot entries are written to {entries_path} from the next boot.": "{unit} が有効です。次回の起動からスナップショットエントリが {entries_path} に書き込まれます。",
   "{unit} manages networking; review that custom setup first.": "{unit} がネットワークを管理しています。最初にそのカスタム設定を確認してください。",
   "… and {count} more": "…他 {count} 件",
-  "Windows apps need xfreerdp3 from the freerdp package. Install freerdp and try again.": "Windows アプリには freerdp パッケージの xfreerdp3 が必要です。freerdp をインストールして再試行してください。"
+  "Windows apps need xfreerdp3 from the freerdp package. Install freerdp and try again.": "Windows アプリには freerdp パッケージの xfreerdp3 が必要です。freerdp をインストールして再試行してください。",
+  "Downloading and installing in the background (20–40 minutes). To watch it, open Windows from the apps menu or Settings > Windows VM.": "バックグラウンドでダウンロードとインストールを行っています（20〜40 分）。様子を見るには、アプリメニューか設定 > Windows VM から Windows を開いてください。",
+  "Its screen opens in your browser. Installation takes 20–40 minutes.": "画面がブラウザーで開きます。インストールには 20〜40 分かかります。",
+  "Opening the installation in your browser. To watch it later, open Windows from the apps menu or Settings > Windows VM.": "インストール画面をブラウザーで開いています。後で見るには、アプリメニューか設定 > Windows VM から Windows を開いてください。",
+  "Show the Windows screen in the browser, such as to follow the installation": "Windows の画面をブラウザーで表示します（インストールの様子を見るときなど）"
 }

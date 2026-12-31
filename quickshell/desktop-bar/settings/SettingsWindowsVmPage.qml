@@ -20,6 +20,12 @@ Column {
     readonly property string vmState: summary.state || "not_installed"
     readonly property bool installed: !!summary.installed
     readonly property bool active: vmState === "running" || vmState === "starting"
+    readonly property bool installing: vmState === "installing"
+    readonly property string progressText: {
+        const detail = String(summary.detail || "");
+        const progress = summary.progress;
+        return progress !== null && progress !== undefined && !detail.includes(progress + "%") ? (progress + "%  " + detail).trim() : detail;
+    }
 
     function stateLabel(code) {
         const labels = {
@@ -46,6 +52,14 @@ Column {
 
     width: parent ? parent.width : 0
     spacing: 12
+
+    // The page follows an installation or a start while it is on screen.
+    Timer {
+        interval: 5000
+        repeat: true
+        running: page.view.live && page.view.active && (page.installing || page.vmState === "starting")
+        onTriggered: page.view.refreshWindowsSummary()
+    }
 
     ControlCard {
         surface: SettingsPalette.surface
@@ -76,11 +90,19 @@ Column {
                     onClicked: page.openSetupTerminal()
                 }
                 PanelButton {
-                    visible: page.installed
+                    objectName: "windows-watch-installation"
+                    visible: page.installing
+                    width: 168
+                    text: Eitr.I18n.tr("Watch Installation")
+                    foreground: page.view.foreground
+                    onClicked: if (page.view.live) Quickshell.execDetached(["eitr-windows", "watch"])
+                }
+                PanelButton {
+                    visible: page.installed && !page.installing
                     width: 140
                     text: Eitr.I18n.tr("Open Windows")
                     foreground: page.view.foreground
-                    available: !page.view.windowsBusy && page.vmState !== "installing"
+                    available: !page.view.windowsBusy
                     onClicked: page.view.runWindowsDesktop()
                 }
                 PanelButton {
@@ -91,6 +113,26 @@ Column {
                     available: !page.view.windowsBusy
                     onClicked: page.view.runWindowsAction(["stop"])
                 }
+            }
+        }
+
+        Row {
+            objectName: "windows-install-progress"
+            visible: page.installing
+            width: parent.width
+            spacing: 8
+            SpinningGlyph {
+                id: installSpinner
+                anchors.verticalCenter: parent.verticalCenter
+                glyph: "\u{F0450}"
+                color: page.view.accent
+                size: 16
+                spinning: page.installing
+            }
+            SettingsText {
+                anchors.verticalCenter: parent.verticalCenter
+                width: parent.width - installSpinner.width - parent.spacing
+                text: page.progressText || Eitr.I18n.tr("Downloading and installing Windows. This takes 20–40 minutes.")
             }
         }
 

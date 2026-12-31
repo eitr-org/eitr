@@ -30,6 +30,7 @@ from .config import (
     write_installation,
     write_private,
 )
+from .rdp import open_viewer_when_ready
 from .preflight import core_choices, ram_choices, run_preflight
 from .runtime import compose_command, container_state, disable_idle_timer, enable_idle_timer, notify
 
@@ -163,10 +164,9 @@ def apply_install(answers, base=None, runner=subprocess.run, notifier=notify):
 
     enable_idle_timer(runner=runner)
     show_launcher(True)
-    web_url = f"http://{RDP_HOST}:{WEB_PORT}"
     notifier(
         tr("Windows installation started"),
-        tr("Downloading Windows from Microsoft and installing in the background (20–40 minutes). View progress at {url}.", url=web_url),
+        tr("Downloading and installing in the background (20–40 minutes). To watch it, open Windows from the apps menu or Settings > Windows VM."),
     )
     return saved
 
@@ -177,6 +177,7 @@ def run_install_wizard(
     preflight_fn=run_preflight,
     runner=subprocess.run,
     notifier=notify,
+    viewer_fn=open_viewer_when_ready,
 ):
     root = Path(base) if base else data_dir()
     if is_installed(root):
@@ -205,8 +206,9 @@ def run_install_wizard(
     web_url = f"http://{RDP_HOST}:{WEB_PORT}"
     print(tr("Windows installation started in the background."))
     print(tr("This downloads Windows from Microsoft (several GB) and takes 20–40 minutes."))
-    print(tr("Check progress with 'eitr-windows status' or open {url} in a browser.", url=web_url))
     print(tr("Shared folder: {shared} (File Explorer > This PC > Windows on <computer name>).", shared=saved["shared_dir"]))
+    print(tr("Opening the installation in your browser. To watch it later, open Windows from the apps menu or Settings > Windows VM."))
+    viewer_fn(web_url)
     return 0
 
 

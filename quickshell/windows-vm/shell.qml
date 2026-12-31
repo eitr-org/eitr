@@ -93,6 +93,10 @@ ShellRoot {
                 Quickshell.execDetached(["eitr-windows", "desktop"])
                 Qt.quit()
             }
+            onWatchRequested: {
+                Quickshell.execDetached(["eitr-windows", "watch"])
+                Qt.quit()
+            }
             onAppsRequested: {
                 Quickshell.execDetached(["eitr-shell", "desktop-bar", "ipc", "call", "--", "settings", "show", "windows-vm"])
                 Qt.quit()

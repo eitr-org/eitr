@@ -37,6 +37,7 @@ Item {
         : !status ? "" : vmState === "installing" && status.progress !== null && status.progress !== undefined
         ? status.progress + "%" + (status.detail ? "  " + status.detail : "") : (status.detail || "")
     signal openRequested()
+    signal watchRequested()
     signal appsRequested()
     signal refreshRequested()
     signal setupRequested()
@@ -48,6 +49,7 @@ Item {
     function primary() {
         if (!status || stopping) return
         if (failed) refreshRequested()
+        else if (vmState === "installing") watchRequested()
         else if (installed) openRequested()
         else if (absent) setupRequested()
     }
@@ -120,6 +122,17 @@ Item {
             opacity: view.vmState === "error" || view.stopFailed ? 1 : Style.secondaryTextOpacity
         }
 
+        // Installation progress, when the installer reports a percentage.
+        Rectangle {
+            objectName: "installProgress"
+            readonly property real progress: view.vmState === "installing" && view.status.progress !== null
+                && view.status.progress !== undefined ? view.status.progress / 100 : -1
+            visible: progress >= 0
+            width: parent.width; height: 4; radius: 2
+            color: Qt.alpha(view.foreground, 0.12)
+            Rectangle { width: parent.width * Math.max(0, parent.progress); height: parent.height; radius: 2; color: view.accent }
+        }
+
         Rectangle { width: parent.width; height: 1; color: Qt.alpha(view.foreground, Style.dividerAlpha) }
 
         Column {
@@ -183,8 +196,9 @@ Item {
                 height: 38
                 selected: true
                 available: !!view.status && !view.stopping && (view.failed || view.installed || view.absent)
-                leadingIcon: view.failed ? "\u{F0450}" : view.installed ? "\u{F040A}" : "\u{F01DA}"
-                text: view.failed ? Eitr.I18n.tr("Check Again") : view.installed ? Eitr.I18n.tr("Open Windows") : Eitr.I18n.tr("Set Up Windows")
+                leadingIcon: view.failed ? "\u{F0450}" : view.vmState === "installing" ? "\u{F0208}" : view.installed ? "\u{F040A}" : "\u{F01DA}"
+                text: view.failed ? Eitr.I18n.tr("Check Again") : view.vmState === "installing" ? Eitr.I18n.tr("Watch Installation")
+                    : view.installed ? Eitr.I18n.tr("Open Windows") : Eitr.I18n.tr("Set Up Windows")
                 shortcut: "Enter"
                 onClicked: view.primary()
             }

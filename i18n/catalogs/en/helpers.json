@@ -1910,7 +1910,6 @@
   "1–20 letters, numbers, - or _. A strong local password is generated automatically and stored privately (0600).": "1–20 letters, numbers, - or _. A strong local password is generated automatically and stored privately (0600).",
   "CPU cores": "CPU cores",
   "Cannot open /dev/kvm with your user account. Add your user to the kvm group (sudo usermod -aG kvm {user}) and log out and back in.": "Cannot open /dev/kvm with your user account. Add your user to the kvm group (sudo usermod -aG kvm {user}) and log out and back in.",
-  "Check progress with 'eitr-windows status' or open {url} in a browser.": "Check progress with 'eitr-windows status' or open {url} in a browser.",
   "Container exited with code {code}.": "Container exited with code {code}.",
   "Copy any files you need inside Windows into your shared folder ({shared}) before continuing.": "Copy any files you need inside Windows into your shared folder ({shared}) before continuing.",
   "Could not reach Docker: {error}": "Could not reach Docker: {error}",
@@ -1926,7 +1925,6 @@
   "Docker is not installed.": "Docker is not installed.",
   "Docker is not reachable: {detail}": "Docker is not reachable: {detail}",
   "Docker is running, but your account cannot access its socket yet. Eitr does not add users to the docker group automatically because docker group access is root-equivalent.": "Docker is running, but your account cannot access its socket yet. Eitr does not add users to the docker group automatically because docker group access is root-equivalent.",
-  "Downloading Windows from Microsoft and installing in the background (20–40 minutes). View progress at {url}.": "Downloading Windows from Microsoft and installing in the background (20–40 minutes). View progress at {url}.",
   "Edition": "Edition",
   "Error": "Error",
   "FreeRDP 3 is not installed. Install the freerdp package and try again.": "FreeRDP 3 is not installed. Install the freerdp package and try again.",
@@ -2067,5 +2065,9 @@
   "Windows is starting and RDP is not ready yet. Wait a moment and try again.": "Windows is starting and RDP is not ready yet. Wait a moment and try again.",
   "Windows is still installing. Refresh apps after installation finishes.": "Windows is still installing. Refresh apps after installation finishes.",
   "Windows is stopped. Start Windows first with 'eitr-windows start'.": "Windows is stopped. Start Windows first with 'eitr-windows start'.",
-  "Windows apps need xfreerdp3 from the freerdp package. Install freerdp and try again.": "Windows apps need xfreerdp3 from the freerdp package. Install freerdp and try again."
+  "Windows apps need xfreerdp3 from the freerdp package. Install freerdp and try again.": "Windows apps need xfreerdp3 from the freerdp package. Install freerdp and try again.",
+  "Downloading and installing in the background (20–40 minutes). To watch it, open Windows from the apps menu or Settings > Windows VM.": "Downloading and installing in the background (20–40 minutes). To watch it, open Windows from the apps menu or Settings > Windows VM.",
+  "Its screen opens in your browser. Installation takes 20–40 minutes.": "Its screen opens in your browser. Installation takes 20–40 minutes.",
+  "Opening the installation in your browser. To watch it later, open Windows from the apps menu or Settings > Windows VM.": "Opening the installation in your browser. To watch it later, open Windows from the apps menu or Settings > Windows VM.",
+  "Show the Windows screen in the browser, such as to follow the installation": "Show the Windows screen in the browser, such as to follow the installation"
 }

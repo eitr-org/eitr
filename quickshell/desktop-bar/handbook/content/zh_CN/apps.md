@@ -223,7 +223,7 @@ Lua 文件缺失或损坏时使用默认设置。删除所有更改也会删除�
 
 Eitr 可以在 `dockur/windows` QEMU/KVM 容器中运行本地 Windows 虚拟机，并通过 FreeRDP 3 窗口显示完整的 Windows 桌面，支持动态分辨率、剪贴板共享、音频以及共享文件夹（`~/Windows` — **文件资源管理器 > 此电脑 > &lt;计算机名&gt; 上的 Windows**, `\\tsclient\Windows`）。
 
-通过 **Walker > 安装 > Windows 虚拟机 > 设置 Windows** 或运行 `eitr-windows install` 开始设置。向导会检查电脑，从 Microsoft 下载 Windows（数 GB）并在后台安装（通常需要 20–40 分钟）。可通过 `eitr-windows status` 或 `http://127.0.0.1:8006` 查看进度。安装开始后，Windows 就会出现在 `SUPER+Space` 中。选择 **移除 Windows** 后，该条目会消失。
+通过 **Walker > 安装 > Windows 虚拟机 > 设置 Windows** 或运行 `eitr-windows install` 开始设置。向导会检查电脑，从 Microsoft 下载 Windows（数 GB）并在后台安装（通常需要 20–40 分钟）。设置完成后，安装画面会在浏览器中打开。之后如需再次查看，可在 Windows 窗口或 **设置 > Windows 虚拟机** 中选择 **查看安装**（两处也会显示进度），或运行 `eitr-windows watch`；`eitr-windows status` 会在终端中显示进度。安装开始后，Windows 就会出现在 `SUPER+Space` 中；安装完成前打开它会显示安装画面。选择 **移除 Windows** 后，该条目会消失。
 
 在 `SUPER+Space` 中选择 Windows 可打开 Windows 窗口。它显示 Windows 是否正在运行，以及所用的内存、CPU 核心和磁盘。Enter 打开 Windows，S 停止它，Esc 关闭窗口。**更改资源**（R 或 `eitr-windows resources`）会在确认后更改内存、核心和磁盘；磁盘只能扩大，之后请在 Windows 的“磁盘管理”中扩展 `C:` 盘。正在运行的 Windows 只有在你确认后才会重启。**重新安装 Windows**（`eitr-windows reinstall`）会以与删除相同的警告删除 Windows，然后重新开始设置。Walker > 安装 > Windows 虚拟机 提供相同的操作。
 

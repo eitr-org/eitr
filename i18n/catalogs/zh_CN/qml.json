@@ -1482,5 +1482,7 @@
   "Windows is unavailable.": "Windows 不可用。",
   "Windows virtual machine and apps in your launcher.": "Windows 虚拟机及启动器中的应用。",
   "windows vm remoteapp excel word office notepad rdp freerdp apps": "windows vm remoteapp excel word office notepad rdp freerdp 应用 虚拟机",
-  "Ethernet": "以太网"
+  "Ethernet": "以太网",
+  "Watch Installation": "查看安装",
+  "Downloading and installing Windows. This takes 20–40 minutes.": "正在下载并安装 Windows，约需 20–40 分钟。"
 }

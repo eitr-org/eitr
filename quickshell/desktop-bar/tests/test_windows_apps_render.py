@@ -95,6 +95,14 @@ ShellRoot {
                 }
             },
             {
+                name: "installing",
+                summary: {
+                    state: "installing", installed: true, edition: "11", ram_gb: 6, cores: 4, disk_gb: 64, progress: 20,
+                    detail: "Downloading Windows 11...", shared_dir: "/home/explorer/Windows",
+                    remoteapp_enabled: false, remoteapp_pending: false, apps: []
+                }
+            },
+            {
                 name: "not-installed",
                 summary: {
                     state: "not_installed", installed: false, detail: "", remoteapp_enabled: false, remoteapp_pending: false, apps: []
@@ -113,15 +121,24 @@ ShellRoot {
                 return;
             }
             const name = states[current].name;
+            const find = function(item, target) {
+                if (item.objectName === target) return item;
+                for (const child of item.children || []) {
+                    const hit = find(child, target);
+                    if (hit) return hit;
+                }
+                return null;
+            };
+            if (name === "installing") {
+                const watch = find(surface, "windows-watch-installation");
+                const progress = find(surface, "windows-install-progress");
+                if (!watch || !watch.visible || !progress || !progress.visible) {
+                    console.error("INSTALL_PROGRESS_MISSING");
+                    Qt.exit(1);
+                    return;
+                }
+            }
             if (name === "running-apps") {
-                const find = function(item, target) {
-                    if (item.objectName === target) return item;
-                    for (const child of item.children || []) {
-                        const hit = find(child, target);
-                        if (hit) return hit;
-                    }
-                    return null;
-                };
                 const list = find(surface, "windows-apps-list");
                 if (!list || !list.visible || list.height < 100) {
                     console.error("APPS_LIST_MISSING", list ? list.height : -1);
@@ -153,7 +170,7 @@ ShellRoot {
                 self.assertIn("WINDOWS_APPS_RENDER_OK", output)
                 for diagnostic in ("TypeError:", "ReferenceError:", "Unable to assign", "Binding loop", "Error:"):
                     self.assertNotIn(diagnostic, output)
-                for state_name in ("running-apps", "remoteapp-disabled", "stopped", "not-installed"):
+                for state_name in ("running-apps", "remoteapp-disabled", "stopped", "installing", "not-installed"):
                     self.assertTrue((output_dir / f"{theme}-{state_name}.png").is_file(), state_name)
 
 

@@ -7,7 +7,9 @@ import socket
 import struct
 import subprocess
 import time
+import urllib.request
 
+from eitr_app import app_command
 from eitr_i18n import tr
 from eitr_paths import code as code_path, config as config_path, state
 from .config import (
@@ -172,6 +174,23 @@ def launch_install_terminal(popen=subprocess.Popen, which=shutil.which):
     return True
 
 
+def open_viewer(url, popen=subprocess.Popen):
+    """Show the VM's screen in the default browser: the container serves it while it installs."""
+    popen(app_command(["xdg-open", url]), stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL,
+          stderr=subprocess.DEVNULL, start_new_session=True)
+
+
+def open_viewer_when_ready(url, timeout=30, popen=subprocess.Popen, fetch=urllib.request.urlopen, sleeper=time.sleep):
+    """Wait for the container to serve its screen, so the browser does not open on a refused page."""
+    for _attempt in range(timeout):
+        try:
+            with fetch(url, timeout=2):
+                break
+        except (OSError, ValueError):
+            sleeper(1)
+    open_viewer(url, popen=popen)
+
+
 def open_desktop(
     base=None,
     close_apps=False,
@@ -215,9 +234,10 @@ def open_desktop(
     if current["state"] == "error":
         raise RuntimeError(current["detail"] or tr("Windows is in an error state."))
     if current["state"] == "installing":
+        open_viewer(current["web_url"], popen=popen)
         notifier(
             tr("Windows is still installing"),
-            tr("Installation takes 20–40 minutes. Check progress at {url}.", url=current["web_url"]),
+            tr("Its screen opens in your browser. Installation takes 20–40 minutes."),
         )
         return "installing"
     if current["state"] == "stopped":

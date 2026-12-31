@@ -282,7 +282,6 @@
   "Check Auth": "检查身份验证",
   "Check This PC": "检查此电脑",
   "Check for updates again": "请重新检查更新",
-  "Check progress with 'eitr-windows status' or open {url} in a browser.": "运行 'eitr-windows status' 查看进度，或在浏览器中打开 {url}。",
   "Checking AUR updates…": "正在检查 AUR 更新…",
   "Checking Arch Linux news…": "正在检查 Arch Linux 新闻…",
   "Checking Flatpak updates…": "正在检查 Flatpak 更新…",
@@ -512,7 +511,6 @@
   "Domains": "域名",
   "Down": "向下",
   "Download this plugin for review?": "下载此插件以供审查？",
-  "Downloading Windows from Microsoft and installing in the background (20–40 minutes). View progress at {url}.": "正在从 Microsoft 下载 Windows 并在后台安装（约 20–40 分钟）。可在 {url} 查看进度。",
   "Downloading the plugin": "正在下载插件",
   "Downloading the plugin for review…": "正在下载插件以供审查…",
   "Downloading {model}…": "正在下载 {model}…",
@@ -2067,5 +2065,9 @@
   "{unit} is enabled; snapshot entries are written to {entries_path} from the next boot.": "{unit} 已启用；自下次启动起，快照条目将写入 {entries_path}。",
   "{unit} manages networking; review that custom setup first.": "{unit} 负责管理网络；请先审查该自定义设置。",
   "… and {count} more": "… 以及另外 {count} 个",
-  "Windows apps need xfreerdp3 from the freerdp package. Install freerdp and try again.": "Windows 应用需要 freerdp 软件包中的 xfreerdp3。请安装 freerdp 后重试。"
+  "Windows apps need xfreerdp3 from the freerdp package. Install freerdp and try again.": "Windows 应用需要 freerdp 软件包中的 xfreerdp3。请安装 freerdp 后重试。",
+  "Downloading and installing in the background (20–40 minutes). To watch it, open Windows from the apps menu or Settings > Windows VM.": "正在后台下载并安装（约 20–40 分钟）。如需查看，请从应用菜单或“设置 > Windows 虚拟机”打开 Windows。",
+  "Its screen opens in your browser. Installation takes 20–40 minutes.": "其画面将在浏览器中打开。安装约需 20–40 分钟。",
+  "Opening the installation in your browser. To watch it later, open Windows from the apps menu or Settings > Windows VM.": "正在浏览器中打开安装画面。之后如需查看，请从应用菜单或“设置 > Windows 虚拟机”打开 Windows。",
+  "Show the Windows screen in the browser, such as to follow the installation": "在浏览器中显示 Windows 画面，例如查看安装进度"
 }

@@ -850,9 +850,6 @@ msgstr "Check This PC"
 msgid "Check for updates again"
 msgstr "Check for updates again"
 
-msgid "Check progress with 'eitr-windows status' or open {url} in a browser."
-msgstr "Check progress with 'eitr-windows status' or open {url} in a browser."
-
 msgid "Checking AUR updates…"
 msgstr "Checking AUR updates…"
 
@@ -1540,8 +1537,8 @@ msgstr "Down"
 msgid "Download this plugin for review?"
 msgstr "Download this plugin for review?"
 
-msgid "Downloading Windows from Microsoft and installing in the background (20–40 minutes). View progress at {url}."
-msgstr "Downloading Windows from Microsoft and installing in the background (20–40 minutes). View progress at {url}."
+msgid "Downloading and installing in the background (20–40 minutes). To watch it, open Windows from the apps menu or Settings > Windows VM."
+msgstr "Downloading and installing in the background (20–40 minutes). To watch it, open Windows from the apps menu or Settings > Windows VM."
 
 msgid "Downloading the plugin"
 msgstr "Downloading the plugin"
@@ -2488,6 +2485,9 @@ msgstr "It shows at the next boot and follows your theme from then on. Your boot
 msgid "Its icon and panel come from the official Tailscale plugin. Hide or remove it in Control Center > Plugins."
 msgstr "Its icon and panel come from the official Tailscale plugin. Hide or remove it in Control Center > Plugins."
 
+msgid "Its screen opens in your browser. Installation takes 20–40 minutes."
+msgstr "Its screen opens in your browser. Installation takes 20–40 minutes."
+
 msgid "Japanese (Mozc)"
 msgstr "Japanese (Mozc)"
 
@@ -3168,6 +3168,9 @@ msgstr "Open {path} to read it."
 
 msgid "Opened the complete build repository: review PKGBUILD, .install files and patches."
 msgstr "Opened the complete build repository: review PKGBUILD, .install files and patches."
+
+msgid "Opening the installation in your browser. To watch it later, open Windows from the apps menu or Settings > Windows VM."
+msgstr "Opening the installation in your browser. To watch it later, open Windows from the apps menu or Settings > Windows VM."
 
 msgid "Option 1 (system Docker — note: docker group membership is root-equivalent):"
 msgstr "Option 1 (system Docker — note: docker group membership is root-equivalent):"
@@ -4230,6 +4233,9 @@ msgstr "Show it with"
 
 msgid "Show last backup and available undo points"
 msgstr "Show last backup and available undo points"
+
+msgid "Show the Windows screen in the browser, such as to follow the installation"
+msgstr "Show the Windows screen in the browser, such as to follow the installation"
 
 msgid "Shown '{name}' in the launcher."
 msgstr "Shown '{name}' in the launcher."

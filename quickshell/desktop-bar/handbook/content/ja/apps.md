@@ -224,7 +224,7 @@ Lua がない場合や壊れている場合は既定値を使います。変更�
 
 Eitr では、`dockur/windows` の QEMU/KVM コンテナー上でローカルの Windows 仮想マシンを実行し、動的解像度・クリップボード共有・音声・共有フォルダー（`~/Windows` — **エクスプローラー > PC > &lt;コンピューター名&gt; 上の Windows**, `\\tsclient\Windows`）を備えた FreeRDP 3 ウィンドウとして Windows デスクトップ全体を表示できます。
 
-**Walker > インストール > Windows VM > Windows をセットアップ** または `eitr-windows install` でセットアップを開始します。ウィザードは PC を確認し、Microsoft から Windows（数 GB）をダウンロードしてバックグラウンドでインストールします（通常 20～40 分）。進行状況は `eitr-windows status` または `http://127.0.0.1:8006` で確認できます。インストールが始まると `SUPER+Space` に Windows が表示され、**Windows を削除** で項目が消えます。
+**Walker > インストール > Windows VM > Windows をセットアップ** または `eitr-windows install` でセットアップを開始します。ウィザードは PC を確認し、Microsoft から Windows（数 GB）をダウンロードしてバックグラウンドでインストールします（通常 20～40 分）。セットアップが終わると、インストール画面がブラウザーで開きます。後でもう一度見るには、Windows ウィンドウか **設定 > Windows VM** の **インストールを見る** を選ぶか（どちらも進行状況を表示します）、`eitr-windows watch` を実行します。`eitr-windows status` はターミナルに表示します。インストールが始まると `SUPER+Space` に Windows が表示され（完了前に開くとインストール画面を表示します）、**Windows を削除** で項目が消えます。
 
 `SUPER+Space` で Windows を選ぶと Windows ウィンドウが開きます。Windows が実行中かどうかと、使用中のメモリ、CPU コア、ディスクを表示します。Enter で Windows を開き、S で停止し、Esc でウィンドウを閉じます。**リソースを変更**（R、または `eitr-windows resources`）では確認画面のあとでメモリ、コア、ディスクを変更できます。ディスクは拡張のみで、そのあと Windows のディスクの管理でドライブ `C:` を拡張します。実行中の Windows は確認した場合にだけ再起動します。**Windows を再インストール**（`eitr-windows reinstall`）は削除と同じ警告で Windows を削除し、セットアップをやり直します。Walker > インストール > Windows VM でも同じ操作ができます。
 

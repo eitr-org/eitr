@@ -5,6 +5,10 @@ network file now matches real network cards only, so Docker's virtual links stay
 bridge. This is what kept the Windows VM from downloading Windows. Updated systems apply it
 at the next boot.
 
+A Windows installation is easy to follow: setup opens it in the browser when it finishes,
+the Windows window and Settings > Windows VM show its progress with a Watch Installation
+button, and opening Windows before it is ready shows the installation instead.
+
 A connected cable now carries traffic before WiFi with the default iwd backend too, and
 every bar layout shows a plug and "Ethernet" while it does; unplugging returns to WiFi.
 

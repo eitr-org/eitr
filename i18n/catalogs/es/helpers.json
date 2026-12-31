@@ -282,7 +282,6 @@
   "Check Auth": "Verificar autenticación",
   "Check This PC": "Comprobar este PC",
   "Check for updates again": "Vuelve a buscar actualizaciones",
-  "Check progress with 'eitr-windows status' or open {url} in a browser.": "Comprueba el progreso con 'eitr-windows status' o abre {url} en un navegador.",
   "Checking AUR updates…": "Buscando actualizaciones de AUR…",
   "Checking Arch Linux news…": "Consultando las noticias de Arch Linux…",
   "Checking Flatpak updates…": "Buscando actualizaciones de Flatpak…",
@@ -512,7 +511,6 @@
   "Domains": "Dominios",
   "Down": "Abajo",
   "Download this plugin for review?": "¿Descargar este plugin para revisarlo?",
-  "Downloading Windows from Microsoft and installing in the background (20–40 minutes). View progress at {url}.": "Descargando Windows desde Microsoft e instalando en segundo plano (20–40 minutos). Ver progreso en {url}.",
   "Downloading the plugin": "Descargando el plugin",
   "Downloading the plugin for review…": "Descargando el plugin para revisarlo…",
   "Downloading {model}…": "Descargando {model}…",
@@ -2067,5 +2065,9 @@
   "{unit} is enabled; snapshot entries are written to {entries_path} from the next boot.": "{unit} está habilitado; las entradas de instantáneas se escribirán en {entries_path} desde el próximo arranque.",
   "{unit} manages networking; review that custom setup first.": "{unit} gestiona la red; revisa primero esa configuración personalizada.",
   "… and {count} more": "… y {count} más",
-  "Windows apps need xfreerdp3 from the freerdp package. Install freerdp and try again.": "Las aplicaciones de Windows necesitan xfreerdp3 del paquete freerdp. Instala freerdp e inténtalo de nuevo."
+  "Windows apps need xfreerdp3 from the freerdp package. Install freerdp and try again.": "Las aplicaciones de Windows necesitan xfreerdp3 del paquete freerdp. Instala freerdp e inténtalo de nuevo.",
+  "Downloading and installing in the background (20–40 minutes). To watch it, open Windows from the apps menu or Settings > Windows VM.": "Descargando e instalando en segundo plano (20–40 minutos). Para verlo, abre Windows desde el menú de apps o en Configuración > VM de Windows.",
+  "Its screen opens in your browser. Installation takes 20–40 minutes.": "Su pantalla se abre en el navegador. La instalación tarda 20–40 minutos.",
+  "Opening the installation in your browser. To watch it later, open Windows from the apps menu or Settings > Windows VM.": "Abriendo la instalación en el navegador. Para verla más tarde, abre Windows desde el menú de apps o en Configuración > VM de Windows.",
+  "Show the Windows screen in the browser, such as to follow the installation": "Mostrar la pantalla de Windows en el navegador, por ejemplo para seguir la instalación"
 }

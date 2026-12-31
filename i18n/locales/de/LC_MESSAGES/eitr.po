@@ -850,9 +850,6 @@ msgstr "Diesen PC prüfen"
 msgid "Check for updates again"
 msgstr "Erneut nach Aktualisierungen suchen"
 
-msgid "Check progress with 'eitr-windows status' or open {url} in a browser."
-msgstr "Prüfen Sie den Fortschritt mit 'eitr-windows status' oder öffnen Sie {url} im Browser."
-
 msgid "Checking AUR updates…"
 msgstr "Suche nach AUR-Aktualisierungen…"
 
@@ -1540,8 +1537,8 @@ msgstr "Unten"
 msgid "Download this plugin for review?"
 msgstr "Dieses Plugin zur Prüfung herunterladen?"
 
-msgid "Downloading Windows from Microsoft and installing in the background (20–40 minutes). View progress at {url}."
-msgstr "Windows wird von Microsoft heruntergeladen und im Hintergrund installiert (20–40 Minuten). Fortschritt unter {url}."
+msgid "Downloading and installing in the background (20–40 minutes). To watch it, open Windows from the apps menu or Settings > Windows VM."
+msgstr "Download und Installation laufen im Hintergrund (20–40 Minuten). Zum Zusehen öffnen Sie Windows im Apps-Menü oder unter Einstellungen > Windows-VM."
 
 msgid "Downloading the plugin"
 msgstr "Plugin wird heruntergeladen"
@@ -2488,6 +2485,9 @@ msgstr "Es erscheint beim nächsten Start und folgt danach deinem Thema. Deine S
 msgid "Its icon and panel come from the official Tailscale plugin. Hide or remove it in Control Center > Plugins."
 msgstr "Symbol und Panel stammen jetzt aus dem offiziellen Tailscale-Plugin. Ausblenden oder entfernen unter Kontrollzentrum > Plugins."
 
+msgid "Its screen opens in your browser. Installation takes 20–40 minutes."
+msgstr "Der Bildschirm öffnet sich im Browser. Die Installation dauert 20–40 Minuten."
+
 msgid "Japanese (Mozc)"
 msgstr "Japanisch (Mozc)"
 
@@ -3168,6 +3168,9 @@ msgstr "Öffnen Sie {path}, um den Bericht zu lesen."
 
 msgid "Opened the complete build repository: review PKGBUILD, .install files and patches."
 msgstr "Vollständiges Build-Repository geöffnet: Prüfen Sie PKGBUILD, .install-Dateien und Patches."
+
+msgid "Opening the installation in your browser. To watch it later, open Windows from the apps menu or Settings > Windows VM."
+msgstr "Die Installation öffnet sich im Browser. Um später zuzusehen, öffnen Sie Windows im Apps-Menü oder unter Einstellungen > Windows-VM."
 
 msgid "Option 1 (system Docker — note: docker group membership is root-equivalent):"
 msgstr "Option 1 (System-Docker — Hinweis: Mitgliedschaft in der Gruppe docker entspricht Root-Rechten):"
@@ -4230,6 +4233,9 @@ msgstr "Anzeigen bei"
 
 msgid "Show last backup and available undo points"
 msgstr "Letzte Sicherung und verfügbare Undo-Punkte anzeigen"
+
+msgid "Show the Windows screen in the browser, such as to follow the installation"
+msgstr "Den Windows-Bildschirm im Browser zeigen, etwa um die Installation zu verfolgen"
 
 msgid "Shown '{name}' in the launcher."
 msgstr "„{name}“ im Starter eingeblendet."

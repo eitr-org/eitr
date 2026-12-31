@@ -850,9 +850,6 @@ msgstr "このPCを確認"
 msgid "Check for updates again"
 msgstr "更新をもう一度確認してください"
 
-msgid "Check progress with 'eitr-windows status' or open {url} in a browser."
-msgstr "'eitr-windows status' で進行状況を確認するか、ブラウザーで {url} を開いてください。"
-
 msgid "Checking AUR updates…"
 msgstr "AURアップデートを確認中…"
 
@@ -1540,8 +1537,8 @@ msgstr "下"
 msgid "Download this plugin for review?"
 msgstr "確認のためにこのプラグインをダウンロードしますか？"
 
-msgid "Downloading Windows from Microsoft and installing in the background (20–40 minutes). View progress at {url}."
-msgstr "Microsoft から Windows をダウンロードし、バックグラウンドでインストールしています（20〜40 分）。進行状況は {url} で確認できます。"
+msgid "Downloading and installing in the background (20–40 minutes). To watch it, open Windows from the apps menu or Settings > Windows VM."
+msgstr "バックグラウンドでダウンロードとインストールを行っています（20〜40 分）。様子を見るには、アプリメニューか設定 > Windows VM から Windows を開いてください。"
 
 msgid "Downloading the plugin"
 msgstr "プラグインをダウンロード中"
@@ -2488,6 +2485,9 @@ msgstr "次回の起動時に表示され、それ以降はテーマに従いま
 msgid "Its icon and panel come from the official Tailscale plugin. Hide or remove it in Control Center > Plugins."
 msgstr "そのアイコンとパネルは公式Tailscaleプラグインから提供されています。「コントロールセンター > プラグイン」で非表示または削除できます。"
 
+msgid "Its screen opens in your browser. Installation takes 20–40 minutes."
+msgstr "画面がブラウザーで開きます。インストールには 20〜40 分かかります。"
+
 msgid "Japanese (Mozc)"
 msgstr "日本語 (Mozc)"
 
@@ -3168,6 +3168,9 @@ msgstr "{path} を開いて確認してください。"
 
 msgid "Opened the complete build repository: review PKGBUILD, .install files and patches."
 msgstr "完全なビルドリポジトリを開きました: PKGBUILD、.install ファイル、パッチを確認してください。"
+
+msgid "Opening the installation in your browser. To watch it later, open Windows from the apps menu or Settings > Windows VM."
+msgstr "インストール画面をブラウザーで開いています。後で見るには、アプリメニューか設定 > Windows VM から Windows を開いてください。"
 
 msgid "Option 1 (system Docker — note: docker group membership is root-equivalent):"
 msgstr "方法 1（システム Docker — 注意: docker グループ所属は root 同等です）:"
@@ -4230,6 +4233,9 @@ msgstr "表示方法"
 
 msgid "Show last backup and available undo points"
 msgstr "最新のバックアップと取り消しポイントを表示"
+
+msgid "Show the Windows screen in the browser, such as to follow the installation"
+msgstr "Windows の画面をブラウザーで表示します（インストールの様子を見るときなど）"
 
 msgid "Shown '{name}' in the launcher."
 msgstr "「{name}」をランチャーに表示しました。"

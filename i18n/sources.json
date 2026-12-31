@@ -1447,6 +1447,9 @@
       "quickshell/desktop-bar/panels/ControlCenterSpeedTest.qml",
       "quickshell/desktop-bar/panels/SystemMonitorMenu.qml"
     ],
+    "Downloading and installing Windows. This takes 20–40 minutes.": [
+      "quickshell/desktop-bar/settings/SettingsWindowsVmPage.qml"
+    ],
     "Drag icons or press Space to move them between bar zones.": [
       "quickshell/desktop-bar/settings/SettingsBarIconsPage.qml"
     ],
@@ -4656,6 +4659,10 @@
     ],
     "Warning chime": [
       "tools/choice-lists.json"
+    ],
+    "Watch Installation": [
+      "quickshell/desktop-bar/settings/SettingsWindowsVmPage.qml",
+      "quickshell/windows-vm/WindowsVmView.qml"
     ],
     "Weather": [
       "quickshell/desktop-bar/bar/BarZoneItems.qml",
@@ -9618,9 +9625,6 @@
     "Check for updates again": [
       "distro/lib/eitr_store_changes.py"
     ],
-    "Check progress with 'eitr-windows status' or open {url} in a browser.": [
-      "distro/lib/eitr_windows/wizard.py"
-    ],
     "Checking AUR updates…": [
       "walker/scripts/actions/system/update.sh"
     ],
@@ -10324,7 +10328,7 @@
     "Download this plugin for review?": [
       "walker/scripts/actions/install/plugins.py"
     ],
-    "Downloading Windows from Microsoft and installing in the background (20–40 minutes). View progress at {url}.": [
+    "Downloading and installing in the background (20–40 minutes). To watch it, open Windows from the apps menu or Settings > Windows VM.": [
       "distro/lib/eitr_windows/wizard.py"
     ],
     "Downloading the plugin": [
@@ -11045,7 +11049,6 @@
       "distro/lib/eitr_windows/cli.py"
     ],
     "Installation takes 20–40 minutes. Check progress at {url}.": [
-      "distro/lib/eitr_windows/rdp.py",
       "distro/lib/eitr_windows/remoteapp.py"
     ],
     "Installed": [
@@ -11296,6 +11299,9 @@
     ],
     "Its icon and panel come from the official Tailscale plugin. Hide or remove it in Control Center > Plugins.": [
       "distro/lib/eitr_tailscale_migration.py"
+    ],
+    "Its screen opens in your browser. Installation takes 20–40 minutes.": [
+      "distro/lib/eitr_windows/rdp.py"
     ],
     "Japanese (Mozc)": [
       "distro/lib/eitr_input_methods.py"
@@ -12007,6 +12013,9 @@
     ],
     "Opened the complete build repository: review PKGBUILD, .install files and patches.": [
       "walker/scripts/actions/install/software_packages.py"
+    ],
+    "Opening the installation in your browser. To watch it later, open Windows from the apps menu or Settings > Windows VM.": [
+      "distro/lib/eitr_windows/wizard.py"
     ],
     "Option 1 (system Docker — note: docker group membership is root-equivalent):": [
       "distro/lib/eitr_windows/preflight.py"
@@ -13091,6 +13100,9 @@
     ],
     "Show last backup and available undo points": [
       "distro/lib/eitr_backup/cli.py"
+    ],
+    "Show the Windows screen in the browser, such as to follow the installation": [
+      "distro/lib/eitr_windows/cli.py"
     ],
     "Shown '{name}' in the launcher.": [
       "distro/lib/eitr_windows/cli.py"
