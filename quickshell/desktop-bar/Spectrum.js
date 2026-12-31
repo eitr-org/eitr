@@ -32,7 +32,8 @@ function configuration(consumers) {
         fps = Math.max(fps, count(consumer.frameRate, 1, 60));
         smoothing = smoothing && consumer.plugin && consumer.smoothing;
     }
-    return {bars: bars, fps: fps, smoothing: !!smoothing};
+    // cava refuses an odd bar count with stereo input; consumers resample to their own count.
+    return {bars: bars + bars % 2, fps: fps, smoothing: !!smoothing};
 }
 
 function smooth(values, previous) {

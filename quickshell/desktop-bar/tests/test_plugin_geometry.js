@@ -40,6 +40,9 @@ assert.equal(spectrum.frame('1;2;3;'), null);
 assert.equal(spectrum.count(1000, 1, 60), 60);
 assert.equal(spectrum.count(-1, 8, 128), 8);
 assert.equal(spectrum.count(NaN, 1, 60), 1);
+assert.equal(spectrum.configuration([{bars: 7, frameRate: 30}]).bars, 8);
+assert.equal(spectrum.configuration([{bars: 7, frameRate: 30}, {bars: 10, frameRate: 30}]).bars, 10);
+assert.equal(spectrum.configuration([{bars: 127, frameRate: 30}]).bars, 128);
 console.log('Spectrum resampling and limits passed');
 
 const media = {bars: 4, frameRate: 30, plugin: false, smoothing: false};
