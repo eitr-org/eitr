@@ -2069,5 +2069,6 @@
   "Downloading and installing in the background (20–40 minutes). To watch it, open Windows from the apps menu or Settings > Windows VM.": "バックグラウンドでダウンロードとインストールを行っています（20〜40 分）。様子を見るには、アプリメニューか設定 > Windows VM から Windows を開いてください。",
   "Its screen opens in your browser. Installation takes 20–40 minutes.": "画面がブラウザーで開きます。インストールには 20〜40 分かかります。",
   "Opening the installation in your browser. To watch it later, open Windows from the apps menu or Settings > Windows VM.": "インストール画面をブラウザーで開いています。後で見るには、アプリメニューか設定 > Windows VM から Windows を開いてください。",
-  "Show the Windows screen in the browser, such as to follow the installation": "Windows の画面をブラウザーで表示します（インストールの様子を見るときなど）"
+  "Show the Windows screen in the browser, such as to follow the installation": "Windows の画面をブラウザーで表示します（インストールの様子を見るときなど）",
+  "Eitr's boot guard: an earlier restore was interrupted; restoring again.": "Eitr のブートガード: 前回の復元が中断されました。もう一度復元します。"
 }

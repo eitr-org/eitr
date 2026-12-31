@@ -17,15 +17,16 @@ the boot menu (distro/RECOVERY.md).
 """
 import eitr_bootstrap
 from eitr_i18n import tr
+import eitr_root_lock
 import argparse
 import contextlib
-import fcntl
 import datetime
 import importlib.machinery
 import importlib.util
 import json
 import os
 from pathlib import Path
+import shutil
 import subprocess
 import sys
 import uuid
@@ -82,8 +83,7 @@ def read(path):
 @contextlib.contextmanager
 def guard_lock():
     ARMED.parent.mkdir(parents=True, exist_ok=True)
-    with ARMED.with_suffix(".lock").open("a") as lock:
-        fcntl.flock(lock, fcntl.LOCK_EX)
+    with eitr_root_lock.held(ARMED.with_suffix(".lock")):
         yield
 
 
@@ -137,6 +137,11 @@ def restore(armed):
         restored_boot = staging / "restored-boot"
         reset.extract(archive, restored_boot)
         rollback = top / ROLLBACK
+        if rollback.exists():
+            # An earlier restore stopped part-way (power lost, or its undo failed). Keep the boot
+            # files it saved and restore afresh, which rewrites /boot and the root again.
+            rollback.rename(top / f"{ROLLBACK}-{uuid.uuid4().hex}")
+            print(tr("Eitr's boot guard: an earlier restore was interrupted; restoring again."))
         rollback.mkdir(mode=0o700)
         saved_boot = rollback / "boot.tar"
         current, failed = top / reset.ROOT_SUBVOLUME, top / FAILED
@@ -233,6 +238,9 @@ def healthy(wait=HEALTHY_SECONDS):
                 if failed.name == FAILED or (prefix == FAILED and len(suffix) == 32 and all(
                         char in "0123456789abcdef" for char in suffix)):
                     reset.delete(failed)
+            for kept in top.glob(f"{ROLLBACK}-*"):
+                if len(kept.name) == len(ROLLBACK) + 33 and all(char in "0123456789abcdef" for char in kept.name[-32:]):
+                    shutil.rmtree(kept)
         notice["cleaned"] = True
         write(NOTICE, notice, mode=0o644)
 

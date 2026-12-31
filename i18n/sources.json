@@ -10461,6 +10461,9 @@
     "Eitr {name} is not installed. Install the eitr-desktop package (see distro/README.md, Existing desktop).": [
       "walker/scripts/actions/install/software_catalog.py"
     ],
+    "Eitr's boot guard: an earlier restore was interrupted; restoring again.": [
+      "distro/system/boot-guard.py"
+    ],
     "Eitr's boot guard: {FAILED_STARTS} starts after the last update failed; restoring the system from snapshot {number}.": [
       "distro/system/boot-guard.py"
     ],

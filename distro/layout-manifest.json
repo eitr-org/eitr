@@ -134,6 +134,7 @@
     {"pattern": "hypr/input-method.lua", "class": "C", "runtime": true},
     {"pattern": "quickshell/desktop-bar/components/SettingsInputMethodsCard.qml", "class": "C", "runtime": true},
     {"pattern": "distro/lib/eitr_clean.py", "class": "C", "runtime": true},
+    {"pattern": "distro/lib/eitr_root_lock.py", "class": "C", "runtime": true},
     {"pattern": "distro/tests/test_clean_mode.py", "class": "C", "runtime": false},
     {"pattern": "hypr/clean-mode.lua", "class": "C", "runtime": true},
     {"pattern": "quickshell/desktop-bar/panels/CleanOverlay.qml", "class": "C", "runtime": true},

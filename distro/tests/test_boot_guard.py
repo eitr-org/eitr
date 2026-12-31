@@ -169,6 +169,22 @@ class BootGuardTests(unittest.TestCase):
         self.assertTrue((self.top / guard.ROLLBACK / "boot.tar").is_file())
         self.assertNotIn(["systemctl", "reboot", "--no-wall"], self.reset.commands)
 
+    def test_a_restore_interrupted_before_reboot_can_run_again(self):
+        guard.arm("7", str(self.archive))
+        with patch.object(self.reset, "copy_boot", side_effect=OSError("EFI unavailable")), self.assertRaises(OSError):
+            guard.restore(self.armed())
+        self.assertTrue((self.top / guard.ROLLBACK).is_dir())
+        guard.restore(self.armed())
+        self.assertEqual((self.boot / "vmlinuz").read_text(), "old kernel\n")
+        self.assertEqual((self.top / "@/etc/version").read_text(), "before the update\n")
+        self.assertFalse((self.top / guard.ROLLBACK).exists())
+        (kept,) = self.top.glob(f"{guard.ROLLBACK}-*")
+        self.assertTrue((kept / "boot.tar").is_file())
+        guard.NOTICE.write_text('{"cleaned": false}')
+        with patch.object(guard, "graphical_sessions", return_value={"greeter"}):
+            guard.healthy(wait=0)
+        self.assertFalse(list(self.top.glob(f"{guard.ROLLBACK}*")))
+
     def test_second_restore_keeps_both_failed_roots_until_healthy(self):
         guard.arm("7", str(self.archive))
         guard.restore(self.armed())

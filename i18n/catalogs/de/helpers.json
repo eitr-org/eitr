@@ -2069,5 +2069,6 @@
   "Downloading and installing in the background (20–40 minutes). To watch it, open Windows from the apps menu or Settings > Windows VM.": "Download und Installation laufen im Hintergrund (20–40 Minuten). Zum Zusehen öffnen Sie Windows im Apps-Menü oder unter Einstellungen > Windows-VM.",
   "Its screen opens in your browser. Installation takes 20–40 minutes.": "Der Bildschirm öffnet sich im Browser. Die Installation dauert 20–40 Minuten.",
   "Opening the installation in your browser. To watch it later, open Windows from the apps menu or Settings > Windows VM.": "Die Installation öffnet sich im Browser. Um später zuzusehen, öffnen Sie Windows im Apps-Menü oder unter Einstellungen > Windows-VM.",
-  "Show the Windows screen in the browser, such as to follow the installation": "Den Windows-Bildschirm im Browser zeigen, etwa um die Installation zu verfolgen"
+  "Show the Windows screen in the browser, such as to follow the installation": "Den Windows-Bildschirm im Browser zeigen, etwa um die Installation zu verfolgen",
+  "Eitr's boot guard: an earlier restore was interrupted; restoring again.": "Eitr-Startschutz: Eine frühere Wiederherstellung wurde unterbrochen; es wird erneut wiederhergestellt."
 }

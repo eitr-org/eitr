@@ -2069,5 +2069,6 @@
   "Downloading and installing in the background (20–40 minutes). To watch it, open Windows from the apps menu or Settings > Windows VM.": "正在后台下载并安装（约 20–40 分钟）。如需查看，请从应用菜单或“设置 > Windows 虚拟机”打开 Windows。",
   "Its screen opens in your browser. Installation takes 20–40 minutes.": "其画面将在浏览器中打开。安装约需 20–40 分钟。",
   "Opening the installation in your browser. To watch it later, open Windows from the apps menu or Settings > Windows VM.": "正在浏览器中打开安装画面。之后如需查看，请从应用菜单或“设置 > Windows 虚拟机”打开 Windows。",
-  "Show the Windows screen in the browser, such as to follow the installation": "在浏览器中显示 Windows 画面，例如查看安装进度"
+  "Show the Windows screen in the browser, such as to follow the installation": "在浏览器中显示 Windows 画面，例如查看安装进度",
+  "Eitr's boot guard: an earlier restore was interrupted; restoring again.": "Eitr 启动保护：之前的恢复被中断，正在重新恢复。"
 }

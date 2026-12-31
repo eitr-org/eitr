@@ -169,8 +169,7 @@ class SnapshotRecordTests(unittest.TestCase):
     def test_package_hook_surfaces_arm_failure(self):
         pending = self.state / "pending-upgrade.json"
         pending.write_text('{"snapshot":"7","transaction":"token","ready":true,"boot":""}')
-        with (self.state / "system-update.lock").open("a") as lock:
-            system.fcntl.flock(lock, system.fcntl.LOCK_EX)
+        with system.eitr_root_lock.held(self.state / "system-update.lock"):
             with patch.object(system, "run", side_effect=OSError("arm failed")), \
                     self.assertRaisesRegex(RuntimeError, "Could not arm"):
                 system.snapshot_arm()

@@ -1615,6 +1615,9 @@ msgstr "Eitr 软件"
 msgid "Eitr {name} is not installed. Install the eitr-desktop package (see distro/README.md, Existing desktop)."
 msgstr "Eitr {name} 未安装。请安装 eitr-desktop 软件包（参见 distro/README.md 中的“Existing desktop”）。"
 
+msgid "Eitr's boot guard: an earlier restore was interrupted; restoring again."
+msgstr "Eitr 启动保护：之前的恢复被中断，正在重新恢复。"
+
 msgid "Eitr's boot guard: {FAILED_STARTS} starts after the last update failed; restoring the system from snapshot {number}."
 msgstr "Eitr 引导保护：上次更新后有 {FAILED_STARTS} 次启动失败；正在从快照 {number} 恢复系统。"
 

@@ -5,11 +5,12 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import eitr_bootstrap
 from eitr_i18n import tr
+import eitr_root_lock
 from eitr_choice_lists import UPDATE_CHANNELS, ids
 import argparse
+import contextlib
 import datetime
 import io
-import fcntl
 import json
 import os
 from pathlib import Path
@@ -189,13 +190,10 @@ def snapshot_post_legacy(outcome):
 def snapshot_arm():
     """Pacman calls this after confirmation and before mutating any package."""
     pending_path = STATE / "pending-upgrade.json"
+    if not eitr_root_lock.is_held(STATE / "system-update.lock"):
+        return  # No live System Update.
     try:
-        with (STATE / "system-update.lock").open("r") as lock:
-            try:
-                fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
-                return  # No live System Update.
-            except BlockingIOError:
-                pending = json.loads(pending_path.read_text())
+        pending = json.loads(pending_path.read_text())
     except FileNotFoundError:
         return
     if not pending.get("ready") or pending.get("armed"):
@@ -212,9 +210,9 @@ def snapshot_arm():
 def snapshot_update():
     """Hold the machine lock for the lifetime of the updater's pipe."""
     STATE.mkdir(parents=True, exist_ok=True, mode=0o700)
-    with (STATE / "system-update.lock").open("a") as lock:
+    with contextlib.ExitStack() as stack:
         try:
-            fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            stack.enter_context(eitr_root_lock.held(STATE / "system-update.lock", blocking=False))
         except BlockingIOError:
             raise RuntimeError(tr('Another System Update is running.')) from None
         if not UPDATE_HOOK.is_file():
@@ -1202,8 +1200,7 @@ def mirrors_dispatch(action):
         print(json.dumps(mirrors_status()))
         return
     STATE.mkdir(parents=True, exist_ok=True, mode=0o755)
-    with (STATE / "mirrors.lock").open("w") as lock:
-        fcntl.flock(lock, fcntl.LOCK_EX)
+    with eitr_root_lock.held(STATE / "mirrors.lock"):
         if action == "mirrors-rank":
             mirrors_rank()
             (STATE / "mirrors-pending").unlink(missing_ok=True)

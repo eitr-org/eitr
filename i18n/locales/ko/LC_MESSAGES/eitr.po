@@ -1615,6 +1615,9 @@ msgstr "Eitr 소프트웨어"
 msgid "Eitr {name} is not installed. Install the eitr-desktop package (see distro/README.md, Existing desktop)."
 msgstr "Eitr {name}이(가) 설치되어 있지 않습니다. eitr-desktop 패키지를 설치하세요(distro/README.md, Existing desktop 참조)."
 
+msgid "Eitr's boot guard: an earlier restore was interrupted; restoring again."
+msgstr "Eitr 부팅 보호: 이전 복원이 중단되어 다시 복원합니다."
+
 msgid "Eitr's boot guard: {FAILED_STARTS} starts after the last update failed; restoring the system from snapshot {number}."
 msgstr "Eitr 부팅 보호: 마지막 업데이트 후 {FAILED_STARTS}회 시작에 실패했습니다. 스냅샷 {number}에서 시스템을 복원합니다."
 
