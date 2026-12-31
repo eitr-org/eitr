@@ -1,6 +1,7 @@
 import ".."
 pragma ComponentBehavior: Bound
 import QtQuick
+import QtQuick.Effects
 import Quickshell.Widgets
 import Quickshell.Services.Mpris
 import Eitr as Eitr
@@ -52,27 +53,36 @@ Item {
     Item {
         id: disc
         width: 268; height: page.height
-        // A soft halo behind the ring, painted once (and again only when the colour changes);
-        // it swells and brightens with the music's loudness without repainting.
+        // The glow behind the ring: one solid shape through points past the bar tips,
+        // blurred on the GPU so it fades smoothly and swells where the bars rise.
         Canvas {
-            id: halo
+            id: glow
             anchors.centerIn: parent
-            width: 268; height: 268
+            width: 320; height: 320
+            opacity: 0.32 + 0.3 * ring.energy
             readonly property color tint: page.accent
-            scale: 1 + 0.08 * ring.energy
-            opacity: 0.55 + 0.45 * ring.energy
-            Behavior on scale { NumberAnimation { duration: 120 } }
-            Behavior on opacity { NumberAnimation { duration: 120 } }
             onTintChanged: requestPaint()
+            layer.enabled: true
+            layer.effect: MultiEffect { blurEnabled: true; blur: 1; blurMax: 32 }
             onPaint: {
                 const context = getContext("2d");
                 context.reset();
-                const centre = width / 2, glow = context.createRadialGradient(centre, centre, ring.radius - 6, centre, centre, ring.radius + 44);
-                glow.addColorStop(0, Qt.alpha(tint, 0));
-                glow.addColorStop(0.35, Qt.alpha(tint, 0.18));
-                glow.addColorStop(1, Qt.alpha(tint, 0));
-                context.fillStyle = glow;
-                context.fillRect(0, 0, width, height);
+                const levels = ring.smoothed, count = ring.count, centre = width / 2;
+                const tip = index => {
+                    const angle = Math.PI / 2 + (index + 0.5) / count * Math.PI * 2;
+                    const distance = ring.radius + 16 + Math.min(1, (levels[index] || 0) * 1.1) * ring.reach;
+                    return [centre + Math.cos(angle) * distance, centre + Math.sin(angle) * distance];
+                };
+                context.fillStyle = page.accent;
+                context.beginPath();
+                const last = tip(count - 1), first = tip(0);
+                context.moveTo((last[0] + first[0]) / 2, (last[1] + first[1]) / 2);
+                for (let index = 0; index < count; index++) {
+                    const point = tip(index), next = tip((index + 1) % count);
+                    context.quadraticCurveTo(point[0], point[1], (point[0] + next[0]) / 2, (point[1] + next[1]) / 2);
+                }
+                context.closePath();
+                context.fill();
             }
             Component.onCompleted: requestPaint()
         }
@@ -85,8 +95,9 @@ Item {
             // Rounded stubs set against the cover; neighbouring bars rise together in smooth
             // clusters, at most about half the cover's radius.
             readonly property real reach: 34
-            // Average loudness of the last frame (0..1), which the halo follows.
+            // Average loudness of the last frame (0..1), which the glow follows.
             property real energy: 0
+            property var smoothed: []
             onPaint: {
                 const context = getContext("2d");
                 context.reset();
@@ -98,30 +109,9 @@ Item {
                 const raw = sampled.map(level => Math.pow(level / peak, 1.8) * Math.min(1, peak * 1.6));
                 const smoothed = raw.map((unused, index) => (raw[(index + count - 1) % count] + 2 * raw[index] + raw[(index + 1) % count]) / 4);
                 energy = smoothed.reduce((sum, level) => sum + level, 0) / count;
+                ring.smoothed = smoothed;
+                glow.requestPaint();
                 context.lineCap = "round";
-                // Glow first: three faint layers through points past the bar tips, each a little
-                // further out, so the halo swells where the bars rise and fades softly. The cover
-                // area stays clear.
-                context.fillRule = Qt.OddEvenFill;
-                for (const [offset, alpha] of [[24, 0.05], [14, 0.07], [6, 0.1]]) {
-                    const tip = index => {
-                        const angle = Math.PI / 2 + (index + 0.5) / count * Math.PI * 2;
-                        const distance = radius + offset + Math.min(1, smoothed[index] * 1.1) * reach;
-                        return [centre + Math.cos(angle) * distance, centre + Math.sin(angle) * distance];
-                    };
-                    context.fillStyle = Qt.alpha(page.accent, alpha);
-                    context.beginPath();
-                    const last = tip(count - 1), first = tip(0);
-                    context.moveTo((last[0] + first[0]) / 2, (last[1] + first[1]) / 2);
-                    for (let index = 0; index < count; index++) {
-                        const point = tip(index), next = tip((index + 1) % count);
-                        context.quadraticCurveTo(point[0], point[1], (point[0] + next[0]) / 2, (point[1] + next[1]) / 2);
-                    }
-                    context.closePath();
-                    context.moveTo(centre + radius, centre);
-                    context.arc(centre, centre, radius, 0, Math.PI * 2, true);
-                    context.fill();
-                }
                 context.strokeStyle = page.accent;
                 context.lineWidth = 4.5;
                 for (let index = 0; index < count; index++) {
