@@ -5665,6 +5665,9 @@ msgstr "Windows 데스크톱이 열려 있음"
 msgid "Windows display language"
 msgstr "Windows 표시 언어"
 
+msgid "Windows has finished installing; its screen is shown in the browser only during installation. Open Windows from the apps menu."
+msgstr "Windows 설치가 끝났습니다. 브라우저 화면은 설치 중에만 표시됩니다. 앱 메뉴에서 Windows를 여세요."
+
 msgid "Windows installation started"
 msgstr "Windows 설치 시작됨"
 

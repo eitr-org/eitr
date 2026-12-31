@@ -5,7 +5,7 @@ import sys
 
 from eitr_i18n import tr
 from .apps import enable_remoteapp
-from .config import RDP_HOST, WEB_PORT, is_installed
+from .config import RDP_HOST, WEB_PORT, installing_marker, is_installed
 from .launchers import apps_summary, load_apps, set_app_enabled
 from .rdp import launch_install_terminal, open_desktop, open_viewer
 from .remoteapp import open_remoteapp, refresh_apps
@@ -105,7 +105,8 @@ def format_status(info):
             )
         )
         lines.append(tr("Shared folder: {shared}", shared=info["shared_dir"]))
-        lines.append(tr("Web viewer: {url}", url=info["web_url"]))
+        if info["state"] == "installing":
+            lines.append(tr("Web viewer: {url}", url=info["web_url"]))
         apps_state = tr("Enabled") if info.get("remoteapp_enabled") else tr("Not enabled")
         lines.append(tr("Windows apps: {state}", state=apps_state))
     else:
@@ -199,6 +200,9 @@ def main(argv=None):
         if arguments.command == "watch":
             if not is_installed():
                 print(tr("Windows is not set up yet. Run 'eitr-windows install' in a terminal."), file=sys.stderr)
+                return 1
+            if not installing_marker().exists():
+                print(tr("Windows has finished installing; its screen is shown in the browser only during installation. Open Windows from the apps menu."), file=sys.stderr)
                 return 1
             open_viewer(f"http://{RDP_HOST}:{WEB_PORT}")
             return 0

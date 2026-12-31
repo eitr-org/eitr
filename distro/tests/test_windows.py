@@ -81,7 +81,7 @@ class WindowsConfigTests(unittest.TestCase):
             self.assertNotIn(secret, compose)
             self.assertNotIn(secret, (base / "config.json").read_text())
             self.assertIn("image: dockurr/windows", compose)
-            self.assertIn('"127.0.0.1:8006:8006"', compose)
+            self.assertNotIn("8006", compose)
             self.assertIn('"127.0.0.1:3389:3389/tcp"', compose)
             self.assertIn('"127.0.0.1:3389:3389/udp"', compose)
             volumes = compose.split("    volumes:\n")[1].split("    restart:")[0]

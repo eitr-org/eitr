@@ -22,10 +22,11 @@ from .config import (
     default_username,
     generate_password,
     installing_marker,
-    show_launcher,
     is_installed,
     load_config,
     shared_dir,
+    show_launcher,
+    sync_compose,
     valid_username,
     write_installation,
     write_private,
@@ -157,6 +158,7 @@ def apply_install(answers, base=None, runner=subprocess.run, notifier=notify):
     saved = write_installation(settings, password, root)
     forget_rdp_certificate()
     write_private(installing_marker(root), "installing\n")
+    sync_compose(root)
 
     result = runner(compose_command(["up", "-d"], root), capture_output=True, text=True, timeout=300)
     if result.returncode != 0:

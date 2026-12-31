@@ -228,7 +228,9 @@ def yaml_quote(value):
     return json.dumps(str(value), ensure_ascii=False)
 
 
-def render_compose(settings):
+def render_compose(settings, console=False):
+    """compose.yml for settings. The console's web view (dockur's noVNC, which has no password)
+    is published only while Windows installs; console says whether it is."""
     shared = str(Path(settings["shared_dir"]))
     lines = [
         "services:",
@@ -252,7 +254,7 @@ def render_compose(settings):
         "    cap_add:",
         "      - NET_ADMIN",
         "    ports:",
-        f"      - {yaml_quote(f'{RDP_HOST}:{WEB_PORT}:{WEB_PORT}')}",
+        *([f"      - {yaml_quote(f'{RDP_HOST}:{WEB_PORT}:{WEB_PORT}')}"] if console else []),
         f"      - {yaml_quote(f'{RDP_HOST}:{RDP_PORT}:{RDP_PORT}/tcp')}",
         f"      - {yaml_quote(f'{RDP_HOST}:{RDP_PORT}:{RDP_PORT}/udp')}",
         "    volumes:",
@@ -264,6 +266,27 @@ def render_compose(settings):
         "",
     ]
     return "\n".join(lines)
+
+
+def compose_text(settings, base=None):
+    return render_compose(settings, console=installing_marker(base).exists())
+
+
+def sync_compose(base=None):
+    """Bring compose.yml in line with config.json and the install state, such as dropping the
+    console's web view once Windows has installed. The container picks it up at its next start."""
+    root = Path(base) if base else data_dir()
+    settings = load_config(root)
+    if settings is None:
+        return False
+    expected = compose_text(settings, root)
+    try:
+        if compose_path(root).read_text(encoding="utf-8") == expected:
+            return False
+    except OSError:
+        pass
+    write_private(compose_path(root), expected)
+    return True
 
 
 def write_private(path, content):
@@ -358,7 +381,7 @@ def write_settings(settings, base=None):
         "idle_minutes": int(settings.get("idle_minutes", DEFAULT_IDLE_MINUTES)),
         "remoteapp_enabled": bool(settings.get("remoteapp_enabled", False)),
     }
-    write_private(compose_path(root), render_compose(safe_settings))
+    write_private(compose_path(root), compose_text(safe_settings, root))
     write_private(config_path(root), json.dumps(safe_settings, ensure_ascii=False, indent=2) + "\n")
     return safe_settings
 

@@ -5665,6 +5665,9 @@ msgstr "A área de trabalho do Windows está aberta"
 msgid "Windows display language"
 msgstr "Idioma de exibição do Windows"
 
+msgid "Windows has finished installing; its screen is shown in the browser only during installation. Open Windows from the apps menu."
+msgstr "O Windows já terminou de instalar; a tela dele só aparece no navegador durante a instalação. Abra o Windows pelo menu de apps."
+
 msgid "Windows installation started"
 msgstr "Instalação do Windows iniciada"
 

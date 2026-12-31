@@ -5665,6 +5665,9 @@ msgstr "Windows デスクトップが開いています"
 msgid "Windows display language"
 msgstr "Windows の表示言語"
 
+msgid "Windows has finished installing; its screen is shown in the browser only during installation. Open Windows from the apps menu."
+msgstr "Windows のインストールは完了しています。ブラウザーでの画面表示はインストール中のみです。アプリメニューから Windows を開いてください。"
+
 msgid "Windows installation started"
 msgstr "Windows のインストールを開始しました"
 

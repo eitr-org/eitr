@@ -6,13 +6,12 @@ from eitr_terminal import confirm
 from eitr_wizard import Step, collect
 from .config import (
     DISK_RESERVE_GB,
-    compose_path,
     data_dir,
     disk_image,
     is_installed,
     load_config,
     pending_marker,
-    render_compose,
+    sync_compose,
     write_private,
     write_settings,
 )
@@ -94,18 +93,6 @@ def resource_steps(settings, total_ram=None, total_cores=None, free_gb=None, app
     ]
 
 
-def _heal_compose(settings, root):
-    """A save interrupted after compose.yml but before config.json leaves compose ahead;
-    bring it back to what config.json says."""
-    expected = render_compose(settings)
-    try:
-        if compose_path(root).read_text(encoding="utf-8") == expected:
-            return
-    except OSError:
-        pass
-    write_private(compose_path(root), expected)
-
-
 def run_resources(base=None, collector=collect, confirm_fn=confirm, status_fn=get_status,
                   start_fn=start_vm, stop_fn=stop_vm, steps_fn=resource_steps):
     root = Path(base) if base else data_dir()
@@ -116,7 +103,8 @@ def run_resources(base=None, collector=collect, confirm_fn=confirm, status_fn=ge
         print(tr("Windows is still installing. Change its resources after the installation finishes."))
         return 1
     settings = load_config(root)
-    _heal_compose(settings, root)
+    # A save interrupted after compose.yml but before config.json leaves compose ahead.
+    sync_compose(root)
     try:
         answers = collector(tr("Windows Resources"), steps_fn(settings))
     except KeyboardInterrupt:

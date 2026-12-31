@@ -2070,5 +2070,6 @@
   "Its screen opens in your browser. Installation takes 20–40 minutes.": "A tela dele abre no navegador. A instalação leva de 20 a 40 minutos.",
   "Opening the installation in your browser. To watch it later, open Windows from the apps menu or Settings > Windows VM.": "Abrindo a instalação no navegador. Para acompanhar depois, abra o Windows pelo menu de apps ou em Configurações > VM do Windows.",
   "Show the Windows screen in the browser, such as to follow the installation": "Mostrar a tela do Windows no navegador, por exemplo para acompanhar a instalação",
-  "Eitr's boot guard: an earlier restore was interrupted; restoring again.": "Proteção de inicialização do Eitr: uma restauração anterior foi interrompida; restaurando novamente."
+  "Eitr's boot guard: an earlier restore was interrupted; restoring again.": "Proteção de inicialização do Eitr: uma restauração anterior foi interrompida; restaurando novamente.",
+  "Windows has finished installing; its screen is shown in the browser only during installation. Open Windows from the apps menu.": "O Windows já terminou de instalar; a tela dele só aparece no navegador durante a instalação. Abra o Windows pelo menu de apps."
 }

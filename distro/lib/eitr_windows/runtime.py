@@ -22,6 +22,7 @@ from .config import (
     is_installed,
     load_config,
     pending_marker,
+    sync_compose,
     write_private,
 )
 from .preflight import check_docker, check_kvm
@@ -259,6 +260,10 @@ def start_vm(base=None, runner=subprocess.run, which=shutil.which, kvm_device=Pa
     docker = check_docker(runner=runner, which=which)
     if not docker.ok:
         raise RuntimeError(docker.reason)
+    if container_state(runner=runner)[0] != "running":
+        # The browser console port is published only while Windows installs; a running
+        # container is left alone so an explicit start never recreates it.
+        sync_compose(root)
     result = runner(compose_command(["up", "-d"], root), capture_output=True, text=True, timeout=180)
     if result.returncode != 0:
         detail = (result.stderr or result.stdout or "").strip()

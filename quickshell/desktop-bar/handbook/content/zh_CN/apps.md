@@ -255,7 +255,7 @@ Eitr 可以在 `dockur/windows` QEMU/KVM 容器中运行本地 Windows 虚拟机
 - **版本与许可证：** 默认选择未激活的 Windows 11 Pro（无使用时间限制，但在购买并输入密钥前会显示水印并锁定个性化设置）；同时提供 Windows 10 Pro 作为备选（已标注自 2025 年 10 月起停止支持）。使用 Windows 需要遵守 Microsoft 条款的有效许可证；Eitr 不提供也不绕过许可证。Microsoft Office 等商业应用需自行激活。
 - **内存：** 运行中的 Windows 虚拟机占用数 GB 内存。向导默认分配 6 GB，并将内存与 CPU 核心上限设为本机的一半；内存低于 16 GB 的电脑会在向导中收到提醒。
 - **空闲自动停止：** `eitr-windows-idle.timer` 每两分钟检查一次，在连续 15 分钟无活动 RDP 会话后自动停止容器，避免闲置虚拟机持续占用内存。
-- **本地监听与卸载：** RDP（`3389`）和网页查看器（`8006`）仅监听 `127.0.0.1`。凭据与 Compose 文件以 `0600` 权限保存在本地，绝不出现在常驻进程参数中。移除 Windows（`eitr-windows remove`）需要两次警告和手动输入确认，会删除容器及 `~/.local/share/eitr/windows/`，但会保留 `~/Windows`。
+- **本地监听与卸载：** RDP（`3389`）仅监听 `127.0.0.1`；网页查看器（`8006`）同样如此，且仅在 Windows 安装期间开放。凭据与 Compose 文件以 `0600` 权限保存在本地，绝不出现在常驻进程参数中。移除 Windows（`eitr-windows remove`）需要两次警告和手动输入确认，会删除容器及 `~/.local/share/eitr/windows/`，但会保留 `~/Windows`。
 
 ### 限制
 

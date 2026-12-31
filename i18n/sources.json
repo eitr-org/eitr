@@ -14618,6 +14618,9 @@
     "Windows display language": [
       "distro/lib/eitr_windows/wizard.py"
     ],
+    "Windows has finished installing; its screen is shown in the browser only during installation. Open Windows from the apps menu.": [
+      "distro/lib/eitr_windows/cli.py"
+    ],
     "Windows installation started": [
       "distro/lib/eitr_windows/wizard.py"
     ],

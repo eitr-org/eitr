@@ -103,8 +103,41 @@ class ResourceFlowTests(unittest.TestCase):
         with patch("eitr_windows.runtime.check_kvm", return_value=(True, "")), \
                 patch("eitr_windows.runtime.check_docker", return_value=Mock(ok=True)), \
                 patch("eitr_windows.runtime.enable_idle_timer"):
-            runtime.start_vm(base, runner=Mock(return_value=Mock(returncode=0)))
+            runtime.start_vm(base, runner=Mock(return_value=Mock(returncode=0, stdout="", stderr="")))
         self.assertFalse(config.pending_marker(base).exists())
+
+    def start(self, base, state):
+        def runner(command, **_):
+            if command[:2] == ["docker", "inspect"]:
+                return Mock(returncode=0, stdout=f"{state}|0|", stderr="")
+            return Mock(returncode=0, stdout="", stderr="")
+        with patch("eitr_windows.runtime.check_kvm", return_value=(True, "")), \
+                patch("eitr_windows.runtime.check_docker", return_value=Mock(ok=True)), \
+                patch("eitr_windows.runtime.enable_idle_timer"):
+            runtime.start_vm(base, runner=runner)
+
+    def test_browser_console_port_is_published_only_while_installing(self):
+        base = self.install()
+        config.write_private(config.installing_marker(base), "installing\n")
+        self.assertTrue(config.sync_compose(base))
+        self.assertIn('"127.0.0.1:8006:8006"', (base / "compose.yml").read_text())
+        self.start(base, "running")
+        config.installing_marker(base).unlink()
+        self.start(base, "running")
+        self.assertIn("8006", (base / "compose.yml").read_text())
+        self.start(base, "exited")
+        self.assertNotIn("8006", (base / "compose.yml").read_text())
+        self.assertFalse(config.sync_compose(base))
+
+    def test_a_new_install_publishes_the_browser_console(self):
+        home = Path(self.enterContext(tempfile.TemporaryDirectory()))
+        base = home / "windows"
+        answers = dict(SETTINGS, shared_dir=str(home / "Windows"))
+        runner = Mock(return_value=Mock(returncode=0, stdout="", stderr=""))
+        with patch.object(wizard, "forget_rdp_certificate"), patch.object(wizard, "enable_idle_timer"), \
+                patch.object(wizard, "show_launcher"):
+            wizard.apply_install(answers, base=base, runner=runner, notifier=Mock())
+        self.assertIn('"127.0.0.1:8006:8006"', (base / "compose.yml").read_text())
 
     def test_changes_made_during_the_review_win(self):
         base = self.install()
@@ -126,7 +159,7 @@ class ResourceFlowTests(unittest.TestCase):
         base = self.install()
         (base / "compose.yml").write_text("RAM_SIZE: stale\n")
         self.assertEqual(self.run_flow(base, {"ram_gb": 6, "cores": 4, "disk_gb": 64})[0], 0)
-        self.assertEqual((base / "compose.yml").read_text(), config.render_compose(config.load_config(base)))
+        self.assertEqual((base / "compose.yml").read_text(), config.compose_text(config.load_config(base), base))
 
     def test_remove_keeps_files_when_docker_cannot_stop_the_container(self):
         base = self.install()
