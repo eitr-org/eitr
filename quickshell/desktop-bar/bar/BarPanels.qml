@@ -10,6 +10,7 @@ Item {
     readonly property var batteryMenuItem: batteryMenuLoader.item
     readonly property var controlCenterItem: controlCenterLoader.item
     readonly property var mediaMenuItem: mediaMenuLoader.item
+    readonly property var mediaOptionsItem: mediaOptionsLoader.item
     readonly property var dropDashboardItem: dropDashboardLoader.item
     readonly property var notificationCenterItem: notificationCenterLoader.item
     readonly property alias notificationPopupsItem: notificationPopups
@@ -17,7 +18,7 @@ Item {
     readonly property var pluginPanelItem: pluginPanelLoader.item
     function ensure(kind) {
         const loaders = {notifications: notificationCenterLoader, plugin: pluginPanelLoader,
-            center: controlCenterLoader, media: mediaMenuLoader, dashboard: dropDashboardLoader, battery: batteryMenuLoader};
+            center: controlCenterLoader, media: mediaMenuLoader, mediaOptions: mediaOptionsLoader, dashboard: dropDashboardLoader, battery: batteryMenuLoader};
         const loader = loaders[kind];
         if (!loader) return null;
         loader.active = true;
@@ -146,10 +147,23 @@ Item {
         asynchronous: true
         sourceComponent: MediaMenu {
             id: mediaMenu
+            morphAnchor: panels.host.dynamicLayout && panels.host.verticalBar ? panels.barHost.verticalMedia : null
             target: panels.host.verticalBar ? panels.barHost.verticalCalendarIcon : panels.barHost.mediaStrip
             barEdge: panels.host.barEdge; surfaceColor: panels.host.barBackground()
             foreground: panels.host.fg; background: panels.host.workspaceMenuBg; accent: panels.host.activeBg
             player: panels.barHost.mediaStrip.player; host: panels.barHost.host
+        }
+    }
+
+    Loader {
+        id: mediaOptionsLoader
+        active: false
+        sourceComponent: MediaOptions {
+            host: panels.host
+            target: panels.host.dropLayout ? panels.barHost.stripItem
+                : panels.host.verticalBar ? panels.barHost.verticalMedia : panels.barHost.mediaStrip
+            barEdge: panels.host.barEdge; surfaceColor: panels.host.barBackground()
+            foreground: panels.host.fg; background: panels.host.workspaceMenuBg; accent: panels.host.activeBg
         }
     }
 

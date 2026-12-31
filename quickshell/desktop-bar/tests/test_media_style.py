@@ -20,8 +20,9 @@ class MediaStyleTests(unittest.TestCase):
         menu = (ROOT / "elephant/menus/bar-media.lua").read_text()
         self.assertIn('Parent = "bar"', menu)
         self.assertIn('entries("mediaStyle"', menu)
-        self.assertIn('"Bars"), "bars"', menu)
-        self.assertIn('"Line"), "line"', menu)
+        self.assertIn('dofile(paths.code("elephant/choice-lists.lua")).media_styles', menu)
+        catalog = json.loads((ROOT / "tools/choice-lists.json").read_text())
+        self.assertEqual([row["id"] for row in catalog["media_styles"]], ["bars", "line", "mirror", "dots"])
 
     @unittest.skipUnless(shutil.which("quickshell"), "Quickshell required")
     def test_geometry_levels_and_consumer_lifecycle_offscreen(self):
@@ -46,7 +47,7 @@ ShellRoot {
         interval: 100; running: true
         onTriggered: {
             const originalWidth = strip.width;
-            for (const style of ["bars", "line"]) {
+            for (const style of ["bars", "line", "mirror", "dots"]) {
                 strip.mediaStyle = style;
                 indicator.style = style;
                 if (strip.width !== originalWidth || originalWidth !== 92) throw new Error("Media width changed");
@@ -57,6 +58,9 @@ ShellRoot {
                 }
                 indicator.playing = false;
                 if (indicator.level(0) !== 0 || indicator.level(15) !== 0) throw new Error("Pause did not flatten");
+                if (indicator.children.some(child => child.visible && child.acceptedButtons === undefined))
+                    throw new Error("Paused " + style + " still draws");
+                if (indicator.width !== 30) throw new Error("Pause changed the indicator's size");
                 indicator.playing = true;
                 Bar.DesktopStyle.reduceMotion = true;
                 if (indicator.level(0) !== 0) throw new Error("No audio frame must rest flat, not invent motion");

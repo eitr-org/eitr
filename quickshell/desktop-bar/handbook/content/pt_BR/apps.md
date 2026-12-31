@@ -63,7 +63,7 @@ Consulte [Atualizações e limpeza](handbook:maintenance) para atualizar; instal
 
 Principal > Ferramentas > Diversão contém Visualizador de música e Chuva de Runas.
 
-**Visualizador de música** abre o cava com as cores do tema. Clique com o botão direito no equalizador de mídia para abrir o mesmo visualizador; o botão esquerdo continua abrindo os detalhes da mídia. Pressione **q** ou **Esc** para fechar. Se o cava não estiver instalado, ele será instalado primeiro.
+**Visualizador de música** abre o cava com as cores do tema. Clique com o botão direito no equalizador ou na nota musical do Drop e escolha **Visualizador de música**. Pressione **q** ou **Esc** para fechar. Se o cava não estiver instalado, o Eitr o instalará primeiro.
 
 **Chuva de Runas** enche a tela com runas do futhark antigo caindo nas cores do tema, às vezes formando ᛖᛁᛏᚱ. Qualquer tecla fecha. No terminal, `eitr matrix` roda no próprio terminal; `--speed slow|normal|fast` e `--seconds N` mudam o ritmo e a duração.
 

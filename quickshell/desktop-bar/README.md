@@ -232,7 +232,7 @@ Notifications remain exclusively in the dedicated notification panel.
 Style groups its settings into Theme & Wallpaper, Corners, Bar,
 Workspaces, Lockscreen, Cursor and Terminal folds. Each open fold encloses its
 header and padded options in one subtle surface. Bar groups Layout, Position,
-Appearance, Show on, Clock, Media style and Behavior; Behavior holds Auto-hide,
+Appearance, Show on, Clock, Media style, Media size and Behavior; Behavior holds Auto-hide,
 Dock and Reduce motion. Theme & Wallpaper opens the carousels, font picker and the
 Eitr Store catalog;
 Workspaces includes marker previews. Settings contains
@@ -257,13 +257,16 @@ indicator (or Media icon on vertical bars) opens the media popup, whose cover fi
 whole sheet (PanelSurface `backdrop`, 3 px rim, half padding); the Control Center keeps
 the card with its own cover. Between songs a player may vanish briefly (Chromium
 re-registers it), so the strip and popup keep the last song for 3 s. Player selection retains the bar's
-existing meeting exclusions and playing-player preference. Media style
-(`mediaStyle: bars/line` in `bar-settings.json`) selects eight bars or a smooth
-16-point line before the playback controls. Both use a fixed 26 px indicator and
-one shared spectrum consumer at 30 fps, including on vertical edges. A gentle
-playback animation is used if no audio frame arrives. Reduce motion preserves
-live levels without easing and disables decorative fallback motion. The shared
-provider's runtime config is independent of the interactive visualizer configuration.
+existing meeting exclusions and playing-player preference. Right-click the
+equalizer or Drop’s note to preview styles, choose a size or open Music Visualizer.
+Settings > Desktop Bar > Look shares the same choices. In `bar-settings.json`,
+`mediaStyle` selects ten bars (`bars`, default), a smooth 16-point wave (`line`),
+symmetrical pairs separated by a centre gap (`mirror`) or seven dots that move
+vertically (`dots`). The fixed `mediaSize` slots are 22, 30 or 44 px wide
+(`small`, `medium` by default, `large`), all 24 px tall with 10, 14 or 20 px
+drawing heights. Side bars reserve the rotated slot. Drop keeps its note.
+The indicator reads the shared spectrum at 30 fps and rests when frames stop.
+Previews animate sample levels without opening audio, and freeze with Reduce motion.
 
 The battery icon and Power section appear only with a present system battery,
 never for wireless mice/headsets. Battery displays charge/state, an estimated

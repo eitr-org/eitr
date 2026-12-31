@@ -36,16 +36,25 @@ Item {
         anchors.horizontalCenter: parent.horizontalCenter
         spacing: barHost.centeredLayout ? barHost.itemGap : 2
         visible: mediaStripRef.present && barHost.expanded
-        MediaIndicator {
+        Item {
             anchors.horizontalCenter: parent.horizontalCenter
-            rotation: 90
-            style: verticalMiddle.host.barMediaStyle
-            playing: mediaStripRef.playing
-            active: verticalMiddle.host.barVisible && verticalMiddle.host.verticalBar && barHost.expanded
-            foreground: verticalMiddle.host.barFg
-            background: verticalMiddle.host.workspaceMenuBg
-            title: mediaStripRef.title
-            onDetailsRequested: barHost.toggleKind("media")
+            // Column lays out the unrotated bounds, so reserve the rotated footprint.
+            width: indicator.height
+            height: indicator.width
+            MediaIndicator {
+                id: indicator
+                anchors.centerIn: parent
+                rotation: 90
+                mediaSize: verticalMiddle.host.barMediaSize || "medium"
+                style: verticalMiddle.host.barMediaStyle
+                playing: mediaStripRef.playing
+                active: verticalMiddle.host.barVisible && verticalMiddle.host.verticalBar && barHost.expanded
+                foreground: verticalMiddle.host.barFg
+                background: verticalMiddle.host.workspaceMenuBg
+                title: mediaStripRef.title
+                onOptionsRequested: barHost.toggleKind("mediaOptions")
+                onDetailsRequested: barHost.toggleKind("media")
+            }
         }
         VerticalBarIcon {
             host: verticalMiddle.host

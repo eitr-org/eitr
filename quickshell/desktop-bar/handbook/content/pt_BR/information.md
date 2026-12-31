@@ -23,6 +23,8 @@ Clique no relógio ou na data para abrir o calendário. Ele mantém seis linhas 
 
 Clique no equalizador animado para abrir o painel Mídia: a capa cercada de barras que seguem o ritmo, a música, a letra, anterior/reproduzir/próximo e o avanço na faixa quando permitido. Ele se oculta se não houver um reprodutor compatível e exclui reuniões reconhecidas. O equalizador da barra acompanha o áudio do sistema por um processo cava privado somente durante a reprodução e enquanto a faixa está visível. Arraste o equalizador para a esquerda para trocá-lo pela linha que está sendo cantada; arraste a linha para qualquer lado para trazê-lo de volta; pausar ou trocar de música a mantém. Letras online são uma configuração da Barra da área de trabalho (veja o capítulo Barra e espaços de trabalho).
 
+Clique com o botão direito no equalizador ou na nota musical do Drop para visualizar os estilos, mudar o tamanho do indicador ou abrir o **Visualizador de música**. O botão esquerdo abre os detalhes da mídia.
+
 ## Notificações
 
 **SUPER + N** ou o sino abre a central de notificações. As notificações são agrupadas por aplicativo. O cartão mais recente fica à frente da pilha; expanda-a para ver os anteriores. Você pode dispensar um cartão, limpar um grupo ou limpar tudo. Os popups também se empilham por aplicativo, com a mensagem mais recente à frente; passar o ponteiro pausa o tempo de exibição.

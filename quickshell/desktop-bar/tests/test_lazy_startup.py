@@ -145,6 +145,7 @@ Item {
  property color accent
  property color surfaceColor
  property var target
+ property var morphAnchor
  property string barEdge
  property string clockFormat
  property string placementSlot
@@ -182,7 +183,7 @@ Item {
 }
 '''
             for relative in ('notifications/NotificationPopups.qml', 'notifications/NotificationCenter.qml',
-                             'plugins/PluginPanel.qml', 'panels/ControlCenter.qml', 'media/MediaMenu.qml',
+                             'plugins/PluginPanel.qml', 'panels/ControlCenter.qml', 'media/MediaMenu.qml', 'media/MediaOptions.qml',
                              'panels/DropDashboard.qml', 'panels/BatteryMenu.qml'):
                 (folder / relative).write_text(stub)
             fixture = '''import QtQuick
@@ -238,12 +239,17 @@ ShellRoot {
  }
  Timer {
   interval: 40; running: true; onTriggered: {
-   if (panels.controlCenterItem || panels.notificationCenterItem || panels.mediaMenuItem || panels.dropDashboardItem || panels.batteryMenuItem || panels.pluginPanelItem) throw new Error("eager panel tree");
+   if (panels.controlCenterItem || panels.notificationCenterItem || panels.mediaMenuItem || panels.mediaOptionsItem || panels.dropDashboardItem || panels.batteryMenuItem || panels.pluginPanelItem) throw new Error("eager panel tree");
    for (const kind of ["notifications", "media", "battery", "dashboard"]) {
     panels.panelIpcItem.show(kind);
     if (!bar.current || !bar.current.opened) throw new Error("panel IPC " + kind);
     bar.current.opened = false;
    }
+   panels.toggleKind("mediaOptions");
+   if (bar.current !== panels.mediaOptionsItem || !bar.current.opened || bar.current.target !== bar.mediaStrip)
+       throw new Error("media options failed to attach");
+   panels.toggleKind("mediaOptions");
+   if (bar.current.opened) throw new Error("media options failed to toggle");
    panels.showControlCenter("timer");
    if (!panels.controlCenterItem.opened || !panels.controlCenterItem.timerSet) throw new Error("queued Control Center page");
    panels.toggleControlCenter();

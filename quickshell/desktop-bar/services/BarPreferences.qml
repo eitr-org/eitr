@@ -22,12 +22,13 @@ Scope {
             host.barIconOrderJson = (value === "reset" || value === "null" || value === "") ? "" : String(value);
             return;
         }
-        var choices = {appearance: ChoiceLists.ids(ChoiceLists.barAppearances), layout: ChoiceLists.ids(ChoiceLists.barLayouts), edge: ["top", "bottom", "left", "right"], pinned: ["yes", "no"], screens: ["main", "all"], autohide: ["yes", "no"], dock: ["yes", "no"], dockPreviews: ["yes", "no"], collapseIcons: ["yes", "no"], reduceMotion: ["yes", "no"], mediaStyle: ["bars", "line"], clock: ["12h", "24h"], lyrics: ["yes", "no"], moments: ["true", "false"], islandStyle: ["floating", "attached"], sideStyle: ["slopes", "straight"]};
+        var choices = {appearance: ChoiceLists.ids(ChoiceLists.barAppearances), layout: ChoiceLists.ids(ChoiceLists.barLayouts), edge: ["top", "bottom", "left", "right"], pinned: ["yes", "no"], screens: ["main", "all"], autohide: ["yes", "no"], dock: ["yes", "no"], dockPreviews: ["yes", "no"], collapseIcons: ["yes", "no"], reduceMotion: ["yes", "no"], mediaStyle: ChoiceLists.ids(ChoiceLists.mediaStyles), mediaSize: ChoiceLists.ids(ChoiceLists.mediaSizes), clock: ["12h", "24h"], lyrics: ["yes", "no"], moments: ["true", "false"], islandStyle: ["floating", "attached"], sideStyle: ["slopes", "straight"]};
         if (!choices[key] || choices[key].indexOf(value) === -1) return;
         if (key === "appearance") host.barAppearance = value;
         else if (key === "layout") host.barLayout = value;
         else if (key === "pinned") host.barPinned = value === "yes";
         else if (key === "mediaStyle") host.barMediaStyle = value;
+        else if (key === "mediaSize") host.barMediaSize = value;
         else if (key === "clock") host.barClock = value;
         else if (key === "moments") host.barMoments = value === "true";
         else if (key === "lyrics") host.barLyrics = value === "yes";
@@ -101,7 +102,8 @@ Scope {
                 host.barLayout = ChoiceLists.ids(ChoiceLists.barLayouts).indexOf(settings.layout) >= 0 ? settings.layout : ChoiceLists.barLayouts[0].id;
                 host.barEdge = settings.edge;
                 host.barPinned = settings.pinned === "yes";
-                host.barMediaStyle = settings.mediaStyle === "line" ? "line" : "bars";
+                host.barMediaStyle = settings.mediaStyle;
+                host.barMediaSize = settings.mediaSize;
                 host.barClock = settings.clock === "24h" ? "24h" : "12h";
                 host.barMoments = settings.moments;
                 host.barLyrics = settings.lyrics === "yes";
@@ -146,7 +148,7 @@ Scope {
         if (saveBarSettings.running) return;
         host.settingsDirty = false;
         saveBarSettings.command = ["python3", Quickshell.shellDir + "/scripts/bar-settings.py",
-            "set-all", host.barAppearance, host.barLayout, host.barEdge, host.barPinned ? "yes" : "no", host.barScreens, host.barAutoHide ? "yes" : "no", DesktopStyle.reduceMotion ? "yes" : "no", host.barMediaStyle, host.barDock ? "yes" : "no", host.barClock, host.barMoments ? "true" : "false", host.barCollapseIcons ? "yes" : "no"];
+            "set-all", host.barAppearance, host.barLayout, host.barEdge, host.barPinned ? "yes" : "no", host.barScreens, host.barAutoHide ? "yes" : "no", DesktopStyle.reduceMotion ? "yes" : "no", host.barMediaStyle, host.barDock ? "yes" : "no", host.barClock, host.barMoments ? "true" : "false", host.barCollapseIcons ? "yes" : "no", host.barMediaSize];
         saveBarSettings.running = true;
     }
 

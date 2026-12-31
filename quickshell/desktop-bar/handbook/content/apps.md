@@ -115,7 +115,7 @@ package is not the same as the snapshot-protected System Update workflow.
 
 Main > Tools > Fun holds Music Visualizer and Rune Rain.
 
-**Music Visualizer** opens cava with theme colours. Right-click the media equalizer to open the same visualizer; left-click still opens media details. Press **q** or **Esc** to close it. On existing desktops, a missing cava package is installed first.
+**Music Visualizer** opens cava in theme colours. Right-click the equalizer or Drop’s music note, then choose **Music Visualizer**. Press **q** or **Esc** to close it. If cava is missing, Eitr installs it first.
 
 **Rune Rain** fills the screen with Elder Futhark runes falling in the theme's colours, now and then spelling ᛖᛁᛏᚱ. Any key closes it. In a terminal, `eitr matrix` runs it in place; `--speed slow|normal|fast` and `--seconds N` change its pace and length.
 

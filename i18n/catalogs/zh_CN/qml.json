@@ -1484,5 +1484,12 @@
   "windows vm remoteapp excel word office notepad rdp freerdp apps": "windows vm remoteapp excel word office notepad rdp freerdp 应用 虚拟机",
   "Ethernet": "以太网",
   "Watch Installation": "查看安装",
-  "Downloading and installing Windows. This takes 20–40 minutes.": "正在下载并安装 Windows，约需 20–40 分钟。"
+  "Downloading and installing Windows. This takes 20–40 minutes.": "正在下载并安装 Windows，约需 20–40 分钟。",
+  "Bars": "栏",
+  "Line": "线性波",
+  "Dots": "圆点",
+  "Music Visualizer": "音乐可视化工具",
+  "Media size": "媒体指示器大小",
+  "Choose the size of the playing indicator.": "选择播放指示器的大小。",
+  "Mirrored": "镜像"
 }

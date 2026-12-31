@@ -124,6 +124,7 @@ DropWifiDetail 1.0 drop/DropWifiDetail.qml
 FocusTimerControls 1.0 components/FocusTimerControls.qml
 ProgressRing 1.0 components/ProgressRing.qml
 BarAutoHide 1.0 bar/BarAutoHide.qml
+MediaOptions 1.0 media/MediaOptions.qml
 MediaIndicator 1.0 media/MediaIndicator.qml
 CenteredBarMask bar/CenteredBarMask.qml
 DockClients services/DockClients.qml

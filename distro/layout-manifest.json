@@ -491,6 +491,7 @@
     {"pattern": "themes/editor_roles.py", "class": "C", "runtime": true},
     {"pattern": "themes/build-vscode-themes.py", "class": "C", "runtime": true},
     {"pattern": "nvim-theme/**", "class": "C", "runtime": true},
+    {"pattern": "quickshell/desktop-bar/media/MediaOptions.qml", "class": "C", "runtime": true},
     {"pattern": "quickshell/desktop-bar/media/MediaIndicator.qml", "class": "C", "runtime": true},
     {"pattern": "elephant/menus/bar-clock.lua", "class": "C", "runtime": true},
     {"pattern": "elephant/menus/bar-island-style.lua", "class": "C", "runtime": true},

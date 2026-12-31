@@ -510,7 +510,6 @@
   "Set the cursor size": "Set the cursor size",
   "Set up an assistant that runs only on this PC": "Set up an assistant that runs only on this PC",
   "Settings": "Settings",
-  "Seven audio spectrum bars": "Seven audio spectrum bars",
   "Share": "Share",
   "Sharing Settings": "Sharing Settings",
   "Sharing Status": "Sharing Status",
@@ -886,5 +885,10 @@
   "Snap Assist": "Snap Assist",
   "Snap layouts": "Snap layouts",
   "Snap windows": "Snap windows",
-  "Suggest windows to fill the free space": "Suggest windows to fill the free space"
+  "Suggest windows to fill the free space": "Suggest windows to fill the free space",
+  "Dots": "Dots",
+  "Dots that rise and fall with the music": "Dots that rise and fall with the music",
+  "Matching bars above and below the center": "Matching bars above and below the center",
+  "Ten audio spectrum bars": "Ten audio spectrum bars",
+  "Mirrored": "Mirrored"
 }

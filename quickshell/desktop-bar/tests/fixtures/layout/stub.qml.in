@@ -51,6 +51,7 @@ Item {
     property var activity: null
     property real swing: 0
     property string mediaStyle: "wave"
+    property string mediaSize: "medium"
     property string style: "wave"
     property real itemSpacing: 4
     property real indicatorSpacing: 4
@@ -82,6 +83,7 @@ Item {
     signal bellClicked()
     function showDay(day) {}
     signal detailsRequested()
+    signal optionsRequested()
     signal panelRequested(var plugin, var panel, var target)
     signal primarySelected()
     signal observationChanged(bool observing)

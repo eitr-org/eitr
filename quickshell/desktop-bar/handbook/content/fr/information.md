@@ -23,6 +23,8 @@ Cliquez sur l’horloge ou la date pour ouvrir le calendrier. Il conserve six li
 
 Cliquez sur l’égaliseur animé pour ouvrir le panneau Médias : la pochette entourée de barres qui suivent la musique, le morceau, ses paroles, précédent/lecture/suivant et le déplacement dans la piste si possible. Il disparaît sans lecteur compatible et exclut les réunions reconnues. L’égaliseur de la barre suit le son du système via un processus cava privé uniquement pendant la lecture et lorsque la zone est visible. Faites glisser l’égaliseur vers la gauche pour le remplacer par la ligne chantée ; faites glisser la ligne dans un sens ou l’autre pour le retrouver ; la pause ou un changement de morceau la conserve. Les paroles en ligne sont un réglage de la Barre de bureau (voir le chapitre Barre et espaces de travail).
 
+Faites un clic droit sur l’égaliseur ou la note de musique de Drop pour prévisualiser les styles, changer la taille de l’indicateur ou ouvrir le **Visualiseur de musique**. Un clic gauche ouvre les détails du morceau.
+
 ## Notifications
 
 **SUPER + N** ou la cloche ouvre le centre de notifications. Les notifications sont regroupées par application. La carte la plus récente est devant la pile ; développez-la pour voir les précédentes. Vous pouvez ignorer une carte, effacer un groupe ou tout effacer. Les popups forment aussi des piles par application, avec le message le plus récent devant.

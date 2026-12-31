@@ -6,11 +6,13 @@ Parent = "bar"
 Icon = "󰍜"
 FixedOrder = true
 local entries = dofile(paths.code("elephant/bar-settings-entries.lua"))
+local styles = dofile(paths.code("elephant/choice-lists.lua")).media_styles
 function GetEntries()
-    return entries("mediaStyle", {
-        {i18n.mark("Bars"), "bars", "󰍜", i18n.mark("Seven audio spectrum bars")},
-        {i18n.mark("Line"), "line", "󰍜", i18n.mark("A simple audio spectrum wave")},
-    })
+    local options = {}
+    for _, style in ipairs(styles) do
+        table.insert(options, {style.label, style.id, Icon, style.description})
+    end
+    return entries("mediaStyle", options)
 end
 dofile(paths.code("walker/scripts/menus/alphabetical.lua"))
 

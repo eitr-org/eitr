@@ -466,6 +466,9 @@
       "quickshell/desktop-bar/settings/SettingsBarPage.qml",
       "quickshell/desktop-bar/settings/SettingsCatalog.js"
     ],
+    "Bars": [
+      "tools/choice-lists.json"
+    ],
     "Battery": [
       "quickshell/desktop-bar/services/BarIconOrder.qml"
     ],
@@ -835,6 +838,9 @@
       "quickshell/desktop-bar/settings/SettingsWindowsPage.qml"
     ],
     "Choose the shape of the playing indicator.": [
+      "quickshell/desktop-bar/settings/SettingsBarPage.qml"
+    ],
+    "Choose the size of the playing indicator.": [
       "quickshell/desktop-bar/settings/SettingsBarPage.qml"
     ],
     "Choose the time format.": [
@@ -1432,6 +1438,9 @@
     ],
     "Dotfiles": [
       "quickshell/desktop-bar/figures/LauncherFigure.qml"
+    ],
+    "Dots": [
+      "tools/choice-lists.json"
     ],
     "Double": [
       "quickshell/games/BackgammonView.qml"
@@ -2225,6 +2234,9 @@
       "quickshell/desktop-bar/store/StoreGitThemeCard.qml",
       "quickshell/lockscreen/design-gallery.qml"
     ],
+    "Line": [
+      "tools/choice-lists.json"
+    ],
     "Lines": [
       "quickshell/games/BlocksView.qml"
     ],
@@ -2359,7 +2371,12 @@
       "quickshell/desktop-bar/figures/BarAnatomyFigure.qml",
       "quickshell/desktop-bar/panels/ControlCenterSliders.qml"
     ],
+    "Media size": [
+      "quickshell/desktop-bar/settings/SettingsBarPage.qml",
+      "quickshell/desktop-bar/settings/SettingsCatalog.js"
+    ],
     "Media style": [
+      "quickshell/desktop-bar/media/MediaOptions.qml",
       "quickshell/desktop-bar/settings/SettingsBarPage.qml",
       "quickshell/desktop-bar/settings/SettingsCatalog.js"
     ],
@@ -2405,6 +2422,9 @@
       "quickshell/desktop-bar/panels/DisplaySettingsEditor.qml",
       "quickshell/desktop-bar/settings/SettingsCatalog.js"
     ],
+    "Mirrored": [
+      "tools/choice-lists.json"
+    ],
     "Missing packages require the administrator password.": [
       "quickshell/desktop-bar/store/StoreReview.qml"
     ],
@@ -2446,6 +2466,9 @@
     ],
     "Moving {name} · arrow keys reorder, Enter or Space drops, Esc cancels": [
       "quickshell/desktop-bar/settings/SettingsBarIconsPage.qml"
+    ],
+    "Music Visualizer": [
+      "quickshell/desktop-bar/media/MediaOptions.qml"
     ],
     "Music player": [
       "quickshell/desktop-bar/settings/SettingsCatalog.js"
@@ -3949,6 +3972,7 @@
       "quickshell/desktop-bar/panels/ControlCenterConnectivity.qml"
     ],
     "Size": [
+      "quickshell/desktop-bar/media/MediaOptions.qml",
       "quickshell/desktop-bar/panels/ControlCenterWindowInfo.qml",
       "quickshell/desktop-bar/plugins/PluginWidgetControls.qml"
     ],
@@ -5111,7 +5135,7 @@
       "elephant/menus/wallpaper.lua"
     ],
     "A simple audio spectrum wave": [
-      "elephant/menus/bar-media.lua"
+      "tools/choice-lists.json"
     ],
     "AI": [
       "elephant/menu-rows/development.json",
@@ -5309,7 +5333,7 @@
       "elephant/menus/bar-moments.lua"
     ],
     "Bars": [
-      "elephant/menus/bar-media.lua"
+      "tools/choice-lists.json"
     ],
     "Battery Charge Limit": [
       "elephant/menu-rows/input.json",
@@ -5811,6 +5835,12 @@
     ],
     "Dotfiles": [
       "elephant/menu-rows/settings.json"
+    ],
+    "Dots": [
+      "tools/choice-lists.json"
+    ],
+    "Dots that rise and fall with the music": [
+      "tools/choice-lists.json"
     ],
     "Down": [
       "tools/choice-lists.json"
@@ -6337,7 +6367,7 @@
       "elephant/menu-rows/network-backend.json"
     ],
     "Line": [
-      "elephant/menus/bar-media.lua"
+      "tools/choice-lists.json"
     ],
     "Line up four discs": [
       "elephant/menu-rows/games.json"
@@ -6416,6 +6446,9 @@
     "Match free pairs of tiles": [
       "elephant/menu-rows/games.json"
     ],
+    "Matching bars above and below the center": [
+      "tools/choice-lists.json"
+    ],
     "Maximize or restore (Windowed only)": [
       "elephant/menu-rows/shortcuts.json"
     ],
@@ -6439,6 +6472,9 @@
     ],
     "Minimize Window": [
       "elephant/menu-rows/shortcuts.json"
+    ],
+    "Mirrored": [
+      "tools/choice-lists.json"
     ],
     "Monitoring": [
       "elephant/menu-rows/development.json",
@@ -7363,9 +7399,6 @@
     "Settings Colours": [
       "elephant/menu-rows/appearance.json"
     ],
-    "Seven audio spectrum bars": [
-      "elephant/menus/bar-media.lua"
-    ],
     "Share": [
       "elephant/menu-rows/tools.json",
       "elephant/menus/share.lua"
@@ -7683,6 +7716,9 @@
     ],
     "Tell the assistant…": [
       "elephant/menu-rows/reminders.json"
+    ],
+    "Ten audio spectrum bars": [
+      "tools/choice-lists.json"
     ],
     "Terminal": [
       "elephant/menu-rows/appearance.json",

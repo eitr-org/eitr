@@ -212,22 +212,26 @@ Column {
                 edge: styleModel.barPosition
                 appearance: styleModel.appearance
                 compact: true
-                choices: [
-                    {
-                        id: "bars",
-                        label: "Bars"
-                    },
-                    {
-                        id: "line",
-                        label: "Line"
-                    }
-                ]
+                choices: ChoiceLists.mediaStyles
                 current: styleModel.mediaStyle
                 onChosen: value => {
                     if (view.live) {
                         styleModel.settingRequested("mediaStyle", value);
                     }
                 }
+            }
+        }
+        ControlRow {
+            SettingsTarget { objectName: "setting-bar-media-size" }
+            text: Eitr.I18n.tr("Media size")
+            description: Eitr.I18n.tr("Choose the size of the playing indicator.")
+            foreground: view.foreground
+            ChoiceSegmented {
+                gold: SettingsInk.gold; background: SettingsInk.background
+                foreground: view.foreground
+                choices: ChoiceLists.mediaSizes
+                current: styleModel.mediaSize || "medium"
+                onChosen: value => { if (view.live) styleModel.settingRequested("mediaSize", value); }
             }
         }
         ControlRow {

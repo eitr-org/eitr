@@ -1484,5 +1484,12 @@
   "windows vm remoteapp excel word office notepad rdp freerdp apps": "windows vm remoteapp excel word office notepad rdp freerdp アプリ",
   "Ethernet": "イーサネット",
   "Watch Installation": "インストールを見る",
-  "Downloading and installing Windows. This takes 20–40 minutes.": "Windows をダウンロードしてインストールしています。20〜40 分かかります。"
+  "Downloading and installing Windows. This takes 20–40 minutes.": "Windows をダウンロードしてインストールしています。20〜40 分かかります。",
+  "Bars": "バー",
+  "Line": "ライン",
+  "Dots": "ドット",
+  "Music Visualizer": "音楽ビジュアライザー",
+  "Media size": "メディア表示のサイズ",
+  "Choose the size of the playing indicator.": "再生インジケーターのサイズを選択します。",
+  "Mirrored": "ミラー"
 }

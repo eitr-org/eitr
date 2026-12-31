@@ -23,6 +23,8 @@ Haz clic en el reloj o la fecha para abrir el calendario. Mantiene seis filas de
 
 Haz clic en el ecualizador animado para abrir el panel Multimedia: la portada rodeada de barras que siguen la música, la canción, su letra, anterior/reproducir/siguiente y el desplazamiento por la pista cuando sea posible. Se oculta si no hay un reproductor compatible y excluye las reuniones reconocidas. El ecualizador de la barra sigue el audio del sistema mediante un proceso cava privado solo durante la reproducción y mientras la franja está visible. Arrastra el ecualizador a la izquierda para cambiarlo por la línea que se está cantando; arrastra la línea hacia cualquier lado para recuperarlo; pausar o cambiar de canción la mantiene. Las letras en línea son un ajuste de la Barra del escritorio (consulta el capítulo Barra y espacios de trabajo).
 
+Haz clic derecho en el ecualizador o en la nota musical de Drop para previsualizar los estilos, cambiar el tamaño del indicador o abrir el **Visualizador de música**. El clic izquierdo abre los detalles multimedia.
+
 ## Notificaciones
 
 **SUPER + N** o la campana abre el centro de notificaciones. Se agrupan por aplicación. La tarjeta más reciente queda delante de la pila; expándela para ver las anteriores. Puedes descartar una tarjeta, borrar un grupo o borrarlas todas. Los avisos emergentes también se apilan por aplicación, con el más reciente delante; mantener el puntero encima pausa su caducidad.

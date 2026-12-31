@@ -31,6 +31,7 @@ Item {
     readonly property bool playing: !!player && player.isPlaying
     readonly property string title: player ? [player.trackArtist, player.trackTitle].filter(Boolean).join(" - ") || player.identity : ""
     property string mediaStyle: "bars"
+    property string mediaSize: "medium"
     // The bar's host, for the online lyrics setting.
     property var host: null
     // Dragging the wave to the left swaps it for the line being sung; only dragging the line
@@ -45,6 +46,7 @@ Item {
     readonly property var levels: playbackIndicator.levels
     readonly property bool cavaFailed: SpectrumProvider.failed
     signal detailsRequested()
+    signal optionsRequested()
 
     visible: present && availableWidth >= controls.width + indicatorSpacing + playbackIndicator.width
     width: visible ? controls.width + indicatorSpacing + indicatorReveal : 0
@@ -81,12 +83,14 @@ Item {
         visible: !media.momentActive && !media.lyricsOpen && media.indicatorReveal <= width + 0.5
         onDraggedLeft: if (media.host && media.playing) media.lyricsOpen = true
         style: media.mediaStyle
+        mediaSize: media.mediaSize
         playing: media.playing
         active: media.audioEnabled && media.visible && media.enabled && media.opacity > 0
         foreground: media.foreground
         background: media.background
         title: media.title
         onDetailsRequested: media.detailsRequested()
+        onOptionsRequested: media.optionsRequested()
     }
 
     LyricLine {

@@ -634,7 +634,6 @@
   "Set up an assistant that runs only on this PC": "Einen Assistenten einrichten, der nur auf diesem PC läuft",
   "Settings": "Einstellungen",
   "Settings Colours": "Einstellungsfarben",
-  "Seven audio spectrum bars": "Sieben Audiospektrumbalken",
   "Share": "Anteil",
   "Share the Login Screen": "Anmeldebildschirm freigeben",
   "Shared numbers": "Gemeinsame Nummern",
@@ -886,5 +885,10 @@
   "Snap to left half (Windowed only)": "Links andocken (nur im Fenstermodus)",
   "Snap to right half (Windowed only)": "Rechts andocken (nur im Fenstermodus)",
   "Snap windows": "Fenster andocken",
-  "Suggest windows to fill the free space": "Fenster für den freien Platz vorschlagen"
+  "Suggest windows to fill the free space": "Fenster für den freien Platz vorschlagen",
+  "Ten audio spectrum bars": "Zehn Balken für das Audiospektrum",
+  "Matching bars above and below the center": "Gespiegelte Balken über und unter der Mitte",
+  "Dots": "Punkte",
+  "Dots that rise and fall with the music": "Punkte, die sich zur Musik auf und ab bewegen",
+  "Mirrored": "Gespiegelt"
 }

@@ -1521,7 +1521,14 @@ var qml = {
     "windows vm remoteapp excel word office notepad rdp freerdp apps": "windows vm remoteapp excel word office notepad rdp freerdp apps",
     "Ethernet": "Ethernet",
     "Downloading and installing Windows. This takes 20–40 minutes.": "Downloading and installing Windows. This takes 20–40 minutes.",
-    "Watch Installation": "Watch Installation"
+    "Watch Installation": "Watch Installation",
+    "Bars": "Bars",
+    "Choose the size of the playing indicator.": "Choose the size of the playing indicator.",
+    "Dots": "Dots",
+    "Line": "Line",
+    "Media size": "Media size",
+    "Music Visualizer": "Music Visualizer",
+    "Mirrored": "Mirrored"
   },
   "pt_BR": {
     "Eitr and Eitr Light are built in. Switch themes before removing your current Store theme.": "Eitr e Eitr Light vêm integrados. Troque de tema antes de remover o tema atual da loja.",
@@ -3009,7 +3016,14 @@ var qml = {
     "windows vm remoteapp excel word office notepad rdp freerdp apps": "windows vm remoteapp excel word office notepad rdp freerdp aplicativos programas",
     "Ethernet": "Ethernet",
     "Watch Installation": "Ver instalação",
-    "Downloading and installing Windows. This takes 20–40 minutes.": "Baixando e instalando o Windows. Leva de 20 a 40 minutos."
+    "Downloading and installing Windows. This takes 20–40 minutes.": "Baixando e instalando o Windows. Leva de 20 a 40 minutos.",
+    "Bars": "Barras",
+    "Line": "Linha",
+    "Dots": "Pontos",
+    "Music Visualizer": "Visualizador de música",
+    "Media size": "Tamanho do indicador de mídia",
+    "Choose the size of the playing indicator.": "Escolha o tamanho do indicador de reprodução.",
+    "Mirrored": "Espelhado"
   },
   "es": {
     "Eitr and Eitr Light are built in. Switch themes before removing your current Store theme.": "Eitr y Eitr Light vienen incluidos. Cambia de tema antes de eliminar el tema actual de la tienda.",
@@ -4497,7 +4511,14 @@ var qml = {
     "windows vm remoteapp excel word office notepad rdp freerdp apps": "windows vm remoteapp excel word office notepad rdp freerdp aplicaciones programas",
     "Ethernet": "Ethernet",
     "Watch Installation": "Ver instalación",
-    "Downloading and installing Windows. This takes 20–40 minutes.": "Descargando e instalando Windows. Tarda 20–40 minutos."
+    "Downloading and installing Windows. This takes 20–40 minutes.": "Descargando e instalando Windows. Tarda 20–40 minutos.",
+    "Bars": "Barras",
+    "Line": "Línea",
+    "Dots": "Puntos",
+    "Music Visualizer": "Visualizador de música",
+    "Media size": "Tamaño del indicador multimedia",
+    "Choose the size of the playing indicator.": "Elige el tamaño del indicador de reproducción.",
+    "Mirrored": "Reflejado"
   },
   "de": {
     "Eitr and Eitr Light are built in. Switch themes before removing your current Store theme.": "Eitr und Eitr Light sind vorinstalliert. Wechsle das Theme, bevor du dein aktuelles Store-Theme entfernst.",
@@ -5985,7 +6006,14 @@ var qml = {
     "windows vm remoteapp excel word office notepad rdp freerdp apps": "windows vm remoteapp excel word office notepad rdp freerdp apps programme",
     "Ethernet": "Ethernet",
     "Watch Installation": "Installation ansehen",
-    "Downloading and installing Windows. This takes 20–40 minutes.": "Windows wird heruntergeladen und installiert. Das dauert 20–40 Minuten."
+    "Downloading and installing Windows. This takes 20–40 minutes.": "Windows wird heruntergeladen und installiert. Das dauert 20–40 Minuten.",
+    "Bars": "Balken",
+    "Line": "Linie",
+    "Dots": "Punkte",
+    "Music Visualizer": "Musikvisualisierer",
+    "Media size": "Größe der Medienanzeige",
+    "Choose the size of the playing indicator.": "Wähle die Größe der Wiedergabeanzeige.",
+    "Mirrored": "Gespiegelt"
   },
   "fr": {
     "Eitr and Eitr Light are built in. Switch themes before removing your current Store theme.": "Eitr et Eitr Light sont intégrés. Changez de thème avant de supprimer le thème actuel de la boutique.",
@@ -7473,7 +7501,14 @@ var qml = {
     "windows vm remoteapp excel word office notepad rdp freerdp apps": "windows vm remoteapp excel word office notepad rdp freerdp applications",
     "Ethernet": "Ethernet",
     "Watch Installation": "Suivre l’installation",
-    "Downloading and installing Windows. This takes 20–40 minutes.": "Téléchargement et installation de Windows. Cela prend 20 à 40 minutes."
+    "Downloading and installing Windows. This takes 20–40 minutes.": "Téléchargement et installation de Windows. Cela prend 20 à 40 minutes.",
+    "Bars": "Barres",
+    "Line": "Ligne",
+    "Dots": "Points",
+    "Music Visualizer": "Visualiseur de musique",
+    "Media size": "Taille de l’indicateur multimédia",
+    "Choose the size of the playing indicator.": "Choisissez la taille de l’indicateur de lecture.",
+    "Mirrored": "Miroir"
   },
   "ja": {
     "Eitr and Eitr Light are built in. Switch themes before removing your current Store theme.": "Eitr と Eitr Light は組み込みです。現在のストアテーマを削除するには、先に別のテーマに切り替えてください。",
@@ -8961,7 +8996,14 @@ var qml = {
     "windows vm remoteapp excel word office notepad rdp freerdp apps": "windows vm remoteapp excel word office notepad rdp freerdp アプリ",
     "Ethernet": "イーサネット",
     "Watch Installation": "インストールを見る",
-    "Downloading and installing Windows. This takes 20–40 minutes.": "Windows をダウンロードしてインストールしています。20〜40 分かかります。"
+    "Downloading and installing Windows. This takes 20–40 minutes.": "Windows をダウンロードしてインストールしています。20〜40 分かかります。",
+    "Bars": "バー",
+    "Line": "ライン",
+    "Dots": "ドット",
+    "Music Visualizer": "音楽ビジュアライザー",
+    "Media size": "メディア表示のサイズ",
+    "Choose the size of the playing indicator.": "再生インジケーターのサイズを選択します。",
+    "Mirrored": "ミラー"
   },
   "zh_CN": {
     "Eitr and Eitr Light are built in. Switch themes before removing your current Store theme.": "Eitr 和 Eitr Light 为内置主题。移除当前商店主题前，请先切换到其他主题。",
@@ -10449,7 +10491,14 @@ var qml = {
     "windows vm remoteapp excel word office notepad rdp freerdp apps": "windows vm remoteapp excel word office notepad rdp freerdp 应用 虚拟机",
     "Ethernet": "以太网",
     "Watch Installation": "查看安装",
-    "Downloading and installing Windows. This takes 20–40 minutes.": "正在下载并安装 Windows，约需 20–40 分钟。"
+    "Downloading and installing Windows. This takes 20–40 minutes.": "正在下载并安装 Windows，约需 20–40 分钟。",
+    "Bars": "栏",
+    "Line": "线性波",
+    "Dots": "圆点",
+    "Music Visualizer": "音乐可视化工具",
+    "Media size": "媒体指示器大小",
+    "Choose the size of the playing indicator.": "选择播放指示器的大小。",
+    "Mirrored": "镜像"
   },
   "ko": {
     "Eitr and Eitr Light are built in. Switch themes before removing your current Store theme.": "Eitr와 Eitr Light는 기본 제공됩니다. 현재 스토어 테마를 제거하려면 먼저 다른 테마로 바꾸세요.",
@@ -11937,6 +11986,13 @@ var qml = {
     "windows vm remoteapp excel word office notepad rdp freerdp apps": "windows vm remoteapp excel word office notepad rdp freerdp 앱",
     "Ethernet": "이더넷",
     "Watch Installation": "설치 보기",
-    "Downloading and installing Windows. This takes 20–40 minutes.": "Windows를 내려받아 설치하는 중입니다. 20–40분이 걸립니다."
+    "Downloading and installing Windows. This takes 20–40 minutes.": "Windows를 내려받아 설치하는 중입니다. 20–40분이 걸립니다.",
+    "Bars": "바",
+    "Line": "라인",
+    "Dots": "점",
+    "Music Visualizer": "음악 시각화",
+    "Media size": "미디어 표시 크기",
+    "Choose the size of the playing indicator.": "재생 표시기의 크기를 선택하세요.",
+    "Mirrored": "대칭"
   }
 };

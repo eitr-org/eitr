@@ -40,14 +40,31 @@ class BarSettingsTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory, patch.object(bar_settings, "SETTINGS", Path(directory) / "bar.json"):
             bar_settings.SETTINGS.write_text('{"layout":"centered"}')
             self.assertEqual(bar_settings.read_settings()["mediaStyle"], "bars")
-            for style in ("line", "bars"):
+            self.assertEqual(bar_settings.read_settings()["mediaSize"], "medium")
+            for style in ("line", "bars", "mirror", "dots"):
                 bar_settings.save_settings({"mediaStyle": style})
                 self.assertEqual(bar_settings.read_settings()["mediaStyle"], style)
                 self.assertEqual(bar_settings.read_settings()["layout"], "centered")
             with self.assertRaises(ValueError):
                 bar_settings.save_settings({"mediaStyle": "wave"})
-            bar_settings.SETTINGS.write_text('{"mediaStyle":false}')
+            for size in ("small", "medium", "large"):
+                bar_settings.save_settings({"mediaSize": size})
+                self.assertEqual(bar_settings.read_settings()["mediaSize"], size)
+            with self.assertRaises(ValueError):
+                bar_settings.save_settings({"mediaSize": "huge"})
+            bar_settings.SETTINGS.write_text('{"mediaStyle":false,"mediaSize":[]}')
+            self.assertEqual(bar_settings.read_settings()["mediaSize"], "medium")
             self.assertEqual(bar_settings.read_settings()["mediaStyle"], "bars")
+
+    def test_media_size_is_appended_to_positional_saves(self):
+        with tempfile.TemporaryDirectory() as directory, patch.object(bar_settings, "SETTINGS", Path(directory) / "bar.json"):
+            args = ["bar-settings.py", "set-all", "solid", "unified", "top", "no", "main", "no",
+                    "no", "mirror", "yes", "12h", "true", "no"]
+            for command in (args + ["large"], args):
+                with patch.object(sys, "argv", command), patch("builtins.print"):
+                    self.assertEqual(bar_settings.main(), 0)
+                saved = bar_settings.read_settings()
+                self.assertEqual((saved["mediaStyle"], saved["mediaSize"], saved["collapseIcons"]), ("mirror", "large", "no"))
 
     def test_only_appearance_changes_refresh_walker(self):
         with tempfile.TemporaryDirectory() as directory, \
@@ -141,7 +158,7 @@ class BarSettingsTests(unittest.TestCase):
             self.assertEqual(bar_settings.read_settings(), {**bar_settings.DEFAULTS, 'version': 1})
             bar_settings.save_settings({"appearance": "solid", "edge": "left"})
             self.assertEqual(bar_settings.read_settings(), {
-                "appearance": "solid", "layout": "unified", "edge": "left", "pinned": "no", "screens": "main", "autohide": "no", "reduceMotion": "no", "mediaStyle": "bars", "dock": "yes", "clock": "12h", "moments": True, "blur-strength": "medium", "lyrics": "no", "islandStyle": "floating", "sideStyle": "slopes", "dockPreviews": "yes", "collapseIcons": "yes", "version": 1
+                "appearance": "solid", "layout": "unified", "edge": "left", "pinned": "no", "screens": "main", "autohide": "no", "reduceMotion": "no", "mediaStyle": "bars", "mediaSize": "medium", "dock": "yes", "clock": "12h", "moments": True, "blur-strength": "medium", "lyrics": "no", "islandStyle": "floating", "sideStyle": "slopes", "dockPreviews": "yes", "collapseIcons": "yes", "version": 1
             })
             bar_settings.save_settings({"layout": "centered"})
             self.assertEqual(bar_settings.read_settings()["appearance"], "solid")
@@ -156,7 +173,7 @@ class BarSettingsTests(unittest.TestCase):
                 bar_settings.save_settings({"screens": "some"})
         shell = ((Path(__file__).parents[1] / "shell.qml").read_text() + frame_source(Path(__file__).parents[1]))
         preferences = (Path(__file__).parents[1] / "services/BarPreferences.qml").read_text()
-        self.assertIn('"set-all", host.barAppearance, host.barLayout, host.barEdge, host.barPinned ? "yes" : "no", host.barScreens, host.barAutoHide ? "yes" : "no", DesktopStyle.reduceMotion ? "yes" : "no", host.barMediaStyle, host.barDock ? "yes" : "no", host.barClock, host.barMoments ? "true" : "false", host.barCollapseIcons ? "yes" : "no"]', preferences)
+        self.assertIn('"set-all", host.barAppearance, host.barLayout, host.barEdge, host.barPinned ? "yes" : "no", host.barScreens, host.barAutoHide ? "yes" : "no", DesktopStyle.reduceMotion ? "yes" : "no", host.barMediaStyle, host.barDock ? "yes" : "no", host.barClock, host.barMoments ? "true" : "false", host.barCollapseIcons ? "yes" : "no", host.barMediaSize]', preferences)
         self.assertIn("enabled: bar.isMainBar", shell, "only the main bar receives shortcuts")
         self.assertIn("shell.activeBar(bar).showKind(kind)", shell, "and hands them to the bar of the display in use")
         self.assertIn("shown: bar.isMainBar", shell, "notifications pop up on the main display only")
@@ -354,7 +371,7 @@ ShellRoot {
         self.assertIn("exclusiveZone: zoneReady.done && !FocusMode.enabled && shell.barVisible && !shell.barAutoHide ? bar.reservedThickness : 0", source)
         # Open panels hold the bar out; Drop's dashboard lets go as it starts closing, and
         # a new notification holds it out in every layout until its popups have gone.
-        self.assertIn("bar.dockPanels.some(panel => panel === bar.dropDashboard ? panel.opened : panel.visible) || bar.pendingPanel !== null || bar.pendingOverview || overview.visible || shell.barPointerHeld\n", source)
+        self.assertIn("bar.dockPanels.some(panel => panel === bar.dropDashboard || (bar.dropLayout && panel === bar.mediaOptions) ? panel.opened : panel.visible) || bar.pendingPanel !== null || bar.pendingOverview || overview.visible || shell.barPointerHeld\n", source)
         self.assertIn("|| clockActivity.alerting", source)
         self.assertNotIn("barPointerHeld || notificationPopups.visible", source)
         with tempfile.TemporaryDirectory(prefix="eitr-autohide-") as directory:

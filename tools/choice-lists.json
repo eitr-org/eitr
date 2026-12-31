@@ -125,6 +125,17 @@
       "builtin": false
     }
   ],
+  "media_styles": [
+    {"id": "bars", "label": "Bars", "description": "Ten audio spectrum bars"},
+    {"id": "line", "label": "Line", "description": "A simple audio spectrum wave"},
+    {"id": "mirror", "label": "Mirrored", "description": "Matching bars above and below the center"},
+    {"id": "dots", "label": "Dots", "description": "Dots that rise and fall with the music"}
+  ],
+  "media_sizes": [
+    {"id": "small", "label": "Small"},
+    {"id": "medium", "label": "Medium"},
+    {"id": "large", "label": "Large"}
+  ],
   "bar_layouts": [
     {
       "id": "unified",

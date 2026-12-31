@@ -23,6 +23,8 @@ Klicke für den Kalender auf Uhr oder Datum. Er zeigt sechs Wochenzeilen und dar
 
 Klicke auf den animierten Equalizer für das Panel Medien: das Cover, umgeben von Balken im Takt der Musik, der Song, sein Text, Zurück/Wiedergabe/Weiter sowie das Springen innerhalb des Titels, falls unterstützt. Ohne geeigneten Player wird er ausgeblendet; erkannte Besprechungen werden ausgeschlossen. Der Equalizer der Leiste folgt dem aktuellen Systemaudio über einen eigenen cava-Prozess, nur solange die Wiedergabe läuft und die Anzeige sichtbar ist. Ziehe den Equalizer nach links, um ihn gegen die gerade gesungene Zeile zu tauschen; Ziehen der Zeile in eine Richtung tauscht ihn zurück; Pause oder ein Songwechsel lassen sie stehen. Online-Songtexte sind eine Einstellung der Desktopleiste (siehe das Kapitel Leiste und Arbeitsflächen).
 
+Klicke mit der rechten Maustaste auf den Equalizer oder die Musiknote in Drop, um die Stile in der Vorschau zu sehen, die Größe zu ändern oder den **Musikvisualisierer** zu öffnen. Ein Linksklick öffnet die Mediendetails.
+
 ## Benachrichtigungen
 
 **SUPER + N** oder die Glocke öffnet die Benachrichtigungszentrale. Benachrichtigungen sind nach Anwendung gruppiert. Die neueste Karte liegt vorn im Stapel; erweitere ihn für ältere Karten. Du kannst eine Karte verwerfen, eine Gruppe oder alle löschen. Popups bilden ebenfalls Stapel je Anwendung, mit der neuesten Meldung vorn. Darüberhalten des Zeigers pausiert ihre Ablaufzeit.

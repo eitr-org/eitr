@@ -98,6 +98,7 @@ def extract(root=ROOT):
     choice_lists = root / "tools/choice-lists.json"
     choices = json.loads(choice_lists.read_text())
     for group, layers in (("alarm_sounds", ("qml",)), ("idle_durations", ("qml",)), ("workspace_modes", ("qml", "menus", "helpers")), ("about_logos", ("qml",)), ("window_layouts", ("qml", "menus", "helpers")), ("scrolling_directions", ("qml", "menus", "helpers")), ("scrolling_widths", ("qml", "menus", "helpers")), ("scrolling_focus_fit", ("qml", "menus", "helpers")), ("window_gaps", ("qml", "menus", "helpers")), ("bar_layouts", ("qml", "menus")), ("bar_appearances", ("qml", "menus")),
+                          ("media_styles", ("qml", "menus")), ("media_sizes", ("qml",)),
                           ("update_channels", ("qml", "menus", "helpers"))):
         for row in choices.get(group, []):
             for layer in layers:

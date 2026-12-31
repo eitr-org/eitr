@@ -63,7 +63,9 @@ Item {
     readonly property bool retracting: cardExtent > 0
     readonly property var carousel: barHost.appearanceCard || null
     readonly property bool dashboardOpened: !!barHost.dropDashboard && barHost.dropDashboard.opened
-    readonly property var activeCard: carousel && carousel.opened ? carousel : dashboardOpened ? barHost.dropDashboard : null
+    readonly property var activeCard: carousel && carousel.opened ? carousel
+        : barHost.mediaOptions && barHost.mediaOptions.opened ? barHost.mediaOptions
+        : dashboardOpened ? barHost.dropDashboard : null
     property var heldCard: null
     onActiveCardChanged: {
         if (activeCard) {
@@ -137,10 +139,10 @@ Item {
             onWeatherRequested: barHost.panel("dashboard").showWeather()
         }
     }
-    function islandFor(panel) { return panel === barHost.dropDashboard || panel === carousel ? pill : null; }
+    function islandFor(panel) { return panel === barHost.dropDashboard || panel === barHost.mediaOptions || panel === carousel ? pill : null; }
     function openPanel() {
-        const dashboard = barHost.dropDashboard;
-        return heldCard || (dashboard && dashboard === barHost.pendingPanel ? dashboard : null);
+        const pending = barHost.pendingPanel;
+        return heldCard || (pending && islandFor(pending) ? pending : null);
     }
     // The dashboard stays centred where it opened while the card grows or shrinks under it.
     function panelOrigin(panel, stripX, stripY) {

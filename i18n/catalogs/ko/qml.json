@@ -1484,5 +1484,12 @@
   "windows vm remoteapp excel word office notepad rdp freerdp apps": "windows vm remoteapp excel word office notepad rdp freerdp 앱",
   "Ethernet": "이더넷",
   "Watch Installation": "설치 보기",
-  "Downloading and installing Windows. This takes 20–40 minutes.": "Windows를 내려받아 설치하는 중입니다. 20–40분이 걸립니다."
+  "Downloading and installing Windows. This takes 20–40 minutes.": "Windows를 내려받아 설치하는 중입니다. 20–40분이 걸립니다.",
+  "Bars": "바",
+  "Line": "라인",
+  "Dots": "점",
+  "Music Visualizer": "음악 시각화",
+  "Media size": "미디어 표시 크기",
+  "Choose the size of the playing indicator.": "재생 표시기의 크기를 선택하세요.",
+  "Mirrored": "대칭"
 }

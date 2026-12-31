@@ -98,6 +98,7 @@ Item {
     MediaStrip {
         id: mediaStrip
         mediaStyle: centerSection.host.barMediaStyle
+        mediaSize: centerSection.host.barMediaSize || "medium"
         host: centerSection.host
         audioEnabled: centerSection.host.barVisible && !centerSection.host.verticalBar && barHost.expanded
         opacity: barHost.expanded ? 1 : 0
@@ -113,6 +114,7 @@ Item {
         foreground: centerSection.host.barFg
         background: centerSection.host.workspaceMenuBg
         onDetailsRequested: barHost.toggleKind("media")
+        onOptionsRequested: barHost.toggleKind("mediaOptions")
     }
 
     Item {

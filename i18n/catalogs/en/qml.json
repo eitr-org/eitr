@@ -1484,5 +1484,12 @@
   "windows vm remoteapp excel word office notepad rdp freerdp apps": "windows vm remoteapp excel word office notepad rdp freerdp apps",
   "Ethernet": "Ethernet",
   "Downloading and installing Windows. This takes 20–40 minutes.": "Downloading and installing Windows. This takes 20–40 minutes.",
-  "Watch Installation": "Watch Installation"
+  "Watch Installation": "Watch Installation",
+  "Bars": "Bars",
+  "Choose the size of the playing indicator.": "Choose the size of the playing indicator.",
+  "Dots": "Dots",
+  "Line": "Line",
+  "Media size": "Media size",
+  "Music Visualizer": "Music Visualizer",
+  "Mirrored": "Mirrored"
 }

@@ -115,7 +115,7 @@ Item {
     function islandFor(panel) {
         if (!panel) return null;
         if (panel === barHost.controlCenter) return controlCenterOwner === "left" ? leading : trailing;
-        if (panel === barHost.mediaMenu) return mediaAvailable ? media : middle;
+        if (panel === barHost.mediaMenu || panel === barHost.mediaOptions) return mediaAvailable ? media : middle;
         const grouped = groupOf(panel);
         if (grouped) return grouped;
         if (owns(panel, leftPanels)) return leading;
@@ -204,7 +204,7 @@ Item {
         restingExtent: mediaMoment ? Math.max(dynamic.mediaExtent, Math.min(songMoment.naturalExtent, songRoom)) : dynamic.mediaExtent
         momentActive: !!mediaMoment
         fullExtent: restingExtent
-        held: !!barHost.mediaMenu && (barHost.mediaMenu.visible || barHost.pendingPanel === barHost.mediaMenu)
+        held: dynamic.hasHeldPanel(media)
     }
     DynamicIsland {
         id: middle

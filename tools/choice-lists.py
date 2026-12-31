@@ -24,6 +24,8 @@ ORDERED = {
     'alarm_sounds': {'id', 'label'},
     'about_logos': {'id', 'label'},
     'window_gaps': {'id', 'label', 'description', 'inner', 'outer'},
+    'media_styles': {'id', 'label', 'description'},
+    'media_sizes': {'id', 'label'},
     'bar_layouts': {'id', 'label', 'icon', 'description'},
     'bar_appearances': {'id', 'label', 'icon', 'description'},
     'update_channels': {'id', 'label', 'description', 'repository', 'database'},
@@ -101,7 +103,7 @@ def lua_value(value, indent='    '):
 
 def modules(catalog):
     """Whole generated files for the ordered groups, keyed by repository path."""
-    groups = {'ollamaModels': 'ollama_models', 'alarmSounds': 'alarm_sounds', 'idleDurations': 'idle_durations', 'lockscreenDesigns': 'lockscreen_designs', 'workspaceModes': 'workspace_modes', 'aboutLogos': 'about_logos', 'windowLayouts': 'window_layouts', 'scrollingDirections': 'scrolling_directions', 'scrollingWidths': 'scrolling_widths', 'scrollingFocusFit': 'scrolling_focus_fit', 'workspaceStyles': 'workspace_styles', 'windowGaps': 'window_gaps', 'barLayouts': 'bar_layouts', 'barAppearances': 'bar_appearances', 'updateChannels': 'update_channels'}
+    groups = {'ollamaModels': 'ollama_models', 'alarmSounds': 'alarm_sounds', 'idleDurations': 'idle_durations', 'lockscreenDesigns': 'lockscreen_designs', 'workspaceModes': 'workspace_modes', 'aboutLogos': 'about_logos', 'windowLayouts': 'window_layouts', 'scrollingDirections': 'scrolling_directions', 'scrollingWidths': 'scrolling_widths', 'scrollingFocusFit': 'scrolling_focus_fit', 'workspaceStyles': 'workspace_styles', 'windowGaps': 'window_gaps', 'mediaStyles': 'media_styles', 'mediaSizes': 'media_sizes', 'barLayouts': 'bar_layouts', 'barAppearances': 'bar_appearances', 'updateChannels': 'update_channels'}
     javascript = ['.pragma library', f'// {GENERATED_NOTICE}', '']
     for name, group in groups.items():
         # ASCII escapes keep editors from dropping the icon glyphs.

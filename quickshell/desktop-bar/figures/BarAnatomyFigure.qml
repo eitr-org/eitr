@@ -75,8 +75,8 @@ Item {
                     width: 44; height: figure.slot
                     MediaPreview {
                         anchors.centerIn: parent
-                        width: 88; height: 48; scale: 0.5
-                        foreground: figure.ink; gold: figure.ink; raised: "transparent"
+                        width: 44; height: 24
+                        foreground: figure.ink; gold: figure.ink
                     }
                 }
                 Text {

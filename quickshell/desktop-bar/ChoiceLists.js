@@ -78,6 +78,17 @@ var windowGaps = [
     {"id": "default", "label": "Medium", "description": "Standard window spacing (the default)", "inner": "6", "outer": "12"},
     {"id": "large", "label": "Large", "description": "Generous window spacing", "inner": "12", "outer": "24"}
 ];
+var mediaStyles = [
+    {"id": "bars", "label": "Bars", "description": "Ten audio spectrum bars"},
+    {"id": "line", "label": "Line", "description": "A simple audio spectrum wave"},
+    {"id": "mirror", "label": "Mirrored", "description": "Matching bars above and below the center"},
+    {"id": "dots", "label": "Dots", "description": "Dots that rise and fall with the music"}
+];
+var mediaSizes = [
+    {"id": "small", "label": "Small"},
+    {"id": "medium", "label": "Medium"},
+    {"id": "large", "label": "Large"}
+];
 var barLayouts = [
     {"id": "unified", "label": "Full", "description": "Show the full desktop bar", "keywords": ["Full"], "icon": "\udb80\udf5c"},
     {"id": "centered", "label": "Centered", "description": "Show the clock and expand on hover", "keywords": ["Centered"], "edgeStyle": "sideStyle", "icon": "\udb81\udd70"},

@@ -634,7 +634,6 @@
   "Set up an assistant that runs only on this PC": "设置仅在此电脑上运行的助手",
   "Settings": "设置",
   "Settings Colours": "设置应用颜色",
-  "Seven audio spectrum bars": "七段音频频谱柱",
   "Share": "共享",
   "Share the Login Screen": "共享登录界面",
   "Shared numbers": "共享编号",
@@ -886,5 +885,10 @@
   "Snap to left half (Windowed only)": "贴靠到左半屏（仅限窗口模式）",
   "Snap to right half (Windowed only)": "贴靠到右半屏（仅限窗口模式）",
   "Snap windows": "贴靠窗口",
-  "Suggest windows to fill the free space": "建议用其他窗口填充空白区域"
+  "Suggest windows to fill the free space": "建议用其他窗口填充空白区域",
+  "Ten audio spectrum bars": "十根音频频谱柱",
+  "Matching bars above and below the center": "沿中心线上下对称的频谱柱",
+  "Dots": "圆点",
+  "Dots that rise and fall with the music": "随音乐上下移动的圆点",
+  "Mirrored": "镜像"
 }

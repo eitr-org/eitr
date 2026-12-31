@@ -634,7 +634,6 @@
   "Set up an assistant that runs only on this PC": "このPC上でのみ動作するアシスタントをセットアップ",
   "Settings": "設定",
   "Settings Colours": "設定アプリのカラー",
-  "Seven audio spectrum bars": "7本のオーディオスペクトラムバー",
   "Share": "共有",
   "Share the Login Screen": "ログイン画面を共有",
   "Shared numbers": "共通番号",
@@ -886,5 +885,10 @@
   "Snap to left half (Windowed only)": "左半分にスナップ（ウィンドウモードのみ）",
   "Snap to right half (Windowed only)": "右半分にスナップ（ウィンドウモードのみ）",
   "Snap windows": "ウィンドウをスナップ",
-  "Suggest windows to fill the free space": "空き領域に配置するウィンドウを提案"
+  "Suggest windows to fill the free space": "空き領域に配置するウィンドウを提案",
+  "Ten audio spectrum bars": "音声スペクトルを示す10本のバー",
+  "Matching bars above and below the center": "中央から上下対称に伸びるバー",
+  "Dots": "ドット",
+  "Dots that rise and fall with the music": "音楽に合わせて上下するドット",
+  "Mirrored": "ミラー"
 }

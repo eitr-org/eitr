@@ -77,6 +77,17 @@ WINDOW_GAPS = (
     {'id': 'default', 'label': 'Medium', 'description': 'Standard window spacing (the default)', 'inner': '6', 'outer': '12'},
     {'id': 'large', 'label': 'Large', 'description': 'Generous window spacing', 'inner': '12', 'outer': '24'},
 )
+MEDIA_STYLES = (
+    {'id': 'bars', 'label': 'Bars', 'description': 'Ten audio spectrum bars'},
+    {'id': 'line', 'label': 'Line', 'description': 'A simple audio spectrum wave'},
+    {'id': 'mirror', 'label': 'Mirrored', 'description': 'Matching bars above and below the center'},
+    {'id': 'dots', 'label': 'Dots', 'description': 'Dots that rise and fall with the music'},
+)
+MEDIA_SIZES = (
+    {'id': 'small', 'label': 'Small'},
+    {'id': 'medium', 'label': 'Medium'},
+    {'id': 'large', 'label': 'Large'},
+)
 BAR_LAYOUTS = (
     {'id': 'unified', 'label': 'Full', 'description': 'Show the full desktop bar', 'keywords': ['Full'], 'icon': '\U000f035c'},
     {'id': 'centered', 'label': 'Centered', 'description': 'Show the clock and expand on hover', 'keywords': ['Centered'], 'edgeStyle': 'sideStyle', 'icon': '\U000f0570'},

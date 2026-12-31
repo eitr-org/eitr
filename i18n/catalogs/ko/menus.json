@@ -634,7 +634,6 @@
   "Set up an assistant that runs only on this PC": "이 PC에서만 실행되는 어시스턴트 설정",
   "Settings": "설정",
   "Settings Colours": "설정 색상",
-  "Seven audio spectrum bars": "7개의 오디오 스펙트럼 바",
   "Share": "공유",
   "Share the Login Screen": "로그인 화면 공유",
   "Shared numbers": "번호 공유",
@@ -886,5 +885,10 @@
   "Snap to left half (Windowed only)": "왼쪽 절반에 맞춤(창 모드 전용)",
   "Snap to right half (Windowed only)": "오른쪽 절반에 맞춤(창 모드 전용)",
   "Snap windows": "창 맞춤",
-  "Suggest windows to fill the free space": "빈 공간을 채울 창 제안"
+  "Suggest windows to fill the free space": "빈 공간을 채울 창 제안",
+  "Ten audio spectrum bars": "오디오 스펙트럼 막대 10개",
+  "Matching bars above and below the center": "중심선 위아래로 대칭을 이루는 막대",
+  "Dots": "점",
+  "Dots that rise and fall with the music": "음악에 맞춰 위아래로 움직이는 점",
+  "Mirrored": "대칭"
 }

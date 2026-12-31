@@ -126,17 +126,22 @@ Item {
                 text: "󰝚"
                 MouseArea {
                     id: noteDrag
+                    acceptedButtons: Qt.LeftButton | Qt.RightButton
                     anchors.fill: parent
                     cursorShape: Qt.PointingHandCursor
                     property real pressX: 0
                     property bool dragged: false
                     onPressed: mouse => { pressX = mouse.x; dragged = false; }
                     onPositionChanged: mouse => {
-                        if (!pressed || dragged || activity.vertical || mouse.x - pressX < 16) return;
+                        if (!pressed || !(pressedButtons & Qt.LeftButton) || dragged || activity.vertical || mouse.x - pressX < 16) return;
                         dragged = true;
                         activity.lyricsOpen = true;
                     }
-                    onClicked: if (!dragged) activity.barHost.panel("dashboard").show("media")
+                    onClicked: mouse => {
+                        if (dragged) return;
+                        if (mouse.button === Qt.RightButton) activity.barHost.toggleKind("mediaOptions");
+                        else activity.barHost.panel("dashboard").show("media");
+                    }
                 }
             }
         }

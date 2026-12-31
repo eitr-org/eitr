@@ -63,7 +63,7 @@ Für Aktualisierungen siehe [Updates und Bereinigung](handbook:maintenance); ein
 
 Hauptmenü > Werkzeuge > Spaß enthält Musikvisualisierer und Runenregen.
 
-**Musikvisualisierer** öffnet cava in den Theme-Farben. Ein Rechtsklick auf den Medien-Equalizer öffnet denselben Visualisierer; ein Linksklick öffnet weiterhin die Mediendetails. **q** oder **Esc** schließt ihn. Auf bestehenden Desktops wird cava bei Bedarf zuerst installiert.
+**Musikvisualisierer** öffnet cava in den Theme-Farben. Klicke mit der rechten Maustaste auf den Equalizer oder die Musiknote in Drop und wähle **Musikvisualisierer**. **q** oder **Esc** schließt ihn. Falls cava fehlt, installiert Eitr es zuerst.
 
 **Runenregen** füllt den Bildschirm mit fallenden Runen des älteren Futhark in den Theme-Farben, die ab und zu ᛖᛁᛏᚱ bilden. Jede Taste schließt ihn. Im Terminal startet `eitr matrix` ihn direkt; `--speed slow|normal|fast` und `--seconds N` ändern Tempo und Dauer.
 

@@ -45,6 +45,8 @@ visible. Drag the equalizer to the left to swap it for the line being sung; drag
 either way to swap it back; pausing or changing song keeps it. Online lyrics are a Desktop Bar setting (see
 the Desktop bar chapter).
 
+Right-click the equalizer or Drop’s music note to preview styles, change the indicator size or open **Music Visualizer**. Left-click still opens media details.
+
 ## Notifications
 
 **SUPER + N** or the bell opens the notification center. Notifications group by

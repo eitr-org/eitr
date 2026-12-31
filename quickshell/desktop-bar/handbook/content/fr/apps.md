@@ -69,7 +69,7 @@ Pour mettre à jour, consultez [Mises à jour et nettoyage](handbook:maintenance
 
 Principal > Outils > Divertissement contient Visualiseur de musique et Pluie de runes.
 
-**Visualiseur de musique** ouvre cava avec les couleurs du thème. Un clic droit sur l’égaliseur multimédia ouvre ce visualiseur ; le clic gauche ouvre toujours les détails multimédias. Appuyez sur **q** ou **Échap** pour le fermer. Si cava manque, il est installé au préalable.
+**Visualiseur de musique** ouvre cava avec les couleurs du thème. Faites un clic droit sur l’égaliseur ou sur la note de musique de Drop, puis choisissez **Visualiseur de musique**. Appuyez sur **q** ou **Échap** pour le fermer. Si cava est absent, Eitr l’installe d’abord.
 
 **Pluie de runes** remplit l’écran de runes du futhark ancien qui tombent aux couleurs du thème et écrivent parfois ᛖᛁᛏᚱ. N’importe quelle touche la ferme. Dans un terminal, `eitr matrix` la lance sur place ; `--speed slow|normal|fast` et `--seconds N` changent son rythme et sa durée.
 

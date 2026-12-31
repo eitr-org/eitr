@@ -58,6 +58,7 @@ Flickable {
         property string barScreens: bar.screens || "main"
         property string clockFormat: bar.clock || "12h"
         property string mediaStyle: bar.mediaStyle || "bars"
+        property string mediaSize: bar.mediaSize || "medium"
         property bool barAutoHide: bar.autohide === "yes"
         property bool barMoments: bar.moments !== false
         property bool barLyrics: bar.lyrics === "yes"

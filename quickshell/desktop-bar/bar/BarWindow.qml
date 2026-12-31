@@ -45,13 +45,13 @@ PanelWindow {
     }
 
     readonly property var islandSurfaces: barIslandsLoader.item
-
     readonly property var centeredHover: barCenteredOutlineLoader.item ? barCenteredOutlineLoader.item.centeredHoverItem : null
     readonly property var centeredOutline: barCenteredOutlineLoader.item
 
     readonly property alias batteryMenu: barPanels.batteryMenuItem
     readonly property alias controlCenter: barPanels.controlCenterItem
     readonly property alias mediaMenu: barPanels.mediaMenuItem
+    readonly property alias mediaOptions: barPanels.mediaOptionsItem
     readonly property alias dropDashboard: barPanels.dropDashboardItem
     readonly property alias notificationCenter: barPanels.notificationCenterItem
     readonly property alias notificationPopups: barPanels.notificationPopupsItem
@@ -161,7 +161,7 @@ PanelWindow {
         onTriggered: bar.hoverExpanded = false
     }
     readonly property var dockPanels: [wifiMenu, bluetoothMenu, brightnessMenu, volumeMenu, streamingMenu,
-        keyboardMenu, calendarMenu, weatherMenu, hardwareMenu, aiMenu, obsMenu, recordingMenu, workspaceMenu, notificationCenter, controlCenter, mediaMenu, dropDashboard, batteryMenu, pluginPanel].filter(panel => !!panel)
+        keyboardMenu, calendarMenu, weatherMenu, hardwareMenu, aiMenu, obsMenu, recordingMenu, workspaceMenu, notificationCenter, controlCenter, mediaMenu, mediaOptions, dropDashboard, batteryMenu, pluginPanel].filter(panel => !!panel)
     property var appearancePicker: null
     readonly property alias appearanceCard: appearanceHost.item
     readonly property bool appearanceOpen: !!appearanceCard && appearanceCard.requested
@@ -281,10 +281,10 @@ PanelWindow {
         id: autoHide
         autoHide: host.barAutoHide
         pointerInside: bar.pointerInside || edgeHover.hovered
-        // Drop's dashboard lets go as soon as it starts closing, so its card can retract
+        // Drop's card lets go as soon as it starts closing, so its card can retract
         // into the edge in one motion instead of first folding back into the pill.
         // A new notification also brings the bar out until its popups have gone.
-        held: bar.dockPanels.some(panel => panel === bar.dropDashboard ? panel.opened : panel.visible) || bar.pendingPanel !== null || bar.pendingOverview || overview.visible || host.barPointerHeld
+        held: bar.dockPanels.some(panel => panel === bar.dropDashboard || (bar.dropLayout && panel === bar.mediaOptions) ? panel.opened : panel.visible) || bar.pendingPanel !== null || bar.pendingOverview || overview.visible || host.barPointerHeld
             || clockActivity.alerting || !!moments.current || bar.appearanceOpen
             || !!(bar.dropSurfaces && bar.dropSurfaces.clockCardOpen)
     }

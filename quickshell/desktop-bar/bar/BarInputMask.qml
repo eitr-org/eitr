@@ -56,6 +56,7 @@ Region {
     Region { item: (barHost.notificationCenter ? barHost.notificationCenter.opened : false) ? barHost.notificationCenter : null }
     Region { item: (barHost.controlCenter ? barHost.controlCenter.opened : false) ? barHost.controlCenter : null }
     Region { item: (barHost.mediaMenu ? barHost.mediaMenu.opened : false) ? barHost.mediaMenu : null }
+    Region { item: barHost.mediaOptions && barHost.mediaOptions.opened ? barHost.mediaOptions : null }
     Region { item: (barHost.batteryMenu ? barHost.batteryMenu.opened : false) ? barHost.batteryMenu : null }
     Region { item: barHost.pluginPanel && barHost.pluginPanel.opened ? barHost.pluginPanel : null }
 }

@@ -14,6 +14,7 @@
       "clock": "12h",
       "moments": true,
       "collapseIcons": "yes",
+      "mediaSize": "medium",
       "blur-strength": "medium",
       "lyrics": "no",
       "islandStyle": "floating",
@@ -80,7 +81,14 @@
       ],
       "mediaStyle": [
         "bars",
-        "line"
+        "dots",
+        "line",
+        "mirror"
+      ],
+      "mediaSize": [
+        "large",
+        "medium",
+        "small"
       ],
       "clock": [
         "12h",
