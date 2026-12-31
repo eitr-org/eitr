@@ -2313,6 +2313,9 @@
     "Lowers the screen brightness.": [
       "quickshell/desktop-bar/settings/SettingsIdleSheet.qml"
     ],
+    "Lyrics": [
+      "quickshell/desktop-bar/media/MediaControls.qml"
+    ],
     "Lyrics are unavailable right now": [
       "quickshell/desktop-bar/media/MediaPage.qml"
     ],
@@ -2556,6 +2559,7 @@
     ],
     "Next": [
       "quickshell/desktop-bar/bar/BarVerticalCenter.qml",
+      "quickshell/desktop-bar/media/MediaControls.qml",
       "quickshell/desktop-bar/media/MediaStrip.qml",
       "quickshell/desktop-bar/panels/Handbook.qml",
       "quickshell/desktop-bar/store/StoreDetail.qml",
@@ -3064,6 +3068,7 @@
       "quickshell/desktop-bar/components/FocusTimerControls.qml",
       "quickshell/desktop-bar/drop/DropObsPage.qml",
       "quickshell/desktop-bar/media/MediaCard.qml",
+      "quickshell/desktop-bar/media/MediaControls.qml",
       "quickshell/desktop-bar/media/MediaStrip.qml",
       "quickshell/desktop-bar/store/StoreDetail.qml",
       "quickshell/games/GameSidebar.qml"
@@ -3131,6 +3136,7 @@
     ],
     "Play": [
       "quickshell/desktop-bar/media/MediaCard.qml",
+      "quickshell/desktop-bar/media/MediaControls.qml",
       "quickshell/desktop-bar/media/MediaStrip.qml",
       "quickshell/desktop-bar/store/StoreDetail.qml"
     ],
@@ -3213,6 +3219,7 @@
     ],
     "Previous": [
       "quickshell/desktop-bar/bar/BarVerticalCenter.qml",
+      "quickshell/desktop-bar/media/MediaControls.qml",
       "quickshell/desktop-bar/media/MediaStrip.qml",
       "quickshell/desktop-bar/panels/Handbook.qml",
       "quickshell/desktop-bar/store/StoreDetail.qml",
@@ -3436,6 +3443,9 @@
     ],
     "Reopen to retry; disabled after 3 failures": [
       "quickshell/desktop-bar/plugins/PluginComponent.qml"
+    ],
+    "Repeat": [
+      "quickshell/desktop-bar/media/MediaControls.qml"
     ],
     "Repeat days": [
       "quickshell/desktop-bar/clock/AlarmEditor.qml"
@@ -3947,6 +3957,7 @@
       "quickshell/desktop-bar/plugins/PluginWidgetControls.qml"
     ],
     "Shuffle": [
+      "quickshell/desktop-bar/media/MediaControls.qml",
       "quickshell/games/MahjongView.qml"
     ],
     "Shuffles left": [
@@ -4125,6 +4136,7 @@
       "quickshell/desktop-bar/clock/FocusPage.qml",
       "quickshell/desktop-bar/components/FocusTimerControls.qml",
       "quickshell/desktop-bar/drop/DropObsPage.qml",
+      "quickshell/desktop-bar/media/MediaControls.qml",
       "quickshell/desktop-bar/media/MediaStrip.qml",
       "quickshell/desktop-bar/settings/SettingsBluetoothPage.qml",
       "quickshell/desktop-bar/settings/SettingsWindowsVmPage.qml"

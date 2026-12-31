@@ -71,10 +71,10 @@ Item {
                 spark.dy += 40 * seconds;
             }
             // A few small sparks, a little livelier when the music is loud.
-            if (alive.length < 12 && Math.random() < 0.25 + 0.5 * seek.energy) {
+            if (alive.length < 20 && Math.random() < 0.45 + 0.5 * seek.energy) {
                 const angle = -Math.PI / 2 + (Math.random() - 0.5) * 2;
-                const speed = 12 + Math.random() * 20;
-                alive.push({x: knob, y: height / 2, dx: Math.cos(angle) * speed - 10, dy: Math.sin(angle) * speed, life: 0.15 + Math.random() * 0.25});
+                const speed = 16 + Math.random() * 30;
+                alive.push({x: knob, y: height / 2, dx: Math.cos(angle) * speed - 10, dy: Math.sin(angle) * speed, life: 0.2 + Math.random() * 0.35});
             }
             sparks = alive;
         }
@@ -105,9 +105,9 @@ Item {
                 }
             }
             for (const spark of sparks) {
-                context.fillStyle = Qt.alpha(seek.accent, Math.min(0.8, spark.life * 3));
+                context.fillStyle = Qt.alpha(seek.accent, Math.min(0.9, spark.life * 3));
                 context.beginPath();
-                context.arc(spark.x, spark.y, 0.7, 0, Math.PI * 2);
+                context.arc(spark.x, spark.y, 1.1, 0, Math.PI * 2);
                 context.fill();
             }
         }

@@ -1493,5 +1493,7 @@
   "Show fewer or more bars at the same height.": "높이는 그대로 두고 막대 수를 줄이거나 늘립니다.",
   "Mirrored": "대칭",
   "Narrow": "좁게",
-  "Wide": "넓게"
+  "Wide": "넓게",
+  "Repeat": "반복",
+  "Lyrics": "가사"
 }

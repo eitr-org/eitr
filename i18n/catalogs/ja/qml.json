@@ -1493,5 +1493,7 @@
   "Show fewer or more bars at the same height.": "高さはそのままで、表示するバーの数を減らしたり増やしたりします。",
   "Mirrored": "ミラー",
   "Narrow": "狭い",
-  "Wide": "広い"
+  "Wide": "広い",
+  "Repeat": "リピート",
+  "Lyrics": "歌詞"
 }

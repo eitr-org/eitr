@@ -1530,7 +1530,9 @@ var qml = {
     "Music Visualizer": "Music Visualizer",
     "Mirrored": "Mirrored",
     "Narrow": "Narrow",
-    "Wide": "Wide"
+    "Wide": "Wide",
+    "Repeat": "Repeat",
+    "Lyrics": "Lyrics"
   },
   "pt_BR": {
     "Eitr and Eitr Light are built in. Switch themes before removing your current Store theme.": "Eitr e Eitr Light vêm integrados. Troque de tema antes de remover o tema atual da loja.",
@@ -3027,7 +3029,9 @@ var qml = {
     "Show fewer or more bars at the same height.": "Mostre menos ou mais barras na mesma altura.",
     "Mirrored": "Espelhado",
     "Narrow": "Estreito",
-    "Wide": "Largo"
+    "Wide": "Largo",
+    "Repeat": "Repetir",
+    "Lyrics": "Letra"
   },
   "es": {
     "Eitr and Eitr Light are built in. Switch themes before removing your current Store theme.": "Eitr y Eitr Light vienen incluidos. Cambia de tema antes de eliminar el tema actual de la tienda.",
@@ -4524,7 +4528,9 @@ var qml = {
     "Show fewer or more bars at the same height.": "Muestra menos o más barras con la misma altura.",
     "Mirrored": "Reflejado",
     "Narrow": "Estrecho",
-    "Wide": "Ancho"
+    "Wide": "Ancho",
+    "Repeat": "Repetir",
+    "Lyrics": "Letra"
   },
   "de": {
     "Eitr and Eitr Light are built in. Switch themes before removing your current Store theme.": "Eitr und Eitr Light sind vorinstalliert. Wechsle das Theme, bevor du dein aktuelles Store-Theme entfernst.",
@@ -6021,7 +6027,9 @@ var qml = {
     "Show fewer or more bars at the same height.": "Zeige weniger oder mehr Balken bei gleicher Höhe.",
     "Mirrored": "Gespiegelt",
     "Narrow": "Schmal",
-    "Wide": "Breit"
+    "Wide": "Breit",
+    "Repeat": "Wiederholen",
+    "Lyrics": "Liedtext"
   },
   "fr": {
     "Eitr and Eitr Light are built in. Switch themes before removing your current Store theme.": "Eitr et Eitr Light sont intégrés. Changez de thème avant de supprimer le thème actuel de la boutique.",
@@ -7518,7 +7526,9 @@ var qml = {
     "Show fewer or more bars at the same height.": "Affichez moins ou plus de barres à la même hauteur.",
     "Mirrored": "Miroir",
     "Narrow": "Étroit",
-    "Wide": "Large"
+    "Wide": "Large",
+    "Repeat": "Répéter",
+    "Lyrics": "Paroles"
   },
   "ja": {
     "Eitr and Eitr Light are built in. Switch themes before removing your current Store theme.": "Eitr と Eitr Light は組み込みです。現在のストアテーマを削除するには、先に別のテーマに切り替えてください。",
@@ -9015,7 +9025,9 @@ var qml = {
     "Show fewer or more bars at the same height.": "高さはそのままで、表示するバーの数を減らしたり増やしたりします。",
     "Mirrored": "ミラー",
     "Narrow": "狭い",
-    "Wide": "広い"
+    "Wide": "広い",
+    "Repeat": "リピート",
+    "Lyrics": "歌詞"
   },
   "zh_CN": {
     "Eitr and Eitr Light are built in. Switch themes before removing your current Store theme.": "Eitr 和 Eitr Light 为内置主题。移除当前商店主题前，请先切换到其他主题。",
@@ -10512,7 +10524,9 @@ var qml = {
     "Show fewer or more bars at the same height.": "高度不变，显示更少或更多的频谱柱。",
     "Mirrored": "镜像",
     "Narrow": "窄",
-    "Wide": "宽"
+    "Wide": "宽",
+    "Repeat": "循环",
+    "Lyrics": "歌词"
   },
   "ko": {
     "Eitr and Eitr Light are built in. Switch themes before removing your current Store theme.": "Eitr와 Eitr Light는 기본 제공됩니다. 현재 스토어 테마를 제거하려면 먼저 다른 테마로 바꾸세요.",
@@ -12009,6 +12023,8 @@ var qml = {
     "Show fewer or more bars at the same height.": "높이는 그대로 두고 막대 수를 줄이거나 늘립니다.",
     "Mirrored": "대칭",
     "Narrow": "좁게",
-    "Wide": "넓게"
+    "Wide": "넓게",
+    "Repeat": "반복",
+    "Lyrics": "가사"
   }
 };

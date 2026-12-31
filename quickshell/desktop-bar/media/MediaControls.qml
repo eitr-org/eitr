@@ -4,8 +4,10 @@ import QtQuick
 import Quickshell.Services.Mpris
 import "../PanelStyle.js" as PanelStyle
 import "../MediaModel.js" as MediaModel
+import Eitr as Eitr
 
-// The Media page's playback buttons: shuffle, previous, play/pause, next, loop and lyrics.
+// The Media page's playback buttons, each named in a tooltip: shuffle, previous,
+// play/pause, next, loop and lyrics.
 Row {
     id: controls
     required property var player
@@ -54,6 +56,16 @@ Row {
                 color: control.main ? PanelStyle.readableInk(controls.accent, controls.foreground, controls.background)
                     : control.lit ? controls.accent : controls.foreground
                 font.family: DesktopFonts.family; font.pixelSize: control.main ? 22 : 17
+            }
+            BarTooltip {
+                target: control; hovered: press.containsMouse
+                foreground: controls.foreground; background: controls.background
+                text: control.modelData.action === "shuffle" ? Eitr.I18n.tr("Shuffle")
+                    : control.modelData.action === "previous" ? Eitr.I18n.tr("Previous")
+                    : control.modelData.action === "next" ? Eitr.I18n.tr("Next")
+                    : control.modelData.action === "loop" ? Eitr.I18n.tr("Repeat")
+                    : control.modelData.action === "lyrics" ? Eitr.I18n.tr("Lyrics")
+                    : controls.live ? Eitr.I18n.tr("Stop") : controls.playing ? Eitr.I18n.tr("Pause") : Eitr.I18n.tr("Play")
             }
             MouseArea {
                 id: press
