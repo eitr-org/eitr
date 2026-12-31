@@ -155,6 +155,7 @@ problem report and the ISO name and boot menu all read it.
 | 0.7.7 | Huginn | beta | Installation in about a minute from a prebuilt system image, tested beside Windows 11 |
 | 0.8.0 | Muninn | beta | Eitr for everyone: the Windowed layout with title bars, Windows in a window, twelve offline games, AI accounts by folder, Store ratings, idle timings in Settings and Restart and Shut Down on every lockscreen |
 | 0.8.1 | Muninn | beta | Snap layouts and Snap Assist in Windowed, and Windows apps in their own windows beside Linux apps |
+| 0.8.2 | Muninn | beta | A connected cable carries traffic before WiFi and shows a plug in every bar layout |
 | 0.9.0 | Sleipnir | release candidate | The exact ISO intended for 1.0: repeated clean installs, upgrades from earlier public releases and destructive recovery tests in isolated environments, until installation, maintenance and recovery are reproducible on the declared supported configurations |
 | 1.0.0 | Bifröst | stable | A supported hardware matrix, tested upgrade paths, documented rollback limitations, a security-update process and a clear compatibility policy |
 
