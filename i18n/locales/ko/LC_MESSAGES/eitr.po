@@ -631,6 +631,12 @@ msgstr "BitLocker: Windows 복구 키를 준비해 두세요"
 msgid "Blue"
 msgstr "파란색"
 
+msgid "Boot guard skipped: this disk layout uses manual recovery."
+msgstr "부팅 보호를 건너뛰었습니다: 이 디스크 구성은 수동 복구를 사용합니다."
+
+msgid "Boot guard skipped: this layout uses manual recovery. Continuing System Update without automatic rollback."
+msgstr "부팅 보호를 건너뛰었습니다: 이 구성은 수동 복구를 사용합니다. 자동 롤백 없이 시스템 업데이트를 계속합니다."
+
 msgid "Boot image {image} is missing the Plymouth hook or Eitr theme"
 msgstr "부팅 이미지 {image}에 Plymouth 후크 또는 Eitr 테마가 없습니다"
 

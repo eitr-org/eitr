@@ -4,6 +4,7 @@ import json
 import os
 from pathlib import Path
 import re
+import shlex
 import sys
 import tomllib
 
@@ -30,6 +31,9 @@ DIRECTORIES = {
     'pi': ('skills', 'prompts'),
 }
 SCRIPTS = {'.sh', '.bash', '.zsh', '.py', '.js', '.mjs', '.ts', '.rb'}
+HOOK_INTERPRETERS = frozenset({'sh', 'bash', 'zsh', 'python', 'python3', 'node', 'bun', 'deno', 'ruby', 'tsx', 'ts-node'})
+HOOK_BIN_DIRS = (Path('/bin'), Path('/usr/bin'), Path('/usr/local/bin'))
+SHELL_META = ('|', ';', '&', '>', '<', '`', '\n', '\r', '\x00')
 # Settings can themselves embed auth, MCP headers, environment variables or IDs.
 # Keep only portable preferences, including explicitly named nested settings.
 PREFERENCES = {
@@ -59,28 +63,79 @@ def portable(value):
     return type(value) in (str, bool, int, float)
 
 
-def hook_commands(settings):
-    """Only local command hooks, without HTTP headers or other transport settings."""
-    result = {}
+def _hook_script(command, source):
+    if not isinstance(command, str) or not command.strip() or not command.isprintable():
+        return None
+    if any(ch in command for ch in SHELL_META) or '$(' in command or '://' in command:
+        return None
+    try:
+        tokens = shlex.split(command, posix=True)
+    except ValueError:
+        return None
+    if len(tokens) == 2:
+        interp, token = tokens
+        path = Path(interp)
+        if interp not in HOOK_INTERPRETERS and not (
+                path.is_absolute() and path.parent in HOOK_BIN_DIRS and path.name in HOOK_INTERPRETERS):
+            return None
+    elif len(tokens) == 1:
+        token = tokens[0]
+    else:
+        return None
+    if not token or token.startswith('-') or '://' in token:
+        return None
+    home = Path.home()
+    prefixes = (('~/', home), ('$HOME/', home), ('${HOME}/', home),
+                ('$CLAUDE_CONFIG_DIR/', source), ('${CLAUDE_CONFIG_DIR}/', source))
+    candidate = next((base / token[len(prefix):] for prefix, base in prefixes if token.startswith(prefix)), Path(token))
+    if '$' in str(candidate) or not candidate.is_absolute() or '..' in candidate.parts:
+        return None
+    hooks_dir = source / 'hooks'
+    relative = next((candidate.relative_to(base) for base in (hooks_dir, hooks_dir.resolve()) if candidate.is_relative_to(base)), None)
+    if (not relative or not relative.parts or any(part.startswith('.') for part in relative.parts)
+            or not str(relative).isprintable() or not allowed('claude', 'hooks', relative)):
+        return None
+    try:
+        resolved = (hooks_dir / relative).resolve(strict=True)
+    except OSError:
+        return None
+    if not resolved.is_file() or not resolved.is_relative_to(hooks_dir.resolve()):
+        return None
+    return Path('hooks') / relative
+
+
+def hook_commands(settings, source=None):
+    """Only local command hooks running one script inside the source account's hooks directory."""
+    root = source or accounts.config_folder('claude', account=accounts.DEFAULT)
+    result, scripts, skipped, seen = {}, [], [], set()
     for event, groups in settings.items():
+        safe_event = event if isinstance(event, str) and re.fullmatch(r'[A-Za-z0-9_.-]{1,40}', event) else 'hook'
         if not isinstance(groups, list):
+            skipped.append(f'settings.json:hooks.{safe_event}')
             continue
+        index = 0
         for group in groups:
             if not isinstance(group, dict) or not isinstance(group.get('hooks'), list):
+                index += 1
+                skipped.append(f'settings.json:hooks.{safe_event}[{index}]')
                 continue
             commands = []
             for hook in group['hooks']:
-                if not isinstance(hook, dict) or hook.get('type') != 'command':
+                index += 1
+                script = _hook_script(hook.get('command'), root) if isinstance(hook, dict) and hook.get('type') == 'command' else None
+                if script is None:
+                    skipped.append(f'settings.json:hooks.{safe_event}[{index}]')
                     continue
-                command = hook.get('command')
-                if isinstance(command, str) and 'hooks/' in command:
-                    commands.append({'type': 'command', 'command': command})
+                commands.append({'type': 'command', 'command': hook['command']})
+                if script not in seen:
+                    seen.add(script)
+                    scripts.append(script)
             if commands:
                 item = {'hooks': commands}
                 if isinstance(group.get('matcher'), str):
                     item['matcher'] = group['matcher']
                 result.setdefault(event, []).append(item)
-    return result
+    return result, scripts, skipped
 
 
 def preferences(identifier, path):
@@ -103,14 +158,15 @@ def preferences(identifier, path):
             result[section] = value
         if toml:
             lines.append(key + ' = ' + json.dumps(value, ensure_ascii=False, allow_nan=False))
+    hook_scripts, skipped_hooks = [], []
     if identifier == 'claude' and isinstance(original.get('hooks'), dict):
-        hooks = hook_commands(original['hooks'])
+        hooks, hook_scripts, skipped_hooks = hook_commands(original['hooks'], path.parent)
         if hooks:
             result['hooks'] = hooks
     text = '\n'.join(lines) if toml else json.dumps(result, ensure_ascii=False, indent=2)
     if toml and tomllib.loads(text) != result:
         raise ValueError('Invalid preferences')
-    return (text + '\n').encode(), 'hooks' in result, result != original
+    return (text + '\n').encode(), hook_scripts, skipped_hooks, result != original
 
 
 def project_paths(source):
@@ -206,7 +262,7 @@ def snapshot(source, relative, identifier, group):
     if group and not (path.is_symlink() and path.is_dir()) and not allowed(identifier, group, resource):
         raise ValueError('Not a portable resource')
     if path.is_symlink():
-        return Entry(relative, resource_link(source, path, group, identifier)), False
+        return Entry(relative, resource_link(source, path, group, identifier)), [], []
     if not path.is_file():
         raise ValueError('Not a regular file')
     if group and path.suffix == '.toml':
@@ -226,11 +282,11 @@ def snapshot(source, relative, identifier, group):
         data = '\n'.join(lines) + '\n'
         if tomllib.loads(data) != values:
             raise ValueError('Invalid resource')
-        return Entry(relative, data.encode(), filtered=values != original), False
+        return Entry(relative, data.encode(), filtered=values != original), [], []
     if not group and path.suffix in ('.json', '.toml'):
-        data, hooks, filtered = preferences(identifier, path)
-        return Entry(relative, data, filtered=filtered), hooks
-    return Entry(relative, path.read_bytes(), bool(path.stat().st_mode & 0o100)), False
+        data, hook_scripts, skipped_hooks, filtered = preferences(identifier, path)
+        return Entry(relative, data, filtered=filtered), hook_scripts, skipped_hooks
+    return Entry(relative, path.read_bytes(), bool(path.stat().st_mode & 0o100)), [], []
 
 
 def blocked(root, relative):
@@ -245,7 +301,7 @@ def plan(identifier, account):
         raise ValueError('Unknown account')
     source = accounts.config_folder(identifier, account=accounts.DEFAULT)
     destination = accounts.config_folder(identifier, account=account)
-    entries, skipped = [], []
+    entries, skipped, referenced_hooks = [], [], []
     groups = list(DIRECTORIES[identifier])
 
     def include(path, group=None):
@@ -254,12 +310,12 @@ def plan(identifier, account):
             skipped.append(relative)
             return
         try:
-            entry, hooks = snapshot(source, relative, identifier, group)
+            entry, hook_scripts, skipped_hooks = snapshot(source, relative, identifier, group)
         except (ValueError, OSError, RuntimeError):
             skipped.append(relative)
             return
-        if hooks:
-            groups.append('hooks')
+        referenced_hooks.extend(hook_scripts)
+        skipped.extend(skipped_hooks)
         entries.append(entry)
 
     def tree(directory, group):
@@ -280,6 +336,8 @@ def plan(identifier, account):
             include(path)
     for group in groups:
         tree(source / group, group)
+    for relative_hook in sorted(set(referenced_hooks)):
+        include(source / relative_hook, 'hooks')
     projects = source / 'projects'
     if identifier == 'claude' and not projects.is_symlink() and projects.is_dir():
         known = project_paths(source)

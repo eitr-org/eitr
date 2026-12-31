@@ -39,7 +39,22 @@ Rectangle {
     property double started: 0
     property string result: ""
     property var records: ({})
-    property bool saveError: false
+    property var saveErrors: ({})
+    readonly property bool saveError: {
+        if (saveErrors[":load"]) return true
+        if (gameId) return !!(saveErrors[gameId + ":save"] || saveErrors[gameId + ":clear"] || saveErrors[gameId + ":record"])
+        return Object.keys(saveErrors).length > 0
+    }
+    function reportSaveError(name, operation, failed) {
+        const key = (name || "") + ":" + operation
+        const next = Object.assign({}, saveErrors)
+        if (failed) next[key] = true
+        else {
+            delete next[key]
+            if (operation === "save") delete next[(name || "") + ":clear"]
+        }
+        saveErrors = next
+    }
     property bool keyboard: false
     readonly property bool compact: height<700
     readonly property int rowGap: compact ? 3 : Style.selectionRowGap
@@ -202,6 +217,12 @@ Rectangle {
                 font.bold: true
                 text: windowView.page<0 ? Eitr.I18n.tr("Eitr Games") : windowView.names[windowView.page]
                 Layout.fillWidth: true
+            }
+            GameLabel {
+                app: windowView
+                visible: windowView.page<0 && windowView.saveError
+                color: windowView.alert
+                text: Eitr.I18n.tr("Could not save game")
             }
             GameButton {
                 app: windowView; flat: true; textSize: 18; shortcut: "M"

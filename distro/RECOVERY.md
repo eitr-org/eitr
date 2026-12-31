@@ -50,7 +50,9 @@ On Eitr's guided-install layout, Pacman arms the boot guard with System
 Update's "before" snapshot in `/var/lib/eitr/boot-guard.json` immediately before
 package changes. Failures or
 interruption after that point leave the guard armed. If the guard cannot arm,
-Pacman aborts and reports the error. The root helper admits one protected
+Pacman aborts and reports the error. On other supported Snapper Btrfs layouts,
+the guard declines without arming and System Update continues with manual
+recovery snapshots, reporting that the guard was skipped. The root helper admits one protected
 update at a time across accounts. A cancelled update or a failed sync leaves
 any earlier armed recovery point in place.
 

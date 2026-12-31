@@ -2077,5 +2077,7 @@
   "Shared folder": "Dossier partagé",
   "Windows can open, change and delete everything in this folder; it appears as the Windows drive in File Explorer.": "Windows peut ouvrir, modifier et supprimer tout ce que contient ce dossier ; il apparaît comme le lecteur Windows dans l’Explorateur de fichiers.",
   "{path} exists and is not a folder; move it so Eitr can create the shared folder.": "{path} existe et n’est pas un dossier ; déplacez-le pour qu’Eitr puisse créer le dossier partagé.",
-  "{path} is a link; Windows would get whatever it points to. Replace it with a real folder.": "{path} est un lien ; Windows obtiendrait ce vers quoi il pointe. Remplacez-le par un vrai dossier."
+  "{path} is a link; Windows would get whatever it points to. Replace it with a real folder.": "{path} est un lien ; Windows obtiendrait ce vers quoi il pointe. Remplacez-le par un vrai dossier.",
+  "Boot guard skipped: this disk layout uses manual recovery.": "Protection du démarrage ignorée : cet agencement de disque utilise la récupération manuelle.",
+  "Boot guard skipped: this layout uses manual recovery. Continuing System Update without automatic rollback.": "Protection du démarrage ignorée : cet agencement utilise la récupération manuelle. La mise à jour du système continue sans retour automatique."
 }

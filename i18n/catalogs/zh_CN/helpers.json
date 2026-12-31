@@ -2077,5 +2077,7 @@
   "Shared folder": "共享文件夹",
   "Windows can open, change and delete everything in this folder; it appears as the Windows drive in File Explorer.": "Windows 可以打开、修改和删除此文件夹中的所有内容；它在文件资源管理器中显示为 Windows 驱动器。",
   "{path} exists and is not a folder; move it so Eitr can create the shared folder.": "{path} 已存在且不是文件夹；请移走它，以便 Eitr 创建共享文件夹。",
-  "{path} is a link; Windows would get whatever it points to. Replace it with a real folder.": "{path} 是一个链接；Windows 将获得其指向的内容。请改为真实文件夹。"
+  "{path} is a link; Windows would get whatever it points to. Replace it with a real folder.": "{path} 是一个链接；Windows 将获得其指向的内容。请改为真实文件夹。",
+  "Boot guard skipped: this disk layout uses manual recovery.": "已跳过启动保护：此磁盘布局使用手动恢复。",
+  "Boot guard skipped: this layout uses manual recovery. Continuing System Update without automatic rollback.": "已跳过启动保护：此布局使用手动恢复。将在无自动回滚的情况下继续系统更新。"
 }

@@ -64,6 +64,13 @@ class LyricsDomainTests(unittest.TestCase):
         ]))
         self.assertEqual(domain.track('Song', 'Artist', duration=200)['synced'], '[00:01.00] close synced')
 
+    def test_search_filters_duration_before_ranking_synced_over_plain(self):
+        domain = self.domain(dict(get=404, search=[
+            dict(duration=220, syncedLyrics='[00:01.00] wrong length synced'),
+            dict(duration=180, plainLyrics='exact length plain'),
+        ]))
+        self.assertEqual(domain.track('Song', 'Artist', duration=180), dict(synced='', plain='exact length plain'))
+
     def test_nothing_close_enough_is_no_lyrics(self):
         domain = self.domain(dict(get=404, search=[dict(duration=400, syncedLyrics='[00:01.00] other')]))
         self.assertEqual(domain.track('Song', 'Artist', duration=200), dict(synced='', plain=''))

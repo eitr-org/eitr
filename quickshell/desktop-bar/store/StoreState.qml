@@ -1,9 +1,5 @@
 import ".."
 import QtQuick
-import QtQuick.Controls.Basic
-import QtQuick.Effects
-import QtQuick.Layouts
-import QtMultimedia
 import Eitr as Eitr
 import "../PanelStyle.js" as PanelStyle
 import "../StoreKinds.js" as StoreKinds
@@ -72,7 +68,7 @@ Item {
         const path = row.preview || row.icon;
         if (!live || !opened || !path || gitArtwork[row.id] !== undefined || !nativeReview) return;
         gitArtwork = Object.assign({}, gitArtwork, {[row.id]: ""});
-        request("artwork", {kind: kind, channel: "git", url: nativeReview.url, id: row.id, path: path}, function(failure, data) {
+        requestReview("artwork", {kind: kind, channel: "git", url: nativeReview.url, id: row.id, path: path}, function(failure, data) {
             if (!failure) gitArtwork = Object.assign({}, gitArtwork, {[row.id]: data.image});
         });
     }
@@ -86,7 +82,7 @@ Item {
     property int reviewSourceTotal: 0
     function loadReviewSource(path, offset) {
         reviewSourcePath = path; reviewSourceOffset = offset;
-        request("source", {token: nativeReview.token, path: path, offset: offset}, function(failure, data) {
+        requestReview("source", {token: nativeReview.token, path: path, offset: offset}, function(failure, data) {
             reviewSourceText = failure || data.text || ""; reviewSourceTotal = data.total || 0;
         });
     }
@@ -105,6 +101,7 @@ Item {
         if (live && ["themes", "plugins"].includes(kind)) transport("discard", {kind: kind}, function() {}, cleanupOwner);
         nativeReview = null; nativeReviewing = false; advice = ""; pluginQueue = []; pluginQueueTotal = 0; updateQueue = [];
     }
+    function cancelReview() { if (confirmingReview) return; DesktopData.releaseOwner(reviewOwner); busy = false; addingAddress = false; discardReview(); forceActiveFocus(); }
     function reviewChosenPlugins() {
         pluginQueueUrl = nativeReview.url; pluginQueueTotal = gitSelected.length;
         pluginQueue = gitSelected.slice(1).map(id => ({url: pluginQueueUrl, id: id}));
@@ -121,7 +118,7 @@ Item {
         if (!args.ids && !queued) { gitSelected = []; gitArtwork = ({}); pluginQueue = []; pluginQueueTotal = 0; updateQueue = []; }
         reviewUpdating = args.updating ? args.id : "";
         nativeReviewing = true; nativeReview = null; reviewSourcePath = ""; reviewSourceText = ""; addingAddress = false; advice = ""; error = ""; busy = true;
-        request("prepare", args, function(failure, data) {
+        requestReview("prepare", args, function(failure, data) {
             if (!failure && data.bundled) { nativeReviewing = false; busy = false; catalog.act("install", {ids:[args.id]}); return; }
             if (!nativeReviewing) return;
             busy = false;
@@ -205,6 +202,7 @@ Item {
     property var transport: function(name, args, callback, owner) { return DesktopData.queryCatalog(name, args, owner || catalog, callback); }
     Item { id: updateOwner }
     Item { id: cleanupOwner }
+    Item { id: reviewOwner }
     signal closeRequested()
     signal leaveUpdates()
     readonly property var more: availableItems.filter(item => !installed.some(local => local.id === item.id))
@@ -296,13 +294,14 @@ Item {
     function localizedItem(item) {
         return item.builtin && item.id === "ai-usage" ? Object.assign({}, item, {name: Eitr.I18n.tr("AI Usage"), description: Eitr.I18n.tr("Track AI assistant usage limits and reset times.")}) : item.builtin && item.id === "hardware" ? Object.assign({}, item, {name: Eitr.I18n.tr("Hardware"), description: Eitr.I18n.tr("Live CPU, GPU, RAM, storage and network usage on your desktop")}) : item;
     }
-    function request(name, args, callback) {
+    function request(name, args, callback, owner) {
         const current = generation;
         transport(name, Object.assign({kind: kind, channel: detail ? channelFor(detail) : "official"}, args), function(failure, data) {
             if (!opened || current !== generation) return;
             callback(failure || data.error || "", data);
-        });
+        }, owner);
     }
+    function requestReview(name, args, callback) { request(name, args, callback, reviewOwner); }
     property var store: ({})
     property var communityWaiters: []
     property bool communityReady: false
@@ -455,9 +454,10 @@ Item {
     onKindChanged: if (tab === "updates") sync(); else switchView()
     onToneChanged: { shown = pageSize; catalog.scroll.contentY = 0; }
     onQueryChanged: { shown = pageSize; cursor = -1; catalog.scroll.contentY = 0; ensureVisible(); }
+    function releaseOwners() { DesktopData.releaseOwner(catalog); DesktopData.releaseOwner(reviewOwner); DesktopData.releaseOwner(updateOwner); }
     onOpenedChanged: {
         if (opened) { opening++; updateCheck = {pending: 0, date: null, error: ""}; updateCache = ({}); load(); ratings?.open(); if (live) checkUpdates(); forceActiveFocus(); }
-        else { ratings?.close(); resetTransient(); discardReview(); mediaIndex = -1; generation++; DesktopData.releaseOwner(catalog); DesktopData.releaseOwner(updateOwner); busy = false; }
+        else { ratings?.close(); resetTransient(); discardReview(); mediaIndex = -1; generation++; releaseOwners(); busy = false; }
     }
-    Component.onDestruction: { DesktopData.releaseOwner(catalog); DesktopData.releaseOwner(updateOwner); }
+    Component.onDestruction: releaseOwners()
 }

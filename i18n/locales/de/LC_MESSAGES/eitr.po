@@ -631,6 +631,12 @@ msgstr "BitLocker: Halten Sie den Windows-Wiederherstellungsschlüssel bereit"
 msgid "Blue"
 msgstr "Blau"
 
+msgid "Boot guard skipped: this disk layout uses manual recovery."
+msgstr "Startschutz übersprungen: Dieses Laufwerkslayout verwendet manuelle Wiederherstellung."
+
+msgid "Boot guard skipped: this layout uses manual recovery. Continuing System Update without automatic rollback."
+msgstr "Startschutz übersprungen: Dieses Layout verwendet manuelle Wiederherstellung. Systemaktualisierung wird ohne automatisches Zurücksetzen fortgesetzt."
+
 msgid "Boot image {image} is missing the Plymouth hook or Eitr theme"
 msgstr "Im Startabbild {image} fehlt der Plymouth-Hook oder das Eitr-Design"
 

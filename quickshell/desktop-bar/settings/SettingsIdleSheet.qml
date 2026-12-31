@@ -12,6 +12,9 @@ Popup {
     id: sheet
     required property var context
     property var draft: ({})
+    property int draftRevision: 0
+    property int syncedRevision: 0
+    property int savingRevision: -1
     readonly property var actions: [
         {id: "dim", label: Eitr.I18n.tr("Dim display"), help: Eitr.I18n.tr("Lowers the screen brightness.")},
         {id: "lock", label: Eitr.I18n.tr("Lock session"), help: Eitr.I18n.tr("Shows the lockscreen.")},
@@ -32,13 +35,29 @@ Popup {
     }
 
     function edit(step, changes) {
+        draftRevision += 1;
         draft = Object.assign({}, draft, {[step]: Object.assign({}, draft[step], changes)});
         if (ordered) saveDelay.restart();
     }
     function save() {
-        if (!context.live || !ordered || !dirty) return;
+        if (!context.live || !ordered) return;
+        if (!dirty) {
+            if (savingRevision < 0) syncedRevision = draftRevision;
+            return;
+        }
         if (helper.busy) { saveDelay.restart(); return; }
+        savingRevision = draftRevision;
         helper.change(["save", JSON.stringify(draft)]);
+    }
+    function applySummary(steps) {
+        if (savingRevision < 0 && draftRevision === syncedRevision) {
+            draft = steps;
+            return;
+        }
+        if (savingRevision < 0 && helper.actionError === "" && ordered && dirty) {
+            saveDelay.stop();
+            save();
+        }
     }
 
     parent: Overlay.overlay
@@ -56,7 +75,14 @@ Popup {
         border.width: 1
         border.color: Qt.alpha(SettingsInk.gold, 0.4)
     }
-    onClosed: { saveDelay.stop(); if (ordered) save(); else draft = helper.summary.steps; }
+    onClosed: {
+        saveDelay.stop();
+        if (ordered) save();
+        else {
+            draft = helper.summary.steps;
+            syncedRevision = draftRevision;
+        }
+    }
 
     SettingsHelper {
         id: helper
@@ -65,7 +91,20 @@ Popup {
         script: Eitr.Paths.library("eitr_idle.py")
         schema: ({steps: "object"})
         summary: ({steps: {}})
-        onSummaryChanged: sheet.draft = summary.steps
+        onSaved: {
+            if (sheet.savingRevision >= 0) {
+                sheet.syncedRevision = Math.max(sheet.syncedRevision, sheet.savingRevision);
+                sheet.savingRevision = -1;
+            }
+            if (sheet.draftRevision > sheet.syncedRevision && sheet.ordered && sheet.dirty) {
+                saveDelay.stop();
+                Qt.callLater(sheet.save);
+            }
+        }
+        onActionErrorChanged: {
+            if (actionError !== "") sheet.savingRevision = -1;
+        }
+        onSummaryChanged: sheet.applySummary(summary.steps)
     }
     Timer { id: saveDelay; interval: 400; onTriggered: sheet.save() }
 

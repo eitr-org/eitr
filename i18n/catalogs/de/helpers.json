@@ -2077,5 +2077,7 @@
   "Shared folder": "Geteilter Ordner",
   "Windows can open, change and delete everything in this folder; it appears as the Windows drive in File Explorer.": "Windows kann alles in diesem Ordner öffnen, ändern und löschen; er erscheint im Explorer als Windows-Laufwerk.",
   "{path} exists and is not a folder; move it so Eitr can create the shared folder.": "{path} existiert und ist kein Ordner; verschiebe es, damit Eitr den geteilten Ordner anlegen kann.",
-  "{path} is a link; Windows would get whatever it points to. Replace it with a real folder.": "{path} ist ein Link; Windows bekäme alles, worauf er zeigt. Ersetze ihn durch einen echten Ordner."
+  "{path} is a link; Windows would get whatever it points to. Replace it with a real folder.": "{path} ist ein Link; Windows bekäme alles, worauf er zeigt. Ersetze ihn durch einen echten Ordner.",
+  "Boot guard skipped: this disk layout uses manual recovery.": "Startschutz übersprungen: Dieses Laufwerkslayout verwendet manuelle Wiederherstellung.",
+  "Boot guard skipped: this layout uses manual recovery. Continuing System Update without automatic rollback.": "Startschutz übersprungen: Dieses Layout verwendet manuelle Wiederherstellung. Systemaktualisierung wird ohne automatisches Zurücksetzen fortgesetzt."
 }

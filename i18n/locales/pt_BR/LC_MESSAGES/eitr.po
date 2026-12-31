@@ -631,6 +631,12 @@ msgstr "BitLocker: tenha a chave de recuperação do Windows em mãos"
 msgid "Blue"
 msgstr "Azul"
 
+msgid "Boot guard skipped: this disk layout uses manual recovery."
+msgstr "Proteção de inicialização ignorada: este layout de disco usa recuperação manual."
+
+msgid "Boot guard skipped: this layout uses manual recovery. Continuing System Update without automatic rollback."
+msgstr "Proteção de inicialização ignorada: este layout usa recuperação manual. Continuando a Atualização do sistema sem reversão automática."
+
 msgid "Boot image {image} is missing the Plymouth hook or Eitr theme"
 msgstr "Falta o gancho do Plymouth ou o tema do Eitr na imagem de inicialização {image}"
 

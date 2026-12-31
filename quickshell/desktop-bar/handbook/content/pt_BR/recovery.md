@@ -21,7 +21,7 @@ Novas configurações do Snapper mantêm até 10 snapshots numerados comuns e 5 
 
 ## Proteção de inicialização
 
-Em uma instalação guiada do Eitr, o Pacman ativa a proteção logo antes de alterar pacotes, usando o snapshot anterior à atualização (`/var/lib/eitr/boot-guard.json`). A proteção continua ativa se houver falha ou interrupção depois disso. Se não conseguir ativá-la, o Pacman para e mostra o erro. Só pode haver uma atualização protegida por computador de cada vez. Cancelar antes das alterações ou uma falha de sincronização mantém a proteção anterior.
+Em uma instalação guiada do Eitr, o Pacman ativa a proteção logo antes de alterar pacotes, usando o snapshot anterior à atualização (`/var/lib/eitr/boot-guard.json`). A proteção continua ativa se houver falha ou interrupção depois disso. Se não conseguir ativá-la, o Pacman para e mostra o erro. Em outros layouts Btrfs compatíveis com o Snapper, a proteção não é ativada e a Atualização do sistema continua com snapshots de recuperação manual, informando que a proteção foi ignorada. Só pode haver uma atualização protegida por computador de cada vez. Cancelar antes das alterações ou uma falha de sincronização mantém a proteção anterior.
 
 `eitr-boot-guard.service` conta cada inicialização uma única vez. `eitr-boot-guard-healthy.service` desativa a proteção quando uma tela gráfica de login local ou sessão da área de trabalho fica ativa por 45 segundos. Uma tela de login funcionando é suficiente. Esperar na mesma inicialização não aumenta o número de falhas. Depois de duas falhas seguidas, a terceira inicialização restaura o sistema.
 

@@ -23,7 +23,7 @@ Les nouvelles configurations Snapper conservent jusqu’à 10 instantanés numé
 
 ## Protection du démarrage
 
-Sur une installation guidée d’Eitr, Pacman active la protection juste avant de modifier les paquets, avec l’instantané précédent (`/var/lib/eitr/boot-guard.json`). Elle reste active si l’opération échoue ou s’interrompt ensuite. Si l’activation échoue, Pacman s’arrête et signale l’erreur. Une seule mise à jour protégée peut s’exécuter par machine. Une annulation avant modification des paquets ou un échec de synchronisation conserve la protection précédente.
+Sur une installation guidée d’Eitr, Pacman active la protection juste avant de modifier les paquets, avec l’instantané précédent (`/var/lib/eitr/boot-guard.json`). Elle reste active si l’opération échoue ou s’interrompt ensuite. Si l’activation échoue, Pacman s’arrête et signale l’erreur. Sur les autres agencements Btrfs pris en charge par Snapper, la protection refuse de s’activer et la mise à jour du système poursuit avec des instantanés de récupération manuelle en indiquant que la protection a été ignorée. Une seule mise à jour protégée peut s’exécuter par machine. Une annulation avant modification des paquets ou un échec de synchronisation conserve la protection précédente.
 
 `eitr-boot-guard.service` compte chaque démarrage une seule fois. `eitr-boot-guard-healthy.service` désactive la protection quand un écran de connexion graphique local ou une session de bureau reste actif pendant 45 secondes. Un écran de connexion opérationnel suffit. Attendre pendant le même démarrage n’ajoute aucun échec. Après deux échecs, le troisième démarrage restaure le système.
 

@@ -19,7 +19,7 @@ Neue Snapper-Konfigurationen behalten über den Bereinigungs-Timer bis zu 10 nor
 
 ## Startschutz
 
-Bei einer geführten Eitr-Installation aktiviert Pacman den Startschutz unmittelbar vor Paketänderungen mit dem Vorher-Snapshot der Systemaktualisierung (`/var/lib/eitr/boot-guard.json`). Der Schutz bleibt bei Fehlern oder einem Abbruch nach diesem Zeitpunkt aktiv. Schlägt die Aktivierung fehl, bricht Pacman ab und meldet den Fehler. Pro Rechner ist nur eine geschützte Aktualisierung gleichzeitig möglich. Ein Abbruch vor Paketänderungen oder eine fehlgeschlagene Synchronisierung lässt einen früheren Schutz bestehen.
+Bei einer geführten Eitr-Installation aktiviert Pacman den Startschutz unmittelbar vor Paketänderungen mit dem Vorher-Snapshot der Systemaktualisierung (`/var/lib/eitr/boot-guard.json`). Der Schutz bleibt bei Fehlern oder einem Abbruch nach diesem Zeitpunkt aktiv. Schlägt die Aktivierung fehl, bricht Pacman ab und meldet den Fehler. Auf anderen unterstützten Snapper-Btrfs-Layouts lehnt der Startschutz ab, ohne sich zu aktivieren, und die Systemaktualisierung läuft mit Snapshots für die manuelle Wiederherstellung weiter und weist darauf hin. Pro Rechner ist nur eine geschützte Aktualisierung gleichzeitig möglich. Ein Abbruch vor Paketänderungen oder eine fehlgeschlagene Synchronisierung lässt einen früheren Schutz bestehen.
 
 `eitr-boot-guard.service` zählt jeden Start einmal. `eitr-boot-guard-healthy.service` deaktiviert den Schutz, wenn ein lokaler grafischer Anmeldebildschirm oder eine Desktop-Sitzung 45 Sekunden aktiv bleibt. Ein funktionierender Anmeldebildschirm genügt ohne Anmeldung. Warten beim selben Start erhöht den Fehlerzähler nicht. Nach zwei fehlgeschlagenen Starts stellt der dritte das System wieder her.
 

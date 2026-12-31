@@ -39,6 +39,7 @@ NOTICE = STATE / "boot-guard-notice.json"
 FAILED = "@eitr-guard-failed"
 FAILED_STARTS = 2
 HEALTHY_SECONDS = 45
+UNSUPPORTED_EXIT = 3
 BOOT_ID = Path("/proc/sys/kernel/random/boot_id")
 ROLLBACK = ".eitr-guard-rollback"
 SCRATCH = Path("/run")
@@ -263,7 +264,9 @@ def main():
     if os.geteuid() != 0:
         parser.error('The boot guard runs as root (System Update and its own services start it)')
     if args.action == "arm":
-        arm(args.snapshot, args.archive)
+        if not arm(args.snapshot, args.archive):
+            print(tr('Boot guard skipped: this disk layout uses manual recovery.'), file=sys.stderr)
+            return UNSUPPORTED_EXIT
     elif args.action == "boot":
         boot()
     else:

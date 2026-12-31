@@ -631,6 +631,12 @@ msgstr "BitLocker: Windowsの回復キーを手元に用意してください"
 msgid "Blue"
 msgstr "青"
 
+msgid "Boot guard skipped: this disk layout uses manual recovery."
+msgstr "起動ガードを省略しました: このディスク構成では手動復元を使用します。"
+
+msgid "Boot guard skipped: this layout uses manual recovery. Continuing System Update without automatic rollback."
+msgstr "起動ガードを省略しました: この構成では手動復元を使用します。自動ロールバックなしでシステム更新を続行します。"
+
 msgid "Boot image {image} is missing the Plymouth hook or Eitr theme"
 msgstr "起動イメージ {image} に Plymouth フックまたは Eitr テーマがありません"
 

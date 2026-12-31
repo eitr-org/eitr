@@ -631,6 +631,12 @@ msgstr "BitLocker: ten a mano la clave de recuperación de Windows"
 msgid "Blue"
 msgstr "Azul"
 
+msgid "Boot guard skipped: this disk layout uses manual recovery."
+msgstr "Protección de arranque omitida: este diseño de disco usa recuperación manual."
+
+msgid "Boot guard skipped: this layout uses manual recovery. Continuing System Update without automatic rollback."
+msgstr "Protección de arranque omitida: este diseño usa recuperación manual. La actualización del sistema continúa sin reversión automática."
+
 msgid "Boot image {image} is missing the Plymouth hook or Eitr theme"
 msgstr "En la imagen de arranque {image} falta el hook de Plymouth o el tema de Eitr"
 

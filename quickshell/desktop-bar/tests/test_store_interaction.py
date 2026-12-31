@@ -33,6 +33,124 @@ QtObject {
             for error in ('FAIL!', 'TypeError', 'ReferenceError', 'Unable to assign', 'Error:'):
                 self.assertNotIn(error, output)
 
+    def test_review_owner_isolated_on_cancel_and_released_on_close(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            folder = Path(temporary)
+            copy_runtime(folder)
+            (folder / 'plugins/PluginRegistry.qml').write_text('''pragma Singleton
+import QtQuick
+QtObject {
+    property var installed: []
+    property var entries: []
+    function pluginErrors(plugin) { return []; }
+    function errorDetails(plugin) { return ""; }
+}
+''')
+            (folder / 'services/DesktopData.qml').write_text('''pragma Singleton
+import QtQuick
+QtObject {
+    property var queries: []
+    property var released: []
+    function queryCatalog(name, args, owner, callback) {
+        queries.push({name: name, args: args, owner: owner, callback: callback});
+        return queries.length;
+    }
+    function releaseOwner(owner) {
+        released.push(owner);
+        queries = queries.filter(entry => entry.owner !== owner);
+    }
+}
+''')
+            fixture = folder / 'review_owner.qml'
+            fixture.write_text('''import QtQuick
+import Quickshell
+import QtTest
+import "." as Bar
+
+ShellRoot {
+    FloatingWindow {
+        id: window
+        visible: true; implicitWidth: 1100; implicitHeight: 760
+        Bar.StoreContent { id: panel; anchors.fill: parent; live: true; opened: false }
+    }
+    TestCase {
+        name: "StoreReviewOwner"
+        when: window.visible
+        function findButton(item, label) {
+            if (!item) return null;
+            if (item.text === label && typeof item.clicked === "function") return item;
+            if (item.contentItem) {
+                const inside = findButton(item.contentItem, label);
+                if (inside) return inside;
+            }
+            for (const child of item.children || []) {
+                const found = findButton(child, label);
+                if (found) return found;
+            }
+            return null;
+        }
+        function check(condition, message) {
+            if (!condition) { console.error("ASSERT_FAIL: " + message); verify(condition, message); }
+        }
+        function test_review_cancel_and_close() {
+            panel.opened = true;
+            wait(150);
+            const initialCatalogQueries = Bar.DesktopData.queries.filter(entry => entry.owner === panel).length;
+            check(initialCatalogQueries > 0, "initial catalog queries: " + initialCatalogQueries);
+            panel.kind = "plugins";
+            panel.prepareReview({id: "weather"});
+            const prepareEntry = Bar.DesktopData.queries.find(entry => entry.name === "prepare");
+            check(!!prepareEntry, "prepare query");
+            const reviewOwner = prepareEntry.owner;
+            check(reviewOwner !== panel, "review owner distinct from panel");
+            const beforeEscapeCatalog = Bar.DesktopData.queries.filter(entry => entry.owner === panel).length;
+            check(beforeEscapeCatalog > 0, "catalog queries before escape");
+            keyClick(Qt.Key_Escape);
+            check(!panel.nativeReviewing, "escape closed review");
+            check(Bar.DesktopData.released.includes(reviewOwner), "escape released reviewOwner");
+            check(!Bar.DesktopData.released.includes(panel), "escape must not release panel");
+            check(Bar.DesktopData.queries.filter(entry => entry.owner === panel).length === beforeEscapeCatalog, "catalog queries survive escape");
+
+            // Second review: source & advice use reviewOwner, Cancel button releases only reviewOwner.
+            Bar.DesktopData.released = [];
+            panel.prepareReview({id: "weather"});
+            const secondPrepare = Bar.DesktopData.queries.find(entry => entry.name === "prepare");
+            check(!!secondPrepare && secondPrepare.owner === reviewOwner, "second prepare uses reviewOwner");
+            secondPrepare.callback("", {review: {token: "tok", url: "https://example.invalid/p", qml: [{path: "Main.qml"}], assistant: true}});
+            panel.loadReviewSource("Main.qml", 0);
+            const sourceEntry = Bar.DesktopData.queries.find(entry => entry.name === "source");
+            check(!!sourceEntry && sourceEntry.owner === reviewOwner, "source uses reviewOwner");
+            const adviceBtn = findButton(panel, "Ask the AI to check");
+            check(!!adviceBtn, "advice button found");
+            adviceBtn.clicked();
+            const adviceEntry = Bar.DesktopData.queries.find(entry => entry.name === "advice");
+            check(!!adviceEntry && adviceEntry.owner === reviewOwner, "advice uses reviewOwner");
+            const reviewSheet = findChild(panel, "native-review");
+            const cancelBtn = findButton(reviewSheet, "Cancel");
+            check(!!cancelBtn, "cancel button found");
+            cancelBtn.clicked();
+            check(!panel.nativeReviewing, "cancel closed review");
+            check(Bar.DesktopData.released.includes(reviewOwner), "cancel released reviewOwner");
+            check(!Bar.DesktopData.released.includes(panel), "cancel must not release panel");
+            check(Bar.DesktopData.queries.filter(entry => entry.owner === panel).length === beforeEscapeCatalog, "catalog queries survive cancel");
+
+            // Closing the Store releases both panel and reviewOwner.
+            Bar.DesktopData.released = [];
+            panel.opened = false;
+            check(Bar.DesktopData.released.includes(panel), "close released panel");
+            check(Bar.DesktopData.released.includes(reviewOwner), "close released reviewOwner");
+            console.log("REVIEW_OWNER_OK");
+        }
+        function cleanupTestCase() { Qt.quit(); }
+    }
+}
+''')
+            code, output = render(fixture, render_environment(folder, (1100, 760)), 20)
+            self.assertEqual(code, 0, output)
+            self.assertIn('REVIEW_OWNER_OK', output)
+            for error in ('FAIL!', 'TypeError', 'ReferenceError', 'Unable to assign', 'Error:'):
+                self.assertNotIn(error, output)
+
 
 FIXTURE = '''import QtQuick
 import Quickshell

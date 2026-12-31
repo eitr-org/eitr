@@ -250,3 +250,103 @@ class WindowTest(unittest.TestCase):
             output = result.stdout + result.stderr
             self.assertIn('GAMES_WINDOW_OK', output)
             self.assertEqual(result.returncode, 0, output)
+
+    def test_save_error_persists_and_close_waits_for_final_save(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            fake_code = root / 'code'
+            (fake_code / 'quickshell/games').mkdir(parents=True)
+            (fake_code / 'quickshell/calculator').mkdir(parents=True)
+            (fake_code / 'quickshell/games/rules.json').symlink_to(ROOT / 'quickshell/games/rules.json')
+            (fake_code / 'quickshell/games/sounds').symlink_to(ROOT / 'quickshell/games/sounds')
+            (fake_code / 'quickshell/calculator/theme.py').write_text(
+                'import json\nprint(json.dumps({"background":"#111","foreground":"#eee","accent":"#9c6","alert":"#d66","font":"sans-serif","cornerScale":1}))\n',
+                encoding='utf-8',
+            )
+            mode_file = root / 'mode.txt'
+            log_file = root / 'ops.log'
+            mode_file.write_text('fail-clear', encoding='utf-8')
+            (fake_code / 'quickshell/games/records.py').write_text(f'''#!/usr/bin/env python3
+import json, pathlib, sys, time
+mode = pathlib.Path({str(mode_file)!r}).read_text(encoding='utf-8').strip()
+log = pathlib.Path({str(log_file)!r})
+args = sys.argv[1:]
+if args == ['load']:
+    print(json.dumps({{'records': {{}}, 'games': {{'mines': None}}}}))
+    sys.exit(0)
+if args[:1] == ['save']:
+    body = sys.stdin.read()
+    with log.open('a', encoding='utf-8') as handle:
+        handle.write(f'save:{{args[1]}}:{{body == "null"}}:{{mode}}\\n')
+    if mode == 'fail-clear' and body == 'null':
+        sys.exit(1)
+    if mode == 'fail-close':
+        time.sleep(0.2)
+        sys.exit(1)
+    if mode == 'slow-ok':
+        time.sleep(0.25)
+        with log.open('a', encoding='utf-8') as handle:
+            handle.write('SAVED_ON_CLOSE\\n')
+    sys.exit(0)
+with log.open('a', encoding='utf-8') as handle:
+    handle.write(f'record:{{args[0]}}\\n')
+print(json.dumps({{f'{{args[0]}}-{{args[1]}}': {{'lost': 1}}}}))
+''', encoding='utf-8')
+            shell_src = (ROOT / 'quickshell/games/shell.qml').read_text(encoding='utf-8').rstrip()
+            self.assertTrue(shell_src.endswith('}'))
+            driver = f'''
+    property int testStage: 0
+    Timer {{
+        interval: 80; repeat: true; running: true
+        onTriggered: {{
+            if (root.testStage === 0 && root.ready && view.page === 2 && !root.current && !root.pending.length) {{
+                root.testStage = 1
+                view.finish("lost")
+            }} else if (root.testStage === 1 && !root.current && !root.pending.length) {{
+                if (!view.saveError) {{ console.error("CLEAR_ERROR_LOST"); Qt.exit(21); return }}
+                console.log("CLEAR_ERROR_KEPT_OK")
+                root.testStage = 2
+                modeSetter.command = ["python3", "-c", "open({str(mode_file)!r}, 'w').write('fail-close')"]
+                modeSetter.running = true
+            }} else if (root.testStage === 3 && !root.current && !root.pending.length) {{
+                if (root.closing || !window.visible || !view.saveError) {{
+                    console.error("CLOSE_FAIL_STATE:" + root.closing + ":" + window.visible + ":" + view.saveError)
+                    Qt.exit(22)
+                    return
+                }}
+                console.log("CLOSE_ERROR_SHOWN_OK")
+                root.testStage = 4
+                modeSetter.command = ["python3", "-c", "open({str(mode_file)!r}, 'w').write('slow-ok')"]
+                modeSetter.running = true
+            }}
+        }}
+    }}
+    Process {{
+        id: modeSetter
+        onExited: {{
+            if (root.testStage === 2) {{
+                root.testStage = 3
+                root.close()
+                if (!window.visible) {{ console.error("HIDDEN_BEFORE_SAVE"); Qt.exit(23); return }}
+            }} else if (root.testStage === 4) {{
+                root.testStage = 5
+                view.reset()
+                root.close()
+            }}
+        }}
+    }}
+'''
+            fixture = root / 'test_shell.qml'
+            fixture.write_text(shell_src[:-1] + driver + '\n}\n', encoding='utf-8')
+            env = dict(os.environ, HOME=directory, XDG_RUNTIME_DIR=directory, XDG_STATE_HOME=directory,
+                       XDG_CONFIG_HOME=directory, EITR_CODE_ROOT=str(fake_code), EITR_GAME='mines',
+                       QT_QPA_PLATFORM='offscreen', QT_QUICK_BACKEND='software',
+                       DBUS_SESSION_BUS_ADDRESS='unix:path=/nonexistent',
+                       QML_IMPORT_PATH=str(ROOT / 'quickshell'))
+            result = subprocess.run(['quickshell', '-n', '-p', str(fixture)], env=env,
+                                    capture_output=True, text=True, timeout=20)
+            output = result.stdout + result.stderr
+            self.assertEqual(result.returncode, 0, output)
+            self.assertIn('CLEAR_ERROR_KEPT_OK', output)
+            self.assertIn('CLOSE_ERROR_SHOWN_OK', output)
+            self.assertIn('SAVED_ON_CLOSE', log_file.read_text(encoding='utf-8'))

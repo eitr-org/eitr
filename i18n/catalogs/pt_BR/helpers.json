@@ -2077,5 +2077,7 @@
   "Shared folder": "Pasta compartilhada",
   "Windows can open, change and delete everything in this folder; it appears as the Windows drive in File Explorer.": "O Windows pode abrir, alterar e apagar tudo nesta pasta; ela aparece como a unidade Windows no Explorador de Arquivos.",
   "{path} exists and is not a folder; move it so Eitr can create the shared folder.": "{path} existe e não é uma pasta; mova-o para que o Eitr possa criar a pasta compartilhada.",
-  "{path} is a link; Windows would get whatever it points to. Replace it with a real folder.": "{path} é um link; o Windows receberia o que ele aponta. Troque-o por uma pasta de verdade."
+  "{path} is a link; Windows would get whatever it points to. Replace it with a real folder.": "{path} é um link; o Windows receberia o que ele aponta. Troque-o por uma pasta de verdade.",
+  "Boot guard skipped: this disk layout uses manual recovery.": "Proteção de inicialização ignorada: este layout de disco usa recuperação manual.",
+  "Boot guard skipped: this layout uses manual recovery. Continuing System Update without automatic rollback.": "Proteção de inicialização ignorada: este layout usa recuperação manual. Continuando a Atualização do sistema sem reversão automática."
 }

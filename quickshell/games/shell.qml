@@ -12,23 +12,39 @@ ShellRoot {
     property int requested: view.ids.indexOf(Quickshell.env("EITR_GAME"))
     property bool ready: false
     property bool closing: false
+    property bool closeFailed: false
+    property bool closeAcknowledged: false
     property var pending: []
     property var current: null
     function close() {
         if (closing) return
-        view.flush()
+        closeFailed = false
         closing = true
-        window.visible = false
-        if (!current) Qt.quit()
+        if (!closeAcknowledged) view.flush()
+        if (!current && !pending.length) {
+            window.visible = false
+            Qt.quit()
+        }
     }
     function enqueue(args, body) {
+        if (!closing) closeAcknowledged = false
         pending.push({args,body})
         if (!current) readNext()
     }
     function readNext() {
         if (!pending.length) {
             current = null
-            if (closing) Qt.quit()
+            if (closing) {
+                if (closeFailed) {
+                    closing = false
+                    closeFailed = false
+                    closeAcknowledged = true
+                    window.visible = true
+                    return
+                }
+                window.visible = false
+                Qt.quit()
+            }
             return
         }
         current = pending.shift()
@@ -46,8 +62,12 @@ ShellRoot {
             }
         }
         onExited: code => {
-            view.saveError = code!==0
-            if (root.current.args[0]==="load") {
+            const head = root.current.args[0]
+            const op = head === "load" ? "load" : head === "save" ? (root.current.body === "null" ? "clear" : "save") : "record"
+            const game = head === "load" ? "" : head === "save" ? root.current.args[1] : head
+            view.reportSaveError(game, op, code !== 0)
+            if (code !== 0 && root.closing) root.closeFailed = true
+            if (head === "load") {
                 if (!code) {
                     const data = JSON.parse(saved.text)
                     view.records = data.records
@@ -55,7 +75,7 @@ ShellRoot {
                 }
                 root.ready = true
                 if (!root.closing) view.show(root.requested)
-            } else if (!code && root.current.args[0]!=="save") view.records = JSON.parse(saved.text)
+            } else if (!code && head !== "save") view.records = JSON.parse(saved.text)
             root.readNext()
         }
     }

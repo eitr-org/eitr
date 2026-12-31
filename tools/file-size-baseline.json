@@ -10,7 +10,7 @@
       "reason": "One user-defaults manager handling seeding, checksum tracking, updates and layout adoption."
     },
     "distro/lib/eitr_backup/restore.py": {
-      "lines": 422,
+      "lines": 439,
       "reason": "One restore and undo engine with target validation and durable journals."
     },
     "distro/lib/eitr_plugin_install.py": {
@@ -34,7 +34,7 @@
       "reason": "One linear build script."
     },
     "distro/system/eitr-system.py": {
-      "lines": 1404,
+      "lines": 1410,
       "reason": "System action dispatcher including the root-owned snapshot transaction, its package hook and the previous release updater's snapshot-post."
     },
     "distro/system/factory-reset.py": {

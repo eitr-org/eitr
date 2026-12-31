@@ -2077,5 +2077,7 @@
   "Shared folder": "共有フォルダー",
   "Windows can open, change and delete everything in this folder; it appears as the Windows drive in File Explorer.": "Windows はこのフォルダー内のすべてを開き、変更し、削除できます。エクスプローラーでは Windows ドライブとして表示されます。",
   "{path} exists and is not a folder; move it so Eitr can create the shared folder.": "{path} はフォルダーではありません。Eitr が共有フォルダーを作成できるよう移動してください。",
-  "{path} is a link; Windows would get whatever it points to. Replace it with a real folder.": "{path} はリンクです。Windows にリンク先が渡ってしまいます。実際のフォルダーに置き換えてください。"
+  "{path} is a link; Windows would get whatever it points to. Replace it with a real folder.": "{path} はリンクです。Windows にリンク先が渡ってしまいます。実際のフォルダーに置き換えてください。",
+  "Boot guard skipped: this disk layout uses manual recovery.": "起動ガードを省略しました: このディスク構成では手動復元を使用します。",
+  "Boot guard skipped: this layout uses manual recovery. Continuing System Update without automatic rollback.": "起動ガードを省略しました: この構成では手動復元を使用します。自動ロールバックなしでシステム更新を続行します。"
 }

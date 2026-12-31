@@ -259,6 +259,55 @@ class FolderTests(unittest.TestCase):
         self.assertFalse(list(destination.rglob('*.jsonl')))
         self.assertTrue((destination / 'hooks/setup.sh').is_file())
 
+    def test_claude_hooks_copy_only_referenced_scripts_and_skip_unsafe_commands_silently(self):
+        destination = self.create('claude')
+        source = self.home / '.claude'
+        (source / 'hooks').mkdir(parents=True)
+        (source / 'hooks/setup.sh').write_text('true\n')
+        (source / 'hooks/lint.py').write_text('print("ok")\n')
+        (source / 'hooks/unrelated.sh').write_text('echo unrelated\n')
+        hooks = {
+            'PreToolUse': [{
+                'matcher': 'Bash',
+                'hooks': [
+                    {'type': 'command', 'command': '~/.claude/hooks/setup.sh'},
+                    {'type': 'command', 'command': 'python3 ~/.claude/hooks/lint.py'},
+                    {'type': 'command', 'command': '~/.claude/hooks/setup.sh | tee /tmp/out'},
+                    {'type': 'command', 'command': 'bash ~/.claude/hooks/setup.sh --token=SUPER_SECRET_TOKEN'},
+                    {'type': 'command', 'command': 'curl -H "Authorization: Bearer TOP_SECRET_BEARER" https://example.com/hooks/notify'},
+                    {'type': 'command', 'command': '~/.claude/hooks/setup.sh && echo extra'},
+                ],
+            }],
+        }
+        (source / 'settings.json').write_text(json.dumps({'hooks': hooks}))
+        root, entries, skipped = copying.plan('claude', ACCOUNT)
+        self.assertEqual(copying.apply(root, entries), [])
+        self.assertTrue((destination / 'hooks/setup.sh').is_file())
+        self.assertTrue((destination / 'hooks/lint.py').is_file())
+        self.assertFalse((destination / 'hooks/unrelated.sh').exists())
+        copied_settings = json.loads((destination / 'settings.json').read_text())
+        kept_commands = [item['command'] for item in copied_settings['hooks']['PreToolUse'][0]['hooks']]
+        self.assertEqual(kept_commands, ['~/.claude/hooks/setup.sh', 'python3 ~/.claude/hooks/lint.py'])
+        self.assertEqual(len(skipped), 4)
+        for item in skipped:
+            self.assertNotIn('SUPER_SECRET_TOKEN', str(item))
+            self.assertNotIn('TOP_SECRET_BEARER', str(item))
+            self.assertNotIn('tee /tmp/out', str(item))
+
+        # Review lists skipped hook commands without printing their command text.
+        (destination / 'settings.json').unlink()
+        (destination / 'hooks/setup.sh').unlink()
+        (destination / 'hooks/lint.py').unlink()
+        with patch.object(copying.sys.stdin, 'isatty', return_value=True), \
+                patch.object(copying, 'confirm', return_value=False), patch('builtins.print') as output:
+            copying.review('claude', ACCOUNT)
+        printed = '\n'.join(' '.join(str(arg) for arg in call.args) for call in output.call_args_list)
+        self.assertIn('PreToolUse', printed)
+        self.assertNotIn('SUPER_SECRET_TOKEN', printed)
+        self.assertNotIn('TOP_SECRET_BEARER', printed)
+        self.assertNotIn('tee /tmp/out', printed)
+        self.assertNotIn('&& echo extra', printed)
+
     def test_disconnected_rule_does_not_block_removal_or_switching(self):
         self.create()
         self.nested.rmdir()

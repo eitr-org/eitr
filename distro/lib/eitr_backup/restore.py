@@ -15,8 +15,9 @@ from eitr_backup.archive import extract_archive
 from eitr_backup.catalog import get_layout
 from eitr_backup.packages import reinstall_apps
 from eitr_backup.secrets import (
-    apply_restored_permissions, apply_wifi_profiles, prepare_wifi_profiles, restored_file_mode, stage_gpg_secret_keys,
-    partition_staged_files, rewrite_staged_git_paths, undo_wifi_profiles,
+    apply_restored_permissions, apply_wifi_profiles, copy_to_private_fd, ensure_private_parents, mkdir_private,
+    prepare_wifi_profiles, restored_file_mode, stage_gpg_secret_keys, partition_staged_files,
+    rewrite_staged_git_paths, undo_wifi_profiles,
 )
 from eitr_backup.sizes import format_size
 from eitr_i18n import tr
@@ -37,10 +38,11 @@ def _undo_root(state_dir=None):
 
 
 def _private_json(path, payload):
-    path.parent.mkdir(parents=True, exist_ok=True)
+    path.parent.parent.mkdir(parents=True, exist_ok=True)
+    path.parent.mkdir(mode=0o700, exist_ok=True)
     os.chmod(path.parent, 0o700)
     tmp = path.with_name(f".{path.name}.{secrets.token_hex(4)}.tmp")
-    fd = os.open(tmp, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
+    fd = os.open(tmp, os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW, 0o600)
     try:
         with os.fdopen(fd, "w", encoding="utf-8") as handle:
             json.dump(payload, handle, indent=2, sort_keys=True)
@@ -146,15 +148,13 @@ def _check_target_parents(target, home, targets=()):
 
 
 def _copy_to_undo_backup(target, backup_copy):
-    backup_copy.parent.mkdir(parents=True, exist_ok=True)
+    mkdir_private(backup_copy.parent)
     if target.is_symlink():
         backup_copy.unlink(missing_ok=True)
         os.symlink(os.readlink(target), backup_copy)
         return True, os.readlink(target), 0o777
     mode = stat.S_IMODE(target.lstat().st_mode)
-    shutil.copy2(target, backup_copy)
-    with backup_copy.open("rb") as stream:
-        os.fsync(stream.fileno())
+    copy_to_private_fd(target, backup_copy, sync=True, preserve_times=True)
     for directory in backup_copy.parents:
         _sync_directory(directory)
         if directory.name == "replaced":
@@ -162,30 +162,43 @@ def _copy_to_undo_backup(target, backup_copy):
     return False, None, mode
 
 
-def _atomic_write_from_stage(item, target):
-    target.parent.mkdir(parents=True, exist_ok=True)
+def _ensure_restore_parent(target, *, home=None, home_rel=None, private_fallback=False):
+    if home is None and home_rel:
+        parts = PurePosixPath(home_rel).parts
+        if parts and len(target.parts) >= len(parts) and target.parts[-len(parts):] == parts:
+            home = target.parents[len(parts) - 1]
+    if home is not None:
+        ensure_private_parents(target.parent, home)
+    elif private_fallback:
+        mkdir_private(target.parent, stop_at=target.parent)
+    else:
+        target.parent.mkdir(parents=True, exist_ok=True)
+
+
+def _atomic_write_from_stage(item, target, *, home=None):
+    final_mode = restored_file_mode(item)
+    _ensure_restore_parent(target, home=home, home_rel=item.home_rel, private_fallback=(final_mode & 0o077 == 0))
     tmp = target.parent / f".eitr-restore-{secrets.token_hex(4)}"
     try:
         if item.is_symlink:
             os.symlink(item.link_target, tmp)
         else:
-            with item.staged_path.open("rb") as src, tmp.open("wb") as dst:
-                shutil.copyfileobj(src, dst)
-            os.chmod(tmp, restored_file_mode(item))
+            copy_to_private_fd(item.staged_path, tmp)
+            os.chmod(tmp, final_mode)
         os.replace(tmp, target)
     except BaseException:
         tmp.unlink(missing_ok=True)
         raise
 
 
-def _atomic_restore_file(backup_copy, target, was_symlink, link_target, old_mode):
-    target.parent.mkdir(parents=True, exist_ok=True)
+def _atomic_restore_file(backup_copy, target, was_symlink, link_target, old_mode, *, home=None):
+    _ensure_restore_parent(target, home=home, private_fallback=(old_mode & 0o077 == 0))
     tmp = target.parent / f".eitr-undo-{secrets.token_hex(4)}"
     try:
         if was_symlink:
             os.symlink(link_target, tmp)
         else:
-            shutil.copy2(backup_copy, tmp)
+            copy_to_private_fd(backup_copy, tmp, preserve_times=True)
             os.chmod(tmp, old_mode)
         os.replace(tmp, target)
     except BaseException:
@@ -209,9 +222,12 @@ def _restore_files(staged_files, home, state_dir, archive_path, wifi_files):
             raise BackupError(tr("Cannot overwrite existing directory with file: {path}", path=item.home_rel))
     wifi_request, wifi_entries = prepare_wifi_profiles(wifi_files)
     undo_id = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S") + "-" + secrets.token_hex(2)
-    undo_dir = _undo_root(state_dir) / undo_id
-    undo_dir.mkdir(parents=True, mode=0o700)
-    os.chmod(undo_dir.parent, 0o700)
+    undo_root = _undo_root(state_dir)
+    undo_root.parent.mkdir(parents=True, exist_ok=True)
+    undo_root.mkdir(mode=0o700, exist_ok=True)
+    os.chmod(undo_root, 0o700)
+    undo_dir = undo_root / undo_id
+    undo_dir.mkdir(mode=0o700)
     _sync_directory(undo_dir.parent)
     _sync_directory(undo_dir.parent.parent)
 
@@ -290,6 +306,7 @@ def undo_restore(undo_id, *, home=None, state_dir=None, config_dir=None, live=No
                 bool(entry.get("was_symlink")),
                 entry.get("old_link_target"),
                 int(entry.get("old_mode", 0o644)),
+                home=home,
             )
             restored_previous += 1
         else:

@@ -30,6 +30,7 @@ MARKER = " # eitr-managed-auth"
 U2F_KEYS = Path("/etc/security/eitr/u2f_keys")
 BOOT_ARCHIVE_LIMIT = 10
 BOOT_GUARD = Path("/usr/lib/eitr/eitr-boot-guard")
+BOOT_GUARD_UNSUPPORTED = 3
 UPDATE_HOOK = Path("/usr/share/libalpm/hooks/05-eitr-update-guard.hook")
 FIREWALL_UNIT = "eitr-firewall.service"
 FIREWALL_RULES = Path("/usr/share/eitr/firewall.nft")
@@ -196,12 +197,20 @@ def snapshot_arm():
         pending = json.loads(pending_path.read_text())
     except FileNotFoundError:
         return
-    if not pending.get("ready") or pending.get("armed"):
+    if not pending.get("ready") or pending.get("armed") or pending.get("boot_guard") == "unsupported":
         return
     pending = pending_upgrade(pending["transaction"])
     try:
         run([str(BOOT_GUARD), "arm", str(pending["snapshot"]), pending.get("boot", "")])
-    except (OSError, subprocess.CalledProcessError) as error:
+    except subprocess.CalledProcessError as error:
+        if error.returncode == BOOT_GUARD_UNSUPPORTED:
+            print(tr('Boot guard skipped: this layout uses manual recovery. Continuing System Update without automatic rollback.'),
+                  file=sys.stderr)
+            pending["boot_guard"] = "unsupported"
+            atomic(pending_path, json.dumps(pending) + "\n")
+            return
+        raise RuntimeError(tr('Could not arm the boot guard. No package upgrade was started.')) from error
+    except OSError as error:
         raise RuntimeError(tr('Could not arm the boot guard. No package upgrade was started.')) from error
     pending["armed"] = True
     atomic(pending_path, json.dumps(pending) + "\n")

@@ -1,5 +1,6 @@
 import contextlib
 import importlib.util
+import io
 import json
 from pathlib import Path
 import shutil
@@ -107,6 +108,23 @@ class BootGuardTests(unittest.TestCase):
         self.assertFalse(guard.ARMED.exists())
         self.assertTrue(guard.arm("7", str(self.archive)))
         self.assertEqual(self.armed()["starts"], 0)
+
+    def test_cli_arm_exits_nonzero_when_layout_is_unsupported(self):
+        stderr = io.StringIO()
+        with patch.object(self.reset, "layout", side_effect=RuntimeError("not Eitr's layout")), \
+                patch.object(guard.os, "geteuid", return_value=0), \
+                patch.object(guard.sys, "argv", ["eitr-boot-guard", "arm", "7", str(self.archive)]), \
+                patch.object(guard.sys, "stderr", stderr):
+            code = guard.main()
+        self.assertNotEqual(code, 0)
+        self.assertEqual(code, getattr(guard, "UNSUPPORTED_EXIT", 3))
+        self.assertFalse(guard.ARMED.exists())
+        self.assertIn("manual recovery", stderr.getvalue().lower())
+
+        with patch.object(guard.os, "geteuid", return_value=0), \
+                patch.object(guard.sys, "argv", ["eitr-boot-guard", "arm", "7", str(self.archive)]):
+            self.assertEqual(guard.main(), 0)
+        self.assertTrue(guard.ARMED.exists())
 
     def test_two_failed_starts_are_tolerated_and_the_third_restores(self):
         guard.arm("7", str(self.archive))

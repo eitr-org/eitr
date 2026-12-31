@@ -1159,7 +1159,8 @@
       "quickshell/desktop-bar/panels/ControlCenterWindowInfo.qml"
     ],
     "Could not save game": [
-      "quickshell/games/GameSidebar.qml"
+      "quickshell/games/GameSidebar.qml",
+      "quickshell/games/GamesView.qml"
     ],
     "Could not save recording settings": [
       "quickshell/desktop-bar/panels/ObsMenu.qml"
@@ -9456,6 +9457,12 @@
     ],
     "Blue": [
       "walker/scripts/actions/style/own.py"
+    ],
+    "Boot guard skipped: this disk layout uses manual recovery.": [
+      "distro/system/boot-guard.py"
+    ],
+    "Boot guard skipped: this layout uses manual recovery. Continuing System Update without automatic rollback.": [
+      "distro/system/eitr-system.py"
     ],
     "Boot image {image} is missing the Plymouth hook or Eitr theme": [
       "distro/archinstall/install_boot.py"

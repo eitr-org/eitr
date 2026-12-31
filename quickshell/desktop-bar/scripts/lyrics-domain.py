@@ -76,8 +76,9 @@ class LyricsDomain:
                 results = self.http('search', dict(track_name=title, artist_name=artist) if artist else dict(q=title), deadline) or []
                 candidates = [entry for entry in results if isinstance(entry, dict) and (entry.get('syncedLyrics') or entry.get('plainLyrics'))]
                 if duration:
+                    candidates = [entry for entry in candidates if abs(float(entry.get('duration') or 0) - duration) <= 5]
                     candidates.sort(key=lambda entry: (not entry.get('syncedLyrics'), abs(float(entry.get('duration') or 0) - duration)))
-                found = candidates[0] if candidates and (not duration or abs(float(candidates[0].get('duration') or 0) - duration) <= 5) else None
+                found = candidates[0] if candidates else None
         except (OSError, ValueError, TimeoutError):
             return dict(synced='', plain='', error='unavailable')
         result = dict(synced=str((found or {}).get('syncedLyrics') or ''), plain=str((found or {}).get('plainLyrics') or ''))

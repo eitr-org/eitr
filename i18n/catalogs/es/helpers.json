@@ -2077,5 +2077,7 @@
   "Shared folder": "Carpeta compartida",
   "Windows can open, change and delete everything in this folder; it appears as the Windows drive in File Explorer.": "Windows puede abrir, cambiar y borrar todo lo que hay en esta carpeta; aparece como la unidad Windows en el Explorador de archivos.",
   "{path} exists and is not a folder; move it so Eitr can create the shared folder.": "{path} existe y no es una carpeta; muévelo para que Eitr pueda crear la carpeta compartida.",
-  "{path} is a link; Windows would get whatever it points to. Replace it with a real folder.": "{path} es un enlace; Windows recibiría aquello a lo que apunta. Sustitúyelo por una carpeta real."
+  "{path} is a link; Windows would get whatever it points to. Replace it with a real folder.": "{path} es un enlace; Windows recibiría aquello a lo que apunta. Sustitúyelo por una carpeta real.",
+  "Boot guard skipped: this disk layout uses manual recovery.": "Protección de arranque omitida: este diseño de disco usa recuperación manual.",
+  "Boot guard skipped: this layout uses manual recovery. Continuing System Update without automatic rollback.": "Protección de arranque omitida: este diseño usa recuperación manual. La actualización del sistema continúa sin reversión automática."
 }

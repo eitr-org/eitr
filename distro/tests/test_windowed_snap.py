@@ -210,3 +210,60 @@ class SnapTests(unittest.TestCase):
         ''')
         self.assertEqual(messages[1], [])
         self.assertEqual(messages[-1], [])
+
+    def test_holder_revalidation_and_invalidation(self):
+        # 1. Holder moves away before release: release re-resolves current geometry and takes full half.
+        messages = self.session('''
+        active=second; actions.snap.key("Left")
+        assert(second.at.x==-780 and second.size.y==900)
+        motion(-800,700)
+        second.at={x=-300,y=300}; second.size={x=300,y=200}
+        motion(-800,700,true)
+        assert(second.at.x==-300 and second.size.x==300 and second.size.y==200)
+        assert(first.at.x==-780 and first.at.y==80 and first.size.x==375 and first.size.y==900)
+        ''', 'snap=true,snapLayouts=true,snapAssist=false')
+        self.assertEqual(messages[0][:3], [8, [20, 520, 375, 460], 0])
+
+        # 2. Holder closes mid-drag: cached holder is invalidated, preview and drop use full half.
+        messages = self.session('''
+        active=second; actions.snap.key("Left")
+        motion(-800,700)
+        second.mapped=false
+        events["window.close"](second)
+        motion(-800,700)
+        motion(-800,700,true)
+        assert(second.size.y==900)
+        assert(first.at.x==-780 and first.at.y==80 and first.size.x==375 and first.size.y==900)
+        ''', 'snap=true,snapLayouts=true,snapAssist=false')
+        self.assertEqual(messages[0][:3], [8, [20, 520, 375, 460], 0])
+        self.assertEqual(messages[1][:3], [8, [20, 50, 375, 930], 0])
+
+        # 3. Workspace changes mid-drag: cached holder from old workspace is invalidated and untouched.
+        setup = HARNESS.split('local actions=reload')[0].replace(
+            "exceptions={2}", "exceptions={2,4}").replace(
+            "buttons='mac'", "snap=true,snapLayouts=true,snapAssist=false,buttons='mac'")
+        messages = self.run_lua(setup + '''
+        local pointer = {x=-800,y=300}
+        monitor.id=8; monitor.active_workspace={id=2}
+        hl.get_config=function(name) return name=="general.gaps_out" and 10 or 5 end
+        hl.get_monitor_at_cursor=function() return monitor end
+        hl.get_cursor_pos=function() return pointer end
+        hl.plugin.hyprbars.snap_watch=function() return true end
+        hl.plugin.hyprbars.snap_overlay=print
+        hl.plugin.hyprbars.snap_rebase=function() end
+        local actions=reload(true,true)
+        active=second; actions.snap.key("Left")
+        local function motion(x,y,ended)
+            pointer={x=x,y=y}
+            events["eitr.drag"](first,ended or false)
+        end
+        motion(-800,700)
+        monitor.active_workspace={id=4}
+        events["workspace.active"]({id=4})
+        motion(-800,700)
+        motion(-800,700,true)
+        assert(second.workspace.id==2 and second.at.x==-780 and second.at.y==80 and second.size.y==900)
+        assert(first.workspace.id==4 and first.at.x==-780 and first.at.y==80 and first.size.x==375 and first.size.y==900)
+        ''')
+        self.assertEqual(messages[0][:3], [8, [20, 520, 375, 460], 0])
+        self.assertEqual(messages[1][:3], [8, [20, 50, 375, 930], 0])

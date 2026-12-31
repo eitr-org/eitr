@@ -175,6 +175,36 @@ class SnapshotRecordTests(unittest.TestCase):
                 system.snapshot_arm()
         self.assertFalse(json.loads(pending.read_text()).get("armed"))
 
+    def test_package_hook_continues_without_arming_on_unsupported_layout(self):
+        guard_spec = importlib.util.spec_from_file_location("eitr_boot_guard_check", ROOT / "system/boot-guard.py")
+        guard_mod = importlib.util.module_from_spec(guard_spec)
+        guard_spec.loader.exec_module(guard_mod)
+        pending = self.state / "pending-upgrade.json"
+        pending.write_text('{"snapshot":"7","transaction":"token","ready":true,"boot":""}')
+        stderr = io.StringIO()
+
+        def run_real_guard_cli(args, **_):
+            with patch.object(guard_mod, "factory_reset") as factory, \
+                    patch.object(guard_mod.os, "geteuid", return_value=0), \
+                    patch.object(guard_mod.sys, "argv", ["eitr-boot-guard", *args[1:]]), \
+                    patch.object(guard_mod.sys, "stderr", io.StringIO()):
+                factory.return_value.ResetError = RuntimeError
+                factory.return_value.layout.side_effect = RuntimeError("custom layout")
+                rc = guard_mod.main()
+            if rc != 0:
+                raise system.subprocess.CalledProcessError(rc, args)
+
+        with system.eitr_root_lock.held(self.state / "system-update.lock"), \
+                patch.object(system, "run", side_effect=run_real_guard_cli) as calls, \
+                patch.object(system.sys, "stderr", stderr):
+            system.snapshot_arm()
+            system.snapshot_arm()
+        data = json.loads(pending.read_text())
+        self.assertFalse(data.get("armed"))
+        self.assertEqual(data.get("boot_guard"), "unsupported")
+        self.assertEqual(calls.call_count, 1)
+        self.assertIn("manual recovery", stderr.getvalue().lower())
+
     def test_failed_boot_archive_creates_no_snapshot(self):
         with patch.object(system, "snapshot_supported"), \
                 patch.object(system, "separate_boot_mounts", return_value=["/boot"]), \

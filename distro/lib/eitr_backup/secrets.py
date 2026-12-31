@@ -11,21 +11,57 @@ import subprocess
 from eitr_backup import BackupError
 from eitr_backup.catalog import FileEntry, SECRET_CATEGORY_IDS
 from eitr_backup.exclusions import (
-    CLOUD_SKIPPED_CACHES,
-    GPG_ARCHIVE_REL,
-    IWD_SUFFIXES,
-    NM_SUFFIXES,
-    is_excluded_dir_name,
-    is_excluded_file_name,
-    is_skipped_cloud_cache,
-    validate_secret_archive_member,
-    validate_wifi_profile_name,
+    CLOUD_SKIPPED_CACHES, GPG_ARCHIVE_REL, IWD_SUFFIXES, NM_SUFFIXES, is_excluded_dir_name,
+    is_excluded_file_name, is_skipped_cloud_cache, validate_secret_archive_member, validate_wifi_profile_name,
 )
 from eitr_i18n import tr
 from eitr_paths import config
 
 NETWORK_HELPER = Path("/usr/lib/eitr/eitr-network")
 MAX_WIFI_PROFILE_BYTES = 131072
+PRIVATE_DIRS = (
+    ".ssh", ".gnupg", ".aws", ".azure", ".kube",
+    ".config/gcloud", ".config/eitr/git-accounts", ".config/eitr/cloud-accounts",
+)
+
+
+def mkdir_private(directory, *, stop_at=None):
+    missing, current = [], directory
+    while not current.exists():
+        missing.append(current)
+        if current == stop_at or current == current.parent:
+            break
+        current = current.parent
+    for path in reversed(missing):
+        path.mkdir(mode=0o700, exist_ok=True)
+
+
+def ensure_private_parents(directory, root):
+    current = root
+    for part in directory.relative_to(root).parts:
+        current = current / part
+        if not current.exists():
+            rel_posix = current.relative_to(root).as_posix()
+            private = any(rel_posix == prefix or rel_posix.startswith(prefix + "/") for prefix in PRIVATE_DIRS)
+            current.mkdir(mode=0o700 if private else 0o777)
+
+
+def copy_to_private_fd(src_path, dst_path, *, sync=False, preserve_times=False):
+    with src_path.open("rb") as src:
+        fd = os.open(dst_path, os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW, 0o600)
+        try:
+            dst = os.fdopen(fd, "wb")
+        except BaseException:
+            os.close(fd)
+            raise
+        with dst:
+            shutil.copyfileobj(src, dst)
+            if sync:
+                dst.flush()
+                os.fsync(dst.fileno())
+    if preserve_times:
+        st = src_path.stat()
+        os.utime(dst_path, ns=(st.st_atime_ns, st.st_mtime_ns))
 
 
 def _within_home(path, home, *, require_file=True):
@@ -246,7 +282,15 @@ def rewrite_staged_git_paths(secret_home_files, manifest, target_home):
             try:
                 text = item.staged_path.read_text(encoding="utf-8")
                 if source_home in text:
-                    item.staged_path.write_text(text.replace(source_home, target_str), encoding="utf-8")
+                    tmp = item.staged_path.with_name(f".{item.staged_path.name}.rewrite.tmp")
+                    fd = os.open(tmp, os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW, 0o600)
+                    try:
+                        with os.fdopen(fd, "w", encoding="utf-8") as handle:
+                            handle.write(text.replace(source_home, target_str))
+                        os.replace(tmp, item.staged_path)
+                    except BaseException:
+                        tmp.unlink(missing_ok=True)
+                        raise
             except (OSError, UnicodeDecodeError):
                 continue
 
@@ -258,7 +302,7 @@ def restored_file_mode(item):
 
 
 def apply_restored_permissions(home, staged_files, save_mode):
-    for rel_dir in (".ssh", ".gnupg", ".aws", ".azure", ".kube", ".config/gcloud", ".config/eitr/git-accounts", ".config/eitr/cloud-accounts"):
+    for rel_dir in PRIVATE_DIRS:
         directory = home / rel_dir
         if any(directory in (home / item.home_rel).parents for item in staged_files):
             mode = stat.S_IMODE(directory.stat().st_mode)
@@ -295,9 +339,8 @@ def stage_gpg_secret_keys(gpg_files, home, scratch):
     gnupg_dir.mkdir(mode=0o700)
     for child, home_rel in _iter_gnupg_files(existing, home):
         dest = scratch / home_rel
-        dest.parent.mkdir(parents=True, exist_ok=True, mode=0o700)
-        shutil.copy2(child, dest)
-        os.chmod(dest, 0o600)
+        mkdir_private(dest.parent, stop_at=gnupg_dir)
+        copy_to_private_fd(child, dest, preserve_times=True)
     gpg_bin = shutil.which("gpg")
     if not gpg_bin:
         raise BackupError(tr("gpg is required to import GPG secret keys."))

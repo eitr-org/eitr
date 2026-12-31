@@ -2077,5 +2077,7 @@
   "Shared folder": "공유 폴더",
   "Windows can open, change and delete everything in this folder; it appears as the Windows drive in File Explorer.": "Windows는 이 폴더의 모든 항목을 열고 바꾸고 지울 수 있으며, 파일 탐색기에서 Windows 드라이브로 표시됩니다.",
   "{path} exists and is not a folder; move it so Eitr can create the shared folder.": "{path}은(는) 폴더가 아닙니다. Eitr가 공유 폴더를 만들 수 있도록 옮기세요.",
-  "{path} is a link; Windows would get whatever it points to. Replace it with a real folder.": "{path}은(는) 링크입니다. Windows가 링크 대상에 접근하게 됩니다. 실제 폴더로 바꾸세요."
+  "{path} is a link; Windows would get whatever it points to. Replace it with a real folder.": "{path}은(는) 링크입니다. Windows가 링크 대상에 접근하게 됩니다. 실제 폴더로 바꾸세요.",
+  "Boot guard skipped: this disk layout uses manual recovery.": "부팅 보호를 건너뛰었습니다: 이 디스크 구성은 수동 복구를 사용합니다.",
+  "Boot guard skipped: this layout uses manual recovery. Continuing System Update without automatic rollback.": "부팅 보호를 건너뛰었습니다: 이 구성은 수동 복구를 사용합니다. 자동 롤백 없이 시스템 업데이트를 계속합니다."
 }

@@ -975,6 +975,89 @@ with patch.object(net.os, "geteuid", return_value=0), patch.object(net.os, "chow
         self.assertEqual([x.home_rel for x in gpg], [".gnupg/gpg-secret-keys.asc"])
         self.assertEqual([x.category for x in wifi], ["wifi_networks"])
 
+    def test_atomic_write_restore_and_gpg_staging_keep_temp_files_and_private_dirs_locked_down(self):
+        from eitr_backup import restore
+        from eitr_backup.archive import StagedFile
+        from eitr_backup.secrets import stage_gpg_secret_keys
+
+        home = self.root / "secure-home"
+        home.mkdir()
+        staged_key = self.root / "staged-key"
+        staged_key.write_text("PRIVATE-KEY-DATA", encoding="utf-8")
+        os.chmod(staged_key, 0o644)
+        staged_script = self.root / "staged-script"
+        staged_script.write_text("#!/bin/sh\necho ok\n", encoding="utf-8")
+        os.chmod(staged_script, 0o755)
+
+        seen_modes = []
+        seen_dir_modes = []
+        checked_dir = [None]
+        real_copyfileobj = shutil.copyfileobj
+
+        def spy_copy(src, dst, *args, **kwargs):
+            seen_modes.append(stat.S_IMODE(os.fstat(dst.fileno()).st_mode))
+            if checked_dir[0] is not None:
+                seen_dir_modes.append(stat.S_IMODE(checked_dir[0].stat().st_mode))
+            return real_copyfileobj(src, dst, *args, **kwargs)
+
+        # 1. _atomic_write_from_stage on a secret in a brand-new private nested directory.
+        secret_item = StagedFile(".config/eitr/git-accounts/generations/rev1/a.gitconfig", "git_accounts", 0o600, False, None, staged_key, secret=True)
+        secret_target = home / secret_item.home_rel
+        checked_dir[0] = secret_target.parent
+        with patch("shutil.copyfileobj", side_effect=spy_copy):
+            restore._atomic_write_from_stage(secret_item, secret_target)
+        self.assertEqual(seen_modes, [0o600])
+        self.assertEqual(seen_dir_modes, [0o700])
+        self.assertEqual(stat.S_IMODE((home / ".config/eitr/git-accounts").stat().st_mode), 0o700)
+        self.assertEqual(stat.S_IMODE((home / ".config/eitr/git-accounts/generations/rev1").stat().st_mode), 0o700)
+        self.assertEqual(stat.S_IMODE(secret_target.stat().st_mode), 0o600)
+
+        # 2. _atomic_write_from_stage on a non-secret executable: temp is 0600 during copy, 0755 final.
+        seen_modes.clear()
+        seen_dir_modes.clear()
+        script_item = StagedFile("Projects/run.sh", "personal_folders", 0o755, False, None, staged_script, secret=False)
+        script_target = home / script_item.home_rel
+        checked_dir[0] = None
+        with patch("shutil.copyfileobj", side_effect=spy_copy):
+            restore._atomic_write_from_stage(script_item, script_target)
+        self.assertEqual(seen_modes, [0o600])
+        self.assertEqual(stat.S_IMODE(script_target.stat().st_mode), 0o755)
+
+        # 3. _atomic_restore_file on an undo copy into a missing private directory.
+        seen_modes.clear()
+        seen_dir_modes.clear()
+        undo_target = home / ".ssh/id_ed25519"
+        checked_dir[0] = undo_target.parent
+        with patch("shutil.copyfileobj", side_effect=spy_copy):
+            restore._atomic_restore_file(staged_key, undo_target, False, None, 0o600, home=home)
+        self.assertEqual(seen_modes, [0o600])
+        self.assertEqual(seen_dir_modes, [0o700])
+        self.assertEqual(stat.S_IMODE((home / ".ssh").stat().st_mode), 0o700)
+        self.assertEqual(stat.S_IMODE(undo_target.stat().st_mode), 0o600)
+
+        # 4. stage_gpg_secret_keys copies existing keys through 0600 descriptors into 0700 subdirs.
+        (home / ".gnupg/private-keys-v1.d").mkdir(parents=True, mode=0o700)
+        existing_key = home / ".gnupg/private-keys-v1.d/existing.key"
+        existing_key.write_text("EXISTING-KEY", encoding="utf-8")
+        os.chmod(existing_key, 0o644)
+        staged_asc = self.root / "keys.asc"
+        staged_asc.write_text("-----BEGIN PGP PRIVATE KEY BLOCK-----\nKEY\n-----END PGP PRIVATE KEY BLOCK-----\n", encoding="utf-8")
+        gpg_item = StagedFile(".gnupg/gpg-secret-keys.asc", "git_accounts", 0o600, False, None, staged_asc, secret=True)
+        scratch = self.root / "gpg-scratch"
+        scratch.mkdir(mode=0o700)
+        seen_modes.clear()
+        seen_dir_modes.clear()
+        checked_dir[0] = scratch / ".gnupg/private-keys-v1.d"
+        fake_gpg = self.bin_dir / "gpg-noop"
+        _write_exe(fake_gpg, "#!/usr/bin/env python3\nimport sys\nsys.exit(0)\n")
+        with patch("shutil.copyfileobj", side_effect=spy_copy), \
+                patch("shutil.which", side_effect=lambda name: str(fake_gpg) if name == "gpg" else None):
+            stage_gpg_secret_keys([gpg_item], home, scratch)
+        self.assertEqual(seen_modes, [0o600])
+        self.assertEqual(seen_dir_modes, [0o700])
+        self.assertEqual(stat.S_IMODE((scratch / ".gnupg/private-keys-v1.d").stat().st_mode), 0o700)
+        self.assertEqual(stat.S_IMODE((scratch / ".gnupg/private-keys-v1.d/existing.key").stat().st_mode), 0o600)
+
 
 def _fd_open(fd):
     try:

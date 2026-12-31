@@ -189,8 +189,8 @@ return function(geometry, settings, title, api)
             state.open, state.zone = false, nil
             return dismiss()
         end
-        if monitor.id ~= state.output then
-            state.output, state.plan, state.open, state.holders = monitor.id, plan(monitor), false, nil
+        if monitor.id ~= state.output or workspace.id ~= state.workspace then
+            state.output, state.workspace, state.plan, state.open, state.holders = monitor.id, workspace.id, plan(monitor), false, nil
         end
         local layout = state.plan
         if not layout then return dismiss() end
@@ -198,11 +198,15 @@ return function(geometry, settings, title, api)
         local holder
         if (choice == 1 or choice == 4) and layout.zones[1] and layout.zones[4] then
             local side = choice == 1 and index or (index - 1) % 2 + 1
-            state.holders = state.holders or {}
-            if state.holders[side] == nil then
-                state.holders[side] = occupant(window, monitor, workspace.id, layout.zones[1][side]) or false
+            if ended then
+                holder = occupant(window, monitor, workspace.id, layout.zones[1][side])
+            else
+                state.holders = state.holders or {}
+                if state.holders[side] == nil then
+                    state.holders[side] = occupant(window, monitor, workspace.id, layout.zones[1][side]) or false
+                end
+                holder = state.holders[side] or nil
             end
-            holder = state.holders[side] or nil
             if holder and choice == 1 then
                 local half = layout.zones[1][side]
                 choice, index = 4, side + (pointer.y - monitor.y >= half[2] + half[4] / 2 and 2 or 0)
@@ -232,15 +236,29 @@ return function(geometry, settings, title, api)
         end
     end)
     hl.on("window.close", function(window)
-        if drag and drag.address == window.address then drag = nil; dismiss() end
+        if drag and drag.address == window.address then
+            drag = nil
+            dismiss()
+        elseif drag and drag.holders then
+            for side, holder in pairs(drag.holders) do
+                if holder and holder.address == window.address then
+                    drag.holders[side] = nil
+                    drag.zone = nil
+                end
+            end
+        end
         if assist and assist.placed[window.address] then dismiss() end
     end)
     local function reset()
         drag = nil
         dismiss()
     end
-    hl.on("workspace.active", function() if assist then dismiss() end end)
-    hl.on("workspace.special_active", function() if assist then dismiss() end end)
+    local function invalidate_holders()
+        if drag then drag.holders, drag.workspace, drag.zone = nil, nil, nil end
+        if assist then dismiss() end
+    end
+    hl.on("workspace.active", invalidate_holders)
+    hl.on("workspace.special_active", invalidate_holders)
     hl.on("monitor.layout_changed", reset)
     hl.on("config.unload", reset)
     return {key = key, choose = choose}
