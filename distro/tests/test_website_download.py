@@ -32,6 +32,19 @@ class WebsiteDownloadTests(unittest.TestCase):
         self.assertEqual(download["checksum_url"], download["url"] + ".sha256")
         self.assertRegex(download["sha256"], r"^[0-9a-f]{64}$")
 
+    def test_every_published_iso_has_its_release_date(self):
+        # The releases feed (website/src/pages/releases.xml.ts) dates each item from
+        # this list; publishing an ISO adds its date in the download.json commit.
+        dates = json.loads((ROOT / "website/src/data/release-dates.json").read_text())
+        download = json.loads((ROOT / "website/src/data/download.json").read_text())
+        self.assertIn(download["version"], dates, "add the published ISO's date to release-dates.json")
+        versions = releases()
+        for version, date in dates.items():
+            self.assertIn(version, versions)
+            self.assertRegex(date, r"^\d{4}-\d{2}-\d{2}$")
+        ordered = sorted(dates, key=versions.index)
+        self.assertEqual([dates[version] for version in ordered], sorted(dates.values()))
+
     def test_a_release_tag_offers_its_own_iso(self):
         current = json.loads((ROOT / "distro/release.json").read_text())["version"]
         previous = releases()[releases().index(current) - 1]

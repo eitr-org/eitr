@@ -91,6 +91,7 @@ const futhark = "ᚠᚢᚦᚨᚱᚲᚷᚹ ᚺᚾᛁᛃᛇᛈᛉᛊ ᛏᛒᛖᛗ�
     <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
     {languageCodes.filter(locale => hasLocalizedPage(path) || locale === 'en').map(locale => <link rel="alternate" hreflang={htmlLanguage(locale)} href={new URL(localizedPath(path, locale), Astro.site)} />)}
     <link rel="alternate" hreflang="x-default" href={new URL(path, Astro.site)} />
+    <link rel="alternate" type="application/rss+xml" title="Eitr Linux releases" href={new URL('/releases.xml', Astro.site)} />
     <title>{title}</title>
     {!noindex && <script type="application/ld+json" set:html={JSON.stringify(structuredData).replaceAll("<", "\\u003c")} />}
   </head>

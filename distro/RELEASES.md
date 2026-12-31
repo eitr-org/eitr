@@ -328,7 +328,9 @@ The PKGBUILD's `epoch=1` keeps these above the earlier date-only versions.
 To start a release, change `version`, `stage` and `codename` in
 `distro/release.json` in one commit, rebuild the package and the ISO, upload it
 (Downloads below), then tag the commit that updates
-`website/src/data/download.json` as `v<version>`. Until that commit, the site
+`website/src/data/download.json` and adds the release's date to
+`website/src/data/release-dates.json` as `v<version>`. That date list feeds
+`https://eitr.info/releases.xml`, the RSS feed trackers such as DistroWatch can follow. Until that commit, the site
 still offers the previous ISO; CI accepts that on ordinary commits but not on a
 release tag.
 

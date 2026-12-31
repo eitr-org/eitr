@@ -6,6 +6,7 @@ const executablePath=process.env.EITR_BROWSER_EXECUTABLE || ['/Applications/Goog
 if(!executablePath) throw new Error('Set EITR_BROWSER_EXECUTABLE to Chrome/Chromium.');
 const site=process.env.EITR_SITE_URL || 'http://127.0.0.1:4321/';
 const handbook=JSON.parse(readFileSync(new URL('../../quickshell/desktop-bar/handbook/catalog.json',import.meta.url),'utf8')).chapters;
+const download=JSON.parse(readFileSync(new URL('../src/data/download.json',import.meta.url),'utf8'));
 const englishPaths=[...readdirSync(new URL('../src/pages/',import.meta.url))
  .filter(name=>name.endsWith('.astro') && name!=='intro.astro')
  .map(name=>name==='index.astro'?'/':`/${name.slice(0,-6)}/`), ...handbook.map(chapter=>`/guide/${chapter.id}/`)].sort();
@@ -32,6 +33,19 @@ try {
  },xml);
  assert.deepEqual(urls.map(url=>new URL(url).pathname).sort(),publicPaths);
  assert.ok(urls.every(url=>new URL(url).origin==='https://eitr.info'));
+ const feedResponse=await page.request.get(new URL('/releases.xml',site).href);
+ assert.equal(feedResponse.status(),200);
+ assert.match(feedResponse.headers()['content-type'],/xml/);
+ const feed=await parser.evaluate(xml=>{
+  const doc=new DOMParser().parseFromString(xml,'application/xml');
+  if(doc.querySelector('parsererror')) throw new Error('Invalid releases feed XML');
+  return [...doc.querySelectorAll('item')].map(item=>({title:item.querySelector('title').textContent,guid:item.querySelector('guid').textContent,date:item.querySelector('pubDate').textContent,description:item.querySelector('description').textContent}));
+ },await feedResponse.text());
+ assert.ok(feed.length>0);
+ assert.equal(feed[0].guid,`eitr-${download.version}`);
+ assert.ok(feed[0].description.includes(download.url));
+ assert.equal(new Set(feed.map(item=>item.guid)).size,feed.length);
+ assert.ok(feed.every(item=>!Number.isNaN(Date.parse(item.date))));
  const robots=await page.request.get(new URL('/robots.txt',site).href);
  assert.equal(robots.status(),200);
  const rules=await robots.text();

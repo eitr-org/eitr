@@ -105,7 +105,8 @@ The website uses a dark Norse "Blood & Iron" presentation (black-iron surfaces,
 bone text, blood-crimson and tarnished-gold accents) with serif/runic
 typography. Motion respects reduced-motion preferences. Keep installation claims
 consistent with the canonical distro guides; the download button reads
-`src/data/download.json`.
+`src/data/download.json`. `/releases.xml` is an RSS feed of published releases: the
+roadmap's rows for the versions dated in `src/data/release-dates.json`, newest first.
 
 The layout, copy, illustrations, colors, and assets here are Eitr's own.
 

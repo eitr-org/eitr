@@ -66,7 +66,7 @@ class WebsiteTranslations(unittest.TestCase):
                 self.assertEqual(len(document.attributes('h1')), 1, path)
                 self.assertEqual(document.attributes('link', rel='canonical')[0]['href'], f'https://eitr.info{path}')
                 self.assertGreater(len(document.attributes('meta', name='description')[0]['content']), 40, path)
-                alternates = {attributes['hreflang']: attributes['href'] for attributes in document.attributes('link', rel='alternate')}
+                alternates = {attributes['hreflang']: attributes['href'] for attributes in document.attributes('link', rel='alternate') if 'hreflang' in attributes}
                 expected = {HTML_LANGUAGE.get(locale, locale): f'https://eitr.info/{"" if locale == "en" else locale + "/"}{page}' for locale in LANGUAGES}
                 expected['x-default'] = f'https://eitr.info/{page}'
                 self.assertEqual(alternates, expected, path)
