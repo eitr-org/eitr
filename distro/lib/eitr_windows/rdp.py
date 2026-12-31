@@ -174,6 +174,16 @@ def launch_install_terminal(popen=subprocess.Popen, which=shutil.which):
     return True
 
 
+def rdp_certificate_path():
+    """FreeRDP's trust-on-first-use copy of this Windows' certificate."""
+    return config_path(f"freerdp/server/{RDP_HOST}_{RDP_PORT}.pem")
+
+
+def forget_rdp_certificate():
+    """A new Windows has a new certificate; forgetting the old one avoids FreeRDP's "has changed" warning."""
+    rdp_certificate_path().unlink(missing_ok=True)
+
+
 def open_viewer(url, popen=subprocess.Popen):
     """Show the VM's screen in the default browser: the container serves it while it installs."""
     popen(app_command(["xdg-open", url]), stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL,

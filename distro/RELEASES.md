@@ -7,7 +7,9 @@ at the next boot.
 
 A Windows installation is easy to follow: setup opens it in the browser when it finishes,
 the Windows window and Settings > Windows VM show its progress with a Watch Installation
-button, and opening Windows before it is ready shows the installation instead.
+button, and opening Windows before it is ready shows the installation instead. Removing or
+reinstalling Windows forgets the old Windows' RDP certificate, so the new one no longer
+triggers FreeRDP's "certificate has changed" warning.
 
 A connected cable now carries traffic before WiFi with the default iwd backend too, and
 every bar layout shows a plug and "Ethernet" while it does; unplugging returns to WiFi.

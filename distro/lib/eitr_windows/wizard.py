@@ -30,7 +30,7 @@ from .config import (
     write_installation,
     write_private,
 )
-from .rdp import open_viewer_when_ready
+from .rdp import forget_rdp_certificate, open_viewer_when_ready
 from .preflight import core_choices, ram_choices, run_preflight
 from .runtime import compose_command, container_state, disable_idle_timer, enable_idle_timer, notify
 
@@ -155,6 +155,7 @@ def apply_install(answers, base=None, runner=subprocess.run, notifier=notify):
         "idle_minutes": DEFAULT_IDLE_MINUTES,
     }
     saved = write_installation(settings, password, root)
+    forget_rdp_certificate()
     write_private(installing_marker(root), "installing\n")
 
     result = runner(compose_command(["up", "-d"], root), capture_output=True, text=True, timeout=300)
@@ -248,5 +249,6 @@ def run_remove(base=None, runner=subprocess.run, confirm_fn=confirm, prompt_fn=r
     remove_all_app_launchers()
     if root.exists():
         shutil.rmtree(root)
+    forget_rdp_certificate()
     print(tr("Windows was removed. Your shared folder ({shared}) was kept.", shared=shared))
     return 0

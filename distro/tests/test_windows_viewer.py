@@ -1,7 +1,9 @@
-"""Following a Windows installation: the browser viewer, `eitr-windows watch` and Open while installing."""
+"""Following a Windows installation (the browser viewer, `eitr-windows watch`, Open while installing) and
+forgetting the old Windows' RDP certificate when Windows is removed or set up again."""
 import contextlib
 import io
 from pathlib import Path
+import subprocess
 import sys
 import unittest
 from unittest.mock import Mock, patch
@@ -86,6 +88,25 @@ class WindowsViewerTests(unittest.TestCase):
             )
         self.assertEqual(code, 130)
         viewer.assert_not_called()
+
+    def test_remove_forgets_only_this_windows_certificate(self):
+        certificate = rdp.rdp_certificate_path()
+        other = certificate.with_name("192.168.1.20_3389.pem")
+        certificate.parent.mkdir(parents=True, exist_ok=True)
+        certificate.write_text("old windows\n")
+        other.write_text("another server\n")
+        base = Path.home() / "windows"
+        config.write_private(config.config_path(base), '{"version": 1, "shared_dir": "' + str(Path.home() / "Windows") + '"}')
+        config.write_private(config.compose_path(base), "compose\n")
+        with patch.object(wizard, "disable_idle_timer"), patch.object(wizard, "show_launcher"), \
+                patch("eitr_windows.launchers.remove_all_app_launchers"), contextlib.redirect_stdout(io.StringIO()):
+            code = wizard.run_remove(base=base, runner=lambda args, **kwargs: subprocess.CompletedProcess(args, 0),
+                                     confirm_fn=lambda question: True,
+                                     prompt_fn=lambda prompt: wizard.REMOVE_CONFIRMATION)
+        self.assertEqual(code, 0)
+        self.assertFalse(certificate.exists())
+        self.assertTrue(other.exists())
+        rdp.forget_rdp_certificate()
 
 
 if __name__ == "__main__":
