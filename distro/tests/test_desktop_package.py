@@ -97,7 +97,10 @@ class DesktopPackageTests(unittest.TestCase):
         custom = "[Match]\nType=ether\n\n[Network]\nAddress=192.0.2.10/24\n\n[Link]\nRequiredForOnline=no\n"
         # The network backend switch wrote the same file without its comment.
         switched = "".join(line for line in earlier.splitlines(keepends=True) if not line.startswith("#"))
-        for before, after in ((earlier, shipped), (switched, shipped), (custom, custom)):
+        # The file before it matched real network cards only, which left Docker offline.
+        all_ether = "[Match]\nType=ether\n\n[Network]\nDHCP=yes\n"
+        expected = "".join(line for line in shipped.splitlines(keepends=True) if not line.startswith("#"))
+        for before, after in ((earlier, expected), (switched, expected), (all_ether, expected), (custom, custom), (expected, expected)):
             with tempfile.TemporaryDirectory() as directory:
                 ethernet = Path(directory) / "20-ethernet.network"
                 ethernet.write_text(before)

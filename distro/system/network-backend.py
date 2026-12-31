@@ -26,7 +26,7 @@ MAX_WIFI_STDIN_BYTES = 4 * 1024 * 1024
 UNITS = ("iwd.service", "systemd-networkd.service", "NetworkManager.service", "systemd-resolved.service")
 # The same files distro/network installs on fresh systems; tests keep them equal.
 NETWORKD_FILES = {
-    "20-ethernet.network": "[Match]\nType=ether\n\n[Network]\nDHCP=yes\n",
+    "20-ethernet.network": "[Match]\nType=ether\nName=en* eth*\n\n[Network]\nDHCP=yes\n",
     "20-wifi.network": "[Match]\nType=wlan\n\n[Network]\nDHCP=yes\n",
 }
 FILES = ("NetworkManager/conf.d/99-eitr.conf", "iwd/main.conf",

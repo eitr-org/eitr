@@ -43,11 +43,15 @@ post_upgrade() {
       sed -i 's/^Current=.*/Current=desktop-lockscreen-eitr/' "$sddm_config"
     fi
   fi
-  # Ethernet counts for network-online again (the wait-online drop-in waits for
-  # any one link); only an unchanged copy of the earlier file is replaced.
+  # The Ethernet file matches real network cards only, so Docker's and libvirt's
+  # virtual links stay on their bridges (containers had no internet), and Ethernet
+  # counts for network-online. Only an unchanged copy of an earlier file is replaced.
   local ethernet=/etc/systemd/network/20-ethernet.network
-  if [[ -f $ethernet && $(grep -v '^#' "$ethernet") == $'[Match]\nType=ether\n\n[Network]\nDHCP=yes\n\n[Link]\nRequiredForOnline=no' ]]; then
-    printf '[Match]\nType=ether\n\n[Network]\nDHCP=yes\n' > "$ethernet"
+  if [[ -f $ethernet ]]; then
+    case $(grep -v '^#' "$ethernet") in
+      $'[Match]\nType=ether\n\n[Network]\nDHCP=yes' | $'[Match]\nType=ether\n\n[Network]\nDHCP=yes\n\n[Link]\nRequiredForOnline=no')
+        printf '[Match]\nType=ether\nName=en* eth*\n\n[Network]\nDHCP=yes\n' > "$ethernet" ;;
+    esac
   fi
   # Colour and the Pac-Man progress bar, once: a later removal by hand is kept.
   local pacman_conf=/etc/pacman.conf candy_marker=/var/lib/eitr/pacman-candy

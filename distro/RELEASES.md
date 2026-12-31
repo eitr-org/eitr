@@ -1,5 +1,10 @@
 # Releases
 
+Docker containers reach the internet again with the default iwd backend: the Ethernet
+network file now matches real network cards only, so Docker's virtual links stay on their
+bridge. This is what kept the Windows VM from downloading Windows. Updated systems apply it
+at the next boot.
+
 A connected cable now carries traffic before WiFi with the default iwd backend too, and
 every bar layout shows a plug and "Ethernet" while it does; unplugging returns to WiFi.
 

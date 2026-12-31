@@ -1,5 +1,8 @@
 [Match]
 Type=ether
+# Real network cards only: Docker, libvirt and VPN virtual links are also of type
+# ether, and claiming them keeps them off their bridges and offline.
+Name=en* eth*
 
 [Network]
 DHCP=yes
