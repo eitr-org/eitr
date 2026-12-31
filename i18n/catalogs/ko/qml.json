@@ -1481,5 +1481,6 @@
   "Windows is stopped. Start Windows to scan for installed programs.": "Windows가 중지되었습니다. 설치된 프로그램을 검색하려면 Windows를 시작하세요.",
   "Windows is unavailable.": "Windows를 사용할 수 없습니다.",
   "Windows virtual machine and apps in your launcher.": "Windows 가상 머신 및 런처의 앱.",
-  "windows vm remoteapp excel word office notepad rdp freerdp apps": "windows vm remoteapp excel word office notepad rdp freerdp 앱"
+  "windows vm remoteapp excel word office notepad rdp freerdp apps": "windows vm remoteapp excel word office notepad rdp freerdp 앱",
+  "Ethernet": "이더넷"
 }

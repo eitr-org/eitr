@@ -1481,5 +1481,6 @@
   "Windows is stopped. Start Windows to scan for installed programs.": "Windows 已停止。请先启动 Windows 再扫描已安装的程序。",
   "Windows is unavailable.": "Windows 不可用。",
   "Windows virtual machine and apps in your launcher.": "Windows 虚拟机及启动器中的应用。",
-  "windows vm remoteapp excel word office notepad rdp freerdp apps": "windows vm remoteapp excel word office notepad rdp freerdp 应用 虚拟机"
+  "windows vm remoteapp excel word office notepad rdp freerdp apps": "windows vm remoteapp excel word office notepad rdp freerdp 应用 虚拟机",
+  "Ethernet": "以太网"
 }

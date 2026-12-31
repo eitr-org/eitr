@@ -6,6 +6,10 @@
 
 `eitr-desktop` 패키지에는 두 백엔드와 root 소유 도우미인 `/usr/lib/eitr/eitr-network`가 모두 포함되어 있습니다. 도우미를 직접 복사하지 말고 패키지를 설치하세요(배포판 README 참조). 이전에 수동으로 설치한 도우미가 있다면 `distro/system/adopt-unowned-files.sh --apply`로 아카이브할 때까지 패키지 설치가 차단됩니다. 사용자가 쓰기 가능한 경로에 있는 도우미는 절대 권한을 승격하여 실행하지 마세요. 도우미를 설치한다고 해서 백엔드가 선택되는 것은 아닙니다.
 
+## WiFi보다 케이블 우선
+
+어느 백엔드에서든 Windows와 macOS처럼 연결된 케이블이 WiFi보다 먼저 트래픽을 전달하고, 케이블을 뽑으면 WiFi가 이어받습니다. NetworkManager는 기본적으로 유선 경로를 먼저 사용합니다(메트릭 100, WiFi 600). iwd에서는 `eitr-desktop`이 같은 메트릭의 systemd-networkd 드롭인(`/usr/lib/systemd/network/20-ethernet.network.d/` 및 `20-wifi.network.d/`)을 함께 제공하며, 다음 부팅부터 `/etc`의 파일을 바꾸지 않고 병합됩니다. 바의 네트워크 아이콘도 같은 규칙을 따라, 케이블이 연결된 동안에는 플러그와 "이더넷"을, 그 외에는 WiFi 막대를 표시합니다.
+
 ## 기업용 WiFi
 
 패널은 사용자 이름, 선택적 익명 ID, 비밀번호, 인증 서버 도메인 및 PEM CA 인증서 경로를 사용하는 PEAP/MSCHAPv2 및 TTLS/PAP를 지원합니다. 이러한 설정은 네트워크 관리자에게 문의하세요. 서버 인증서 유효성 검사는 필수입니다. EAP-TLS/클라이언트 인증서, SIM/AKA 및 기타 고급 방식에는 여전히 외부 프로비저닝이 필요합니다. Impala는 이러한 구성을 위한 선택적 대체 수단으로 유지되므로 일반적인 방법이 지원된다는 이유만으로 제거하지 마세요.

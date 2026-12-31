@@ -1518,7 +1518,8 @@ var qml = {
     "Windows is stopped. Start Windows to scan for installed programs.": "Windows is stopped. Start Windows to scan for installed programs.",
     "Windows is unavailable.": "Windows is unavailable.",
     "Windows virtual machine and apps in your launcher.": "Windows virtual machine and apps in your launcher.",
-    "windows vm remoteapp excel word office notepad rdp freerdp apps": "windows vm remoteapp excel word office notepad rdp freerdp apps"
+    "windows vm remoteapp excel word office notepad rdp freerdp apps": "windows vm remoteapp excel word office notepad rdp freerdp apps",
+    "Ethernet": "Ethernet"
   },
   "pt_BR": {
     "Eitr and Eitr Light are built in. Switch themes before removing your current Store theme.": "Eitr e Eitr Light vêm integrados. Troque de tema antes de remover o tema atual da loja.",
@@ -3003,7 +3004,8 @@ var qml = {
     "Windows is stopped. Start Windows to scan for installed programs.": "O Windows está parado. Inicie o Windows para procurar programas instalados.",
     "Windows is unavailable.": "O Windows não está disponível.",
     "Windows virtual machine and apps in your launcher.": "Máquina virtual do Windows e aplicativos no lançador.",
-    "windows vm remoteapp excel word office notepad rdp freerdp apps": "windows vm remoteapp excel word office notepad rdp freerdp aplicativos programas"
+    "windows vm remoteapp excel word office notepad rdp freerdp apps": "windows vm remoteapp excel word office notepad rdp freerdp aplicativos programas",
+    "Ethernet": "Ethernet"
   },
   "es": {
     "Eitr and Eitr Light are built in. Switch themes before removing your current Store theme.": "Eitr y Eitr Light vienen incluidos. Cambia de tema antes de eliminar el tema actual de la tienda.",
@@ -4488,7 +4490,8 @@ var qml = {
     "Windows is stopped. Start Windows to scan for installed programs.": "Windows está detenido. Inicia Windows para buscar programas instalados.",
     "Windows is unavailable.": "Windows no está disponible.",
     "Windows virtual machine and apps in your launcher.": "Máquina virtual de Windows y aplicaciones en el lanzador.",
-    "windows vm remoteapp excel word office notepad rdp freerdp apps": "windows vm remoteapp excel word office notepad rdp freerdp aplicaciones programas"
+    "windows vm remoteapp excel word office notepad rdp freerdp apps": "windows vm remoteapp excel word office notepad rdp freerdp aplicaciones programas",
+    "Ethernet": "Ethernet"
   },
   "de": {
     "Eitr and Eitr Light are built in. Switch themes before removing your current Store theme.": "Eitr und Eitr Light sind vorinstalliert. Wechsle das Theme, bevor du dein aktuelles Store-Theme entfernst.",
@@ -5973,7 +5976,8 @@ var qml = {
     "Windows is stopped. Start Windows to scan for installed programs.": "Windows ist gestoppt. Starte Windows, um nach installierten Programmen zu suchen.",
     "Windows is unavailable.": "Windows ist nicht verfügbar.",
     "Windows virtual machine and apps in your launcher.": "Virtuelle Windows-Maschine und Apps in deinem Starter.",
-    "windows vm remoteapp excel word office notepad rdp freerdp apps": "windows vm remoteapp excel word office notepad rdp freerdp apps programme"
+    "windows vm remoteapp excel word office notepad rdp freerdp apps": "windows vm remoteapp excel word office notepad rdp freerdp apps programme",
+    "Ethernet": "Ethernet"
   },
   "fr": {
     "Eitr and Eitr Light are built in. Switch themes before removing your current Store theme.": "Eitr et Eitr Light sont intégrés. Changez de thème avant de supprimer le thème actuel de la boutique.",
@@ -7458,7 +7462,8 @@ var qml = {
     "Windows is stopped. Start Windows to scan for installed programs.": "Windows est arrêté. Démarrez Windows pour rechercher les programmes installés.",
     "Windows is unavailable.": "Windows n'est pas disponible.",
     "Windows virtual machine and apps in your launcher.": "Machine virtuelle Windows et applications dans le lanceur.",
-    "windows vm remoteapp excel word office notepad rdp freerdp apps": "windows vm remoteapp excel word office notepad rdp freerdp applications"
+    "windows vm remoteapp excel word office notepad rdp freerdp apps": "windows vm remoteapp excel word office notepad rdp freerdp applications",
+    "Ethernet": "Ethernet"
   },
   "ja": {
     "Eitr and Eitr Light are built in. Switch themes before removing your current Store theme.": "Eitr と Eitr Light は組み込みです。現在のストアテーマを削除するには、先に別のテーマに切り替えてください。",
@@ -8943,7 +8948,8 @@ var qml = {
     "Windows is stopped. Start Windows to scan for installed programs.": "Windows は停止中です。インストール済みプログラムをスキャンするには Windows を起動してください。",
     "Windows is unavailable.": "Windows は利用できません。",
     "Windows virtual machine and apps in your launcher.": "Windows 仮想マシンとランチャー内のアプリ。",
-    "windows vm remoteapp excel word office notepad rdp freerdp apps": "windows vm remoteapp excel word office notepad rdp freerdp アプリ"
+    "windows vm remoteapp excel word office notepad rdp freerdp apps": "windows vm remoteapp excel word office notepad rdp freerdp アプリ",
+    "Ethernet": "イーサネット"
   },
   "zh_CN": {
     "Eitr and Eitr Light are built in. Switch themes before removing your current Store theme.": "Eitr 和 Eitr Light 为内置主题。移除当前商店主题前，请先切换到其他主题。",
@@ -10428,7 +10434,8 @@ var qml = {
     "Windows is stopped. Start Windows to scan for installed programs.": "Windows 已停止。请先启动 Windows 再扫描已安装的程序。",
     "Windows is unavailable.": "Windows 不可用。",
     "Windows virtual machine and apps in your launcher.": "Windows 虚拟机及启动器中的应用。",
-    "windows vm remoteapp excel word office notepad rdp freerdp apps": "windows vm remoteapp excel word office notepad rdp freerdp 应用 虚拟机"
+    "windows vm remoteapp excel word office notepad rdp freerdp apps": "windows vm remoteapp excel word office notepad rdp freerdp 应用 虚拟机",
+    "Ethernet": "以太网"
   },
   "ko": {
     "Eitr and Eitr Light are built in. Switch themes before removing your current Store theme.": "Eitr와 Eitr Light는 기본 제공됩니다. 현재 스토어 테마를 제거하려면 먼저 다른 테마로 바꾸세요.",
@@ -11913,6 +11920,7 @@ var qml = {
     "Windows is stopped. Start Windows to scan for installed programs.": "Windows가 중지되었습니다. 설치된 프로그램을 검색하려면 Windows를 시작하세요.",
     "Windows is unavailable.": "Windows를 사용할 수 없습니다.",
     "Windows virtual machine and apps in your launcher.": "Windows 가상 머신 및 런처의 앱.",
-    "windows vm remoteapp excel word office notepad rdp freerdp apps": "windows vm remoteapp excel word office notepad rdp freerdp 앱"
+    "windows vm remoteapp excel word office notepad rdp freerdp apps": "windows vm remoteapp excel word office notepad rdp freerdp 앱",
+    "Ethernet": "이더넷"
   }
 };

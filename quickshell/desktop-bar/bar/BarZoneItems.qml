@@ -172,8 +172,8 @@ Grid {
                 active: slotItem.isWifi
                 sourceComponent: StatusCommand {
                     host: zoneGrid.host
-                    text: zoneGrid.host.wifiGlyph
-                    hoverLabel: "WiFi"
+                    text: zoneGrid.host.networkGlyph
+                    hoverLabel: zoneGrid.host.networkLabel
                     fontSize: 16
                     open: slotItem.itemOpen
                     slotWidth: zoneGrid.slotSize

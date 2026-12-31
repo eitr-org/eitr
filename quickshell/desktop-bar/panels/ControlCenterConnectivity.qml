@@ -14,7 +14,7 @@ Column {
     GridLayout {
         width: parent.width; columns: 2; columnSpacing: PanelStyle.selectionActionGap; rowSpacing: PanelStyle.selectionRowGap
         ControlCenterToggleTile { centerRef: section.centerRef;
-            title: Eitr.I18n.tr("WiFi"); glyph: section.centerRef.wifiGlyph
+            title: Eitr.I18n.tr("WiFi"); glyph: section.centerRef.wifiGlyph || "󰤯"
             detail: section.centerRef.wifiControl.connected ? section.centerRef.wifiControl.connected.name : ""
             selected: !!section.centerRef.wifiControl.device && section.centerRef.wifiControl.device.powered
             available: !!section.centerRef.wifiControl.device

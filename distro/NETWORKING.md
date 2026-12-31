@@ -23,6 +23,16 @@ package install until `distro/system/adopt-unowned-files.sh --apply` archives it
 Never elevate a helper from a user-writable path. Installing the helper does not
 select a backend.
 
+## Cable before WiFi
+
+A connected cable carries traffic before WiFi with either backend, as on Windows and
+macOS, and WiFi takes over when the cable is unplugged. NetworkManager ranks wired
+routes first by default (metric 100, WiFi 600); for iwd, `eitr-desktop` ships
+systemd-networkd drop-ins with the same metrics
+(`/usr/lib/systemd/network/20-ethernet.network.d/` and `20-wifi.network.d/`), merged into
+the `/etc` files without changing them, from the next boot. The bar's network icon follows
+the same rule: a plug and "Ethernet" while a cable is connected, WiFi bars otherwise.
+
 ## Enterprise WiFi
 
 The panel supports PEAP/MSCHAPv2 and TTLS/PAP, with username, optional anonymous

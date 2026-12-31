@@ -29,7 +29,8 @@ ShellRoot {
     property var screenGaps: [12, 12, 12, 12]
     property var battery: ({available: true, percent: 80, status: "Discharging"})
     property string wifiGlyph: "󰤨"
-    property string focusNetworkGlyph: wifiGlyph
+    property string networkGlyph: wifiGlyph
+    property string networkLabel: "WiFi"
     property string batteryIcon: "󰁹"
     property color fg: WEBSITE ? Bar.SiteStyle.fg : (LIGHT ? "#252936" : "#e9eef1")
     property color workspaceMenuBg: WEBSITE ? Bar.SiteStyle.card : (LIGHT ? "#f5f0e7" : "#18212b")

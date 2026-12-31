@@ -6,6 +6,10 @@
 
 `eitr-desktop` 软件包包含两个后端以及 root 所有的辅助程序 `/usr/lib/eitr/eitr-network`；请安装该软件包而非手动复制辅助程序（详见发行版 README）。先前手动安装的辅助程序会阻止软件包安装，直至 `distro/system/adopt-unowned-files.sh --apply` 将其归档。切勿从用户可写路径提升辅助程序权限。安装辅助程序本身不会自动选择后端。
 
+## 网线优先于 WiFi
+
+无论使用哪种后端，已连接的网线都会先于 WiFi 承载流量，与 Windows 和 macOS 相同；拔掉网线后由 WiFi 接管。NetworkManager 默认优先使用有线路由（度量值 100，WiFi 为 600）；对于 iwd，`eitr-desktop` 附带度量值相同的 systemd-networkd 补充配置（`/usr/lib/systemd/network/20-ethernet.network.d/` 和 `20-wifi.network.d/`），从下次启动起合并到 `/etc` 中的文件，而不修改这些文件。栏中的网络图标遵循同一规则：连接网线时显示插头和“以太网”，否则显示 WiFi 信号格。
+
 ## 企业级 WiFi
 
 面板支持 PEAP/MSCHAPv2 和 TTLS/PAP，包含用户名、可选匿名身份、密码、身份验证服务器域名和 PEM CA 证书路径。请向网络管理员索取这些配置参数。服务器证书验证是强制性的；EAP-TLS/客户端证书、SIM/AKA 及其他高级验证方法仍需要外部配置。Impala 仍作为此类配置的可选回退项；请勿仅因支持常见方法就将其移除。

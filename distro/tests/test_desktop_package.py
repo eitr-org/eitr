@@ -1,3 +1,4 @@
+import configparser
 import json
 from pathlib import Path
 import re
@@ -75,6 +76,17 @@ class DesktopPackageTests(unittest.TestCase):
         # makepkg would write a pkgver() result back into the tracked file.
         self.assertNotRegex(pkgbuild, r"(?m)^pkgver\(\)")
         subprocess.run(["bash", "-n", str(PACKAGE / "eitr-desktop.install")], check=True)
+
+    def test_cable_routes_before_wifi(self):
+        # Drop-ins beside the /etc files reach existing installs without editing them.
+        pkgbuild = (PACKAGE / "PKGBUILD").read_text()
+        metrics = {}
+        for kind in ("ethernet", "wifi"):
+            self.assertIn(f"usr/lib/systemd/network/20-{kind}.network.d/eitr-route-metric.conf", pkgbuild)
+            parser = configparser.ConfigParser(comment_prefixes=("#",))
+            parser.read_string((DISTRO / f"network/route-metric-{kind}.conf").read_text())
+            metrics[kind] = {int(parser[section]["RouteMetric"]) for section in ("DHCPv4", "IPv6AcceptRA")}
+        self.assertEqual(metrics, {"ethernet": {100}, "wifi": {600}})
 
     def test_upgrade_replaces_only_an_unchanged_ethernet_file(self):
         hook = (PACKAGE / "eitr-desktop.install").read_text()

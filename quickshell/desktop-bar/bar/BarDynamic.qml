@@ -273,7 +273,7 @@ Item {
             rows: dynamic.vertical ? count : 1
             spacing: host.workspaceItemSpacing
             RestingGlyph {
-                glyph: host.focusNetworkGlyph; tooltip: "WiFi"
+                glyph: host.networkGlyph; tooltip: host.networkLabel
                 onClicked: barHost.togglePanel(barHost.wifiMenu)
             }
             RestingGlyph {

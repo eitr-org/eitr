@@ -8,6 +8,10 @@ Des services masqués, un autre gestionnaire actif ou un résolveur personnalis�
 
 Le paquet `eitr-desktop` contient les deux services et l’utilitaire appartenant à root `/usr/lib/eitr/eitr-network`. Installez le paquet au lieu de copier l’utilitaire à la main (voir le README de la distribution). Un utilitaire précédemment installé à la main bloque l’installation du paquet jusqu’à son archivage par `distro/system/adopt-unowned-files.sh --apply`. N’exécutez jamais avec des privilèges élevés un utilitaire placé dans un chemin où l’utilisateur peut écrire. Installer l’utilitaire ne sélectionne aucun service réseau.
 
+## Le câble avant le WiFi
+
+Un câble branché transporte le trafic avant le WiFi, avec l’un ou l’autre backend, comme sous Windows et macOS, et le WiFi prend le relais quand le câble est débranché. NetworkManager place les routes filaires en premier par défaut (métrique 100, WiFi 600) ; pour iwd, `eitr-desktop` fournit des fichiers complémentaires systemd-networkd avec les mêmes métriques (`/usr/lib/systemd/network/20-ethernet.network.d/` et `20-wifi.network.d/`), fusionnés avec les fichiers de `/etc` sans les modifier, à partir du démarrage suivant. L’icône réseau de la barre suit la même règle : une prise et « Ethernet » tant qu’un câble est branché, sinon les barres du WiFi.
+
 ## WiFi d’entreprise
 
 Le panneau prend en charge PEAP/MSCHAPv2 et TTLS/PAP avec nom d’utilisateur, identité anonyme facultative, mot de passe, domaine du serveur d’authentification et chemin vers un certificat d’autorité au format PEM. Demandez ces paramètres à l’administrateur réseau. La validation du certificat du serveur est obligatoire. EAP-TLS/certificats clients, SIM/AKA et les autres méthodes avancées nécessitent encore une configuration externe. Impala reste une solution de repli facultative pour ces configurations ; ne le supprimez pas au seul motif que les méthodes courantes sont prises en charge.

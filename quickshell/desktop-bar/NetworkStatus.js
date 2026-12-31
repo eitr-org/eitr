@@ -8,6 +8,12 @@ function glyph(snapshot, blocked) {
     return "";
 }
 
+// The bar's network icon: a connected cable wins, since Eitr routes wired traffic
+// before WiFi (distro/network); otherwise the WiFi glyph from glyph().
+function barGlyph(wired, wifiGlyph) {
+    return wired === true ? "󰈀" : wifiGlyph;
+}
+
 // Signal bars for one network's strength; iwd and NetworkManager scale strength differently.
 function signalGlyph(strength, backend) {
     const thresholds = backend === "networkmanager" ? [75, 55, 35, 15] : [100, 80, 60, 40];
@@ -38,7 +44,7 @@ function speed(bytes, units) {
     return units[unit].arg(bytes >= 100 || unit === 0 ? Math.round(bytes) : bytes.toFixed(1));
 }
 
-if (typeof module !== "undefined") module.exports = {glyph, signalGlyph, createOwner, connectionName, hasConnection, speed};
+if (typeof module !== "undefined") module.exports = {glyph, barGlyph, signalGlyph, createOwner, connectionName, hasConnection, speed};
 
 // The same demand and refresh state machine drives the shell and fake readers.
 function createOwner(start, stop, changed) {

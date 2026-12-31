@@ -1481,5 +1481,6 @@
   "Windows is stopped. Start Windows to scan for installed programs.": "O Windows está parado. Inicie o Windows para procurar programas instalados.",
   "Windows is unavailable.": "O Windows não está disponível.",
   "Windows virtual machine and apps in your launcher.": "Máquina virtual do Windows e aplicativos no lançador.",
-  "windows vm remoteapp excel word office notepad rdp freerdp apps": "windows vm remoteapp excel word office notepad rdp freerdp aplicativos programas"
+  "windows vm remoteapp excel word office notepad rdp freerdp apps": "windows vm remoteapp excel word office notepad rdp freerdp aplicativos programas",
+  "Ethernet": "Ethernet"
 }

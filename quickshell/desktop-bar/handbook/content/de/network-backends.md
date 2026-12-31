@@ -6,6 +6,10 @@ Gespeicherte WiFi-Profile bleiben im Speicher des jeweiligen Dienstes. Sie werde
 
 Das Paket `eitr-desktop` enthält beide Dienste und das Root gehörende Hilfsprogramm `/usr/lib/eitr/eitr-network`. Installiere das Paket, statt das Hilfsprogramm von Hand zu kopieren (siehe Distributions-README). Ein früher von Hand installiertes Hilfsprogramm blockiert die Paketinstallation, bis `distro/system/adopt-unowned-files.sh --apply` es archiviert. Führe niemals ein Hilfsprogramm aus einem vom Benutzer beschreibbaren Pfad mit erhöhten Rechten aus. Seine Installation wählt noch keinen Netzwerkdienst aus.
 
+## Kabel vor WiFi
+
+Ein verbundenes Kabel trägt den Datenverkehr vor WiFi, mit beiden Backends, wie unter Windows und macOS; wird das Kabel abgezogen, übernimmt WiFi. NetworkManager reiht kabelgebundene Routen standardmäßig zuerst ein (Metrik 100, WiFi 600); für iwd liefert `eitr-desktop` systemd-networkd-Drop-ins mit denselben Metriken (`/usr/lib/systemd/network/20-ethernet.network.d/` und `20-wifi.network.d/`), die ab dem nächsten Start mit den Dateien in `/etc` zusammengeführt werden, ohne sie zu ändern. Das Netzwerksymbol der Leiste folgt derselben Regel: ein Stecker und „Ethernet“, solange ein Kabel verbunden ist, sonst WiFi-Balken.
+
 ## Unternehmens-WiFi
 
 Das Panel unterstützt PEAP/MSCHAPv2 und TTLS/PAP mit Benutzername, optionaler anonymer Identität, Passwort, Domäne des Authentifizierungsservers und Pfad zu einem PEM-CA-Zertifikat. Erfrage diese Angaben beim Netzwerkadministrator. Die Prüfung des Serverzertifikats ist verpflichtend. EAP-TLS/Clientzertifikate, SIM/AKA und weitere fortgeschrittene Verfahren erfordern weiterhin eine externe Einrichtung. Impala bleibt eine optionale Ausweichmöglichkeit für solche Konfigurationen. Entferne es nicht allein wegen der Unterstützung gängiger Verfahren.

@@ -14,9 +14,11 @@ Item {
     property int latencyObservers: 0
     readonly property var device: details.data.devices && details.data.devices.length ? details.data.devices[0] : null
     readonly property var connected: device ? device.networks.find(network => network.connected) : null
-    readonly property string glyph: NetworkStatus.glyph(Object.assign({}, details.updatedAt >= summary.updatedAt ? details.data : summary.data,
+    readonly property string wifiGlyph: NetworkStatus.glyph(Object.assign({}, details.updatedAt >= summary.updatedAt ? details.data : summary.data,
         {blocked: summary.data.blocked}))
-    readonly property string focusGlyph: summary.data.wired ? "󰈀" : glyph
+    readonly property bool wired: summary.data.wired === true
+    readonly property string glyph: NetworkStatus.barGlyph(wired, wifiGlyph)
+    readonly property string label: wired ? Eitr.I18n.tr("Ethernet") : Eitr.I18n.tr("WiFi")
     readonly property bool busy: DesktopData.networkDomain.busy
     readonly property string actionKind: DesktopData.networkDomain.name
     property bool qrBusy: false

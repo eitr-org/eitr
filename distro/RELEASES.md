@@ -1,5 +1,8 @@
 # Releases
 
+A connected cable now carries traffic before WiFi with the default iwd backend too, and
+every bar layout shows a plug and "Ethernet" while it does; unplugging returns to WiFi.
+
 Windows apps follow the workspace layout even when their title arrives late. Eitr’s
 FreeRDP client identifies dialogs and popups by window style so they can float immediately.
 

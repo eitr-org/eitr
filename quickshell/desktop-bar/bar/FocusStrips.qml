@@ -21,7 +21,7 @@ Scope {
                     tabs: FocusMode.tabs(modelData)
                     foreground: host.fg; background: host.workspaceMenuBg; accent: host.activeBg
                     clockText: Qt.formatDateTime(focusClock.date, host.barClock === "24h" ? "HH:mm" : "h:mm AP")
-                    networkText: host.focusNetworkGlyph
+                    networkText: host.networkGlyph
                     batteryText: host.battery.available ? host.batteryIcon + " " + Math.round(host.battery.percent) + "%" : ""
                     onSelected: address => FocusMode.activate(address)
                 }

@@ -360,8 +360,8 @@ ShellRoot {
     }
 
     FocusStrips { host: shell }
-    readonly property string wifiGlyph: networkOwner.glyph
-    readonly property string focusNetworkGlyph: networkOwner.focusGlyph
+    readonly property string networkGlyph: networkOwner.glyph
+    readonly property string networkLabel: networkOwner.label
 
     // Displays without a bar still show notification popups unless they stay on the main one.
     Variants {

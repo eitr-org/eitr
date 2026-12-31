@@ -1,7 +1,7 @@
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
-const {createOwner, glyph, hasConnection} = require('../NetworkStatus.js');
+const {createOwner, glyph, barGlyph, hasConnection} = require('../NetworkStatus.js');
 const fixtures = require('./fixtures/network.json');
 
 function harness() {
@@ -116,5 +116,13 @@ for (const name of ['WifiMenu', 'ControlCenter']) {
     assert.ok(qml.includes('.release('));
     assert.ok(qml.includes('.observe('));
     assert.ok(!qml.includes('wifi-popup.py'));
+}
+{
+    // A connected cable wins over WiFi bars, a blocked radio and an empty slot.
+    assert.equal(barGlyph(true, '󰤨'), '󰈀');
+    assert.equal(barGlyph(true, '󰤮'), '󰈀');
+    assert.equal(barGlyph(true, ''), '󰈀');
+    assert.equal(barGlyph(false, '󰤨'), '󰤨');
+    assert.equal(barGlyph(undefined, ''), '');
 }
 console.log('network contract, refresh, failure and multi-screen demand tests passed');

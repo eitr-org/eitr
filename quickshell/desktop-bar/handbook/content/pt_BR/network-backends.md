@@ -8,6 +8,10 @@ Serviços mascarados, outro gerenciador ativo ou um resolvedor personalizado faz
 
 O pacote `eitr-desktop` inclui os dois serviços e o auxiliar pertencente ao root `/usr/lib/eitr/eitr-network`; instale o pacote em vez de copiar o auxiliar manualmente (veja o README da distribuição). Um auxiliar instalado manualmente antes impede a instalação do pacote até que `distro/system/adopt-unowned-files.sh --apply` o arquive. Nunca execute com privilégios elevados um auxiliar localizado em um caminho gravável pelo usuário. Instalar o auxiliar não seleciona um serviço de rede.
 
+## Cabo antes do WiFi
+
+Um cabo conectado leva o tráfego antes do WiFi, com qualquer um dos backends, como no Windows e no macOS, e o WiFi assume quando o cabo é desconectado. O NetworkManager coloca as rotas com fio primeiro por padrão (métrica 100, WiFi 600); para o iwd, o `eitr-desktop` inclui complementos do systemd-networkd com as mesmas métricas (`/usr/lib/systemd/network/20-ethernet.network.d/` e `20-wifi.network.d/`), combinados com os arquivos de `/etc` sem alterá-los, a partir da próxima inicialização. O ícone de rede da barra segue a mesma regra: uma tomada e "Ethernet" enquanto houver um cabo conectado, e as barras do WiFi caso contrário.
+
 ## WiFi corporativo
 
 O painel oferece suporte a PEAP/MSCHAPv2 e TTLS/PAP, com nome de usuário, identidade anônima opcional, senha, domínio do servidor de autenticação e caminho de um certificado de autoridade certificadora em PEM. Peça essas informações ao administrador da rede. A validação do certificado do servidor é obrigatória; EAP-TLS/certificados de cliente, SIM/AKA e outros métodos avançados ainda exigem configuração externa. O Impala continua sendo uma alternativa opcional para essas configurações; não o remova apenas porque os métodos mais comuns já são compatíveis.

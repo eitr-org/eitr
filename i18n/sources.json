@@ -1643,6 +1643,9 @@
       "quickshell/desktop-bar/settings/SettingsWindowsVmPage.qml",
       "quickshell/windows-vm/WindowsVmView.qml"
     ],
+    "Ethernet": [
+      "quickshell/desktop-bar/services/NetworkService.qml"
+    ],
     "Event sounds": [
       "quickshell/desktop-bar/figures/SettingsWindowFigure.qml",
       "quickshell/desktop-bar/settings/SettingsSoundPage.qml"
@@ -4719,7 +4722,8 @@
       "quickshell/desktop-bar/figures/ControlCenterFigure.qml",
       "quickshell/desktop-bar/panels/ControlCenterConnectivity.qml",
       "quickshell/desktop-bar/panels/ControlCenterDetail.qml",
-      "quickshell/desktop-bar/panels/WifiMenu.qml"
+      "quickshell/desktop-bar/panels/WifiMenu.qml",
+      "quickshell/desktop-bar/services/NetworkService.qml"
     ],
     "WiFi adapter is unavailable; refresh the panel": [
       "quickshell/desktop-bar/services/NetworkService.qml"

@@ -1481,5 +1481,6 @@
   "Windows is stopped. Start Windows to scan for installed programs.": "Windows は停止中です。インストール済みプログラムをスキャンするには Windows を起動してください。",
   "Windows is unavailable.": "Windows は利用できません。",
   "Windows virtual machine and apps in your launcher.": "Windows 仮想マシンとランチャー内のアプリ。",
-  "windows vm remoteapp excel word office notepad rdp freerdp apps": "windows vm remoteapp excel word office notepad rdp freerdp アプリ"
+  "windows vm remoteapp excel word office notepad rdp freerdp apps": "windows vm remoteapp excel word office notepad rdp freerdp アプリ",
+  "Ethernet": "イーサネット"
 }

@@ -466,7 +466,8 @@ ShellRoot {{
     property color workspaceMenuBg: "#1f2330"
     property color workspaceMenuFg: "#e4e5ef"
     property string wifiGlyph: "󰤨"
-    property string focusNetworkGlyph: "󰤨"
+    property string networkGlyph: "󰤨"
+    property string networkLabel: "WiFi"
     property bool idleLockEnabled: true
     property string idleLockGlyph: "󰌾"
     property string idleLockTooltip: "Idle Lock: On"
@@ -823,7 +824,8 @@ ShellRoot {{
     property color workspaceMenuBg: "#1f2330"
     property color workspaceMenuFg: "#e4e5ef"
     property string wifiGlyph: "󰤨"
-    property string focusNetworkGlyph: "󰤨"
+    property string networkGlyph: "󰤨"
+    property string networkLabel: "WiFi"
     property bool idleLockEnabled: true
     property string idleLockGlyph: "󰌾"
     property string idleLockTooltip: "Idle Lock: On"
