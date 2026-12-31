@@ -214,3 +214,23 @@ test('schema preserves ISO totals and publishes only completed UTC days by chann
   const iso = await worker.fetch(new Request(host + '/stats.json'), { DB }, {});
   assert.deepEqual(await iso.json(), { total: 42, since: '2026-10-01' });
 });
+
+const current = JSON.parse(readFileSync(new URL('../../../src/data/download.json', import.meta.url)));
+for (const [path, target] of [['/eitr-latest.iso', current.url], ['/eitr-latest.iso.sha256', current.checksum_url]]) {
+  for (const method of ['GET', 'HEAD']) {
+    test(`${method} ${path} redirects to the current release without counting`, async context => {
+      const DB = database();
+      context.mock.method(globalThis, 'fetch', async () => { throw new Error('must not reach the bucket'); });
+      const response = await worker.fetch(new Request(`https://download.eitr.info${path}`, { method }), { DB }, { waitUntil() { throw new Error('must not count'); } });
+      assert.equal(response.status, 302);
+      assert.equal(response.headers.get('Location'), target);
+      assert.equal(response.headers.get('Cache-Control'), 'no-store');
+      assert.equal(DB.calls.length, 0);
+    });
+  }
+}
+
+test('the latest addresses point at a versioned ISO', () => {
+  assert.match(current.url, /^https:\/\/download\.eitr\.info\/eitr-\d+\.\d+\.\d+\.iso$/);
+  assert.equal(current.checksum_url, `${current.url}.sha256`);
+});

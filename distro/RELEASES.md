@@ -516,7 +516,8 @@ can pick up from the repository alone. Remove items as they ship.
   On 2026-10-20 the 69 commits since then were squashed into one again before
   0.6.4, and the `v0.6.3` tag went with them. Ordinary commits continue from here.
 - **Downloads.** The ISO is public at `https://download.eitr.info/eitr-<version>.iso`
-  with its `.sha256` beside it (Cloudflare R2 bucket `eitr-downloads`, free tier
+  with its `.sha256` beside it, and `eitr-latest.iso` (and `eitr-latest.iso.sha256`)
+  always redirects to the current one, for listings such as DistroWatch (Cloudflare R2 bucket `eitr-downloads`, free tier
   up to 10 GB, no bandwidth charges). The website's button reads
   `website/src/data/download.json`. The bucket holds **one ISO at a time**, so it
   never pays for extra storage. ISO download starts are counted without storing visitor data.
@@ -529,6 +530,9 @@ can pick up from the repository alone. Remove items as they ship.
   3. Download it back through the public address and compare the checksum.
   4. Update `download.json`; `distro/tests/test_website_download.py` fails until
      it names the current release.
+  5. Deploy the download counter (`npx wrangler deploy` in
+     `website/workers/download-counter`): it bundles `download.json`, so
+     `eitr-latest.iso` keeps redirecting to the old file until it is redeployed.
 
   Between steps 1 and 3 the website's button has no file to serve, so do the
   steps back to back; a short 404 is accepted rather than paying for storage.

@@ -1,4 +1,11 @@
+import download from '../../src/data/download.json' with { type: 'json' };
+
 const SITES = ['https://eitr.info', 'https://www.eitr.info'];
+// Permanent addresses (for DistroWatch and other listings) that follow the current release.
+const LATEST = new Map([
+  ['/eitr-latest.iso', download.url],
+  ['/eitr-latest.iso.sha256', download.checksum_url],
+]);
 const CHANNELS = new Map([
   ['/repo/eitr.db', 'stable'],
   ['/repo-testing/eitr-testing.db', 'testing'],
@@ -16,6 +23,10 @@ function increment(env, ctx, sql, key) {
 export default {
   async fetch(request, env, ctx) {
     const { pathname, searchParams } = new URL(request.url);
+    const latest = LATEST.get(pathname);
+    if (latest && (request.method === 'GET' || request.method === 'HEAD')) {
+      return new Response(null, { status: 302, headers: { Location: latest, 'Cache-Control': 'no-store' } });
+    }
     if (pathname === '/stats.json' && request.method === 'GET') {
       if (searchParams.get('metric') === 'updates') {
         // Publish only closed days so polling cannot reveal when a check happens.
