@@ -117,7 +117,9 @@ DropHomePage 1.0 drop/DropHomePage.qml
 MediaLyrics 1.0 media/MediaLyrics.qml
 LyricLine 1.0 media/LyricLine.qml
 LyricsSource 1.0 media/LyricsSource.qml
+MediaControls 1.0 media/MediaControls.qml
 MediaPage 1.0 media/MediaPage.qml
+MediaProgress 1.0 media/MediaProgress.qml
 DropObsPage 1.0 drop/DropObsPage.qml
 DropWeatherDetail 1.0 drop/DropWeatherDetail.qml
 DropWifiDetail 1.0 drop/DropWifiDetail.qml

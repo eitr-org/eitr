@@ -3,7 +3,6 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import QtQuick.Effects
 import Quickshell.Widgets
-import Quickshell.Services.Mpris
 import Eitr as Eitr
 import "../PanelStyle.js" as PanelStyle
 import "../MediaModel.js" as MediaModel
@@ -30,12 +29,10 @@ Item {
     required property var host
     LyricsSource { id: lyricsSource; host: page.host; player: page.player; active: page.active && !page.live }
     property real position: 0
-    implicitHeight: 290
+    implicitHeight: 340
+    // The cover and lyrics share the space above the controls.
+    readonly property real stageHeight: height - footer.height - 10
 
-    function timeLabel(seconds) {
-        const value = Math.max(0, Math.floor(seconds || 0));
-        return Math.floor(value / 60) + ":" + String(value % 60).padStart(2, "0");
-    }
     Timer {
         interval: 250; repeat: true; running: page.active && !!page.player; triggeredOnStart: true
         onTriggered: if (!seek.pressed) page.position = page.player.position
@@ -52,7 +49,7 @@ Item {
     // The cover and its ring of bars, mirrored left and right so it stays balanced.
     Item {
         id: disc
-        width: 268; height: page.height
+        width: 268; height: page.stageHeight
         // The glow behind the ring: one solid shape through points past the bar tips,
         // blurred on the GPU so it fades smoothly and swells where the bars rise.
         Canvas {
@@ -150,7 +147,7 @@ Item {
 
     Item {
         id: side
-        x: disc.width + 10; width: page.width - x - 6; height: page.height
+        x: disc.width + 10; width: page.width - x - 6; height: page.stageHeight
         Column {
             id: song
             width: parent.width; y: 6
@@ -169,7 +166,7 @@ Item {
         }
         MediaLyrics {
             id: lyrics
-            anchors { top: song.bottom; topMargin: 10; bottom: controls.top; bottomMargin: 10 }
+            anchors { top: song.bottom; topMargin: 10; bottom: parent.bottom; bottomMargin: 6 }
             width: parent.width
             visible: available && !page.asking
             text: lyricsSource.text; position: page.position
@@ -218,120 +215,28 @@ Item {
                 }
             }
         }
+    }
 
-        Row {
-            id: controls
+    // Playback controls and progress span the whole page under the cover and lyrics.
+    Column {
+        id: footer
+        anchors { left: parent.left; right: parent.right; bottom: parent.bottom; leftMargin: 6; rightMargin: 6; bottomMargin: 4 }
+        spacing: 8
+        MediaControls {
             anchors.horizontalCenter: parent.horizontalCenter
-            anchors.bottom: seek.top; anchors.bottomMargin: 10
-            spacing: 6
-            Repeater {
-                model: [
-                    {glyph: "󰒝", action: "shuffle"},
-                    {glyph: "󰒮", action: "previous"},
-                    {glyph: "", action: "togglePlaying"},
-                    {glyph: "󰒭", action: "next"},
-                    {glyph: "󰑖", action: "loop"},
-                    {glyph: "󰍡", action: "lyrics"}
-                ]
-                Rectangle {
-                    id: control
-                    required property var modelData
-                    readonly property bool main: modelData.action === "togglePlaying"
-                    readonly property var player: page.player
-                    readonly property bool available: !!player && player.canControl && (
-                        modelData.action === "shuffle" ? player.shuffleSupported
-                        : modelData.action === "loop" ? player.loopSupported
-                        : modelData.action === "lyrics" ? !page.live
-                        : modelData.action === "previous" ? player.canGoPrevious
-                        : modelData.action === "next" ? player.canGoNext : MediaModel.canPlayControl(player))
-                    readonly property bool lit: !!player && (modelData.action === "shuffle" ? player.shuffle
-                        : modelData.action === "loop" ? player.loopState !== MprisLoopState.None
-                        : modelData.action === "lyrics" ? lyricsSource.online || page.asking : false)
-                    width: main ? 46 : 32; height: width; radius: main ? DesktopStyle.radius(14) : width / 2
-                    anchors.verticalCenter: parent.verticalCenter
-                    color: main ? page.accent : Qt.alpha(page.foreground, press.containsMouse && available ? 0.12 : 0)
-                    opacity: available ? 1 : 0.35
-                    scale: press.pressed && available ? 0.9 : 1
-                    Behavior on scale { NumberAnimation { duration: DesktopStyle.motionDuration(140); easing.type: Easing.OutBack } }
-                    Text {
-                        anchors.centerIn: parent
-                        text: control.main ? MediaModel.playGlyph(control.player, page.playing)
-                            : control.modelData.action === "loop" && control.player && control.player.loopState === MprisLoopState.Track ? "󰑘" : control.modelData.glyph
-                        color: control.main ? PanelStyle.readableInk(page.accent, page.foreground, page.background)
-                            : control.lit ? page.accent : page.foreground
-                        font.family: DesktopFonts.family; font.pixelSize: control.main ? 22 : 17
-                    }
-                    MouseArea {
-                        id: press
-                        anchors.fill: parent
-                        hoverEnabled: true; enabled: control.available; cursorShape: Qt.PointingHandCursor
-                        onClicked: {
-                            const player = control.player;
-                            if (control.modelData.action === "lyrics") {
-                                if (lyricsSource.online) lyricsSource.setOnline(false);
-                                else page.asking = !page.asking;
-                            } else if (control.modelData.action === "shuffle") player.shuffle = !player.shuffle;
-                            else if (control.modelData.action === "loop")
-                                player.loopState = player.loopState === MprisLoopState.None ? MprisLoopState.Playlist
-                                    : player.loopState === MprisLoopState.Playlist ? MprisLoopState.Track : MprisLoopState.None;
-                            else if (control.main) MediaModel.playControl(player);
-                            else player[control.modelData.action]();
-                        }
-                    }
-                }
-            }
+            player: page.player; lyricsSource: lyricsSource
+            playing: page.playing; live: page.live; asking: page.asking
+            foreground: page.foreground; accent: page.accent; background: page.background
+            onAskingToggled: page.asking = !page.asking
         }
-
-        // A plain progress bar: drag or click to seek.
-        Item {
+        MediaProgress {
             id: seek
-            anchors.bottom: parent.bottom; anchors.bottomMargin: 4
-            width: parent.width; height: 30
-            readonly property bool pressed: drag.pressed
-            property real dragValue: 0
-            readonly property bool canSeek: !!page.player && page.player.canControl && page.player.canSeek && page.player.positionSupported && page.length > 0
-            readonly property real fraction: page.length > 0 ? Math.max(0, Math.min(1, (pressed ? dragValue : page.position) / page.length)) : 0
-            Text {
-                y: 6; visible: page.live
-                text: "● " + Eitr.I18n.tr("Live")
-                color: page.accent
-                font.family: DesktopFonts.family; font.pixelSize: 11; font.bold: true
-            }
-            Rectangle {
-                id: track
-                visible: !page.live
-                y: 4; width: parent.width; height: 4; radius: 2
-                color: Qt.alpha(page.foreground, 0.15)
-                Rectangle { width: parent.width * seek.fraction; height: parent.height; radius: 2; color: page.accent }
-                Rectangle {
-                    x: parent.width * seek.fraction - width / 2; anchors.verticalCenter: parent.verticalCenter
-                    width: drag.containsMouse || seek.pressed ? 12 : 8; height: width; radius: width / 2
-                    color: page.accent
-                    Behavior on width { NumberAnimation { duration: DesktopStyle.motionDuration(120) } }
-                }
-            }
-            Text {
-                y: 14; visible: !page.live; text: page.timeLabel(seek.pressed ? seek.dragValue : page.position)
-                color: page.foreground; opacity: PanelStyle.secondaryTextOpacity
-                font.family: DesktopFonts.family; font.pixelSize: 11; font.features: PanelStyle.tabularFigures
-            }
-            Text {
-                y: 14; anchors.right: parent.right; visible: !page.live
-                text: page.length > 0 ? page.timeLabel(page.length) : "--:--"
-                color: page.foreground; opacity: PanelStyle.secondaryTextOpacity
-                font.family: DesktopFonts.family; font.pixelSize: 11; font.features: PanelStyle.tabularFigures
-            }
-            MouseArea {
-                id: drag
-                width: parent.width; height: 14
-                enabled: seek.canSeek; hoverEnabled: true
-                cursorShape: seek.canSeek ? Qt.PointingHandCursor : Qt.ArrowCursor
-                preventStealing: true
-                function valueAt(mouseX) { return Math.max(0, Math.min(1, mouseX / width)) * page.length; }
-                onPressed: function(mouse) { seek.dragValue = valueAt(mouse.x); }
-                onPositionChanged: function(mouse) { if (pressed) seek.dragValue = valueAt(mouse.x); }
-                onReleased: { page.player.position = seek.dragValue; page.position = seek.dragValue; }
-            }
+            width: parent.width
+            player: page.player; position: page.position; length: page.length
+            live: page.live; playing: page.playing; active: page.active
+            energy: ring.energy
+            foreground: page.foreground; accent: page.accent
+            onSeekRequested: time => { page.player.position = time; page.position = time; }
         }
     }
 }

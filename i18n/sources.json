@@ -2241,7 +2241,7 @@
       "quickshell/desktop-bar/settings/SettingsWifiPage.qml"
     ],
     "Live": [
-      "quickshell/desktop-bar/media/MediaPage.qml"
+      "quickshell/desktop-bar/media/MediaProgress.qml"
     ],
     "Live CPU, GPU, RAM, storage and network usage on your desktop": [
       "quickshell/desktop-bar/store/StoreState.qml"

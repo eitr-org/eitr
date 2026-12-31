@@ -8,7 +8,8 @@ draws nothing and keeps its space. In the Media panel, scroll the timed lyrics t
 ahead (they return to the sung line while playing, and stay put while paused) and click
 a line to jump the song there. The sung line is italic in the accent colour instead of
 larger and bold, so lines no longer rewrap and jump, and the glow around the cover
-swells with the bars.
+swells with the bars. The controls and progress bar now run along the panel's bottom, and
+while a song plays the progress bar glows and wobbles like a held note, sparking at the knob.
 
 Docker containers reach the internet again with the default iwd backend: the Ethernet
 network file now matches real network cards only, so Docker's virtual links stay on their

@@ -1,0 +1,140 @@
+import ".."
+import QtQuick
+import Eitr as Eitr
+import "../PanelStyle.js" as PanelStyle
+
+// The Media page's progress bar: drag or click to seek. While the song plays, the played
+// part is a held note: a glowing string that wobbles with the music's loudness, throwing
+// sparks off the knob. Paused, live or with Reduce motion it is a plain bar.
+Item {
+    id: seek
+    required property var player
+    required property real position
+    required property real length
+    required property bool live
+    required property bool playing
+    required property color foreground
+    required property color accent
+    // Loudness of the current frame (0..1); the string shakes harder when the music is loud.
+    property real energy: 0
+    property bool active: true
+    signal seekRequested(real time)
+    height: 30
+    readonly property bool pressed: drag.pressed
+    property real dragValue: 0
+    readonly property bool canSeek: !!player && player.canControl && player.canSeek && player.positionSupported && length > 0
+    readonly property real fraction: length > 0 ? Math.max(0, Math.min(1, (pressed ? dragValue : position) / length)) : 0
+    readonly property bool sustaining: active && playing && !live && !DesktopStyle.reduceMotion
+
+    function timeLabel(seconds) {
+        const value = Math.max(0, Math.floor(seconds || 0));
+        return Math.floor(value / 60) + ":" + String(value % 60).padStart(2, "0");
+    }
+
+    Text {
+        y: 6; visible: seek.live
+        text: "● " + Eitr.I18n.tr("Live")
+        color: seek.accent
+        font.family: DesktopFonts.family; font.pixelSize: 11; font.bold: true
+    }
+    Rectangle {
+        id: track
+        visible: !seek.live
+        y: 4; width: parent.width; height: 4; radius: 2
+        color: Qt.alpha(seek.foreground, 0.15)
+        Rectangle {
+            visible: !seek.sustaining
+            width: parent.width * seek.fraction; height: parent.height; radius: 2; color: seek.accent
+        }
+    }
+    Canvas {
+        id: note
+        visible: seek.sustaining
+        x: track.x - 6; y: track.y + track.height / 2 - height / 2
+        width: track.width + 24; height: 28
+        property real time: 0
+        property var sparks: []
+        FrameAnimation {
+            running: note.visible
+            onTriggered: {
+                note.time += frameTime;
+                note.step(frameTime);
+                note.requestPaint();
+            }
+        }
+        onVisibleChanged: if (!visible) sparks = []
+        function step(seconds) {
+            const knob = 6 + track.width * seek.fraction;
+            const alive = sparks.filter(spark => (spark.life -= seconds) > 0);
+            for (const spark of alive) {
+                spark.x += spark.dx * seconds; spark.y += spark.dy * seconds;
+                spark.dy += 60 * seconds;
+            }
+            const spawn = 1 + Math.round(seek.energy * 3);
+            for (let index = 0; index < spawn && alive.length < 40; index++) {
+                const angle = -Math.PI / 2 + (Math.random() - 0.5) * 2.4;
+                const speed = 25 + Math.random() * 45;
+                alive.push({x: knob, y: height / 2, dx: Math.cos(angle) * speed - 18, dy: Math.sin(angle) * speed, life: 0.25 + Math.random() * 0.35});
+            }
+            sparks = alive;
+        }
+        onPaint: {
+            const context = getContext("2d");
+            context.reset();
+            const start = 6, end = 6 + track.width * seek.fraction, middle = height / 2;
+            if (end - start < 1) return;
+            const shake = 0.6 + 2.2 * seek.energy;
+            const wave = position => {
+                const along = (position - start) / Math.max(1, end - start);
+                // The string is pinned at the start and shakes most near the knob, like a held note's tail.
+                return middle + Math.sin(position * 0.35 - time * 18) * shake * along
+                    + Math.sin(position * 0.9 + time * 11) * shake * 0.35 * along;
+            };
+            context.lineCap = "round"; context.lineJoin = "round";
+            for (const [width, alpha] of [[8, 0.12], [5, 0.22], [2.5, 1]]) {
+                context.strokeStyle = Qt.alpha(seek.accent, alpha);
+                context.lineWidth = width;
+                context.beginPath();
+                context.moveTo(start, wave(start));
+                for (let position = start + 2; position < end; position += 2) context.lineTo(position, wave(position));
+                context.lineTo(end, middle);
+                context.stroke();
+            }
+            for (const spark of sparks) {
+                context.fillStyle = Qt.alpha(seek.accent, Math.min(1, spark.life * 3));
+                context.beginPath();
+                context.arc(spark.x, spark.y, 1.2, 0, Math.PI * 2);
+                context.fill();
+            }
+        }
+    }
+    Rectangle {
+        visible: !seek.live
+        x: track.width * seek.fraction - width / 2; y: track.y + track.height / 2 - height / 2
+        width: drag.containsMouse || seek.pressed ? 12 : 8; height: width; radius: width / 2
+        color: seek.accent
+        Behavior on width { NumberAnimation { duration: DesktopStyle.motionDuration(120) } }
+    }
+    Text {
+        y: 14; visible: !seek.live; text: seek.timeLabel(seek.pressed ? seek.dragValue : seek.position)
+        color: seek.foreground; opacity: PanelStyle.secondaryTextOpacity
+        font.family: DesktopFonts.family; font.pixelSize: 11; font.features: PanelStyle.tabularFigures
+    }
+    Text {
+        y: 14; anchors.right: parent.right; visible: !seek.live
+        text: seek.length > 0 ? seek.timeLabel(seek.length) : "--:--"
+        color: seek.foreground; opacity: PanelStyle.secondaryTextOpacity
+        font.family: DesktopFonts.family; font.pixelSize: 11; font.features: PanelStyle.tabularFigures
+    }
+    MouseArea {
+        id: drag
+        width: parent.width; height: 14
+        enabled: seek.canSeek; hoverEnabled: true
+        cursorShape: seek.canSeek ? Qt.PointingHandCursor : Qt.ArrowCursor
+        preventStealing: true
+        function valueAt(mouseX) { return Math.max(0, Math.min(1, mouseX / width)) * seek.length; }
+        onPressed: function(mouse) { seek.dragValue = valueAt(mouse.x); }
+        onPositionChanged: function(mouse) { if (pressed) seek.dragValue = valueAt(mouse.x); }
+        onReleased: seek.seekRequested(seek.dragValue)
+    }
+}
