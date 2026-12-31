@@ -538,7 +538,7 @@
     "privacy_title": "Privacidade do Eitr Linux — Relatos e dados do site",
     "privacy_description": "Como Eitr Linux trata relatos opcionais de problemas e o que o site coleta.",
     "whatsnew_label": "Novidades",
-    "whatsnew_title": "Novidades do Eitr Linux 0.8.1 Muninn",
+    "whatsnew_title": "Novidades do Eitr Linux 0.8.2 Muninn",
     "whatsnew_description": "Muninn torna o Eitr um desktop para todos: o layout Janela com barras de título, o Windows numa janela, doze jogos offline e contas de IA por pasta."
   },
   "gallery": {
@@ -654,7 +654,8 @@
     "A lighter ISO: only Eitr and Eitr Light inside, with starter themes downloaded at first login; themes removable from the Store, which got faster with sorting; the GitHub plugin; the bar reloads itself after updates": "Uma ISO mais leve com Eitr e Eitr Light, temas iniciais após o primeiro login, uma loja mais rápida com ordenação e remoção de temas, o plugin do GitHub e recarga automática da barra após atualizações",
     "Installation in about a minute from a prebuilt system image, tested beside Windows 11": "Instalação em cerca de um minuto a partir de uma imagem de sistema pronta, testada ao lado do Windows 11",
     "Eitr for everyone: the Windowed layout with title bars, Windows in a window, twelve offline games, AI accounts by folder, Store ratings, idle timings in Settings and Restart and Shut Down on every lockscreen": "Eitr para todos: o layout Janela com barras de título, o Windows numa janela, doze jogos offline, contas de IA por pasta, avaliações na Store, tempos de inatividade nas Configurações e Reiniciar e Desligar em todas as telas de bloqueio",
-    "Snap layouts and Snap Assist in Windowed, and Windows apps in their own windows beside Linux apps": "Layouts de encaixe e Assistente de encaixe no Modo janela, e apps do Windows em janelas próprias ao lado dos apps Linux"
+    "Snap layouts and Snap Assist in Windowed, and Windows apps in their own windows beside Linux apps": "Layouts de encaixe e Assistente de encaixe no Modo janela, e apps do Windows em janelas próprias ao lado dos apps Linux",
+    "A connected cable carries traffic before WiFi and shows a plug in every bar layout": "Um cabo conectado leva o tráfego antes do Wi-Fi e mostra um plugue em todos os layouts da barra"
   },
   "client": {
     "day": "Dia",
@@ -729,6 +730,6 @@
     "lock_text": "Todos os designs de tela de bloqueio oferecem Reiniciar e Desligar, como a tela de login. O design Eitr mostra sua foto e nome num cartão de senha, avisa quando está verificando e treme e conta senhas erradas.",
     "more_eyebrow": "E mais",
     "more_title": "Pequenas coisas que somam",
-    "more_text": "Avalie itens instalados da Store com uma a cinco estrelas. Escolha quando a tela escurece, bloqueia, desliga e suspende em Configurações > Área de trabalho > Tela de bloqueio. O Microfone da Central de controle mostra o nível de entrada, dispositivos Bluetooth conectam logo após o pareamento e SUPER+Ctrl+W fecha um app por completo."
+    "more_text": "Avalie itens instalados da Store com uma a cinco estrelas. Escolha quando a tela escurece, bloqueia, desliga e suspende em Configurações > Área de trabalho > Tela de bloqueio. O Microfone da Central de controle mostra o nível de entrada, dispositivos Bluetooth conectam logo após o pareamento e SUPER+Ctrl+W fecha um app por completo. Desde a 0.8.2, um cabo conectado leva o tráfego antes do Wi-Fi, e a barra mostra um plugue enquanto isso."
   }
 }

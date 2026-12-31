@@ -538,7 +538,7 @@
     "privacy_title": "Eitr Linux privacy — Reports and website data",
     "privacy_description": "How Eitr Linux handles optional problem reports and what the Eitr website collects.",
     "whatsnew_label": "What's new",
-    "whatsnew_title": "What's new in Eitr Linux 0.8.1 Muninn",
+    "whatsnew_title": "What's new in Eitr Linux 0.8.2 Muninn",
     "whatsnew_description": "Muninn makes Eitr a desktop for everyone: a Windowed layout with title bars, Windows in a window, twelve offline games and AI accounts by folder."
   },
   "gallery": {
@@ -654,7 +654,8 @@
     "A lighter ISO: only Eitr and Eitr Light inside, with starter themes downloaded at first login; themes removable from the Store, which got faster with sorting; the GitHub plugin; the bar reloads itself after updates": "A lighter ISO with Eitr and Eitr Light, starter themes after first login, a faster Store with sorting and theme removal, the GitHub plugin, and automatic bar reloads after updates",
     "Installation in about a minute from a prebuilt system image, tested beside Windows 11": "Installation in about a minute from a prebuilt system image, tested beside Windows 11",
     "Eitr for everyone: the Windowed layout with title bars, Windows in a window, twelve offline games, AI accounts by folder, Store ratings, idle timings in Settings and Restart and Shut Down on every lockscreen": "Eitr for everyone: the Windowed layout with title bars, Windows in a window, twelve offline games, AI accounts by folder, Store ratings, idle timings in Settings and Restart and Shut Down on every lockscreen",
-    "Snap layouts and Snap Assist in Windowed, and Windows apps in their own windows beside Linux apps": "Snap layouts and Snap Assist in Windowed, and Windows apps in their own windows beside Linux apps"
+    "Snap layouts and Snap Assist in Windowed, and Windows apps in their own windows beside Linux apps": "Snap layouts and Snap Assist in Windowed, and Windows apps in their own windows beside Linux apps",
+    "A connected cable carries traffic before WiFi and shows a plug in every bar layout": "A connected cable carries traffic before WiFi and shows a plug in every bar layout"
   },
   "client": {
     "day": "Day",
@@ -729,6 +730,6 @@
     "lock_text": "Every lockscreen design offers Restart and Shut Down, as the login screen does. The Eitr design shows your picture and name on a password card, says when it is checking, and shakes and counts wrong passwords.",
     "more_eyebrow": "And more",
     "more_title": "Small things that add up",
-    "more_text": "Rate installed Store items with one to five stars. Choose when the screen dims, locks, turns off and suspends in Settings > Desktop > Lockscreen. The Control Center's Microphone shows its input level, Bluetooth devices connect right after pairing, and SUPER+Ctrl+W quits an app completely."
+    "more_text": "Rate installed Store items with one to five stars. Choose when the screen dims, locks, turns off and suspends in Settings > Desktop > Lockscreen. The Control Center's Microphone shows its input level, Bluetooth devices connect right after pairing, and SUPER+Ctrl+W quits an app completely. Since 0.8.2, a connected cable carries traffic before WiFi, and the bar shows a plug while it does."
   }
 }

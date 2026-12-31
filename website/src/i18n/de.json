@@ -538,7 +538,7 @@
     "privacy_title": "Eitr-Linux-Datenschutz — Berichte und Website-Daten",
     "privacy_description": "Wie Eitr Linux optionale Problemberichte behandelt und welche Daten die Website erfasst.",
     "whatsnew_label": "Neuigkeiten",
-    "whatsnew_title": "Neu in Eitr Linux 0.8.1 Muninn",
+    "whatsnew_title": "Neu in Eitr Linux 0.8.2 Muninn",
     "whatsnew_description": "Muninn macht Eitr zum Desktop für alle: der Fenstermodus mit Titelleisten, Windows in einem Fenster, zwölf Offline-Spiele und KI-Konten nach Ordner."
   },
   "gallery": {
@@ -654,7 +654,8 @@
     "A lighter ISO: only Eitr and Eitr Light inside, with starter themes downloaded at first login; themes removable from the Store, which got faster with sorting; the GitHub plugin; the bar reloads itself after updates": "Ein schlankeres ISO mit Eitr und Eitr Light, zusätzliche Designs nach der ersten Anmeldung, ein schnellerer Store mit Sortierung und Design-Entfernung, das GitHub-Plugin und automatisches Neuladen der Leiste nach Updates",
     "Installation in about a minute from a prebuilt system image, tested beside Windows 11": "Installation in etwa einer Minute aus einem fertigen Systemabbild, getestet neben Windows 11",
     "Eitr for everyone: the Windowed layout with title bars, Windows in a window, twelve offline games, AI accounts by folder, Store ratings, idle timings in Settings and Restart and Shut Down on every lockscreen": "Eitr für alle: der Fenstermodus mit Titelleisten, Windows in einem Fenster, zwölf Offline-Spiele, KI-Konten nach Ordner, Store-Bewertungen, Leerlaufzeiten in den Einstellungen sowie Neustart und Herunterfahren auf jedem Sperrbildschirm",
-    "Snap layouts and Snap Assist in Windowed, and Windows apps in their own windows beside Linux apps": "Andocklayouts und Andock-Assistent im Fenstermodus sowie Windows-Apps in eigenen Fenstern neben Linux-Apps"
+    "Snap layouts and Snap Assist in Windowed, and Windows apps in their own windows beside Linux apps": "Andocklayouts und Andock-Assistent im Fenstermodus sowie Windows-Apps in eigenen Fenstern neben Linux-Apps",
+    "A connected cable carries traffic before WiFi and shows a plug in every bar layout": "Ein angeschlossenes Kabel hat Vorrang vor WLAN und zeigt in jedem Leistenlayout einen Stecker"
   },
   "client": {
     "day": "Tag",
@@ -729,6 +730,6 @@
     "lock_text": "Jedes Sperrbildschirm-Design bietet Neustart und Herunterfahren, wie der Anmeldebildschirm. Das Eitr-Design zeigt dein Bild und deinen Namen auf einer Passwortkarte, zeigt an, wenn es prüft, und wackelt und zählt falsche Passwörter.",
     "more_eyebrow": "Und mehr",
     "more_title": "Kleine Dinge, die zählen",
-    "more_text": "Bewerte installierte Store-Einträge mit ein bis fünf Sternen. Lege unter Einstellungen > Desktop > Sperrbildschirm fest, wann der Bildschirm abdunkelt, sperrt, sich ausschaltet und in den Ruhezustand geht. Das Mikrofon im Kontrollzentrum zeigt den Eingangspegel, Bluetooth-Geräte verbinden sich direkt nach dem Koppeln, und SUPER+Strg+W beendet eine App vollständig."
+    "more_text": "Bewerte installierte Store-Einträge mit ein bis fünf Sternen. Lege unter Einstellungen > Desktop > Sperrbildschirm fest, wann der Bildschirm abdunkelt, sperrt, sich ausschaltet und in den Ruhezustand geht. Das Mikrofon im Kontrollzentrum zeigt den Eingangspegel, Bluetooth-Geräte verbinden sich direkt nach dem Koppeln, und SUPER+Strg+W beendet eine App vollständig. Seit 0.8.2 hat ein angeschlossenes Kabel Vorrang vor WLAN, und die Leiste zeigt währenddessen einen Stecker."
   }
 }

@@ -538,7 +538,7 @@
     "privacy_title": "Eitr Linux 隐私政策 — 错误报告与网站数据",
     "privacy_description": "了解 Eitr Linux 如何处理可选的问题报告，以及 Eitr 官方网站收集哪些数据。",
     "whatsnew_label": "新变化",
-    "whatsnew_title": "Eitr Linux 0.8.1 Muninn 新功能",
+    "whatsnew_title": "Eitr Linux 0.8.2 Muninn 新功能",
     "whatsnew_description": "Muninn 让 Eitr 成为人人可用的桌面：带标题栏的窗口模式、窗口中的 Windows、十二款离线游戏以及按文件夹区分的 AI 账户。"
   },
   "gallery": {
@@ -654,7 +654,8 @@
     "A lighter ISO: only Eitr and Eitr Light inside, with starter themes downloaded at first login; themes removable from the Store, which got faster with sorting; the GitHub plugin; the bar reloads itself after updates": "仅包含 Eitr 和 Eitr Light 的轻量 ISO、首次登录后下载的入门主题、支持排序和移除主题的更快商店、GitHub 插件，以及更新后自动重载桌面栏",
     "Installation in about a minute from a prebuilt system image, tested beside Windows 11": "基于预构建系统映像，约一分钟完成安装，并已与 Windows 11 并存安装测试",
     "Eitr for everyone: the Windowed layout with title bars, Windows in a window, twelve offline games, AI accounts by folder, Store ratings, idle timings in Settings and Restart and Shut Down on every lockscreen": "人人可用的 Eitr：带标题栏的窗口模式、窗口中的 Windows、十二款离线游戏、按文件夹区分的 AI 账户、Store 评分、设置中的空闲时间，以及所有锁屏上的重启和关机",
-    "Snap layouts and Snap Assist in Windowed, and Windows apps in their own windows beside Linux apps": "窗口模式中的贴靠布局和贴靠助手，以及在 Linux 应用旁以独立窗口运行的 Windows 应用"
+    "Snap layouts and Snap Assist in Windowed, and Windows apps in their own windows beside Linux apps": "窗口模式中的贴靠布局和贴靠助手，以及在 Linux 应用旁以独立窗口运行的 Windows 应用",
+    "A connected cable carries traffic before WiFi and shows a plug in every bar layout": "连接网线后优先于 Wi-Fi 传输流量，并在所有栏布局中显示插头图标"
   },
   "client": {
     "day": "白昼",
@@ -729,6 +730,6 @@
     "lock_text": "每种锁屏设计都像登录界面一样提供重启和关机。Eitr 设计在密码卡片上显示您的头像和名字，提示正在验证，并在密码错误时晃动并计数。",
     "more_eyebrow": "还有更多",
     "more_title": "积少成多的小改进",
-    "more_text": "可以为已安装的 Store 项目打一到五颗星。在 设置 > 桌面 > 锁屏 中选择屏幕何时变暗、锁定、关闭和挂起。控制中心的麦克风会显示输入电平，蓝牙设备配对后立即连接，SUPER+Ctrl+W 可彻底退出应用。"
+    "more_text": "可以为已安装的 Store 项目打一到五颗星。在 设置 > 桌面 > 锁屏 中选择屏幕何时变暗、锁定、关闭和挂起。控制中心的麦克风会显示输入电平，蓝牙设备配对后立即连接，SUPER+Ctrl+W 可彻底退出应用。从 0.8.2 起，连接网线后会优先于 Wi-Fi 传输流量，栏上会同时显示插头图标。"
   }
 }

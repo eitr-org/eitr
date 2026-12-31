@@ -538,7 +538,7 @@
     "privacy_title": "Eitr Linuxのプライバシー — 問題レポートとウェブサイトデータ",
     "privacy_description": "Eitr Linuxにおけるオプションの問題レポートの取り扱い方法と、Eitrウェブサイトが収集するデータについて。",
     "whatsnew_label": "新着情報",
-    "whatsnew_title": "Eitr Linux 0.8.1 Muninn の新機能",
+    "whatsnew_title": "Eitr Linux 0.8.2 Muninn の新機能",
     "whatsnew_description": "Muninn で Eitr はみんなのデスクトップに。タイトルバー付きのウィンドウモード、ウィンドウの中の Windows、12 のオフラインゲーム、フォルダーごとの AI アカウント。"
   },
   "gallery": {
@@ -654,7 +654,8 @@
     "A lighter ISO: only Eitr and Eitr Light inside, with starter themes downloaded at first login; themes removable from the Store, which got faster with sorting; the GitHub plugin; the bar reloads itself after updates": "Eitr と Eitr Light だけを含む軽量な ISO、初回サインイン後の入門テーマ、高速化したストアでの並べ替えとテーマの削除、GitHub プラグイン、更新後のバーの自動再読み込み",
     "Installation in about a minute from a prebuilt system image, tested beside Windows 11": "あらかじめ構築したシステムイメージから約1分でインストール、Windows 11 との共存もテスト済み",
     "Eitr for everyone: the Windowed layout with title bars, Windows in a window, twelve offline games, AI accounts by folder, Store ratings, idle timings in Settings and Restart and Shut Down on every lockscreen": "みんなの Eitr:タイトルバー付きのウィンドウモード、ウィンドウの中の Windows、12 のオフラインゲーム、フォルダーごとの AI アカウント、Store の評価、設定でのアイドル時間、すべてのロック画面での再起動とシャットダウン",
-    "Snap layouts and Snap Assist in Windowed, and Windows apps in their own windows beside Linux apps": "ウィンドウモードのスナップレイアウトとスナップアシスト、Linux アプリと並ぶ独立ウィンドウの Windows アプリ"
+    "Snap layouts and Snap Assist in Windowed, and Windows apps in their own windows beside Linux apps": "ウィンドウモードのスナップレイアウトとスナップアシスト、Linux アプリと並ぶ独立ウィンドウの Windows アプリ",
+    "A connected cable carries traffic before WiFi and shows a plug in every bar layout": "接続したケーブルが Wi-Fi より先に通信を担い、すべてのバーレイアウトにプラグを表示"
   },
   "client": {
     "day": "昼",
@@ -729,6 +730,6 @@
     "lock_text": "すべてのロック画面デザインで、ログイン画面と同じく再起動とシャットダウンが使えます。Eitr デザインはパスワードカードに写真と名前を表示し、確認中であることを示し、間違ったパスワードでは揺れて回数を数えます。",
     "more_eyebrow": "ほかにも",
     "more_title": "積み重なる小さな改善",
-    "more_text": "インストール済みの Store アイテムを 1〜5 の星で評価できます。画面の減光、ロック、消灯、サスペンドのタイミングは 設定 > デスクトップ > ロック画面 で選べます。コントロールセンターのマイクは入力レベルを表示し、Bluetooth 機器はペアリング直後に接続され、SUPER+Ctrl+W でアプリを完全に終了できます。"
+    "more_text": "インストール済みの Store アイテムを 1〜5 の星で評価できます。画面の減光、ロック、消灯、サスペンドのタイミングは 設定 > デスクトップ > ロック画面 で選べます。コントロールセンターのマイクは入力レベルを表示し、Bluetooth 機器はペアリング直後に接続され、SUPER+Ctrl+W でアプリを完全に終了できます。0.8.2 から、ケーブルを接続すると Wi-Fi より先に通信を担い、その間バーにプラグが表示されます。"
   }
 }

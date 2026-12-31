@@ -538,7 +538,7 @@
     "privacy_title": "Confidentialité Eitr Linux — Rapports et données du site",
     "privacy_description": "Comment Eitr Linux traite les rapports facultatifs et ce que collecte le site.",
     "whatsnew_label": "Nouveautés",
-    "whatsnew_title": "Nouveautés d’Eitr Linux 0.8.1 Muninn",
+    "whatsnew_title": "Nouveautés d’Eitr Linux 0.8.2 Muninn",
     "whatsnew_description": "Muninn fait d’Eitr un bureau pour tous : le mode fenêtré avec barres de titre, Windows dans une fenêtre, douze jeux hors ligne et des comptes d’IA par dossier."
   },
   "gallery": {
@@ -654,7 +654,8 @@
     "A lighter ISO: only Eitr and Eitr Light inside, with starter themes downloaded at first login; themes removable from the Store, which got faster with sorting; the GitHub plugin; the bar reloads itself after updates": "Une ISO allégée avec Eitr et Eitr Light, des thèmes téléchargés après la première connexion, un Store plus rapide avec tri et suppression de thèmes, l’extension GitHub et le rechargement automatique de la barre après les mises à jour",
     "Installation in about a minute from a prebuilt system image, tested beside Windows 11": "Installation en une minute environ depuis une image système prête à l’emploi, testée à côté de Windows 11",
     "Eitr for everyone: the Windowed layout with title bars, Windows in a window, twelve offline games, AI accounts by folder, Store ratings, idle timings in Settings and Restart and Shut Down on every lockscreen": "Eitr pour tous : le mode fenêtré avec barres de titre, Windows dans une fenêtre, douze jeux hors ligne, des comptes d’IA par dossier, les notes de la Store, les délais d’inactivité dans les Paramètres et Redémarrer et Éteindre sur chaque écran de verrouillage",
-    "Snap layouts and Snap Assist in Windowed, and Windows apps in their own windows beside Linux apps": "Dispositions d'ancrage et Assistant d'ancrage en mode Fenêtré, et applications Windows dans leurs propres fenêtres à côté des applications Linux"
+    "Snap layouts and Snap Assist in Windowed, and Windows apps in their own windows beside Linux apps": "Dispositions d'ancrage et Assistant d'ancrage en mode Fenêtré, et applications Windows dans leurs propres fenêtres à côté des applications Linux",
+    "A connected cable carries traffic before WiFi and shows a plug in every bar layout": "Un câble branché fait passer le trafic avant le Wi-Fi et affiche une prise dans chaque disposition de la barre"
   },
   "client": {
     "day": "Jour",
@@ -729,6 +730,6 @@
     "lock_text": "Chaque design d’écran de verrouillage propose Redémarrer et Éteindre, comme l’écran de connexion. Le design Eitr affiche votre photo et votre nom sur une carte de mot de passe, indique quand il vérifie, tremble et compte les mots de passe erronés.",
     "more_eyebrow": "Et plus",
     "more_title": "Des petites choses qui comptent",
-    "more_text": "Notez les éléments installés de la Store de une à cinq étoiles. Choisissez quand l’écran s’assombrit, se verrouille, s’éteint et se met en veille dans Paramètres > Bureau > Écran de verrouillage. Le Microphone du Centre de contrôle affiche son niveau d’entrée, les appareils Bluetooth se connectent juste après l’appairage et SUPER+Ctrl+W quitte complètement une application."
+    "more_text": "Notez les éléments installés de la Store de une à cinq étoiles. Choisissez quand l’écran s’assombrit, se verrouille, s’éteint et se met en veille dans Paramètres > Bureau > Écran de verrouillage. Le Microphone du Centre de contrôle affiche son niveau d’entrée, les appareils Bluetooth se connectent juste après l’appairage et SUPER+Ctrl+W quitte complètement une application. Depuis la 0.8.2, un câble branché fait passer le trafic avant le Wi-Fi, et la barre affiche une prise pendant ce temps."
   }
 }

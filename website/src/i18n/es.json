@@ -538,7 +538,7 @@
     "privacy_title": "Privacidad de Eitr Linux — Informes y datos del sitio",
     "privacy_description": "Cómo trata Eitr Linux los informes opcionales de problemas y qué recoge el sitio.",
     "whatsnew_label": "Novedades",
-    "whatsnew_title": "Novedades de Eitr Linux 0.8.1 Muninn",
+    "whatsnew_title": "Novedades de Eitr Linux 0.8.2 Muninn",
     "whatsnew_description": "Muninn convierte Eitr en un escritorio para todos: la distribución Modo ventana con barras de título, Windows en una ventana, doce juegos sin conexión y cuentas de IA por carpeta."
   },
   "gallery": {
@@ -654,7 +654,8 @@
     "A lighter ISO: only Eitr and Eitr Light inside, with starter themes downloaded at first login; themes removable from the Store, which got faster with sorting; the GitHub plugin; the bar reloads itself after updates": "Una ISO más ligera con Eitr y Eitr Light, temas iniciales tras el primer inicio de sesión, una tienda más rápida con ordenación y eliminación de temas, el complemento de GitHub y recarga automática de la barra tras las actualizaciones",
     "Installation in about a minute from a prebuilt system image, tested beside Windows 11": "Instalación en alrededor de un minuto desde una imagen del sistema ya preparada, probada junto a Windows 11",
     "Eitr for everyone: the Windowed layout with title bars, Windows in a window, twelve offline games, AI accounts by folder, Store ratings, idle timings in Settings and Restart and Shut Down on every lockscreen": "Eitr para todos: la distribución Modo ventana con barras de título, Windows en una ventana, doce juegos sin conexión, cuentas de IA por carpeta, valoraciones en la Store, tiempos de inactividad en Configuración y Reiniciar y Apagar en todas las pantallas de bloqueo",
-    "Snap layouts and Snap Assist in Windowed, and Windows apps in their own windows beside Linux apps": "Diseños de acoplamiento y Asistente de acoplamiento en Modo ventana, y apps de Windows en sus propias ventanas junto a las apps de Linux"
+    "Snap layouts and Snap Assist in Windowed, and Windows apps in their own windows beside Linux apps": "Diseños de acoplamiento y Asistente de acoplamiento en Modo ventana, y apps de Windows en sus propias ventanas junto a las apps de Linux",
+    "A connected cable carries traffic before WiFi and shows a plug in every bar layout": "Un cable conectado lleva el tráfico antes que el Wi-Fi y muestra un enchufe en todos los diseños de la barra"
   },
   "client": {
     "day": "Día",
@@ -729,6 +730,6 @@
     "lock_text": "Todos los diseños de pantalla de bloqueo ofrecen Reiniciar y Apagar, como la pantalla de inicio de sesión. El diseño Eitr muestra tu foto y tu nombre en una tarjeta de contraseña, indica cuándo está comprobando y tiembla y cuenta las contraseñas incorrectas.",
     "more_eyebrow": "Y más",
     "more_title": "Pequeñas cosas que suman",
-    "more_text": "Valora los elementos instalados de la Store con una a cinco estrellas. Elige cuándo la pantalla se atenúa, se bloquea, se apaga y suspende en Configuración > Escritorio > Pantalla de bloqueo. El Micrófono del Centro de control muestra su nivel de entrada, los dispositivos Bluetooth se conectan justo después de emparejarse y SUPER+Ctrl+W cierra una aplicación por completo."
+    "more_text": "Valora los elementos instalados de la Store con una a cinco estrellas. Elige cuándo la pantalla se atenúa, se bloquea, se apaga y suspende en Configuración > Escritorio > Pantalla de bloqueo. El Micrófono del Centro de control muestra su nivel de entrada, los dispositivos Bluetooth se conectan justo después de emparejarse y SUPER+Ctrl+W cierra una aplicación por completo. Desde la 0.8.2, un cable conectado lleva el tráfico antes que el Wi-Fi, y la barra muestra un enchufe mientras tanto."
   }
 }
