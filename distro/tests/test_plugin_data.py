@@ -73,6 +73,20 @@ class PluginDataTests(unittest.TestCase):
         self.assertEqual(eitr_plugin_data.size_text(512), '512 B')
         self.assertEqual(eitr_plugin_data.size_text(6871947674), '6.4 GiB')
 
+    def test_invalid_plugin_id_cannot_leave_plugin_data_root(self):
+        outside = self.home / 'XDG_DATA_HOME/eitr/outside'
+        outside.mkdir(parents=True)
+        (outside / 'keep').write_text('keep')
+        for bad in ('..', '../outside', '/tmp/escape', 'nested/id', '', '.', 'Bad_Id', None):
+            with self.subTest(plugin_id=bad):
+                with self.assertRaises(ValueError):
+                    eitr_plugin_data.folder(bad)
+                with self.assertRaises(ValueError):
+                    eitr_plugin_data.size(bad)
+                with self.assertRaises(ValueError):
+                    eitr_plugin_data.delete(bad)
+        self.assertTrue((outside / 'keep').is_file())
+
 
 if __name__ == '__main__':
     unittest.main()

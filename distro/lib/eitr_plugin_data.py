@@ -4,6 +4,7 @@ import shutil
 import stat
 
 from eitr_paths import data
+from eitr_plugin_manifest import identifier
 
 # Counting stops here so a folder with a huge number of files cannot stall the Store.
 COUNT_LIMIT = 200_000
@@ -11,7 +12,7 @@ COUNT_LIMIT = 200_000
 
 def folder(plugin_id):
     """$XDG_DATA_HOME/eitr/plugin-data/<id>: widget instance data and anything the plugin saves."""
-    return data('eitr/plugin-data') / plugin_id
+    return data('eitr/plugin-data') / identifier(plugin_id)
 
 
 def size(plugin_id):

@@ -119,7 +119,7 @@ def save(settings):
             project(preference, json.dumps({**settings, 'version': 1}, indent=2) + '\n')
         project(generated, content)
         subprocess.run(['bash', str(code('walker/scripts/actions/toggle/idle-lock.sh')),
-                        'restart-if-running'], check=True)
+                        'restart-if-running'], check=True, timeout=15)
 
 
 def main():

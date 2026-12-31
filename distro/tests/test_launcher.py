@@ -70,6 +70,24 @@ class LauncherTests(unittest.TestCase):
         self.assertEqual(command[:3], ['quickshell', '-n', '-p'])
         self.assertEqual(command[-1], '--daemonize')
 
+    def test_show_running_ipc_probe_times_out_and_launches_normally(self):
+        with tempfile.TemporaryDirectory() as runtime, \
+                patch.dict(launch.os.environ, {'XDG_RUNTIME_DIR': runtime}), \
+                patch.object(launch.fcntl, 'flock'), \
+                patch.object(launch.subprocess, 'run', side_effect=[
+                    launch.subprocess.TimeoutExpired(['quickshell'], 5),
+                    unittest.mock.Mock(returncode=0),
+                ]) as run, \
+                patch.object(launch.os, 'execvpe') as execute:
+            self.assertEqual(launch.main(['games', '--daemonize'], 'eitr-shell'), 0)
+        execute.assert_not_called()
+        self.assertEqual(run.call_count, 2)
+        probe_call, launch_call = run.call_args_list
+        self.assertEqual(probe_call.args[0][:2], ['quickshell', 'ipc'])
+        self.assertEqual(probe_call.kwargs['timeout'], 5)
+        self.assertEqual(launch_call.args[0][:3], ['quickshell', '-n', '-p'])
+        self.assertEqual(launch_call.args[0][-1], '--daemonize')
+
     def test_hyprpaper_always_finds_the_monitor_file_its_config_sources(self):
         with tempfile.TemporaryDirectory() as home, patch.object(launch.Path, 'home', return_value=Path(home)), \
                 patch.dict(launch.os.environ, {'XDG_CACHE_HOME': home + '/custom cache'}), \

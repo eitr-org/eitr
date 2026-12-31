@@ -77,7 +77,7 @@ class IdleTests(unittest.TestCase):
             preference.write_text('{')
             with patch.object(idle.subprocess, 'run') as run:
                 idle.save(settings)
-                run.assert_called_once_with(['bash', str(TOGGLE), 'restart-if-running'], check=True)
+                run.assert_called_once_with(['bash', str(TOGGLE), 'restart-if-running'], check=True, timeout=15)
             self.assertEqual(json.loads(preference.read_text()), {'version': 1, **settings})
             expected = idle.render(TEMPLATE, settings)
             self.assertEqual(generated.read_text(), expected)
@@ -89,3 +89,10 @@ class IdleTests(unittest.TestCase):
                 idle.save(settings)
             run.assert_not_called()
             self.assertEqual(generated.read_text(), expected)
+
+    def test_restart_timeout_is_bounded(self):
+        with tempfile.TemporaryDirectory() as directory, patch.dict(os.environ, {'XDG_CONFIG_HOME': directory, 'EITR_CODE_ROOT': str(ROOT)}):
+            with patch.object(idle.subprocess, 'run', side_effect=idle.subprocess.TimeoutExpired(['bash'], 15)) as run:
+                with self.assertRaises(idle.subprocess.TimeoutExpired):
+                    idle.save(idle.defaults())
+            self.assertEqual(run.call_args.kwargs['timeout'], 15)

@@ -45,8 +45,11 @@ def start_once(component, command, environment):
             selected = command[command.index('-p') + 1]
             show = SHOW_RUNNING[component](environment)
             ipc = ['quickshell', 'ipc', '-p', selected, 'call', '--', *show]
-            if subprocess.run(ipc, env=environment, capture_output=True).returncode == 0:
-                return 0
+            try:
+                if subprocess.run(ipc, env=environment, capture_output=True, timeout=5).returncode == 0:
+                    return 0
+            except subprocess.TimeoutExpired:
+                pass
         status = subprocess.run(command, env=environment).returncode
     if status == 0 and component in WATCHED:
         watch_exit(component, command[command.index('-p') + 1], environment)
