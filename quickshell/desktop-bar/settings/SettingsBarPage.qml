@@ -223,8 +223,8 @@ Column {
         }
         ControlRow {
             SettingsTarget { objectName: "setting-bar-media-size" }
-            text: Eitr.I18n.tr("Media size")
-            description: Eitr.I18n.tr("Choose the size of the playing indicator.")
+            text: Eitr.I18n.tr("Media width")
+            description: Eitr.I18n.tr("Show fewer or more bars at the same height.")
             foreground: view.foreground
             ChoiceSegmented {
                 gold: SettingsInk.gold; background: SettingsInk.background

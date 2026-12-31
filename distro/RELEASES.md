@@ -1,9 +1,10 @@
 # Releases
 
 Right-click the bar’s equalizer or Drop’s music note to preview Bars, Line, Mirrored
-and Dots, choose Small, Medium or Large, or open Music Visualizer. Settings >
-Desktop Bar > Look offers the same styles and sizes. Ten bars at Medium remain
-the default. While playback is paused the equalizer draws nothing and keeps its space.
+and Dots, choose Narrow, Medium or Wide for fewer or more bars at the same height,
+or open Music Visualizer. Settings > Desktop Bar > Look offers the same styles and
+widths. Ten bars at Medium remain the default. While playback is paused the equalizer
+draws nothing and keeps its space.
 
 Docker containers reach the internet again with the default iwd backend: the Ethernet
 network file now matches real network cards only, so Docker's virtual links stay on their

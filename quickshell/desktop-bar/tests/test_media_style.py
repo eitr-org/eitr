@@ -65,6 +65,18 @@ ShellRoot {
                 Bar.DesktopStyle.reduceMotion = true;
                 if (indicator.level(0) !== 0) throw new Error("No audio frame must rest flat, not invent motion");
             }
+            const counts = [];
+            for (const size of ["small", "medium", "large"]) {
+                indicator.mediaSize = size;
+                indicator.style = "bars";
+                if (indicator.drawingHeight !== 14 || indicator.height !== 24) throw new Error(size + " changed the height");
+                counts.push([indicator.width, indicator.barCount]);
+                indicator.style = "dots";
+                counts.push([indicator.width, indicator.barCount]);
+            }
+            if (JSON.stringify(counts) !== "[[18,6],[18,4],[30,10],[30,7],[48,16],[48,11]]")
+                throw new Error("Width did not set the bar count: " + JSON.stringify(counts));
+            indicator.mediaSize = "medium";
             if (Bar.SpectrumProvider.consumers.length) throw new Error("Hidden indicator retained consumer");
             console.log("MEDIA_STYLE_OK");
             Qt.quit();

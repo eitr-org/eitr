@@ -1486,10 +1486,12 @@
   "Downloading and installing Windows. This takes 20–40 minutes.": "Downloading and installing Windows. This takes 20–40 minutes.",
   "Watch Installation": "Watch Installation",
   "Bars": "Bars",
-  "Choose the size of the playing indicator.": "Choose the size of the playing indicator.",
+  "Show fewer or more bars at the same height.": "Show fewer or more bars at the same height.",
   "Dots": "Dots",
   "Line": "Line",
-  "Media size": "Media size",
+  "Media width": "Media width",
   "Music Visualizer": "Music Visualizer",
-  "Mirrored": "Mirrored"
+  "Mirrored": "Mirrored",
+  "Narrow": "Narrow",
+  "Wide": "Wide"
 }

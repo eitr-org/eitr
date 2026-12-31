@@ -258,13 +258,14 @@ whole sheet (PanelSurface `backdrop`, 3 px rim, half padding); the Control Cente
 the card with its own cover. Between songs a player may vanish briefly (Chromium
 re-registers it), so the strip and popup keep the last song for 3 s. Player selection retains the bar's
 existing meeting exclusions and playing-player preference. Right-click the
-equalizer or Drop’s note to preview styles, choose a size or open Music Visualizer.
+equalizer or Drop’s note to preview styles, choose a width or open Music Visualizer.
 Settings > Desktop Bar > Look shares the same choices. In `bar-settings.json`,
-`mediaStyle` selects ten bars (`bars`, default), a smooth 16-point wave (`line`),
+`mediaStyle` selects ten bars (`bars`, default), a smooth wave (`line`),
 symmetrical pairs separated by a centre gap (`mirror`) or seven dots that move
-vertically (`dots`). The fixed `mediaSize` slots are 22, 30 or 44 px wide
-(`small`, `medium` by default, `large`), all 24 px tall with 10, 14 or 20 px
-drawing heights. Side bars reserve the rotated slot. Drop keeps its note.
+vertically (`dots`). `mediaSize` sets the width and the number of bars at a
+fixed 14 px drawing height: `small` (Narrow) is 18 px with 6 bars, 4 dots or a
+10-point wave, `medium` (default) 30 px with 10 bars, 7 dots or 16 points, and
+`large` (Wide) 48 px with 16 bars, 11 dots or 26 points, all in a 24 px slot. Side bars reserve the rotated slot. Drop keeps its note.
 The indicator reads the shared spectrum at 30 fps and rests when frames stop.
 Previews animate sample levels without opening audio, and freeze with Reduce motion.
 

@@ -36,7 +36,7 @@ ThemedPopup {
             onChosen: value => menu.host.updateBarSetting("mediaStyle", value)
         }
         Text {
-            text: Eitr.I18n.tr("Size")
+            text: Eitr.I18n.tr("Width")
             color: menu.foreground
             font.family: DesktopFonts.family
             font.pixelSize: PanelStyle.bodySize

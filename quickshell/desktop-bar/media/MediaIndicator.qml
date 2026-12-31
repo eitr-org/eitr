@@ -6,8 +6,11 @@ Item {
     id: indicator
     property string style: "bars"
     property string mediaSize: "medium"
-    readonly property int drawingHeight: mediaSize === "small" ? 10 : mediaSize === "large" ? 20 : 14
-    readonly property int barCount: style === "dots" ? 7 : 10
+    // Size changes how many bars fit, never the drawing height.
+    readonly property int drawingHeight: 14
+    readonly property int sizeIndex: mediaSize === "small" ? 0 : mediaSize === "large" ? 2 : 1
+    readonly property int barCount: (style === "dots" ? [4, 7, 11] : [6, 10, 16])[sizeIndex]
+    readonly property int linePoints: [10, 16, 26][sizeIndex]
     // Preview cards share the renderer without opening an audio subscription.
     property var sampleLevels: null
     property bool playing: false
@@ -22,7 +25,7 @@ Item {
     signal optionsRequested()
     // Pressed and pulled 16 px to the left (the strip then shows lyrics).
     signal draggedLeft()
-    width: mediaSize === "small" ? 22 : mediaSize === "large" ? 44 : 30
+    width: [18, 30, 48][sizeIndex]
     height: 24
 
     function level(index) {
@@ -33,7 +36,7 @@ Item {
     SpectrumConsumer {
         id: audio
         active: indicator.audioActive
-        bars: indicator.style === "line" ? 16 : indicator.barCount
+        bars: indicator.style === "line" ? indicator.linePoints : indicator.barCount
         frameRate: 30
         smoothing: false
     }
@@ -111,8 +114,9 @@ Item {
             let previousX = 1;
             let previousY = height / 2;
             context.moveTo(previousX, previousY);
-            for (let index = 0; index < 16; index++) {
-                const nextX = 1 + index * (width - 2) / 15;
+            const points = indicator.linePoints;
+            for (let index = 0; index < points; index++) {
+                const nextX = 1 + index * (width - 2) / (points - 1);
                 const nextY = height / 2 + (index % 2 ? 1 : -1) * indicator.level(index) * (indicator.drawingHeight / 2 - 1);
                 const middleX = (previousX + nextX) / 2;
                 context.bezierCurveTo(middleX, previousY, middleX, nextY, nextX, nextY);

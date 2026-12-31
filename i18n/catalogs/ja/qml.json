@@ -1489,7 +1489,9 @@
   "Line": "ライン",
   "Dots": "ドット",
   "Music Visualizer": "音楽ビジュアライザー",
-  "Media size": "メディア表示のサイズ",
-  "Choose the size of the playing indicator.": "再生インジケーターのサイズを選択します。",
-  "Mirrored": "ミラー"
+  "Media width": "メディアインジケーターの幅",
+  "Show fewer or more bars at the same height.": "高さはそのままで、表示するバーの数を減らしたり増やしたりします。",
+  "Mirrored": "ミラー",
+  "Narrow": "狭い",
+  "Wide": "広い"
 }

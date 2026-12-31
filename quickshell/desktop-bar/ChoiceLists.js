@@ -85,9 +85,9 @@ var mediaStyles = [
     {"id": "dots", "label": "Dots", "description": "Dots that rise and fall with the music"}
 ];
 var mediaSizes = [
-    {"id": "small", "label": "Small"},
+    {"id": "small", "label": "Narrow"},
     {"id": "medium", "label": "Medium"},
-    {"id": "large", "label": "Large"}
+    {"id": "large", "label": "Wide"}
 ];
 var barLayouts = [
     {"id": "unified", "label": "Full", "description": "Show the full desktop bar", "keywords": ["Full"], "icon": "\udb80\udf5c"},

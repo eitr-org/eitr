@@ -84,9 +84,9 @@ MEDIA_STYLES = (
     {'id': 'dots', 'label': 'Dots', 'description': 'Dots that rise and fall with the music'},
 )
 MEDIA_SIZES = (
-    {'id': 'small', 'label': 'Small'},
+    {'id': 'small', 'label': 'Narrow'},
     {'id': 'medium', 'label': 'Medium'},
-    {'id': 'large', 'label': 'Large'},
+    {'id': 'large', 'label': 'Wide'},
 )
 BAR_LAYOUTS = (
     {'id': 'unified', 'label': 'Full', 'description': 'Show the full desktop bar', 'keywords': ['Full'], 'icon': '\U000f035c'},

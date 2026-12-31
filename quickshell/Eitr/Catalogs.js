@@ -1523,12 +1523,14 @@ var qml = {
     "Downloading and installing Windows. This takes 20–40 minutes.": "Downloading and installing Windows. This takes 20–40 minutes.",
     "Watch Installation": "Watch Installation",
     "Bars": "Bars",
-    "Choose the size of the playing indicator.": "Choose the size of the playing indicator.",
+    "Show fewer or more bars at the same height.": "Show fewer or more bars at the same height.",
     "Dots": "Dots",
     "Line": "Line",
-    "Media size": "Media size",
+    "Media width": "Media width",
     "Music Visualizer": "Music Visualizer",
-    "Mirrored": "Mirrored"
+    "Mirrored": "Mirrored",
+    "Narrow": "Narrow",
+    "Wide": "Wide"
   },
   "pt_BR": {
     "Eitr and Eitr Light are built in. Switch themes before removing your current Store theme.": "Eitr e Eitr Light vêm integrados. Troque de tema antes de remover o tema atual da loja.",
@@ -3021,9 +3023,11 @@ var qml = {
     "Line": "Linha",
     "Dots": "Pontos",
     "Music Visualizer": "Visualizador de música",
-    "Media size": "Tamanho do indicador de mídia",
-    "Choose the size of the playing indicator.": "Escolha o tamanho do indicador de reprodução.",
-    "Mirrored": "Espelhado"
+    "Media width": "Largura do indicador de mídia",
+    "Show fewer or more bars at the same height.": "Mostre menos ou mais barras na mesma altura.",
+    "Mirrored": "Espelhado",
+    "Narrow": "Estreito",
+    "Wide": "Largo"
   },
   "es": {
     "Eitr and Eitr Light are built in. Switch themes before removing your current Store theme.": "Eitr y Eitr Light vienen incluidos. Cambia de tema antes de eliminar el tema actual de la tienda.",
@@ -4516,9 +4520,11 @@ var qml = {
     "Line": "Línea",
     "Dots": "Puntos",
     "Music Visualizer": "Visualizador de música",
-    "Media size": "Tamaño del indicador multimedia",
-    "Choose the size of the playing indicator.": "Elige el tamaño del indicador de reproducción.",
-    "Mirrored": "Reflejado"
+    "Media width": "Ancho del indicador multimedia",
+    "Show fewer or more bars at the same height.": "Muestra menos o más barras con la misma altura.",
+    "Mirrored": "Reflejado",
+    "Narrow": "Estrecho",
+    "Wide": "Ancho"
   },
   "de": {
     "Eitr and Eitr Light are built in. Switch themes before removing your current Store theme.": "Eitr und Eitr Light sind vorinstalliert. Wechsle das Theme, bevor du dein aktuelles Store-Theme entfernst.",
@@ -6011,9 +6017,11 @@ var qml = {
     "Line": "Linie",
     "Dots": "Punkte",
     "Music Visualizer": "Musikvisualisierer",
-    "Media size": "Größe der Medienanzeige",
-    "Choose the size of the playing indicator.": "Wähle die Größe der Wiedergabeanzeige.",
-    "Mirrored": "Gespiegelt"
+    "Media width": "Breite der Medienanzeige",
+    "Show fewer or more bars at the same height.": "Zeige weniger oder mehr Balken bei gleicher Höhe.",
+    "Mirrored": "Gespiegelt",
+    "Narrow": "Schmal",
+    "Wide": "Breit"
   },
   "fr": {
     "Eitr and Eitr Light are built in. Switch themes before removing your current Store theme.": "Eitr et Eitr Light sont intégrés. Changez de thème avant de supprimer le thème actuel de la boutique.",
@@ -7506,9 +7514,11 @@ var qml = {
     "Line": "Ligne",
     "Dots": "Points",
     "Music Visualizer": "Visualiseur de musique",
-    "Media size": "Taille de l’indicateur multimédia",
-    "Choose the size of the playing indicator.": "Choisissez la taille de l’indicateur de lecture.",
-    "Mirrored": "Miroir"
+    "Media width": "Largeur de l’indicateur multimédia",
+    "Show fewer or more bars at the same height.": "Affichez moins ou plus de barres à la même hauteur.",
+    "Mirrored": "Miroir",
+    "Narrow": "Étroit",
+    "Wide": "Large"
   },
   "ja": {
     "Eitr and Eitr Light are built in. Switch themes before removing your current Store theme.": "Eitr と Eitr Light は組み込みです。現在のストアテーマを削除するには、先に別のテーマに切り替えてください。",
@@ -9001,9 +9011,11 @@ var qml = {
     "Line": "ライン",
     "Dots": "ドット",
     "Music Visualizer": "音楽ビジュアライザー",
-    "Media size": "メディア表示のサイズ",
-    "Choose the size of the playing indicator.": "再生インジケーターのサイズを選択します。",
-    "Mirrored": "ミラー"
+    "Media width": "メディアインジケーターの幅",
+    "Show fewer or more bars at the same height.": "高さはそのままで、表示するバーの数を減らしたり増やしたりします。",
+    "Mirrored": "ミラー",
+    "Narrow": "狭い",
+    "Wide": "広い"
   },
   "zh_CN": {
     "Eitr and Eitr Light are built in. Switch themes before removing your current Store theme.": "Eitr 和 Eitr Light 为内置主题。移除当前商店主题前，请先切换到其他主题。",
@@ -10496,9 +10508,11 @@ var qml = {
     "Line": "线性波",
     "Dots": "圆点",
     "Music Visualizer": "音乐可视化工具",
-    "Media size": "媒体指示器大小",
-    "Choose the size of the playing indicator.": "选择播放指示器的大小。",
-    "Mirrored": "镜像"
+    "Media width": "媒体指示器宽度",
+    "Show fewer or more bars at the same height.": "高度不变，显示更少或更多的频谱柱。",
+    "Mirrored": "镜像",
+    "Narrow": "窄",
+    "Wide": "宽"
   },
   "ko": {
     "Eitr and Eitr Light are built in. Switch themes before removing your current Store theme.": "Eitr와 Eitr Light는 기본 제공됩니다. 현재 스토어 테마를 제거하려면 먼저 다른 테마로 바꾸세요.",
@@ -11991,8 +12005,10 @@ var qml = {
     "Line": "라인",
     "Dots": "점",
     "Music Visualizer": "음악 시각화",
-    "Media size": "미디어 표시 크기",
-    "Choose the size of the playing indicator.": "재생 표시기의 크기를 선택하세요.",
-    "Mirrored": "대칭"
+    "Media width": "미디어 표시기 너비",
+    "Show fewer or more bars at the same height.": "높이는 그대로 두고 막대 수를 줄이거나 늘립니다.",
+    "Mirrored": "대칭",
+    "Narrow": "좁게",
+    "Wide": "넓게"
   }
 };

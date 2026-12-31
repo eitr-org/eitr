@@ -35,7 +35,7 @@ var settings = [
     {"id": "bar-position", "label": "Position", "page": "bar", "tab": "layout", "keywords": "position"},
     {"id": "bar-appearance", "label": "Appearance", "page": "bar", "tab": "look", "keywords": "appearance"},
     {"id": "bar-media-style", "label": "Media style", "page": "bar", "tab": "look", "keywords": "media style equalizer bars line mirror dots"},
-    {"id": "bar-media-size", "label": "Media size", "page": "bar", "tab": "look", "keywords": "media size equalizer small medium large"},
+    {"id": "bar-media-size", "label": "Media width", "page": "bar", "tab": "look", "keywords": "media width size equalizer bars narrow medium wide"},
     {"id": "bar-icons-order", "label": "Icons", "page": "bar", "tab": "icons", "keywords": "icons order zones left clock right drag reorder organize"},
     {"id": "bar-icons-reset", "label": "Reset order", "page": "bar", "tab": "icons", "keywords": "reset default icon order"},
     {"id": "windows-reduce-motion", "label": "Reduce motion", "page": "windows", "tab": "", "keywords": "reduce motion"},

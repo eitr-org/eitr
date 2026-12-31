@@ -1489,7 +1489,9 @@
   "Line": "Línea",
   "Dots": "Puntos",
   "Music Visualizer": "Visualizador de música",
-  "Media size": "Tamaño del indicador multimedia",
-  "Choose the size of the playing indicator.": "Elige el tamaño del indicador de reproducción.",
-  "Mirrored": "Reflejado"
+  "Media width": "Ancho del indicador multimedia",
+  "Show fewer or more bars at the same height.": "Muestra menos o más barras con la misma altura.",
+  "Mirrored": "Reflejado",
+  "Narrow": "Estrecho",
+  "Wide": "Ancho"
 }

@@ -158,7 +158,7 @@ ShellRoot {
                 for (let index = 0; index < samples.count; index++) {
                     const tile = samples.itemAt(index);
                     const sample = tile.indicator;
-                    if (sample.width !== [22, 30, 44][index % 3] || sample.height !== 24 || sample.level(2) !== 1)
+                    if (sample.width !== [18, 30, 48][index % 3] || sample.height !== 24 || sample.level(2) !== 1)
                         throw new Error("Wrong geometry or spectrum");
                     save(tile, tile.style + "-" + tile.sizeName);
                 }

@@ -840,9 +840,6 @@
     "Choose the shape of the playing indicator.": [
       "quickshell/desktop-bar/settings/SettingsBarPage.qml"
     ],
-    "Choose the size of the playing indicator.": [
-      "quickshell/desktop-bar/settings/SettingsBarPage.qml"
-    ],
     "Choose the time format.": [
       "quickshell/desktop-bar/settings/SettingsBarPage.qml"
     ],
@@ -2371,12 +2368,12 @@
       "quickshell/desktop-bar/figures/BarAnatomyFigure.qml",
       "quickshell/desktop-bar/panels/ControlCenterSliders.qml"
     ],
-    "Media size": [
+    "Media style": [
+      "quickshell/desktop-bar/media/MediaOptions.qml",
       "quickshell/desktop-bar/settings/SettingsBarPage.qml",
       "quickshell/desktop-bar/settings/SettingsCatalog.js"
     ],
-    "Media style": [
-      "quickshell/desktop-bar/media/MediaOptions.qml",
+    "Media width": [
       "quickshell/desktop-bar/settings/SettingsBarPage.qml",
       "quickshell/desktop-bar/settings/SettingsCatalog.js"
     ],
@@ -2501,6 +2498,9 @@
     ],
     "Name Z–A": [
       "quickshell/desktop-bar/store/StoreState.qml"
+    ],
+    "Narrow": [
+      "tools/choice-lists.json"
     ],
     "Natural scrolling": [
       "quickshell/desktop-bar/components/SettingsPointerCard.qml",
@@ -3895,6 +3895,9 @@
     "Show changes": [
       "quickshell/desktop-bar/store/StoreUpdateRow.qml"
     ],
+    "Show fewer or more bars at the same height.": [
+      "quickshell/desktop-bar/settings/SettingsBarPage.qml"
+    ],
     "Show help notifications when a program crashes.": [
       "quickshell/desktop-bar/settings/SettingsNotificationsPage.qml"
     ],
@@ -3972,7 +3975,6 @@
       "quickshell/desktop-bar/panels/ControlCenterConnectivity.qml"
     ],
     "Size": [
-      "quickshell/desktop-bar/media/MediaOptions.qml",
       "quickshell/desktop-bar/panels/ControlCenterWindowInfo.qml",
       "quickshell/desktop-bar/plugins/PluginWidgetControls.qml"
     ],
@@ -4769,10 +4771,14 @@
     "WiFi password": [
       "quickshell/desktop-bar/panels/WifiMenu.qml"
     ],
+    "Wide": [
+      "tools/choice-lists.json"
+    ],
     "Widget": [
       "distro/store-kinds.json"
     ],
     "Width": [
+      "quickshell/desktop-bar/media/MediaOptions.qml",
       "quickshell/desktop-bar/settings/SettingsWindowRulesPage.qml"
     ],
     "Window": [

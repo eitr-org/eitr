@@ -84,9 +84,9 @@ return {
         {id = "dots", label = "Dots", description = "Dots that rise and fall with the music"},
     },
     media_sizes = {
-        {id = "small", label = "Small"},
+        {id = "small", label = "Narrow"},
         {id = "medium", label = "Medium"},
-        {id = "large", label = "Large"},
+        {id = "large", label = "Wide"},
     },
     bar_layouts = {
         {id = "unified", label = "Full", description = "Show the full desktop bar", keywords = {"Full"}, icon = "\243\176\141\156"},
