@@ -15,6 +15,8 @@ you can undo.
 
 Website and download: **https://eitr.info**
 
+Community chat: [Discord](https://discord.gg/Z9VzTyKa8Z) (help, feedback and the testing channel).
+
 Eitr is free and open source. If it helps you, you can support its development
 on [GitHub Sponsors](https://github.com/sponsors/erickbatistaprado).
 
