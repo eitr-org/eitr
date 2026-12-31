@@ -152,6 +152,8 @@ Item {
             visible: available && !page.asking
             text: lyricsSource.text; position: page.position
             foreground: page.foreground; accent: page.accent
+            canSeek: seek.canSeek
+            onSeekRequested: time => { page.player.position = time; page.position = time; }
         }
         Text {
             anchors.centerIn: lyrics

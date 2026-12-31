@@ -4,7 +4,9 @@ Right-click the bar’s equalizer or Drop’s music note to preview Bars, Line, 
 and Dots, choose Narrow, Medium or Wide for fewer or more bars at the same height,
 or open Music Visualizer. Settings > Desktop Bar > Look offers the same styles and
 widths. Ten bars at Medium remain the default. While playback is paused the equalizer
-draws nothing and keeps its space.
+draws nothing and keeps its space. In the Media panel, scroll the timed lyrics to read
+ahead and click a line to jump the song there; a line that wraps once it is sung no
+longer makes the others jump.
 
 Docker containers reach the internet again with the default iwd backend: the Ethernet
 network file now matches real network cards only, so Docker's virtual links stay on their
