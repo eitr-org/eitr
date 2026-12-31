@@ -29,6 +29,8 @@ pre_upgrade() {
 }
 
 post_upgrade() {
+  # Root-only lock files (eitr_root_lock.py): tighten ones an older package created.
+  find /var/lib/eitr -maxdepth 1 -name '*.lock' -type f -exec chmod 600 {} + 2>/dev/null || true
   # Renamed lockscreen designs; each user's own selection migrates at login.
   local sddm_config=/etc/sddm.conf.d/90-desktop-lockscreen.conf
   if [[ -f $sddm_config ]]; then

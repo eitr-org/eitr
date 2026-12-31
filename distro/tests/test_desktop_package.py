@@ -88,6 +88,24 @@ class DesktopPackageTests(unittest.TestCase):
             metrics[kind] = {int(parser[section]["RouteMetric"]) for section in ("DHCPv4", "IPv6AcceptRA")}
         self.assertEqual(metrics, {"ethernet": {100}, "wifi": {600}})
 
+    def test_upgrade_makes_existing_root_lock_files_private(self):
+        hook = (PACKAGE / "eitr-desktop.install").read_text()
+        line = next(line.strip() for line in hook.splitlines() if "-name '*.lock'" in line)
+        with tempfile.TemporaryDirectory() as folder:
+            state, outside = Path(folder) / "state", Path(folder) / "outside"
+            state.mkdir()
+            outside.write_text("")
+            outside.chmod(0o644)
+            for name in ("system-update.lock", "boot-guard.lock", "boot-guard.json"):
+                (state / name).write_text("")
+                (state / name).chmod(0o644)
+            (state / "linked.lock").symlink_to(outside)
+            subprocess.run(["bash", "-c", line.replace("/var/lib/eitr", str(state))], check=True)
+            self.assertEqual((state / "system-update.lock").stat().st_mode & 0o777, 0o600)
+            self.assertEqual((state / "boot-guard.lock").stat().st_mode & 0o777, 0o600)
+            self.assertEqual((state / "boot-guard.json").stat().st_mode & 0o777, 0o644)
+            self.assertEqual(outside.stat().st_mode & 0o777, 0o644)
+
     def test_upgrade_replaces_only_an_unchanged_ethernet_file(self):
         hook = (PACKAGE / "eitr-desktop.install").read_text()
         shipped = (DISTRO / "network/20-ethernet.network").read_text()
