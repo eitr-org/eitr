@@ -16,7 +16,7 @@ sys.path.insert(0, str(ROOT / "walker/tests"))
 from home_isolation import setUpModule, tearDownModule  # noqa: F401, E402
 
 from eitr_wizard import Cancelled, SetupWizard  # noqa: E402
-from eitr_windows import cli, config, preflight, rdp, runtime, wizard  # noqa: E402
+from eitr_windows import cli, config, preflight, rdp, regional, runtime, wizard  # noqa: E402
 
 
 def completed(returncode=0, stdout="", stderr=""):
@@ -80,7 +80,7 @@ class WindowsConfigTests(unittest.TestCase):
             self.assertNotIn("#", compose)
             self.assertNotIn(secret, compose)
             self.assertNotIn(secret, (base / "config.json").read_text())
-            self.assertIn("image: dockurr/windows", compose)
+            self.assertRegex(compose, r"image: dockurr/windows:[0-9.]+@sha256:[0-9a-f]{64}\n")
             self.assertNotIn("8006", compose)
             self.assertIn('"127.0.0.1:3389:3389/tcp"', compose)
             self.assertIn('"127.0.0.1:3389:3389/udp"', compose)
@@ -127,21 +127,21 @@ class WindowsConfigTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             hypr_state = Path(directory) / "keyboard-layouts.lua"
             hypr_state.write_text('return { layout = "br,us", variant = "," }\n')
-            self.assertEqual(config.default_language({"LANG": "pt_BR.UTF-8"}), ("Portuguese", "pt-BR"))
-            self.assertEqual(config.default_keyboard({"LANG": "en_US.UTF-8"}, hypr_state=hypr_state), "pt-BR")
+            self.assertEqual(regional.default_language({"LANG": "pt_BR.UTF-8"}), ("Portuguese", "pt-BR"))
+            self.assertEqual(regional.default_keyboard({"LANG": "en_US.UTF-8"}, hypr_state=hypr_state), "pt-BR")
 
             vconsole = Path(directory) / "vconsole.conf"
             vconsole.write_text("KEYMAP=de-latin1\n")
             self.assertEqual(
-                config.default_keyboard({"LANG": "en_US.UTF-8"}, hypr_state=Path(directory) / "missing.lua", vconsole=vconsole),
+                regional.default_keyboard({"LANG": "en_US.UTF-8"}, hypr_state=Path(directory) / "missing.lua", vconsole=vconsole),
                 "de-DE",
             )
 
     def test_username_validation_rejects_reserved_and_bad_names(self):
-        self.assertTrue(config.valid_username("alice"))
-        self.assertTrue(config.valid_username("dev_01-user"))
+        self.assertTrue(regional.valid_username("alice"))
+        self.assertTrue(regional.valid_username("dev_01-user"))
         for bad in ("", "Administrator", "CON", "1user", "bad name", "a" * 21, "user;rm"):
-            self.assertFalse(config.valid_username(bad), bad)
+            self.assertFalse(regional.valid_username(bad), bad)
 
     def test_editions_offer_only_unactivated_11_pro_and_out_of_support_10_pro(self):
         codes = [code for code, _ in config.EDITIONS]

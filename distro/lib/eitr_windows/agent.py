@@ -9,6 +9,7 @@ import time
 from eitr_paths import state
 from .apps import DRIVE_SHARE_NAME
 from .config import write_private
+from .shared_folder import eitr_folder
 
 PROGRAM = r"C:\Windows\System32\wscript.exe"
 COMMAND = rf"//B //NoLogo \\tsclient\{DRIVE_SHARE_NAME}\.eitr\agent.vbs"
@@ -19,9 +20,9 @@ def dispatch(root, shared, exe, args, live, connect, sleeper):
     with (root / "app-launch.lock").open("a") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX)
         reuse = live()
-        folder = Path(shared) / ".eitr"
+        folder = eitr_folder(shared)
         queue = folder / "launch"
-        if folder.is_symlink() or queue.is_symlink():
+        if queue.is_symlink():
             raise ValueError("Invalid Windows app queue directory.")
         queue.mkdir(mode=0o700, parents=True, exist_ok=True)
         for item in queue.iterdir():

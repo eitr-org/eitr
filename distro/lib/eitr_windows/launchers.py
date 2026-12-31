@@ -4,6 +4,7 @@ import os
 from pathlib import Path
 import re
 import shutil
+import stat
 
 from eitr_i18n import tr
 from eitr_paths import data as user_data
@@ -16,6 +17,8 @@ from .apps import (
     sync_remoteapp_enabled,
 )
 from .config import data_dir, is_installed, load_config, write_private
+
+MAX_ICON_BYTES = 512 * 1024
 
 
 def applications_dir():
@@ -56,6 +59,16 @@ def find_app(app_id, base=None):
     )
 
 
+def _is_icon_file(path):
+    """A regular file of at most MAX_ICON_BYTES: Windows writes these icons, so a link
+    or an oversized file is never copied."""
+    try:
+        info = Path(path).lstat()
+    except OSError:
+        return False
+    return stat.S_ISREG(info.st_mode) and info.st_size <= MAX_ICON_BYTES
+
+
 def _is_valid_png(path):
     try:
         with Path(path).open("rb") as handle:
@@ -83,7 +96,7 @@ def store_discovered_apps(discovered, source_icons_dir=None, base=None):
         icon_name = entry.get("icon") or ""
         if icon_name and source_icons_dir is not None:
             candidate = Path(source_icons_dir) / icon_name
-            if candidate.is_file() and _is_valid_png(candidate):
+            if _is_icon_file(candidate) and _is_valid_png(candidate):
                 cached = target_icons / f"{entry['id']}.png"
                 shutil.copyfile(candidate, cached)
                 os.chmod(cached, 0o600)

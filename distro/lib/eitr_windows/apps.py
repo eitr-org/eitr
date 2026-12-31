@@ -10,6 +10,7 @@ from .config import (
     load_config,
     write_settings,
 )
+from .shared_folder import eitr_folder, write_shared_file
 
 DRIVE_SHARE_NAME = "Windows"
 ENABLE_SCRIPT_NAME = "Enable Windows Apps.cmd"
@@ -130,9 +131,9 @@ def enable_remoteapp(base=None, mark_enabled=False, open_desktop_fn=None):
         return {"status": "enabled", "script": str(enable_script_path(shared))}
 
     shared.mkdir(parents=True, exist_ok=True)
-    (shared / ".eitr").mkdir(parents=True, exist_ok=True)
+    eitr_folder(shared)
     script = enable_script_path(shared)
-    script.write_text(render_enable_script(), encoding="utf-8")
+    write_shared_file(script, render_enable_script())
     if open_desktop_fn is not None:
         open_desktop_fn(root)
     return {"status": "script_ready", "script": str(script)}

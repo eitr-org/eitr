@@ -59,7 +59,17 @@ class WindowsViewerTests(unittest.TestCase):
         opener.assert_not_called()
         self.assertIn("not set up", errors.getvalue())
 
-        with patch.object(cli, "is_installed", return_value=True), patch.object(cli, "open_viewer") as opener:
+        marker = Mock()
+        marker.exists.return_value = False
+        with patch.object(cli, "is_installed", return_value=True), patch.object(cli, "installing_marker", return_value=marker), \
+                patch.object(cli, "open_viewer") as opener, contextlib.redirect_stderr(io.StringIO()) as errors:
+            self.assertEqual(cli.main(["watch"]), 1)
+        opener.assert_not_called()
+        self.assertIn("only during installation", errors.getvalue())
+
+        marker.exists.return_value = True
+        with patch.object(cli, "is_installed", return_value=True), patch.object(cli, "installing_marker", return_value=marker), \
+                patch.object(cli, "open_viewer") as opener:
             self.assertEqual(cli.main(["watch"]), 0)
         opener.assert_called_once_with(VIEWER)
 

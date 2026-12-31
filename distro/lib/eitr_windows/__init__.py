@@ -5,12 +5,11 @@ from .config import (
     DEFAULT_IDLE_MINUTES,
     EDITIONS,
     IMAGE,
-    KEYBOARDS,
-    LANGUAGES,
     RDP_HOST,
     RDP_PORT,
     WEB_PORT,
 )
+from .regional import KEYBOARDS, LANGUAGES
 
 __all__ = [
     "CONTAINER_NAME",

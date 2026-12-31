@@ -1,4 +1,5 @@
 """FreeRDP 3 RemoteApp launch, session conflict tracking and guest app discovery runner."""
+from contextlib import suppress
 import json
 import os
 from pathlib import Path
@@ -20,6 +21,7 @@ from .apps import (
     translate_linux_path,
 )
 from .launchers import find_app, store_discovered_apps
+from .shared_folder import clear_shared_dir, eitr_folder, write_shared_file
 from .config import (
     RDP_HOST,
     RDP_PORT,
@@ -336,13 +338,12 @@ def refresh_apps(
     client = remoteapp_binary(which=which)
 
     shared = Path(settings["shared_dir"])
+    eitr_folder(shared)
     script_dest = shared / DISCOVERY_SCRIPT_REL
     discovery_dir = shared / DISCOVERY_DIR_REL
-    script_dest.parent.mkdir(parents=True, exist_ok=True)
-    if discovery_dir.exists():
-        shutil.rmtree(discovery_dir)
-    discovery_dir.mkdir(parents=True, exist_ok=True)
-    shutil.copyfile(DISCOVERY_SCRIPT_SOURCE, script_dest)
+    clear_shared_dir(discovery_dir)
+    discovery_dir.mkdir()
+    write_shared_file(script_dest, DISCOVERY_SCRIPT_SOURCE.read_bytes())
 
     token = token_factory() if token_factory else secrets.token_hex(12)
     win_script = f"\\\\tsclient\\{DRIVE_SHARE_NAME}\\.eitr\\discover-apps.ps1"
@@ -395,5 +396,5 @@ def refresh_apps(
         return store_discovered_apps(discovered, source_icons_dir=discovery_dir / "icons", base=root)
     finally:
         script_dest.unlink(missing_ok=True)
-        if discovery_dir.exists():
-            shutil.rmtree(discovery_dir, ignore_errors=True)
+        with suppress(OSError):
+            clear_shared_dir(discovery_dir)

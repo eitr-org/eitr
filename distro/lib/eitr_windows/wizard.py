@@ -12,14 +12,9 @@ from .config import (
     DEFAULT_DISK_GB,
     DEFAULT_IDLE_MINUTES,
     EDITIONS,
-    KEYBOARDS,
-    LANGUAGES,
     RDP_HOST,
     WEB_PORT,
     data_dir,
-    default_keyboard,
-    default_language,
-    default_username,
     generate_password,
     installing_marker,
     is_installed,
@@ -27,10 +22,10 @@ from .config import (
     shared_dir,
     show_launcher,
     sync_compose,
-    valid_username,
     write_installation,
     write_private,
 )
+from .regional import KEYBOARDS, LANGUAGES, default_keyboard, default_language, default_username, valid_username
 from .rdp import forget_rdp_certificate, open_viewer_when_ready
 from .preflight import core_choices, ram_choices, run_preflight
 from .runtime import compose_command, container_state, disable_idle_timer, enable_idle_timer, notify
