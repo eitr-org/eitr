@@ -116,6 +116,22 @@ class ResourceFlowTests(unittest.TestCase):
                 patch("eitr_windows.runtime.enable_idle_timer"):
             runtime.start_vm(base, runner=runner)
 
+    def test_starting_a_running_windows_never_recreates_it(self):
+        base = self.install()
+        self.run_flow(base, {"ram_gb": 8, "cores": 4, "disk_gb": 64}, state="running", confirmed=False)
+        calls = []
+        def runner(command, **_):
+            calls.append(command)
+            if command[:2] == ["docker", "inspect"]:
+                return Mock(returncode=0, stdout="running|0|", stderr="")
+            return Mock(returncode=0, stdout="", stderr="")
+        with patch("eitr_windows.runtime.check_kvm", return_value=(True, "")), \
+                patch("eitr_windows.runtime.check_docker", return_value=Mock(ok=True)), \
+                patch("eitr_windows.runtime.enable_idle_timer"):
+            runtime.start_vm(base, runner=runner)
+        self.assertFalse(any("compose" in command for command in calls))
+        self.assertTrue(config.pending_marker(base).exists())
+
     def test_browser_console_port_is_published_only_while_installing(self):
         base = self.install()
         config.write_private(config.installing_marker(base), "installing\n")

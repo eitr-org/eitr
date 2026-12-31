@@ -230,7 +230,7 @@ ShellRoot {
 
     Process {
         id: idleLockStatus
-        command: ["pgrep", "-x", "hypridle"]
+        command: ["sh", "-c", "pgrep -u \"$(id -u)\" -x hypridle"]
         running: true
         onExited: function(code) { shell.idleLockEnabled = code === 0; }
     }

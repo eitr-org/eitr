@@ -158,14 +158,15 @@ def sync_compose(base=None):
 
 
 def write_private(path, content):
-    """Write a file atomically with mode 0600 inside a 0700 parent directory."""
+    """Write text or bytes atomically with mode 0600 inside a 0700 parent directory."""
     target = Path(path)
     target.parent.mkdir(mode=0o700, parents=True, exist_ok=True)
     os.chmod(target.parent, 0o700)
     descriptor, temporary = tempfile.mkstemp(prefix="." + target.name + "-", dir=target.parent)
     try:
         os.fchmod(descriptor, 0o600)
-        with os.fdopen(descriptor, "w", encoding="utf-8") as handle:
+        binary = isinstance(content, bytes)
+        with os.fdopen(descriptor, "wb" if binary else "w", encoding=None if binary else "utf-8") as handle:
             handle.write(content)
             handle.flush()
             os.fsync(handle.fileno())

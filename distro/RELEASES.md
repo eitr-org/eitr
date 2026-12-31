@@ -540,7 +540,9 @@ can pick up from the repository alone. Remove items as they ship.
   there. It is the real-hardware install for each release.
 - **Publishing a release.** `distro/repo/release-desktop.py` rebuilds and
   publishes `eitr-desktop` (and `eitr-artwork` when the artwork changed) from the
-  pushed HEAD to Cloudflare R2 (`distro/REPOSITORY.md`).
+  pushed HEAD to Cloudflare R2 (`distro/REPOSITORY.md`). It stops while Arch ships
+  a newer FreeRDP than `eitr-freerdp-rail`, which links FreeRDP statically and gets
+  Arch's security fixes only through a rebuild (`--allow-old-freerdp` overrides).
 - **Hardware we do not have (0.7.0).** Windows/BitLocker dual boot is verified
   only in a VM with a fake Windows disk; laptop-only features (battery limit,
   power profiles) and other GPUs need early users' machines.

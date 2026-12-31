@@ -261,14 +261,15 @@ def start_vm(base=None, runner=subprocess.run, which=shutil.which, kvm_device=Pa
     if not docker.ok:
         raise RuntimeError(docker.reason)
     if container_state(runner=runner)[0] != "running":
-        # The browser console port is published only while Windows installs; a running
-        # container is left alone so an explicit start never recreates it.
+        # compose.yml may differ from the running container (the install-time console port,
+        # resources saved while Windows ran), so only a stopped container picks it up; starting
+        # a running Windows never recreates it, and pending resources wait for that start.
         sync_compose(root)
-    result = runner(compose_command(["up", "-d"], root), capture_output=True, text=True, timeout=180)
-    if result.returncode != 0:
-        detail = (result.stderr or result.stdout or "").strip()
-        raise RuntimeError(tr("Could not start Windows: {detail}", detail=detail))
-    pending_marker(root).unlink(missing_ok=True)
+        result = runner(compose_command(["up", "-d"], root), capture_output=True, text=True, timeout=180)
+        if result.returncode != 0:
+            detail = (result.stderr or result.stdout or "").strip()
+            raise RuntimeError(tr("Could not start Windows: {detail}", detail=detail))
+        pending_marker(root).unlink(missing_ok=True)
     enable_idle_timer(runner=runner)
     record_active(root, now=now)
 

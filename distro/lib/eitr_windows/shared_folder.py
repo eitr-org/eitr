@@ -7,6 +7,9 @@ following a final link, and a folder Eitr clears is unlinked rather than entered
 import os
 from pathlib import Path
 import shutil
+import stat
+
+from eitr_i18n import tr
 
 
 def eitr_folder(shared):
@@ -34,3 +37,39 @@ def clear_shared_dir(path):
         target.unlink()
     elif target.exists():
         shutil.rmtree(target)
+
+
+def read_shared_file(path, limit):
+    """At most `limit` bytes of a regular file, opened without following a link; larger
+    files, links and anything else are refused with ValueError."""
+    try:
+        descriptor = os.open(path, os.O_RDONLY | os.O_NOFOLLOW | os.O_CLOEXEC | os.O_NONBLOCK)
+    except OSError as error:
+        raise ValueError(f"{path} is not a file Windows wrote.") from error
+    if not stat.S_ISREG(os.fstat(descriptor).st_mode):
+        os.close(descriptor)
+        raise ValueError(f"{path} is not a regular file.")
+    with os.fdopen(descriptor, "rb") as handle:
+        data = handle.read(limit + 1)
+    if len(data) > limit:
+        raise ValueError(f"{path} is larger than {limit} bytes.")
+    return data
+
+
+def shared_folder_problem(path):
+    """Why `path` cannot be the folder shared with Windows, or None. A link would share
+    whatever it points to, so only a real folder (or one Eitr will create) is accepted."""
+    folder = Path(path)
+    if folder.is_symlink():
+        return tr("{path} is a link; Windows would get whatever it points to. Replace it with a real folder.", path=str(folder))
+    if folder.exists() and not folder.is_dir():
+        return tr("{path} exists and is not a folder; move it so Eitr can create the shared folder.", path=str(folder))
+    return None
+
+
+def existing_items(path):
+    """How many entries the folder already holds (0 when it does not exist yet)."""
+    try:
+        return sum(1 for _entry in os.scandir(path))
+    except FileNotFoundError:
+        return 0

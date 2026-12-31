@@ -43,9 +43,12 @@ def dispatch(root, shared, exe, args, live, connect, sleeper):
                     sleeper(0.1)
                     if ack.is_file():
                         return None
-                # The guest may have rejected or consumed the request without acknowledging it.
-                if not request.exists() and not request.with_suffix(".json.running").exists():
-                    write_private(request, payload)
+                # A request the guest took but never acknowledged may already have started the
+                # app, so it is never sent again; only one still waiting gets a new connection.
+                if not request.exists():
+                    with state(LOG).open("a") as log:
+                        log.write("A RemoteApp request was taken without an acknowledgement; not sending it again.\n")
+                    return None
             for name in ("agent.ps1", "agent.vbs"):
                 write_private(folder / name, Path(__file__).with_name(name).read_text())
             process = connect(PROGRAM, COMMAND)

@@ -29,12 +29,28 @@ elif "$restart"; then
   exit 0
 fi
 
+started=true
 if "$enabled"; then
   if command -v uwsm >/dev/null 2>&1; then
     uwsm app -- eitr-hypridle 9>&- >/dev/null 2>&1 &
   else
     setsid eitr-hypridle 9>&- >/dev/null 2>&1 &
   fi
+  # Report the lock as on only once hypridle is really running, so a failed start
+  # never leaves the screen unlocked while the bar and Settings say otherwise.
+  started=false
+  for ((attempt = 0; attempt < 60; attempt++)); do
+    if pgrep -u "$UID" -x hypridle >/dev/null; then
+      started=true
+      break
+    fi
+    sleep 0.05
+  done
+  "$started" || enabled=false
 fi
 
 eitr-shell desktop-bar ipc call -- bar idleLock "$enabled" >/dev/null 2>&1 || true
+if ! "$started"; then
+  echo 'hypridle did not start; automatic locking is off' >&2
+  exit 1
+fi

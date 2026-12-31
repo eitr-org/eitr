@@ -178,6 +178,20 @@ def verify_published(package, download=DOWNLOAD, name="eitr"):
     return entry
 
 
+def freerdp_behind(runner=subprocess.run):
+    """Arch's FreeRDP version when it is newer than eitr-freerdp-rail, else None.
+
+    The RemoteApp client links FreeRDP statically, so Arch's security updates reach it
+    only through a rebuild; a release stops until the package catches up."""
+    ours = re.search(r"^pkgver=(\S+)$", (ROOT / "distro/pkg/eitr-freerdp-rail/PKGBUILD").read_text(), re.MULTILINE).group(1)
+    info = runner(["pacman", "-Si", "freerdp"], capture_output=True, text=True, check=False)
+    match = re.search(r"^Version\s*:\s*(?:\d+:)?([^\s-]+)", info.stdout, re.MULTILINE)
+    if info.returncode != 0 or not match:
+        return None
+    newer = runner(["vercmp", match.group(1), ours], capture_output=True, text=True, check=False).stdout.strip()
+    return match.group(1) if newer.lstrip("-").isdigit() and int(newer) > 0 else None
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--dry-run", type=Path, metavar="DIRECTORY", help="sign into DIRECTORY without uploading")
@@ -186,7 +200,12 @@ def main():
                         help="testing publishes only Eitr's own packages to the testing repository")
     target.add_argument("--promote", action="store_true",
                         help="move the testing repository's packages to stable without rebuilding them")
+    parser.add_argument("--allow-old-freerdp", action="store_true",
+                        help="publish even though Arch ships a newer FreeRDP than eitr-freerdp-rail")
     arguments = parser.parse_args()
+    if not arguments.promote and not arguments.allow_old_freerdp and (arch := freerdp_behind()):
+        raise SystemExit(f"Arch ships FreeRDP {arch}; update distro/pkg/eitr-freerdp-rail to it first "
+                         "(it links FreeRDP statically), or pass --allow-old-freerdp.")
     commit = "testing" if arguments.promote else require_pushed_head()
     key = (ROOT / "distro/keys/eitr.fingerprint").read_text().strip()
     channel = "testing" if arguments.channel == "testing" else "stable"

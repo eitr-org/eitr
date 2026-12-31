@@ -4846,6 +4846,9 @@
     "Windows action failed.": [
       "quickshell/desktop-bar/settings/SettingsSystemHost.qml"
     ],
+    "Windows did not answer in time.": [
+      "quickshell/desktop-bar/settings/SettingsSystemHost.qml"
+    ],
     "Windows did not stop. Try again, or shut it down from inside Windows.": [
       "quickshell/windows-vm/WindowsVmView.qml"
     ],
@@ -10755,6 +10758,9 @@
     "Folder path": [
       "walker/scripts/actions/development/git-accounts.py"
     ],
+    "Folder shared with Windows": [
+      "distro/lib/eitr_windows/wizard.py"
+    ],
     "Folder to stop using {label} in": [
       "distro/lib/eitr_ai_accounts.py",
       "walker/scripts/actions/development/git-accounts.py"
@@ -11353,6 +11359,9 @@
     ],
     "It shows at the next boot and follows your theme from then on. Your boot entries were not changed.": [
       "distro/system/eitr-system.py"
+    ],
+    "Items already in this folder: {count}.": [
+      "distro/lib/eitr_windows/wizard.py"
     ],
     "Its icon and panel come from the official Tailscale plugin. Hide or remove it in Control Center > Plugins.": [
       "distro/lib/eitr_tailscale_migration.py"
@@ -13095,6 +13104,9 @@
     "Share the Login Screen is off.": [
       "distro/system/eitr_remote_login.py"
     ],
+    "Shared folder": [
+      "distro/lib/eitr_windows/wizard.py"
+    ],
     "Shared folder: {shared}": [
       "distro/lib/eitr_windows/cli.py"
     ],
@@ -13342,7 +13354,6 @@
     ],
     "Starting Windows...": [
       "distro/lib/eitr_windows/rdp.py",
-      "distro/lib/eitr_windows/remoteapp.py",
       "distro/lib/eitr_windows/runtime.py"
     ],
     "Starts a background service at every login: {command}": [
@@ -13983,8 +13994,7 @@
       "walker/scripts/actions/toggle/nightlight.py"
     ],
     "Timed out waiting for Windows RDP on {address}.": [
-      "distro/lib/eitr_windows/rdp.py",
-      "distro/lib/eitr_windows/remoteapp.py"
+      "distro/lib/eitr_windows/rdp.py"
     ],
     "Timed out waiting for Windows app discovery. Sign out of the Windows desktop and make sure RemoteApp is enabled in Windows.": [
       "distro/lib/eitr_windows/remoteapp.py"
@@ -14603,6 +14613,9 @@
     "Windows apps: {state}": [
       "distro/lib/eitr_windows/cli.py"
     ],
+    "Windows can open, change and delete everything in this folder; it appears as the Windows drive in File Explorer.": [
+      "distro/lib/eitr_windows/wizard.py"
+    ],
     "Windows cannot be set up on this computer yet:": [
       "distro/lib/eitr_windows/wizard.py"
     ],
@@ -15127,8 +15140,14 @@
     "{path} (local folder)": [
       "distro/lib/eitr_backup/sizes.py"
     ],
+    "{path} exists and is not a folder; move it so Eitr can create the shared folder.": [
+      "distro/lib/eitr_windows/shared_folder.py"
+    ],
     "{path} has no usable free space": [
       "distro/archinstall/eitr-guided-install"
+    ],
+    "{path} is a link; Windows would get whatever it points to. Replace it with a real folder.": [
+      "distro/lib/eitr_windows/shared_folder.py"
     ],
     "{path} is not a Btrfs subvolume": [
       "distro/system/factory-reset.py"

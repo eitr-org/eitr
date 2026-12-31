@@ -1495,5 +1495,6 @@
   "Wide": "広い",
   "Repeat": "リピート",
   "Lyrics": "歌詞",
-  "Find lyrics on LRCLIB? The title, artist, album and length of each song you play are sent to lrclib.net.": "LRCLIBで歌詞を検索しますか? 再生する曲の曲名、アーティスト名、アルバム名、再生時間が lrclib.net に送信されます。"
+  "Find lyrics on LRCLIB? The title, artist, album and length of each song you play are sent to lrclib.net.": "LRCLIBで歌詞を検索しますか? 再生する曲の曲名、アーティスト名、アルバム名、再生時間が lrclib.net に送信されます。",
+  "Windows did not answer in time.": "Windows から時間内に応答がありませんでした。"
 }

@@ -201,6 +201,19 @@ def open_viewer_when_ready(url, timeout=30, popen=subprocess.Popen, fetch=urllib
     open_viewer(url, popen=popen)
 
 
+def ensure_running(root, current, message, notifier, runner=subprocess.run, which=shutil.which,
+                   kvm_device=Path("/dev/kvm"), rdp_probe=None, wait_timeout=120, sleeper=time.sleep):
+    """Start a stopped Windows, or wait for a starting one, until RDP answers; the notification
+    says what is being waited for."""
+    if current["state"] not in ("stopped", "starting"):
+        return
+    notifier(tr("Starting Windows..."), message)
+    if current["state"] == "stopped":
+        start_vm(root, runner=runner, which=which, kvm_device=kvm_device)
+    if not wait_for_rdp(root, timeout=wait_timeout, rdp_probe=rdp_probe, runner=runner, sleeper=sleeper):
+        raise RuntimeError(tr("Timed out waiting for Windows RDP on {address}.", address=current["rdp_address"]))
+
+
 def open_desktop(
     base=None,
     close_apps=False,
@@ -250,15 +263,9 @@ def open_desktop(
             tr("Its screen opens in your browser. Installation takes 20–40 minutes."),
         )
         return "installing"
-    if current["state"] == "stopped":
-        notifier(tr("Starting Windows..."), tr("Waiting for the Windows desktop to become ready."))
-        start_vm(root, runner=runner, which=which, kvm_device=kvm_device)
-        if not wait_for_rdp(root, timeout=wait_timeout, rdp_probe=rdp_probe, runner=runner, sleeper=sleeper):
-            raise RuntimeError(tr("Timed out waiting for Windows RDP on {address}.", address=current["rdp_address"]))
-    elif current["state"] == "starting":
-        notifier(tr("Starting Windows..."), tr("Waiting for the Windows desktop to become ready."))
-        if not wait_for_rdp(root, timeout=wait_timeout, rdp_probe=rdp_probe, runner=runner, sleeper=sleeper):
-            raise RuntimeError(tr("Timed out waiting for Windows RDP on {address}.", address=current["rdp_address"]))
+    ensure_running(root, current, tr("Waiting for the Windows desktop to become ready."), notifier,
+                   runner=runner, which=which, kvm_device=kvm_device, rdp_probe=rdp_probe,
+                   wait_timeout=wait_timeout, sleeper=sleeper)
 
     settings = load_config(root)
     password = read_password(root)

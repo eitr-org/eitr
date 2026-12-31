@@ -16,7 +16,9 @@ from .config import (
     MIN_RAM_GB,
     WARN_HOST_RAM_GB,
     data_dir,
+    shared_dir,
 )
+from .shared_folder import shared_folder_problem
 
 
 @dataclass
@@ -210,9 +212,14 @@ def run_preflight(
     meminfo=Path("/proc/meminfo"),
     runner=subprocess.run,
     which=shutil.which,
+    shared=None,
 ):
     errors = []
     warnings = []
+
+    shared_problem = shared_folder_problem(shared or shared_dir())
+    if shared_problem:
+        errors.append(shared_problem)
 
     kvm_ok, kvm_message = check_kvm(kvm_device)
     if not kvm_ok:

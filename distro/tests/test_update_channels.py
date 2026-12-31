@@ -1,6 +1,7 @@
 import importlib.util
 import json
 from pathlib import Path
+import subprocess
 import tempfile
 import unittest
 from unittest.mock import patch
@@ -116,3 +117,26 @@ class UpdateChannelTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class FreeRdpCatchUpTests(unittest.TestCase):
+    def load(self):
+        specification = importlib.util.spec_from_file_location("release_under_test", DISTRO / "repo/release-desktop.py")
+        module = importlib.util.module_from_spec(specification)
+        specification.loader.exec_module(module)
+        return module
+
+    def runner_for(self, arch_version, comparison):
+        def runner(command, **_options):
+            if command[:2] == ["pacman", "-Si"]:
+                return subprocess.CompletedProcess(command, 0, f"Name            : freerdp\nVersion         : {arch_version}\n", "")
+            return subprocess.CompletedProcess(command, 0, comparison + "\n", "")
+        return runner
+
+    def test_a_newer_arch_freerdp_stops_the_release(self):
+        release = self.load()
+        self.assertEqual(release.freerdp_behind(self.runner_for("2:3.36.0-1", "1")), "3.36.0")
+        self.assertIsNone(release.freerdp_behind(self.runner_for("2:3.35.0-1", "0")))
+        def missing(command, **_options):
+            return subprocess.CompletedProcess(command, 1, "", "not found")
+        self.assertIsNone(release.freerdp_behind(missing))

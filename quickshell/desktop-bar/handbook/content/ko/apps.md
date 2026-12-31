@@ -222,7 +222,7 @@ Lua 파일이 없거나 손상되면 기본값을 사용합니다. 모든 변경
 
 ## Eitr의 Windows
 
-Eitr는 `dockur/windows` QEMU/KVM 컨테이너 안에서 로컬 Windows 가상 머신을 실행하고, 동적 해상도, 클립보드 공유, 오디오, 공유 폴더(`~/Windows` — **파일 탐색기 > 내 PC > &lt;컴퓨터 이름&gt;의 Windows**, `\\tsclient\Windows`)를 지원하는 FreeRDP 3 창으로 전체 Windows 데스크톱을 표시할 수 있습니다.
+Eitr는 `dockur/windows` QEMU/KVM 컨테이너 안에서 로컬 Windows 가상 머신을 실행하고, 동적 해상도, 클립보드 공유, 오디오, 공유 폴더(`~/Windows` — **파일 탐색기 > 내 PC > &lt;컴퓨터 이름&gt;의 Windows**, `\\tsclient\Windows`)를 지원하는 FreeRDP 3 창으로 전체 Windows 데스크톱을 표시할 수 있습니다. Windows는 이 폴더의 모든 항목을 열고 바꾸고 지울 수 있으므로, 설정 검토 화면에 폴더와 이미 들어 있는 항목 수를 보여 주고 링크인 `~/Windows`는 거부합니다.
 
 **Walker > 설치 > Windows VM > Windows 설정**을 선택하거나 `eitr-windows install`을 실행하세요. 마법사가 PC를 확인한 후 Microsoft에서 Windows(수 GB)를 내려받아 백그라운드에서 설치합니다(보통 20~40분). 설정이 끝나면 설치 화면이 브라우저에서 열립니다. 나중에 다시 보려면 Windows 창이나 **설정 > Windows VM**에서 **설치 보기**를 선택하거나(둘 다 진행 상황도 표시합니다) `eitr-windows watch`를 실행하세요. `eitr-windows status`는 터미널에 표시합니다. 설치가 시작되면 `SUPER+Space`에 Windows가 표시되고(설치가 끝나기 전에 열면 설치 화면을 보여 줍니다) **Windows 제거**를 선택하면 항목이 사라집니다.
 
@@ -256,7 +256,7 @@ Microsoft Excel, Word, 문자표 같은 개별 Windows 프로그램은 동일한
 - **에디션 및 라이선스:** 기본값은 정품 미인증 Windows 11 Pro입니다(시간 제한 없이 실행되며, 키를 구매해 입력할 때까지 워터마크가 표시되고 개인 설정이 잠깁니다). 두 번째 선택지로 Windows 10 Pro도 제공됩니다(2025년 10월 지원 종료). Windows를 사용하려면 Microsoft 약관에 따른 유효한 라이선스가 필요하며, Eitr는 라이선스를 제공하거나 우회하지 않습니다. Microsoft Office 같은 상용 앱은 별도의 인증이 필요합니다.
 - **메모리:** 실행 중인 Windows VM은 수 GB의 RAM을 점유합니다. 기본값은 6 GB이며 RAM과 CPU 코어는 모두 호스트의 절반 이하로 제한됩니다. RAM이 16 GB 미만인 컴퓨터에는 설정 중 경고가 표시됩니다.
 - **자동 유휴 중지:** `eitr-windows-idle.timer`가 2분마다 확인해 활성 RDP 세션 없이 15분이 지나면 컨테이너를 자동으로 중지해 메모리를 비웁니다.
-- **로컬 바인딩 및 제거:** RDP(`3389`)는 `127.0.0.1`에서만 수신하며, 웹 뷰어(`8006`)도 마찬가지로 Windows 설치 중에만 열립니다. 자격 증명과 Compose 파일은 `0600` 권한으로 로컬에 저장되며 실행 중인 프로세스 인자에 절대 노출되지 않습니다. Windows 제거(`eitr-windows remove`)는 두 번의 경고와 직접 입력 확인이 필요하며 컨테이너와 `~/.local/share/eitr/windows/`를 삭제하되 `~/Windows`는 보존합니다.
+- **로컬 바인딩 및 제거:** RDP(`3389`)는 `127.0.0.1`에서만 수신하며, 웹 뷰어(`8006`)도 마찬가지로 설치 시작부터 Windows가 다음에 멈출 때까지만 열립니다. 자격 증명과 Compose 파일은 `0600` 권한으로 로컬에 저장되며 실행 중인 프로세스 인자에 절대 노출되지 않습니다. Windows 제거(`eitr-windows remove`)는 두 번의 경고와 직접 입력 확인이 필요하며 컨테이너와 `~/.local/share/eitr/windows/`를 삭제하되 `~/Windows`는 보존합니다.
 
 ### 한계
 

@@ -27,6 +27,7 @@ from .config import (
 )
 from .regional import KEYBOARDS, LANGUAGES, default_keyboard, default_language, default_username, valid_username
 from .rdp import forget_rdp_certificate, open_viewer_when_ready
+from .shared_folder import existing_items, shared_folder_problem
 from .preflight import core_choices, ram_choices, run_preflight
 from .runtime import compose_command, container_state, disable_idle_timer, enable_idle_timer, notify
 
@@ -61,6 +62,11 @@ def build_steps(report, environment=None, hypr_state=None, vconsole=Path("/etc/v
     language_name, _ = default_language(environment)
     keyboard_code = default_keyboard(environment=environment, hypr_state=hypr_state, vconsole=vconsole)
     username = default_username()
+    shared = shared_dir()
+    items = existing_items(shared)
+    shared_note = tr("Windows can open, change and delete everything in this folder; it appears as the Windows drive in File Explorer.")
+    if items:
+        shared_note = tr("Items already in this folder: {count}.", count=items) + "\n" + shared_note
 
     edition_options = [(tr(label), code) for code, label in EDITIONS]
     ram_options = [(tr("{size} GB", size=size), size) for size in ram_choices(report.max_ram_gb)]
@@ -125,6 +131,14 @@ def build_steps(report, environment=None, hypr_state=None, vconsole=Path("/etc/v
             description=tr("Defaults to your Eitr keyboard layout."),
         ),
         Step(
+            key="shared_dir",
+            label=mark("Shared folder"),
+            default=str(shared),
+            options=[(str(shared), str(shared))],
+            question=tr("Folder shared with Windows"),
+            description=shared_note,
+        ),
+        Step(
             key="username",
             label=mark("Username"),
             default=username,
@@ -137,6 +151,9 @@ def build_steps(report, environment=None, hypr_state=None, vconsole=Path("/etc/v
 
 def apply_install(answers, base=None, runner=subprocess.run, notifier=notify):
     root = Path(base) if base else data_dir()
+    problem = shared_folder_problem(answers.get("shared_dir", shared_dir()))
+    if problem:
+        raise RuntimeError(problem)
     password = generate_password()
     settings = {
         "edition": answers["edition"],

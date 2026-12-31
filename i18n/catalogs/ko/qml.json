@@ -1495,5 +1495,6 @@
   "Wide": "넓게",
   "Repeat": "반복",
   "Lyrics": "가사",
-  "Find lyrics on LRCLIB? The title, artist, album and length of each song you play are sent to lrclib.net.": "LRCLIB에서 가사를 찾으시겠습니까? 재생하는 각 곡의 제목, 아티스트, 앨범 및 길이가 lrclib.net으로 전송됩니다."
+  "Find lyrics on LRCLIB? The title, artist, album and length of each song you play are sent to lrclib.net.": "LRCLIB에서 가사를 찾으시겠습니까? 재생하는 각 곡의 제목, 아티스트, 앨범 및 길이가 lrclib.net으로 전송됩니다.",
+  "Windows did not answer in time.": "Windows가 제시간에 응답하지 않았습니다."
 }

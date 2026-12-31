@@ -1906,6 +1906,9 @@ msgstr "A pasta deve estar dentro do seu diretório pessoal: {path}"
 msgid "Folder path"
 msgstr "Caminho da pasta"
 
+msgid "Folder shared with Windows"
+msgstr "Pasta compartilhada com o Windows"
+
 msgid "Folder to stop using {label} in"
 msgstr "Pasta em que deixar de usar {label}"
 
@@ -2484,6 +2487,9 @@ msgstr "Ele roda só neste PC: seus pedidos nunca saem dele e nenhuma conta é n
 
 msgid "It shows at the next boot and follows your theme from then on. Your boot entries were not changed."
 msgstr "Aparecerá na próxima inicialização e seguirá o seu tema a partir de então. Suas entradas de inicialização não foram alteradas."
+
+msgid "Items already in this folder: {count}."
+msgstr "Itens já nesta pasta: {count}."
 
 msgid "Its icon and panel come from the official Tailscale plugin. Hide or remove it in Control Center > Plugins."
 msgstr "O ícone e o painel vêm do plugin oficial do Tailscale. Oculte ou remova em Central de controle > Plugins."
@@ -4174,6 +4180,9 @@ msgstr "Vários carregadores de boot estão configurados ({listing}). Remova arq
 msgid "Share the Login Screen is off."
 msgstr "Compartilhar a tela de login está desligado."
 
+msgid "Shared folder"
+msgstr "Pasta compartilhada"
+
 msgid "Shared folder: {shared}"
 msgstr "Pasta compartilhada: {shared}"
 
@@ -5650,6 +5659,9 @@ msgstr "Os aplicativos do Windows precisam do xfreerdp3 do pacote freerdp. Insta
 msgid "Windows apps: {state}"
 msgstr "Aplicativos do Windows: {state}"
 
+msgid "Windows can open, change and delete everything in this folder; it appears as the Windows drive in File Explorer."
+msgstr "O Windows pode abrir, alterar e apagar tudo nesta pasta; ela aparece como a unidade Windows no Explorador de Arquivos."
+
 msgid "Windows cannot be set up on this computer yet:"
 msgstr "O Windows ainda não pode ser configurado neste computador:"
 
@@ -6160,8 +6172,14 @@ msgstr "{path} (externo)"
 msgid "{path} (local folder)"
 msgstr "{path} (pasta local)"
 
+msgid "{path} exists and is not a folder; move it so Eitr can create the shared folder."
+msgstr "{path} existe e não é uma pasta; mova-o para que o Eitr possa criar a pasta compartilhada."
+
 msgid "{path} has no usable free space"
 msgstr "{path} não tem espaço livre utilizável"
+
+msgid "{path} is a link; Windows would get whatever it points to. Replace it with a real folder."
+msgstr "{path} é um link; o Windows receberia o que ele aponta. Troque-o por uma pasta de verdade."
 
 msgid "{path} is not a Btrfs subvolume"
 msgstr "{path} não é um subvolume Btrfs"

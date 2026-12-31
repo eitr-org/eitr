@@ -18,6 +18,12 @@ QtObject {
     function library(name) { return codeRoot + (codeRoot === "/usr/share/eitr" ? "/lib/" : "/distro/lib/") + name; }
     function config(relative) { return configRoot + "/" + relative; }
     function state(relative) { return stateRoot + "/" + relative; }
+    // A path inside the home folder as ~/...; anything else unchanged.
+    function tilde(path) {
+        const home = Quickshell.env("HOME") || "";
+        const text = String(path || "");
+        return home && (text === home || text.startsWith(home + "/")) ? "~" + text.slice(home.length) : text;
+    }
     function settings(text) {
         const value = JSON.parse(text);
         if (!value || typeof value !== "object" || Array.isArray(value)

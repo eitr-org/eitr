@@ -144,7 +144,7 @@ Item {
                     [Eitr.I18n.tr("Memory"), view.status.ram_gb + " GB"],
                     [Eitr.I18n.tr("CPU cores"), String(view.status.cores)],
                     [Eitr.I18n.tr("Disk"), view.status.disk_gb + " GB"],
-                    [Eitr.I18n.tr("Shared folder"), String(view.status.shared_dir).replace(/^\/home\/[^/]+/, "~")]
+                    [Eitr.I18n.tr("Shared folder"), Eitr.Paths.tilde(view.status.shared_dir)]
                 ] : []
                 Item {
                     id: metric

@@ -17,6 +17,9 @@ ENABLE_SCRIPT_NAME = "Enable Windows Apps.cmd"
 ENABLE_MARKER_REL = Path(".eitr/remoteapp-enabled.json")
 DISCOVERY_DIR_REL = Path(".eitr/discovery")
 DISCOVERY_SCRIPT_REL = Path(".eitr/discover-apps.ps1")
+# Windows writes these discovery files; 500 apps with descriptions fit well inside the listing cap.
+DISCOVERY_JSON_BYTES = 4 * 1024 * 1024
+DISCOVERY_ERROR_BYTES = 16 * 1024
 APP_DESKTOP_PREFIX = "eitr-windows-app-"
 MAX_DISCOVERED_APPS = 500
 PNG_HEADER = b"\x89PNG\r\n\x1a\n"

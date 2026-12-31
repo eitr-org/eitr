@@ -241,6 +241,23 @@ Flickable {
             }
         }
     }
+    // A stalled eitr-windows call must not leave the page busy for good.
+    Timer {
+        interval: 30000
+        running: windowsQueryProcess.running
+        onTriggered: {
+            windowsQueryProcess.running = false;
+            hostView.windowsError = Eitr.I18n.tr("Windows did not answer in time.");
+        }
+    }
+    Timer {
+        interval: 600000
+        running: windowsActionProcess.running
+        onTriggered: {
+            windowsActionProcess.running = false;
+            hostView.windowsError = Eitr.I18n.tr("Windows did not answer in time.");
+        }
+    }
     Process {
         id: windowsActionProcess
         stderr: StdioCollector {

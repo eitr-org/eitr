@@ -1906,6 +1906,9 @@ msgstr "フォルダーはホームディレクトリ内にある必要があり
 msgid "Folder path"
 msgstr "フォルダーパス"
 
+msgid "Folder shared with Windows"
+msgstr "Windows と共有するフォルダー"
+
 msgid "Folder to stop using {label} in"
 msgstr "{label} の使用を停止するフォルダー"
 
@@ -2484,6 +2487,9 @@ msgstr "このPC上でのみ実行されます。リクエストが外部に送�
 
 msgid "It shows at the next boot and follows your theme from then on. Your boot entries were not changed."
 msgstr "次回の起動時に表示され、それ以降はテーマに従います。ブートエントリは変更されていません。"
+
+msgid "Items already in this folder: {count}."
+msgstr "このフォルダーにある項目数: {count}。"
 
 msgid "Its icon and panel come from the official Tailscale plugin. Hide or remove it in Control Center > Plugins."
 msgstr "そのアイコンとパネルは公式Tailscaleプラグインから提供されています。「コントロールセンター > プラグイン」で非表示または削除できます。"
@@ -4174,6 +4180,9 @@ msgstr "複数のブートローダーが設定されています ({listing})。
 msgid "Share the Login Screen is off."
 msgstr "ログイン画面の共有はオフです。"
 
+msgid "Shared folder"
+msgstr "共有フォルダー"
+
 msgid "Shared folder: {shared}"
 msgstr "共有フォルダー: {shared}"
 
@@ -5650,6 +5659,9 @@ msgstr "Windows アプリには freerdp パッケージの xfreerdp3 が必要�
 msgid "Windows apps: {state}"
 msgstr "Windows アプリ: {state}"
 
+msgid "Windows can open, change and delete everything in this folder; it appears as the Windows drive in File Explorer."
+msgstr "Windows はこのフォルダー内のすべてを開き、変更し、削除できます。エクスプローラーでは Windows ドライブとして表示されます。"
+
 msgid "Windows cannot be set up on this computer yet:"
 msgstr "この PC ではまだ Windows をセットアップできません:"
 
@@ -6160,8 +6172,14 @@ msgstr "{path} (外付け)"
 msgid "{path} (local folder)"
 msgstr "{path} (ローカルフォルダー)"
 
+msgid "{path} exists and is not a folder; move it so Eitr can create the shared folder."
+msgstr "{path} はフォルダーではありません。Eitr が共有フォルダーを作成できるよう移動してください。"
+
 msgid "{path} has no usable free space"
 msgstr "{path} に使用可能な空き容量がありません"
+
+msgid "{path} is a link; Windows would get whatever it points to. Replace it with a real folder."
+msgstr "{path} はリンクです。Windows にリンク先が渡ってしまいます。実際のフォルダーに置き換えてください。"
 
 msgid "{path} is not a Btrfs subvolume"
 msgstr "{path} はBtrfsサブボリュームではありません"

@@ -1495,5 +1495,6 @@
   "Wide": "宽",
   "Repeat": "循环",
   "Lyrics": "歌词",
-  "Find lyrics on LRCLIB? The title, artist, album and length of each song you play are sent to lrclib.net.": "在 LRCLIB 上查找歌词？播放的每首歌曲的标题、艺术家、专辑和时长将发送至 lrclib.net。"
+  "Find lyrics on LRCLIB? The title, artist, album and length of each song you play are sent to lrclib.net.": "在 LRCLIB 上查找歌词？播放的每首歌曲的标题、艺术家、专辑和时长将发送至 lrclib.net。",
+  "Windows did not answer in time.": "Windows 未及时响应。"
 }

@@ -555,8 +555,8 @@ class WindowsRdpAndWizardTests(unittest.TestCase):
             ui.panel_bottom = 33
             return ui
 
-        # Accept defaults on all 6 steps (2 Enters per step), then confirm at Review.
-        confirm_ui = drive(["\n", "\n"] * 6 + ["\n"])
+        # Accept defaults on all 7 steps (2 Enters per step), then confirm at Review.
+        confirm_ui = drive(["\n", "\n"] * 7 + ["\n"])
         answers = confirm_ui.run()
         self.assertEqual(answers["edition"], "11")
         self.assertEqual(answers["ram_gb"], 6)
@@ -572,6 +572,8 @@ class WindowsRdpAndWizardTests(unittest.TestCase):
         self.assertIn("Using Windows requires a valid licence under Microsoft's terms; Eitr does not supply or bypass one.", joined_rendered)
         self.assertTrue(any("Memory (RAM): 6 GB" in line for line in rendered))
         self.assertTrue(any("CPU cores: 4 cores" in line for line in rendered))
+        self.assertEqual(answers["shared_dir"], str(Path.home() / "Windows"))
+        self.assertTrue(any(f"Shared folder: {Path.home() / 'Windows'}" in line for line in rendered))
 
         # Edition overview places the selected value below wrapped multiline description even at 80 cols.
         narrow_ui = drive(["\x1b"])

@@ -3,8 +3,6 @@ import json
 import os
 from pathlib import Path
 import re
-import shutil
-import stat
 
 from eitr_i18n import tr
 from eitr_paths import data as user_data
@@ -14,9 +12,11 @@ from .apps import (
     apps_path,
     enable_script_path,
     icons_dir,
+    slugify_app_id,
     sync_remoteapp_enabled,
 )
 from .config import data_dir, is_installed, load_config, write_private
+from .shared_folder import read_shared_file
 
 MAX_ICON_BYTES = 512 * 1024
 
@@ -59,31 +59,39 @@ def find_app(app_id, base=None):
     )
 
 
-def _is_icon_file(path):
-    """A regular file of at most MAX_ICON_BYTES: Windows writes these icons, so a link
-    or an oversized file is never copied."""
+def _icon_bytes(path):
+    """A discovered PNG icon of at most MAX_ICON_BYTES; Windows writes these, so a link,
+    an oversized file or anything that is not a PNG gives None."""
     try:
-        info = Path(path).lstat()
-    except OSError:
-        return False
-    return stat.S_ISREG(info.st_mode) and info.st_size <= MAX_ICON_BYTES
+        data = read_shared_file(path, MAX_ICON_BYTES)
+    except ValueError:
+        return None
+    return data if data.startswith(PNG_HEADER) else None
 
 
-def _is_valid_png(path):
-    try:
-        with Path(path).open("rb") as handle:
-            return handle.read(len(PNG_HEADER)) == PNG_HEADER
-    except OSError:
-        return False
+def _keep_ids(discovered, previous_apps):
+    """An app seen before (same name and executable) keeps its id, so an enabled launcher
+    never passes to a different program; other apps get ids no earlier app used."""
+    known = {(app.get("name", "").casefold(), app.get("exe", "").casefold()): app["id"] for app in previous_apps}
+    taken = {app["id"] for app in previous_apps}
+    kept, used = [], set()
+    for entry in discovered:
+        key = (entry["name"].casefold(), entry["exe"].casefold())
+        app_id = known.get(key)
+        if app_id is None or app_id in used:
+            app_id = slugify_app_id(entry["name"], taken | used)
+        used.add(app_id)
+        kept.append(dict(entry, id=app_id, _key=key))
+    return kept
 
 
 def store_discovered_apps(discovered, source_icons_dir=None, base=None):
     """Merge discovered apps with existing launcher toggles, cache PNG icons and sync launchers."""
     root = Path(base) if base else data_dir()
-    previous = {entry["id"]: bool(entry.get("enabled")) for entry in load_apps(root)}
+    previous_apps = load_apps(root)
     previous_by_exe = {
         (entry.get("name", "").casefold(), entry.get("exe", "").casefold()): bool(entry.get("enabled"))
-        for entry in load_apps(root)
+        for entry in previous_apps
     }
     target_icons = icons_dir(root)
     target_icons.mkdir(mode=0o700, parents=True, exist_ok=True)
@@ -91,21 +99,18 @@ def store_discovered_apps(discovered, source_icons_dir=None, base=None):
 
     keep_icons = set()
     merged = []
-    for entry in discovered:
+    for entry in _keep_ids(discovered, previous_apps):
         icon_dest = ""
         icon_name = entry.get("icon") or ""
         if icon_name and source_icons_dir is not None:
             candidate = Path(source_icons_dir) / icon_name
-            if _is_icon_file(candidate) and _is_valid_png(candidate):
+            icon = _icon_bytes(candidate)
+            if icon is not None:
                 cached = target_icons / f"{entry['id']}.png"
-                shutil.copyfile(candidate, cached)
-                os.chmod(cached, 0o600)
+                write_private(cached, icon)
                 icon_dest = str(cached)
                 keep_icons.add(cached.name)
-        enabled = previous.get(
-            entry["id"],
-            previous_by_exe.get((entry["name"].casefold(), entry["exe"].casefold()), False),
-        )
+        enabled = previous_by_exe.get(entry["_key"], False)
         merged.append({
             "id": entry["id"],
             "name": entry["name"],

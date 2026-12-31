@@ -312,7 +312,7 @@ Missing or broken Lua projections use defaults. Removing all changes removes the
 
 ## Windows on Eitr
 
-Eitr can run a local Windows virtual machine inside a `dockur/windows` QEMU/KVM container and display the full Windows desktop in a FreeRDP 3 window with dynamic resolution, clipboard sharing, sound and a shared folder (`~/Windows` — **File Explorer > This PC > Windows on &lt;computer name&gt;**, `\\tsclient\Windows`).
+Eitr can run a local Windows virtual machine inside a `dockur/windows` QEMU/KVM container and display the full Windows desktop in a FreeRDP 3 window with dynamic resolution, clipboard sharing, sound and a shared folder (`~/Windows` — **File Explorer > This PC > Windows on &lt;computer name&gt;**, `\\tsclient\Windows`). Windows can open, change and delete everything in that folder, so setup shows it in the review with how many items it already holds, and refuses a `~/Windows` that is a link.
 
 Start setup from **Walker > Install > Windows VM > Set Up Windows** or run `eitr-windows install`. After checking your PC, the wizard downloads Windows from Microsoft (several GB) and installs it in the background (usually 20–40 minutes). When setup finishes, the installation opens in your browser. To watch it again later, choose **Watch Installation** in the Windows window or in **Settings > Windows VM**, which also show its progress, or run `eitr-windows watch`; `eitr-windows status` prints it in a terminal. Windows appears in `SUPER+Space` when installation starts, and opening it before installation finishes shows the installation instead. **Remove Windows** removes the entry.
 
@@ -346,7 +346,7 @@ Single Windows programs (such as Microsoft Excel, Word or Character Map) can run
 - **Editions and licence:** Setup defaults to Windows 11 Pro, not activated (runs without a time limit, with a watermark and locked personalization until you buy and enter a key); Windows 10 Pro is also offered, marked as out of support since October 2025. Using Windows requires a valid licence under Microsoft's terms; Eitr does not supply or bypass one. Microsoft Office and other commercial apps require their own activation.
 - **Memory:** a Windows VM holds several GB of RAM while running. Setup defaults to 6 GB and caps both RAM and CPU cores at half of your machine; computers with less than 16 GB of RAM receive a warning during setup.
 - **Automatic idle stop:** `eitr-windows-idle.timer` checks every two minutes and stops the container after 15 minutes with no active RDP session so an unused VM does not hold memory.
-- **Local bindings and removal:** RDP (`3389`) listens on `127.0.0.1` only, and so does the web viewer (`8006`), which is published only while Windows installs. Credentials and compose files are stored locally with `0600` permissions and never placed in long-lived process arguments. Removing Windows (`eitr-windows remove`) requires two warnings and a typed confirmation; it deletes the container and `~/.local/share/eitr/windows/` while keeping `~/Windows`.
+- **Local bindings and removal:** RDP (`3389`) listens on `127.0.0.1` only, and so does the web viewer (`8006`), which is published only from the start of installation until Windows next stops. Credentials and compose files are stored locally with `0600` permissions and never placed in long-lived process arguments. Removing Windows (`eitr-windows remove`) requires two warnings and a typed confirmation; it deletes the container and `~/.local/share/eitr/windows/` while keeping `~/Windows`.
 
 ### Limits
 

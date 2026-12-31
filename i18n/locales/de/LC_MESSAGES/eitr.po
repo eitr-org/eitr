@@ -1906,6 +1906,9 @@ msgstr "Ordner muss in deinem Home-Verzeichnis liegen: {path}"
 msgid "Folder path"
 msgstr "Ordnerpfad"
 
+msgid "Folder shared with Windows"
+msgstr "Mit Windows geteilter Ordner"
+
 msgid "Folder to stop using {label} in"
 msgstr "Ordner, in dem {label} nicht mehr verwendet werden soll"
 
@@ -2484,6 +2487,9 @@ msgstr "Er läuft nur auf diesem PC: Deine Anfragen verlassen ihn nie, und du br
 
 msgid "It shows at the next boot and follows your theme from then on. Your boot entries were not changed."
 msgstr "Es erscheint beim nächsten Start und folgt danach deinem Thema. Deine Starteinträge wurden nicht geändert."
+
+msgid "Items already in this folder: {count}."
+msgstr "Bereits in diesem Ordner: {count}."
 
 msgid "Its icon and panel come from the official Tailscale plugin. Hide or remove it in Control Center > Plugins."
 msgstr "Symbol und Panel stammen jetzt aus dem offiziellen Tailscale-Plugin. Ausblenden oder entfernen unter Kontrollzentrum > Plugins."
@@ -4174,6 +4180,9 @@ msgstr "Mehrere Bootloader sind eingerichtet ({listing}). Entfernen Sie veraltet
 msgid "Share the Login Screen is off."
 msgstr "Anmeldebildschirm freigeben ist aus."
 
+msgid "Shared folder"
+msgstr "Geteilter Ordner"
+
 msgid "Shared folder: {shared}"
 msgstr "Freigegebener Ordner: {shared}"
 
@@ -5650,6 +5659,9 @@ msgstr "Windows-Apps benötigen xfreerdp3 aus dem Paket freerdp. Installiere fre
 msgid "Windows apps: {state}"
 msgstr "Windows-Apps: {state}"
 
+msgid "Windows can open, change and delete everything in this folder; it appears as the Windows drive in File Explorer."
+msgstr "Windows kann alles in diesem Ordner öffnen, ändern und löschen; er erscheint im Explorer als Windows-Laufwerk."
+
 msgid "Windows cannot be set up on this computer yet:"
 msgstr "Windows kann auf diesem Computer noch nicht eingerichtet werden:"
 
@@ -6160,8 +6172,14 @@ msgstr "{path} (extern)"
 msgid "{path} (local folder)"
 msgstr "{path} (lokaler Ordner)"
 
+msgid "{path} exists and is not a folder; move it so Eitr can create the shared folder."
+msgstr "{path} existiert und ist kein Ordner; verschiebe es, damit Eitr den geteilten Ordner anlegen kann."
+
 msgid "{path} has no usable free space"
 msgstr "{path} hat keinen nutzbaren freien Speicherplatz"
+
+msgid "{path} is a link; Windows would get whatever it points to. Replace it with a real folder."
+msgstr "{path} ist ein Link; Windows bekäme alles, worauf er zeigt. Ersetze ihn durch einen echten Ordner."
 
 msgid "{path} is not a Btrfs subvolume"
 msgstr "{path} ist kein Btrfs-Subvolume"

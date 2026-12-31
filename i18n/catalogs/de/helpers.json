@@ -2071,5 +2071,11 @@
   "Opening the installation in your browser. To watch it later, open Windows from the apps menu or Settings > Windows VM.": "Die Installation öffnet sich im Browser. Um später zuzusehen, öffnen Sie Windows im Apps-Menü oder unter Einstellungen > Windows-VM.",
   "Show the Windows screen in the browser, such as to follow the installation": "Den Windows-Bildschirm im Browser zeigen, etwa um die Installation zu verfolgen",
   "Eitr's boot guard: an earlier restore was interrupted; restoring again.": "Eitr-Startschutz: Eine frühere Wiederherstellung wurde unterbrochen; es wird erneut wiederhergestellt.",
-  "Windows has finished installing; its screen is shown in the browser only during installation. Open Windows from the apps menu.": "Windows ist fertig installiert; sein Bildschirm wird nur während der Installation im Browser gezeigt. Öffne Windows über das Apps-Menü."
+  "Windows has finished installing; its screen is shown in the browser only during installation. Open Windows from the apps menu.": "Windows ist fertig installiert; sein Bildschirm wird nur während der Installation im Browser gezeigt. Öffne Windows über das Apps-Menü.",
+  "Folder shared with Windows": "Mit Windows geteilter Ordner",
+  "Items already in this folder: {count}.": "Bereits in diesem Ordner: {count}.",
+  "Shared folder": "Geteilter Ordner",
+  "Windows can open, change and delete everything in this folder; it appears as the Windows drive in File Explorer.": "Windows kann alles in diesem Ordner öffnen, ändern und löschen; er erscheint im Explorer als Windows-Laufwerk.",
+  "{path} exists and is not a folder; move it so Eitr can create the shared folder.": "{path} existiert und ist kein Ordner; verschiebe es, damit Eitr den geteilten Ordner anlegen kann.",
+  "{path} is a link; Windows would get whatever it points to. Replace it with a real folder.": "{path} ist ein Link; Windows bekäme alles, worauf er zeigt. Ersetze ihn durch einen echten Ordner."
 }

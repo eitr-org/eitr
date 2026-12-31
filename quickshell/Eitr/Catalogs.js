@@ -1532,7 +1532,8 @@ var qml = {
     "Wide": "Wide",
     "Repeat": "Repeat",
     "Lyrics": "Lyrics",
-    "Find lyrics on LRCLIB? The title, artist, album and length of each song you play are sent to lrclib.net.": "Find lyrics on LRCLIB? The title, artist, album and length of each song you play are sent to lrclib.net."
+    "Find lyrics on LRCLIB? The title, artist, album and length of each song you play are sent to lrclib.net.": "Find lyrics on LRCLIB? The title, artist, album and length of each song you play are sent to lrclib.net.",
+    "Windows did not answer in time.": "Windows did not answer in time."
   },
   "pt_BR": {
     "Eitr and Eitr Light are built in. Switch themes before removing your current Store theme.": "Eitr e Eitr Light vêm integrados. Troque de tema antes de remover o tema atual da loja.",
@@ -3031,7 +3032,8 @@ var qml = {
     "Wide": "Largo",
     "Repeat": "Repetir",
     "Lyrics": "Letra",
-    "Find lyrics on LRCLIB? The title, artist, album and length of each song you play are sent to lrclib.net.": "Buscar letras no LRCLIB? O título, o artista, o álbum e a duração de cada música que você tocar são enviados para lrclib.net."
+    "Find lyrics on LRCLIB? The title, artist, album and length of each song you play are sent to lrclib.net.": "Buscar letras no LRCLIB? O título, o artista, o álbum e a duração de cada música que você tocar são enviados para lrclib.net.",
+    "Windows did not answer in time.": "O Windows não respondeu a tempo."
   },
   "es": {
     "Eitr and Eitr Light are built in. Switch themes before removing your current Store theme.": "Eitr y Eitr Light vienen incluidos. Cambia de tema antes de eliminar el tema actual de la tienda.",
@@ -4530,7 +4532,8 @@ var qml = {
     "Wide": "Ancho",
     "Repeat": "Repetir",
     "Lyrics": "Letra",
-    "Find lyrics on LRCLIB? The title, artist, album and length of each song you play are sent to lrclib.net.": "¿Buscar letras en LRCLIB? El título, el artista, el álbum y la duración de cada canción que reproduzcas se envían a lrclib.net."
+    "Find lyrics on LRCLIB? The title, artist, album and length of each song you play are sent to lrclib.net.": "¿Buscar letras en LRCLIB? El título, el artista, el álbum y la duración de cada canción que reproduzcas se envían a lrclib.net.",
+    "Windows did not answer in time.": "Windows no respondió a tiempo."
   },
   "de": {
     "Eitr and Eitr Light are built in. Switch themes before removing your current Store theme.": "Eitr und Eitr Light sind vorinstalliert. Wechsle das Theme, bevor du dein aktuelles Store-Theme entfernst.",
@@ -6029,7 +6032,8 @@ var qml = {
     "Wide": "Breit",
     "Repeat": "Wiederholen",
     "Lyrics": "Liedtext",
-    "Find lyrics on LRCLIB? The title, artist, album and length of each song you play are sent to lrclib.net.": "Songtexte bei LRCLIB suchen? Titel, Künstler, Album und Länge jedes Songs, den du abspielst, werden an lrclib.net gesendet."
+    "Find lyrics on LRCLIB? The title, artist, album and length of each song you play are sent to lrclib.net.": "Songtexte bei LRCLIB suchen? Titel, Künstler, Album und Länge jedes Songs, den du abspielst, werden an lrclib.net gesendet.",
+    "Windows did not answer in time.": "Windows hat nicht rechtzeitig geantwortet."
   },
   "fr": {
     "Eitr and Eitr Light are built in. Switch themes before removing your current Store theme.": "Eitr et Eitr Light sont intégrés. Changez de thème avant de supprimer le thème actuel de la boutique.",
@@ -7528,7 +7532,8 @@ var qml = {
     "Wide": "Large",
     "Repeat": "Répéter",
     "Lyrics": "Paroles",
-    "Find lyrics on LRCLIB? The title, artist, album and length of each song you play are sent to lrclib.net.": "Rechercher les paroles sur LRCLIB ? Le titre, l’artiste, l’album et la durée de chaque morceau que vous écoutez sont envoyés à lrclib.net."
+    "Find lyrics on LRCLIB? The title, artist, album and length of each song you play are sent to lrclib.net.": "Rechercher les paroles sur LRCLIB ? Le titre, l’artiste, l’album et la durée de chaque morceau que vous écoutez sont envoyés à lrclib.net.",
+    "Windows did not answer in time.": "Windows n’a pas répondu à temps."
   },
   "ja": {
     "Eitr and Eitr Light are built in. Switch themes before removing your current Store theme.": "Eitr と Eitr Light は組み込みです。現在のストアテーマを削除するには、先に別のテーマに切り替えてください。",
@@ -9027,7 +9032,8 @@ var qml = {
     "Wide": "広い",
     "Repeat": "リピート",
     "Lyrics": "歌詞",
-    "Find lyrics on LRCLIB? The title, artist, album and length of each song you play are sent to lrclib.net.": "LRCLIBで歌詞を検索しますか? 再生する曲の曲名、アーティスト名、アルバム名、再生時間が lrclib.net に送信されます。"
+    "Find lyrics on LRCLIB? The title, artist, album and length of each song you play are sent to lrclib.net.": "LRCLIBで歌詞を検索しますか? 再生する曲の曲名、アーティスト名、アルバム名、再生時間が lrclib.net に送信されます。",
+    "Windows did not answer in time.": "Windows から時間内に応答がありませんでした。"
   },
   "zh_CN": {
     "Eitr and Eitr Light are built in. Switch themes before removing your current Store theme.": "Eitr 和 Eitr Light 为内置主题。移除当前商店主题前，请先切换到其他主题。",
@@ -10526,7 +10532,8 @@ var qml = {
     "Wide": "宽",
     "Repeat": "循环",
     "Lyrics": "歌词",
-    "Find lyrics on LRCLIB? The title, artist, album and length of each song you play are sent to lrclib.net.": "在 LRCLIB 上查找歌词？播放的每首歌曲的标题、艺术家、专辑和时长将发送至 lrclib.net。"
+    "Find lyrics on LRCLIB? The title, artist, album and length of each song you play are sent to lrclib.net.": "在 LRCLIB 上查找歌词？播放的每首歌曲的标题、艺术家、专辑和时长将发送至 lrclib.net。",
+    "Windows did not answer in time.": "Windows 未及时响应。"
   },
   "ko": {
     "Eitr and Eitr Light are built in. Switch themes before removing your current Store theme.": "Eitr와 Eitr Light는 기본 제공됩니다. 현재 스토어 테마를 제거하려면 먼저 다른 테마로 바꾸세요.",
@@ -12025,6 +12032,7 @@ var qml = {
     "Wide": "넓게",
     "Repeat": "반복",
     "Lyrics": "가사",
-    "Find lyrics on LRCLIB? The title, artist, album and length of each song you play are sent to lrclib.net.": "LRCLIB에서 가사를 찾으시겠습니까? 재생하는 각 곡의 제목, 아티스트, 앨범 및 길이가 lrclib.net으로 전송됩니다."
+    "Find lyrics on LRCLIB? The title, artist, album and length of each song you play are sent to lrclib.net.": "LRCLIB에서 가사를 찾으시겠습니까? 재생하는 각 곡의 제목, 아티스트, 앨범 및 길이가 lrclib.net으로 전송됩니다.",
+    "Windows did not answer in time.": "Windows가 제시간에 응답하지 않았습니다."
   }
 };

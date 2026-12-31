@@ -1906,6 +1906,9 @@ msgstr "Folder must be inside your home directory: {path}"
 msgid "Folder path"
 msgstr "Folder path"
 
+msgid "Folder shared with Windows"
+msgstr "Folder shared with Windows"
+
 msgid "Folder to stop using {label} in"
 msgstr "Folder to stop using {label} in"
 
@@ -2484,6 +2487,9 @@ msgstr "It runs only on this PC: your requests never leave it, and no account is
 
 msgid "It shows at the next boot and follows your theme from then on. Your boot entries were not changed."
 msgstr "It shows at the next boot and follows your theme from then on. Your boot entries were not changed."
+
+msgid "Items already in this folder: {count}."
+msgstr "Items already in this folder: {count}."
 
 msgid "Its icon and panel come from the official Tailscale plugin. Hide or remove it in Control Center > Plugins."
 msgstr "Its icon and panel come from the official Tailscale plugin. Hide or remove it in Control Center > Plugins."
@@ -4174,6 +4180,9 @@ msgstr "Several boot loaders are configured ({listing}). Remove stale loader fil
 msgid "Share the Login Screen is off."
 msgstr "Share the Login Screen is off."
 
+msgid "Shared folder"
+msgstr "Shared folder"
+
 msgid "Shared folder: {shared}"
 msgstr "Shared folder: {shared}"
 
@@ -5650,6 +5659,9 @@ msgstr "Windows apps need xfreerdp3 from the freerdp package. Install freerdp an
 msgid "Windows apps: {state}"
 msgstr "Windows apps: {state}"
 
+msgid "Windows can open, change and delete everything in this folder; it appears as the Windows drive in File Explorer."
+msgstr "Windows can open, change and delete everything in this folder; it appears as the Windows drive in File Explorer."
+
 msgid "Windows cannot be set up on this computer yet:"
 msgstr "Windows cannot be set up on this computer yet:"
 
@@ -6160,8 +6172,14 @@ msgstr "{path} (external)"
 msgid "{path} (local folder)"
 msgstr "{path} (local folder)"
 
+msgid "{path} exists and is not a folder; move it so Eitr can create the shared folder."
+msgstr "{path} exists and is not a folder; move it so Eitr can create the shared folder."
+
 msgid "{path} has no usable free space"
 msgstr "{path} has no usable free space"
+
+msgid "{path} is a link; Windows would get whatever it points to. Replace it with a real folder."
+msgstr "{path} is a link; Windows would get whatever it points to. Replace it with a real folder."
 
 msgid "{path} is not a Btrfs subvolume"
 msgstr "{path} is not a Btrfs subvolume"

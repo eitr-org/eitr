@@ -1906,6 +1906,9 @@ msgstr "文件夹必须位于主目录内：{path}"
 msgid "Folder path"
 msgstr "文件夹路径"
 
+msgid "Folder shared with Windows"
+msgstr "与 Windows 共享的文件夹"
+
 msgid "Folder to stop using {label} in"
 msgstr "停止在其中使用 {label} 的文件夹"
 
@@ -2484,6 +2487,9 @@ msgstr "它仅在此电脑上运行：您的请求绝不会离开本机，且无
 
 msgid "It shows at the next boot and follows your theme from then on. Your boot entries were not changed."
 msgstr "它将在下次启动时显示，并从此沿用您的主题。您的引导条目未被更改。"
+
+msgid "Items already in this folder: {count}."
+msgstr "此文件夹中已有项目：{count}。"
 
 msgid "Its icon and panel come from the official Tailscale plugin. Hide or remove it in Control Center > Plugins."
 msgstr "其图标和面板来自官方 Tailscale 插件。请在“控制中心 > 插件”中隐藏或移除它。"
@@ -4174,6 +4180,9 @@ msgstr "配置了多个启动引导加载程序 ({listing})。请移除陈旧的
 msgid "Share the Login Screen is off."
 msgstr "共享登录界面已关闭。"
 
+msgid "Shared folder"
+msgstr "共享文件夹"
+
 msgid "Shared folder: {shared}"
 msgstr "共享文件夹：{shared}"
 
@@ -5650,6 +5659,9 @@ msgstr "Windows 应用需要 freerdp 软件包中的 xfreerdp3。请安装 freer
 msgid "Windows apps: {state}"
 msgstr "Windows 应用：{state}"
 
+msgid "Windows can open, change and delete everything in this folder; it appears as the Windows drive in File Explorer."
+msgstr "Windows 可以打开、修改和删除此文件夹中的所有内容；它在文件资源管理器中显示为 Windows 驱动器。"
+
 msgid "Windows cannot be set up on this computer yet:"
 msgstr "当前尚无法在此电脑上设置 Windows："
 
@@ -6160,8 +6172,14 @@ msgstr "{path}（外接）"
 msgid "{path} (local folder)"
 msgstr "{path}（本地文件夹）"
 
+msgid "{path} exists and is not a folder; move it so Eitr can create the shared folder."
+msgstr "{path} 已存在且不是文件夹；请移走它，以便 Eitr 创建共享文件夹。"
+
 msgid "{path} has no usable free space"
 msgstr "{path} 没有可用空间"
+
+msgid "{path} is a link; Windows would get whatever it points to. Replace it with a real folder."
+msgstr "{path} 是一个链接；Windows 将获得其指向的内容。请改为真实文件夹。"
 
 msgid "{path} is not a Btrfs subvolume"
 msgstr "{path} 不是 Btrfs 子卷"

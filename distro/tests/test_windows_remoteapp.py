@@ -265,6 +265,19 @@ class RemoteAppArgvAndLaunchTests(unittest.TestCase):
             "token": request.stem, "exe": r"C:\app.exe", "args": '"/file name"',
         })
 
+    def test_a_request_taken_without_acknowledgement_is_never_sent_again(self):
+        root = Path(os.environ["HOME"])
+        shared = root / "Windows"
+        def take(_seconds):
+            for request in (shared / ".eitr/launch").glob("*.json"):
+                request.unlink()
+        connect = Mock()
+        with patch.object(agent, "state", return_value=root / "rdp.log"):
+            self.assertIsNone(agent.dispatch(root, shared, r"C:\app.exe", "", lambda: True, connect, Mock(side_effect=take)))
+        connect.assert_not_called()
+        self.assertEqual(list((shared / ".eitr/launch").iterdir()), [])
+        self.assertIn("not sending it again", (root / "rdp.log").read_text())
+
     def test_cold_start_removes_malformed_and_abandoned_requests_even_if_launch_fails(self):
         root = Path(os.environ["HOME"])
         queue = root / "Windows/.eitr/launch"

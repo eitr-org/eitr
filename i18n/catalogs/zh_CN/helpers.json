@@ -2071,5 +2071,11 @@
   "Opening the installation in your browser. To watch it later, open Windows from the apps menu or Settings > Windows VM.": "正在浏览器中打开安装画面。之后如需查看，请从应用菜单或“设置 > Windows 虚拟机”打开 Windows。",
   "Show the Windows screen in the browser, such as to follow the installation": "在浏览器中显示 Windows 画面，例如查看安装进度",
   "Eitr's boot guard: an earlier restore was interrupted; restoring again.": "Eitr 启动保护：之前的恢复被中断，正在重新恢复。",
-  "Windows has finished installing; its screen is shown in the browser only during installation. Open Windows from the apps menu.": "Windows 已安装完成；其画面仅在安装期间于浏览器中显示。请从应用菜单打开 Windows。"
+  "Windows has finished installing; its screen is shown in the browser only during installation. Open Windows from the apps menu.": "Windows 已安装完成；其画面仅在安装期间于浏览器中显示。请从应用菜单打开 Windows。",
+  "Folder shared with Windows": "与 Windows 共享的文件夹",
+  "Items already in this folder: {count}.": "此文件夹中已有项目：{count}。",
+  "Shared folder": "共享文件夹",
+  "Windows can open, change and delete everything in this folder; it appears as the Windows drive in File Explorer.": "Windows 可以打开、修改和删除此文件夹中的所有内容；它在文件资源管理器中显示为 Windows 驱动器。",
+  "{path} exists and is not a folder; move it so Eitr can create the shared folder.": "{path} 已存在且不是文件夹；请移走它，以便 Eitr 创建共享文件夹。",
+  "{path} is a link; Windows would get whatever it points to. Replace it with a real folder.": "{path} 是一个链接；Windows 将获得其指向的内容。请改为真实文件夹。"
 }

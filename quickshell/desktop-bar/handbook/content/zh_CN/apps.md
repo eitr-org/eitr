@@ -221,7 +221,7 @@ Lua 文件缺失或损坏时使用默认设置。删除所有更改也会删除�
 
 ## 在 Eitr 上运行 Windows
 
-Eitr 可以在 `dockur/windows` QEMU/KVM 容器中运行本地 Windows 虚拟机，并通过 FreeRDP 3 窗口显示完整的 Windows 桌面，支持动态分辨率、剪贴板共享、音频以及共享文件夹（`~/Windows` — **文件资源管理器 > 此电脑 > &lt;计算机名&gt; 上的 Windows**, `\\tsclient\Windows`）。
+Eitr 可以在 `dockur/windows` QEMU/KVM 容器中运行本地 Windows 虚拟机，并通过 FreeRDP 3 窗口显示完整的 Windows 桌面，支持动态分辨率、剪贴板共享、音频以及共享文件夹（`~/Windows` — **文件资源管理器 > 此电脑 > &lt;计算机名&gt; 上的 Windows**, `\\tsclient\Windows`）。 Windows 可以打开、修改和删除该文件夹中的所有内容，因此安装向导会在确认页显示该文件夹及其中已有的项目数，并拒绝作为链接的 `~/Windows`。
 
 通过 **Walker > 安装 > Windows 虚拟机 > 设置 Windows** 或运行 `eitr-windows install` 开始设置。向导会检查电脑，从 Microsoft 下载 Windows（数 GB）并在后台安装（通常需要 20–40 分钟）。设置完成后，安装画面会在浏览器中打开。之后如需再次查看，可在 Windows 窗口或 **设置 > Windows 虚拟机** 中选择 **查看安装**（两处也会显示进度），或运行 `eitr-windows watch`；`eitr-windows status` 会在终端中显示进度。安装开始后，Windows 就会出现在 `SUPER+Space` 中；安装完成前打开它会显示安装画面。选择 **移除 Windows** 后，该条目会消失。
 
@@ -255,7 +255,7 @@ Eitr 可以在 `dockur/windows` QEMU/KVM 容器中运行本地 Windows 虚拟机
 - **版本与许可证：** 默认选择未激活的 Windows 11 Pro（无使用时间限制，但在购买并输入密钥前会显示水印并锁定个性化设置）；同时提供 Windows 10 Pro 作为备选（已标注自 2025 年 10 月起停止支持）。使用 Windows 需要遵守 Microsoft 条款的有效许可证；Eitr 不提供也不绕过许可证。Microsoft Office 等商业应用需自行激活。
 - **内存：** 运行中的 Windows 虚拟机占用数 GB 内存。向导默认分配 6 GB，并将内存与 CPU 核心上限设为本机的一半；内存低于 16 GB 的电脑会在向导中收到提醒。
 - **空闲自动停止：** `eitr-windows-idle.timer` 每两分钟检查一次，在连续 15 分钟无活动 RDP 会话后自动停止容器，避免闲置虚拟机持续占用内存。
-- **本地监听与卸载：** RDP（`3389`）仅监听 `127.0.0.1`；网页查看器（`8006`）同样如此，且仅在 Windows 安装期间开放。凭据与 Compose 文件以 `0600` 权限保存在本地，绝不出现在常驻进程参数中。移除 Windows（`eitr-windows remove`）需要两次警告和手动输入确认，会删除容器及 `~/.local/share/eitr/windows/`，但会保留 `~/Windows`。
+- **本地监听与卸载：** RDP（`3389`）仅监听 `127.0.0.1`；网页查看器（`8006`）同样如此，且仅从安装开始到 Windows 下次停止前开放。凭据与 Compose 文件以 `0600` 权限保存在本地，绝不出现在常驻进程参数中。移除 Windows（`eitr-windows remove`）需要两次警告和手动输入确认，会删除容器及 `~/.local/share/eitr/windows/`，但会保留 `~/Windows`。
 
 ### 限制
 

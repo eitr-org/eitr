@@ -1906,6 +1906,9 @@ msgstr "폴더는 홈 디렉터리 안에 있어야 합니다: {path}"
 msgid "Folder path"
 msgstr "폴더 경로"
 
+msgid "Folder shared with Windows"
+msgstr "Windows와 공유하는 폴더"
+
 msgid "Folder to stop using {label} in"
 msgstr "{label} 사용을 중단할 폴더"
 
@@ -2484,6 +2487,9 @@ msgstr "이 PC에서만 실행됩니다. 요청이 외부로 전송되지 않으
 
 msgid "It shows at the next boot and follows your theme from then on. Your boot entries were not changed."
 msgstr "다음 부팅 시 표시되며 이후 테마를 따릅니다. 부팅 항목은 변경되지 않았습니다."
+
+msgid "Items already in this folder: {count}."
+msgstr "이 폴더에 이미 있는 항목: {count}개."
 
 msgid "Its icon and panel come from the official Tailscale plugin. Hide or remove it in Control Center > Plugins."
 msgstr "해당 아이콘과 패널은 공식 Tailscale 플러그인에서 제공됩니다. 제어 센터 > 플러그인에서 숨기거나 제거하세요."
@@ -4174,6 +4180,9 @@ msgstr "여러 부트로더가 구성되어 있습니다 ({listing}). 오래된 
 msgid "Share the Login Screen is off."
 msgstr "로그인 화면 공유가 꺼져 있습니다."
 
+msgid "Shared folder"
+msgstr "공유 폴더"
+
 msgid "Shared folder: {shared}"
 msgstr "공유 폴더: {shared}"
 
@@ -5650,6 +5659,9 @@ msgstr "Windows 앱에는 freerdp 패키지의 xfreerdp3가 필요합니다. fre
 msgid "Windows apps: {state}"
 msgstr "Windows 앱: {state}"
 
+msgid "Windows can open, change and delete everything in this folder; it appears as the Windows drive in File Explorer."
+msgstr "Windows는 이 폴더의 모든 항목을 열고 바꾸고 지울 수 있으며, 파일 탐색기에서 Windows 드라이브로 표시됩니다."
+
 msgid "Windows cannot be set up on this computer yet:"
 msgstr "아직 이 컴퓨터에 Windows를 설정할 수 없습니다:"
 
@@ -6160,8 +6172,14 @@ msgstr "{path} (외장)"
 msgid "{path} (local folder)"
 msgstr "{path} (로컬 폴더)"
 
+msgid "{path} exists and is not a folder; move it so Eitr can create the shared folder."
+msgstr "{path}은(는) 폴더가 아닙니다. Eitr가 공유 폴더를 만들 수 있도록 옮기세요."
+
 msgid "{path} has no usable free space"
 msgstr "{path}에 사용 가능한 여유 공간이 없습니다"
+
+msgid "{path} is a link; Windows would get whatever it points to. Replace it with a real folder."
+msgstr "{path}은(는) 링크입니다. Windows가 링크 대상에 접근하게 됩니다. 실제 폴더로 바꾸세요."
 
 msgid "{path} is not a Btrfs subvolume"
 msgstr "{path}은(는) Btrfs 서브볼륨이 아닙니다"

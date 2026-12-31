@@ -1495,5 +1495,6 @@
   "Wide": "Breit",
   "Repeat": "Wiederholen",
   "Lyrics": "Liedtext",
-  "Find lyrics on LRCLIB? The title, artist, album and length of each song you play are sent to lrclib.net.": "Songtexte bei LRCLIB suchen? Titel, Künstler, Album und Länge jedes Songs, den du abspielst, werden an lrclib.net gesendet."
+  "Find lyrics on LRCLIB? The title, artist, album and length of each song you play are sent to lrclib.net.": "Songtexte bei LRCLIB suchen? Titel, Künstler, Album und Länge jedes Songs, den du abspielst, werden an lrclib.net gesendet.",
+  "Windows did not answer in time.": "Windows hat nicht rechtzeitig geantwortet."
 }

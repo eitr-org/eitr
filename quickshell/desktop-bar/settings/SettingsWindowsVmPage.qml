@@ -138,7 +138,7 @@ Column {
 
         SettingsText {
             visible: page.installed && !!page.summary.shared_dir
-            text: Eitr.I18n.tr("Shared folder: %1", [String(page.summary.shared_dir || "").replace(/^\/home\/[^/]+/, "~")])
+            text: Eitr.I18n.tr("Shared folder: %1", [Eitr.Paths.tilde(page.summary.shared_dir)])
             font.pixelSize: PanelStyle.captionSize
             color: Qt.alpha(page.view.foreground, PanelStyle.secondaryTextOpacity)
         }

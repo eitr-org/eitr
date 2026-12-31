@@ -18,6 +18,7 @@ class WindowsAppsRenderTests(unittest.TestCase):
                 output_dir = capture_path("WINDOWS_APPS", directory, "placeholder").parent
                 fixture = '''import QtQuick
 import Quickshell
+import Eitr as Eitr
 import "." as Bar
 
 ShellRoot {
@@ -154,6 +155,11 @@ ShellRoot {
                 }
                 current++;
                 if (current >= states.length) {
+                    const home = Quickshell.env("HOME");
+                    if (Eitr.Paths.tilde(home + "/Windows") !== "~/Windows"
+                        || Eitr.Paths.tilde(home + "x/Windows") !== home + "x/Windows"
+                        || Eitr.Paths.tilde("/srv/Windows") !== "/srv/Windows")
+                        console.log("TILDE_WRONG " + Eitr.Paths.tilde(home + "/Windows"));
                     console.log("WINDOWS_APPS_RENDER_OK");
                     Qt.quit();
                 } else {
@@ -168,6 +174,7 @@ ShellRoot {
                 code, output = render(folder / "fixture.qml", render_environment(folder, (800, 680)), 25)
                 self.assertEqual(code, 0, output)
                 self.assertIn("WINDOWS_APPS_RENDER_OK", output)
+                self.assertNotIn("TILDE_WRONG", output)
                 for diagnostic in ("TypeError:", "ReferenceError:", "Unable to assign", "Binding loop", "Error:"):
                     self.assertNotIn(diagnostic, output)
                 for state_name in ("running-apps", "remoteapp-disabled", "stopped", "installing", "not-installed"):

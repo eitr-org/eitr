@@ -13,6 +13,8 @@ from eitr_i18n import tr
 from . import agent, workarea
 from .apps import (
     DISCOVERY_DIR_REL,
+    DISCOVERY_ERROR_BYTES,
+    DISCOVERY_JSON_BYTES,
     DISCOVERY_SCRIPT_REL,
     DRIVE_SHARE_NAME,
     parse_discovery_json,
@@ -21,7 +23,7 @@ from .apps import (
     translate_linux_path,
 )
 from .launchers import find_app, store_discovered_apps
-from .shared_folder import clear_shared_dir, eitr_folder, write_shared_file
+from .shared_folder import clear_shared_dir, eitr_folder, read_shared_file, write_shared_file
 from .config import (
     RDP_HOST,
     RDP_PORT,
@@ -31,11 +33,8 @@ from .config import (
     read_password,
     write_private,
 )
-from .rdp import (
-    launch_freerdp_argv,
-    wait_for_rdp,
-)
-from .runtime import get_status, notify, record_active, start_vm
+from .rdp import ensure_running, launch_freerdp_argv
+from .runtime import get_status, notify, record_active
 
 POWERSHELL_EXE = r"C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe"
 # FreeRDP's SDL client connects for RemoteApp but never maps the app windows (its RAIL
@@ -272,15 +271,9 @@ def open_remoteapp(
         message = tr("Installation takes 20–40 minutes. Check progress at {url}.", url=current["web_url"])
         notifier(tr("Windows is still installing"), message)
         raise RuntimeError(message)
-    if current["state"] == "stopped":
-        notifier(tr("Starting Windows..."), tr("Starting Windows to open {app}.", app=app["name"]))
-        start_vm(root, runner=runner, which=which, kvm_device=kvm_device)
-        if not wait_for_rdp(root, timeout=wait_timeout, rdp_probe=rdp_probe, runner=runner, sleeper=sleeper):
-            raise RuntimeError(tr("Timed out waiting for Windows RDP on {address}.", address=current["rdp_address"]))
-    elif current["state"] == "starting":
-        notifier(tr("Starting Windows..."), tr("Starting Windows to open {app}.", app=app["name"]))
-        if not wait_for_rdp(root, timeout=wait_timeout, rdp_probe=rdp_probe, runner=runner, sleeper=sleeper):
-            raise RuntimeError(tr("Timed out waiting for Windows RDP on {address}.", address=current["rdp_address"]))
+    ensure_running(root, current, tr("Starting Windows to open {app}.", app=app["name"]), notifier,
+                   runner=runner, which=which, kvm_device=kvm_device, rdp_probe=rdp_probe,
+                   wait_timeout=wait_timeout, sleeper=sleeper)
 
     _check_desktop_conflict(root, close_desktop=close_desktop, pid_probe=pid_probe, killer=killer, sleeper=sleeper, notifier=notifier)
 
@@ -383,7 +376,10 @@ def refresh_apps(
             except OSError:
                 pass
         if error_file.is_file():
-            detail = error_file.read_text(encoding="utf-8", errors="replace").strip()
+            try:
+                detail = read_shared_file(error_file, DISCOVERY_ERROR_BYTES).decode("utf-8", errors="replace").strip()
+            except ValueError:
+                detail = ""
             raise RuntimeError(tr("Windows app discovery failed: {detail}", detail=detail or tr("unknown error")))
         if not done_file.is_file() or not output_json.is_file():
             raise RuntimeError(
@@ -392,7 +388,11 @@ def refresh_apps(
                     "and make sure RemoteApp is enabled in Windows."
                 )
             )
-        discovered = parse_discovery_json(output_json.read_text(encoding="utf-8"), expected_token=token)
+        try:
+            listing = read_shared_file(output_json, DISCOVERY_JSON_BYTES).decode("utf-8")
+        except (ValueError, UnicodeDecodeError) as error:
+            raise RuntimeError(tr("Windows app discovery failed: {detail}", detail=str(error))) from error
+        discovered = parse_discovery_json(listing, expected_token=token)
         return store_discovered_apps(discovered, source_icons_dir=discovery_dir / "icons", base=root)
     finally:
         script_dest.unlink(missing_ok=True)
