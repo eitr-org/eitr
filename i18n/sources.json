@@ -2241,6 +2241,7 @@
       "quickshell/desktop-bar/settings/SettingsWifiPage.qml"
     ],
     "Live": [
+      "quickshell/desktop-bar/media/MediaCard.qml",
       "quickshell/desktop-bar/media/MediaProgress.qml"
     ],
     "Live CPU, GPU, RAM, storage and network usage on your desktop": [
@@ -4136,6 +4137,7 @@
       "quickshell/desktop-bar/clock/FocusPage.qml",
       "quickshell/desktop-bar/components/FocusTimerControls.qml",
       "quickshell/desktop-bar/drop/DropObsPage.qml",
+      "quickshell/desktop-bar/media/MediaCard.qml",
       "quickshell/desktop-bar/media/MediaControls.qml",
       "quickshell/desktop-bar/media/MediaStrip.qml",
       "quickshell/desktop-bar/settings/SettingsBluetoothPage.qml",

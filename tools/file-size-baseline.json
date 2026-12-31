@@ -58,7 +58,7 @@
       "reason": "One panel: the month, a day's reminders and its plans opened in place."
     },
     "quickshell/desktop-bar/scripts/bar-data.py": {
-      "lines": 1052,
+      "lines": 1071,
       "reason": "The bar data broker: one event loop owning every topic."
     },
     "quickshell/desktop-bar/scripts/display-settings.py": {

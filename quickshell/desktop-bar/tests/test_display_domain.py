@@ -18,9 +18,9 @@ def load(name):
     return module
 
 
+broker_module = load('bar-data')
 domain_module = load('display-domain')
 primary = load('display-primary')
-broker_module = load('bar-data')
 
 
 class TopologyTests(unittest.TestCase):
@@ -100,3 +100,63 @@ class BrightnessTests(unittest.IsolatedAsyncioTestCase):
         finally:
             gate.set()
             await broker.close()
+
+
+class BrightnessActionTests(unittest.IsolatedAsyncioTestCase):
+    async def asyncSetUp(self):
+        self.frames = []
+        self.broker = broker_module.Broker(self.frames.append)
+        self.addAsyncCleanup(self.broker.close)
+        self.start = Mock()
+        self.process = self.start.return_value
+        self.process.returncode = 0
+        self.process.communicate.return_value = (b'', None)
+        self.enterContext(patch.object(subprocess, 'Popen', self.start))
+
+    def request(self, name, args, identifier='first'):
+        self.broker.request(dict(v=1, op='action', topic='display', name=name, args=args, id=identifier))
+
+    async def reply(self):
+        await asyncio.gather(*self.broker.jobs)
+        frame = self.frames.pop()
+        self.assertEqual((frame['op'], frame['topic']), ('reply', 'display'))
+        self.assertGreater(self.process.communicate.call_args.kwargs['timeout'], 0)
+        self.assertLessEqual(self.process.communicate.call_args.kwargs['timeout'], 10)
+        return frame
+
+    async def test_slider_returns_hardware_result_and_moment_uses_level_key(self):
+        status = dict(available=True, kind='ddc', maximum=255, value=43, name='Display brightness')
+        self.process.communicate.return_value = (json.dumps(status).encode(), None)
+        self.request('brightness', dict(value=42, maximum=255))
+        reply = await self.reply()
+        self.assertEqual(reply['error'], '')
+        self.assertEqual(reply['data'], status)
+        self.assertEqual(self.start.call_args.args[0][1:], [str(SCRIPTS / 'brightness.py'), 'set', '42', '255'])
+        self.process.communicate.return_value = (b'', None)
+        self.request('brightness-moment', dict(value=1), 'second')
+        reply = await self.reply()
+        self.assertEqual((reply['id'], reply['error']), ('second', ''))
+        self.assertEqual(self.start.call_args.args[0], ['bash', str(SCRIPTS / 'level-key.sh'), 'brightness', 'set', '1'])
+
+    async def test_timeout_terminates_helper_group_without_replay(self):
+        self.process.pid = 123
+        self.process.communicate.side_effect = subprocess.TimeoutExpired('helper', 9)
+        with patch.object(broker_module.os, 'killpg') as kill:
+            self.request('brightness-moment', dict(value=10))
+            reply = await self.reply()
+            self.assertEqual(reply['error'], 'outcome-unknown')
+            self.assertTrue(self.start.call_args.kwargs['start_new_session'])
+            kill.assert_called_once_with(123, broker_module.signal.SIGKILL)
+            self.process.wait.assert_called_once()
+            self.request('brightness-moment', dict(value=10))
+            self.assertTrue(self.frames[-1]['error'])
+            self.start.assert_called_once()
+
+    async def test_invalid_actions_never_launch(self):
+        for name, args in [('brightness', dict(value=50, maximum=0)), ('brightness', dict(value=True, maximum=100)),
+                           ('brightness-moment', dict(value=101)), ('brightness-moment', dict(value=0)),
+                           ('unknown', dict(value=25))]:
+            with self.subTest(name=name, args=args):
+                self.request(name, args)
+                self.assertEqual(self.frames.pop()['error'], 'invalid-action')
+        self.start.assert_not_called()

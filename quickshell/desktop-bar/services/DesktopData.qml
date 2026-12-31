@@ -27,6 +27,7 @@ QtObject {
     function queryAudio(name, args, owner, callback) { return client.queryAudio(name, args, owner, callback); }
     function queryWindow(name, args, owner, callback) { return client.queryWindow(name, args, owner, callback); }
     function querySpeed(name, args, owner, callback) { return client.querySpeed(name, args, owner, callback); }
+    function displayAction(name, args, owner, callback) { return client.displayAction(name, args, owner, callback); }
     function accountAction(name, args, owner, callback) { return client.accountAction(name, args, owner, callback); }
     function queryCatalog(name, args, owner, callback) { return client.queryCatalog(name, args, owner, callback); }
     function cancelQuery(id) { client.cancelQuery(id); }

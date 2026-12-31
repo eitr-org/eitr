@@ -16,7 +16,6 @@ Rectangle {
     // Draw the cover behind the card; off when the panel already fills its sheet with it.
     property bool ownCover: true
     readonly property alias coverSource: cover.source
-    property real position: 0
     readonly property real unit: compact ? 0.82 : 1
     readonly property bool hasCover: cover.status === Image.Ready
     // Text and controls sit on the darkened cover; without one they follow the theme.
@@ -29,28 +28,17 @@ Rectangle {
         identity: player.identity,
         line: [player.trackTitle || player.identity, player.trackArtist].filter(part => !!part).join("  •  "),
         cover: player.trackArtUrl,
-        length: player.lengthSupported ? Math.max(1, player.length) : 0
+        stream: MediaModel.isLive(player),
+        length: MediaModel.duration(player)
     } : null
     property var last: null
     onLiveChanged: if (live) last = live
     readonly property var shown: live || (hold ? last : null)
-    readonly property real length: shown ? shown.length : 0
-    readonly property bool canSeek: !!player && player.canControl && player.canSeek && player.positionSupported && length > 0
+    readonly property bool stream: !!shown && shown.stream
     implicitHeight: Math.round(152 * unit)
     radius: DesktopStyle.radius(PanelStyle.cornerRadius)
     color: ownCover ? Qt.alpha(foreground, 0.06) : "transparent"
     clip: true
-    function timeLabel(seconds) {
-        let value = Math.max(0, Math.floor(seconds || 0));
-        const hours = Math.floor(value / 3600);
-        const clock = String(Math.floor(value / 60) % 60).padStart(2, "0") + ":" + String(value % 60).padStart(2, "0");
-        return hours ? hours + ":" + clock : clock;
-    }
-    Timer {
-        interval: 500; repeat: true; running: card.active && !!card.player
-        triggeredOnStart: true
-        onTriggered: if (!seek.pressed) card.position = card.player.position
-    }
 
     Image {
         id: cover
@@ -117,17 +105,15 @@ Rectangle {
         id: seek
         readonly property real inset: Math.round(10 * card.unit)
         readonly property real waveHeight: Math.round(14 * card.unit)
-        readonly property bool pressed: drag.pressed
-        property real dragValue: 0
-        readonly property real fraction: card.length > 0 ? Math.max(0, Math.min(1, (pressed ? dragValue : card.position) / card.length)) : 0
+        visible: !card.stream
         x: inset; width: parent.width - 2 * inset
         y: Math.round(48 * card.unit); height: waveHeight + 16
         readonly property real trackY: waveHeight + 8
-        readonly property real filled: width * fraction
+        readonly property real filled: width * drag.fraction
 
         SpectrumConsumer {
             id: audio
-            active: card.active && card.playing && card.visible
+            active: card.active && card.playing && seek.visible
             // No more bands or frames than the bar's indicator uses, so opening the card
             // never restarts the shared analyzer (and the indicator with it).
             bars: 10
@@ -205,7 +191,7 @@ Rectangle {
         }
         Rectangle {
             id: thumb
-            visible: card.length > 0
+            visible: drag.duration > 0
             width: Math.round(18 * card.unit); height: width; radius: width / 2
             x: seek.filled - width / 2; y: seek.trackY - height / 2
             color: card.accent
@@ -216,26 +202,25 @@ Rectangle {
                 color: Qt.alpha(card.accent, 0.28)
             }
         }
-        MouseArea {
+        MediaSeek {
             id: drag
             anchors.fill: parent
-            enabled: card.canSeek
-            cursorShape: card.canSeek ? Qt.PointingHandCursor : Qt.ArrowCursor
-            function valueAt(mouseX) { return Math.max(0, Math.min(1, mouseX / width)) * card.length; }
-            onPressed: function(mouse) { seek.dragValue = valueAt(mouse.x); }
-            onPositionChanged: function(mouse) { if (pressed) seek.dragValue = valueAt(mouse.x); }
-            onReleased: { card.player.position = seek.dragValue; card.position = seek.dragValue; }
+            player: card.player
+            active: card.active
+            duration: card.shown ? card.shown.length : 0
+            pollInterval: 500
         }
     }
     Text {
         x: seek.x; y: seek.y + seek.height + 2
-        text: card.timeLabel(seek.pressed ? seek.dragValue : card.position)
+        text: card.stream ? "● " + Eitr.I18n.tr("Live") : MediaModel.timeLabel(drag.preview)
         color: card.ink; opacity: 0.7
         font.family: DesktopFonts.family; font.pixelSize: PanelStyle.captionSize
     }
     Text {
         anchors.right: parent.right; anchors.rightMargin: seek.inset; y: seek.y + seek.height + 2
-        text: card.length > 0 ? card.timeLabel(card.length) : "--:--"
+        visible: !card.stream
+        text: drag.duration > 0 ? MediaModel.timeLabel(drag.duration) : "--:--"
         color: card.ink; opacity: 0.7
         font.family: DesktopFonts.family; font.pixelSize: PanelStyle.captionSize
     }
@@ -269,7 +254,7 @@ Rectangle {
                 Accessible.role: Accessible.Button
                 Accessible.name: modelData.action === "previous" ? Eitr.I18n.tr("Previous track")
                     : modelData.action === "next" ? Eitr.I18n.tr("Next track")
-                    : card.playing ? Eitr.I18n.tr("Pause") : Eitr.I18n.tr("Play")
+                    : card.stream ? Eitr.I18n.tr("Stop") : card.playing ? Eitr.I18n.tr("Pause") : Eitr.I18n.tr("Play")
 
                 // A soft light spreads from the click and fades. It grows toward the
                 // button's centre as it widens, so it always stays inside the circle.
@@ -325,7 +310,10 @@ Rectangle {
                         ripple.origin = Qt.point(mouse.x, mouse.y);
                         rippleAnimation.restart();
                     }
-                    onClicked: card.player[control.modelData.action]()
+                    onClicked: {
+                        if (control.toggles) MediaModel.playControl(card.player);
+                        else card.player[control.modelData.action]();
+                    }
                 }
             }
         }

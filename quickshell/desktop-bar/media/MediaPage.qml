@@ -5,7 +5,6 @@ import QtQuick.Effects
 import Quickshell.Widgets
 import Eitr as Eitr
 import "../PanelStyle.js" as PanelStyle
-import "../MediaModel.js" as MediaModel
 
 // The Media panel and Drop's Media page: the cover in a circle, ringed by bars that
 // follow the music; beside it the song, its lyrics when the player sends them, the
@@ -19,24 +18,16 @@ Item {
     required property color background
     required property bool active
     readonly property bool playing: !!player && player.isPlaying
-    readonly property real length: player && player.lengthSupported ? Math.max(1, player.length) : 0
-    // A player that cannot seek is playing a live stream, such as a radio station: its
-    // reported length is only what it has buffered, and it has no song to find lyrics for.
-    readonly property bool live: MediaModel.isLive(player)
+    readonly property alias live: seek.live
     // The lyrics button first asks before any song is looked up online.
     property bool asking: false
     onActiveChanged: if (!active) asking = false
     required property var host
     LyricsSource { id: lyricsSource; host: page.host; player: page.player; active: page.active && !page.live }
-    property real position: 0
     implicitHeight: 340
     // The cover and lyrics share the space above the controls.
     readonly property real stageHeight: height - footer.height - 10
 
-    Timer {
-        interval: 250; repeat: true; running: page.active && !!page.player; triggeredOnStart: true
-        onTriggered: if (!seek.pressed) page.position = page.player.position
-    }
     SpectrumConsumer {
         id: audio
         active: page.active && page.playing
@@ -169,11 +160,11 @@ Item {
             anchors { top: song.bottom; topMargin: 10; bottom: parent.bottom; bottomMargin: 6 }
             width: parent.width
             visible: available && !page.asking
-            text: lyricsSource.text; position: page.position
+            text: lyricsSource.text; position: seek.position
             foreground: page.foreground; accent: page.accent
             canSeek: seek.canSeek
             playing: page.playing
-            onSeekRequested: time => { page.player.position = time; page.position = time; }
+            onSeekRequested: time => seek.seekTo(time)
         }
         Text {
             anchors.centerIn: lyrics
@@ -232,11 +223,9 @@ Item {
         MediaProgress {
             id: seek
             width: parent.width
-            player: page.player; position: page.position; length: page.length
-            live: page.live; playing: page.playing; active: page.active
+            player: page.player; playing: page.playing; active: page.active
             energy: ring.energy
             foreground: page.foreground; accent: page.accent
-            onSeekRequested: time => { page.player.position = time; page.position = time; }
         }
     }
 }

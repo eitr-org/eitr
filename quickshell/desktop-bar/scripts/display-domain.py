@@ -1,11 +1,17 @@
-"""Imported display readers; topology is retained for all display consumers."""
+"""Display reads and brightness actions; topology is retained for all display consumers."""
 import eitr_bootstrap
 import importlib.util
 import json
 import math
+import os
 from pathlib import Path
+import signal
 import subprocess
+import sys
 import threading
+import time
+
+from bar_data_topics import validate_result
 
 
 class DisplayDomain:
@@ -37,6 +43,37 @@ class DisplayDomain:
                     raise ValueError("invalid-monitors")
                 self.live = live
             return list(self.live)
+
+    def action(self, name, args, deadline):
+        value = str(args["value"])
+        if name == "brightness-moment":
+            command = ["bash", str(Path(__file__).with_name("level-key.sh")), "brightness", "set", value]
+        elif name == "brightness":
+            command = [sys.executable, str(Path(__file__).with_name("brightness.py")), "set", value, str(args["maximum"])]
+        else:
+            raise ValueError("invalid-action")
+        remaining = deadline - time.monotonic()
+        if remaining <= 0:
+            raise TimeoutError("brightness-timeout")
+        process = subprocess.Popen(command, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, start_new_session=True)
+        try:
+            output, _ = process.communicate(timeout=remaining)
+        except subprocess.TimeoutExpired:
+            # The helpers can be waiting on a child such as brightnessctl or flock.
+            try:
+                os.killpg(process.pid, signal.SIGKILL)
+            except ProcessLookupError:
+                pass
+            process.wait()
+            raise
+        if process.returncode:
+            raise RuntimeError("brightness-failed")
+        if name == "brightness-moment":
+            return {}
+        result = json.loads(output)
+        validate_result("display.brightness", result)
+        result.pop("error", None)
+        return result
 
     def read(self, topic):
         if topic == 'display.topology':

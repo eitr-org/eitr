@@ -1,6 +1,5 @@
 import ".."
 import QtQuick
-import Quickshell
 
 // Where lyrics come from (Media panel, Drop's pill, the bar's media wave): the player's own (xesam:asText) when it sends them,
 // otherwise LRCLIB once the owner has turned online lyrics on (the bar setting "lyrics",
@@ -29,7 +28,7 @@ QtObject {
     onTrackKeyChanged: lookUp()
 
     function setOnline(value) {
-        Quickshell.execDetached(["python3", Quickshell.shellDir + "/scripts/bar-settings.py", "set", "lyrics", value ? "yes" : "no"]);
+        host.updateBarSetting("lyrics", value ? "yes" : "no");
     }
     function lookUp() {
         if (!wanted || fetchedFor === trackKey) return;

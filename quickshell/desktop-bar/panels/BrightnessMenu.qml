@@ -22,7 +22,7 @@ ThemedPopup {
     keyTarget: content
     property var state: ({available: false, name: "Checking brightness", value: 0})
     property int requested: -1
-    property int applied: -1
+    property bool writingBrightness: false
     property var nightlight: ({mode: "auto", enabled: false, available: false})
     property var monitors: DisplayService.topology.monitors
     property string primaryDisplay: DisplayService.topology.primary
@@ -36,7 +36,6 @@ ThemedPopup {
     property bool scheduleDirty: false
     property bool editingSchedule: false
     readonly property var timeLocale: Qt.locale()
-    readonly property string helper: Quickshell.shellDir + "/scripts/brightness.py"
     readonly property string nightlightHelper: Eitr.Paths.code("walker/scripts/actions/toggle/nightlight.py")
     readonly property string displayHelper: Quickshell.shellDir + "/scripts/display-primary.py"
     // Display settings apply at once; a new resolution or refresh rate is kept only on Keep.
@@ -71,13 +70,24 @@ ThemedPopup {
     function applyValue(value) {
         DisplayService.pauseBrightness(menu);
         requested = value;
-        if (!operation.running) startSet();
+        if (!menu.writingBrightness) startSet();
     }
     function startSet() {
         if (requested < 0) return;
-        applied = requested;
-        operation.command = ["python3", helper, "set", String(applied), String(state.maximum || 100)];
-        operation.running = true;
+        const applied = requested;
+        writingBrightness = true;
+        DesktopData.displayAction("brightness", {value: applied, maximum: state.maximum || 100}, menu, function(error, result) {
+            menu.state = error ? {available: false, name: Eitr.I18n.tr("Brightness unavailable"), value: 0} : result;
+            if (menu.state.available && !LevelMoments.show({kind: "brightness", level: Math.round(menu.state.value), icon: "󰃠", text: Eitr.I18n.tr("Brightness")})) {
+                brightnessOsd.command = ["swayosd-client", "--custom-icon", "display-brightness-symbolic", "--custom-progress", String(menu.state.value / 100)];
+                if (!brightnessOsd.running) brightnessOsd.running = true;
+            }
+            if (menu.requested !== applied) menu.startSet();
+            else {
+                menu.writingBrightness = false;
+                DisplayService.resumeBrightness(menu);
+            }
+        });
     }
     function refreshNightlight() { DesktopData.refresh("display.nightlight"); }
     function refreshDisplays() { DisplayService.refresh(); }
@@ -90,7 +100,7 @@ ThemedPopup {
         else if (topologySnapshot.status === "ready" && displayError === displayStatusError) displayError = "";
     }
     readonly property var settingsSnapshot: DesktopData.topics["display.settings"]
-    onBrightnessSnapshotChanged: if (brightnessSnapshot && brightnessSnapshot.status === "ready" && !operation.running && !slider.pressed && !settle.running) {
+    onBrightnessSnapshotChanged: if (brightnessSnapshot && brightnessSnapshot.status === "ready" && !menu.writingBrightness && !slider.pressed && !settle.running) {
         const received = brightnessSnapshot.data;
         updateContent(function() { menu.state = received; });
     }
@@ -235,20 +245,6 @@ ThemedPopup {
             }
         }
     }
-    Process {
-        id: operation
-        stdout: StdioCollector { id: operationOutput }
-        onExited: {
-            try { menu.state = JSON.parse(operationOutput.text); }
-            catch (e) { menu.state = {available: false, name: Eitr.I18n.tr("Brightness unavailable"), value: 0}; }
-            if (menu.state.available && !LevelMoments.show({kind: "brightness", level: Math.round(menu.state.value), icon: "󰃠", text: Eitr.I18n.tr("Brightness")})) {
-                brightnessOsd.command = ["swayosd-client", "--custom-icon", "display-brightness-symbolic", "--custom-progress", String(menu.state.value / 100)];
-                if (!brightnessOsd.running) brightnessOsd.running = true;
-            }
-            if (menu.requested !== menu.applied) menu.startSet();
-            else DisplayService.resumeBrightness(menu);
-        }
-    }
     Process { id: brightnessOsd; command: ["swayosd-client", "--custom-icon", "display-brightness-symbolic", "--custom-progress", "0"] }
     Process {
         id: setPrimary
@@ -323,7 +319,7 @@ ThemedPopup {
                         stepSize: 1
                         valueText: Math.round(value) + "%"
                         enabled: menu.state.available
-                        Binding { target: slider; property: "value"; value: menu.state.value || 1; when: !slider.pressed && !operation.running && !settle.running }
+                        Binding { target: slider; property: "value"; value: menu.state.value || 1; when: !slider.pressed && !menu.writingBrightness && !settle.running }
                         onMoved: {
                             if (menu.state.kind === "backlight") menu.applyValue(Math.round(value));
                             else settle.restart();

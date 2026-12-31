@@ -17,9 +17,25 @@ client.release(token);
 assert.strictEqual(client.count('account.picture'), 0);
 console.log('account actions never replay');
 
+{
+    const replies = [];
+    const id = client.displayAction('brightness', {value: 73, maximum: 100}, 'panel',
+        (code, data) => replies.push([code, data.value]));
+    assert.deepStrictEqual(frames.at(-1), {v: 1, op: 'action', topic: 'display', name: 'brightness',
+        args: {value: 73, maximum: 100}, id});
+    client.receive(JSON.stringify({v: 1, op: 'reply', epoch: 'second', topic: 'display', id, data: {value: 72}}));
+    client.displayAction('brightness-moment', {value: 50}, 'moment', code => replies.push(code));
+    client.died();
+    const count = frames.length;
+    client.receive(JSON.stringify({v: 1, op: 'hello', epoch: 'third'}));
+    assert.strictEqual(frames.length, count);
+    assert.deepStrictEqual(replies, [['', 72], 'outcome-unknown']);
+    console.log('brightness replies reach their owner and writes never replay');
+}
+
 // Every query DesktopData.qml forwards must exist on the client it forwards to.
 const forwarded = require('fs').readFileSync(require('path').join(__dirname, '../services/DesktopData.qml'), 'utf8')
-    .match(/client\.(query\w+|accountAction|cancelQuery)\(/g).map(call => call.slice(7, -1));
+    .match(/client\.(query\w+|accountAction|displayAction|cancelQuery)\(/g).map(call => call.slice(7, -1));
 for (const name of forwarded) assert.strictEqual(typeof client[name], 'function', `client.${name} is not exported`);
 console.log('every forwarded query is exported');
 

@@ -2,34 +2,26 @@ import ".."
 import QtQuick
 import Eitr as Eitr
 import "../PanelStyle.js" as PanelStyle
+import "../MediaModel.js" as MediaModel
 
 // The Media page's progress bar: drag or click to seek. While the song plays, the played
 // part is a held note: two glowing strands twisting round each other, wider when the music
-// is loud, with a few small sparks off the knob. Paused, live or with Reduce motion it is a plain bar.
+// is loud, with a few small sparks off the knob. Paused or with Reduce motion it is a plain bar. Live streams show only the Live label.
 Item {
     id: seek
     required property var player
-    required property real position
-    required property real length
-    required property bool live
+    readonly property alias position: drag.position
+    readonly property alias canSeek: drag.canSeek
+    readonly property bool live: MediaModel.isLive(player)
     required property bool playing
     required property color foreground
     required property color accent
     // Loudness of the current frame (0..1); the string shakes harder when the music is loud.
     property real energy: 0
     property bool active: true
-    signal seekRequested(real time)
+    function seekTo(seconds) { drag.seekTo(seconds); }
     height: 30
-    readonly property bool pressed: drag.pressed
-    property real dragValue: 0
-    readonly property bool canSeek: !!player && player.canControl && player.canSeek && player.positionSupported && length > 0
-    readonly property real fraction: length > 0 ? Math.max(0, Math.min(1, (pressed ? dragValue : position) / length)) : 0
     readonly property bool sustaining: active && playing && !live && !DesktopStyle.reduceMotion
-
-    function timeLabel(seconds) {
-        const value = Math.max(0, Math.floor(seconds || 0));
-        return Math.floor(value / 60) + ":" + String(value % 60).padStart(2, "0");
-    }
 
     Text {
         y: 6; visible: seek.live
@@ -44,7 +36,7 @@ Item {
         color: Qt.alpha(seek.foreground, 0.15)
         Rectangle {
             visible: !seek.sustaining
-            width: parent.width * seek.fraction; height: parent.height; radius: 2; color: seek.accent
+            width: parent.width * drag.fraction; height: parent.height; radius: 2; color: seek.accent
         }
     }
     Canvas {
@@ -64,7 +56,7 @@ Item {
         }
         onVisibleChanged: if (!visible) sparks = []
         function step(seconds) {
-            const knob = 6 + track.width * seek.fraction;
+            const knob = 6 + track.width * drag.fraction;
             const alive = sparks.filter(spark => (spark.life -= seconds) > 0);
             for (const spark of alive) {
                 spark.x += spark.dx * seconds; spark.y += spark.dy * seconds;
@@ -81,7 +73,7 @@ Item {
         onPaint: {
             const context = getContext("2d");
             context.reset();
-            const start = 6, end = 6 + track.width * seek.fraction, middle = height / 2;
+            const start = 6, end = 6 + track.width * drag.fraction, middle = height / 2;
             if (end - start < 1) return;
             // Two thin strands twisting round each other, like a held note's tail: they cross
             // at regular points that travel along the string, and twist wider with the music.
@@ -114,31 +106,26 @@ Item {
     }
     Rectangle {
         visible: !seek.live
-        x: track.width * seek.fraction - width / 2; y: track.y + track.height / 2 - height / 2
-        width: drag.containsMouse || seek.pressed ? 12 : 8; height: width; radius: width / 2
+        x: track.width * drag.fraction - width / 2; y: track.y + track.height / 2 - height / 2
+        width: drag.containsMouse || drag.pressed ? 12 : 8; height: width; radius: width / 2
         color: seek.accent
         Behavior on width { NumberAnimation { duration: DesktopStyle.motionDuration(120) } }
     }
     Text {
-        y: 14; visible: !seek.live; text: seek.timeLabel(seek.pressed ? seek.dragValue : seek.position)
+        y: 14; visible: !seek.live; text: MediaModel.timeLabel(drag.preview)
         color: seek.foreground; opacity: PanelStyle.secondaryTextOpacity
         font.family: DesktopFonts.family; font.pixelSize: 11; font.features: PanelStyle.tabularFigures
     }
     Text {
         y: 14; anchors.right: parent.right; visible: !seek.live
-        text: seek.length > 0 ? seek.timeLabel(seek.length) : "--:--"
+        text: drag.duration > 0 ? MediaModel.timeLabel(drag.duration) : "--:--"
         color: seek.foreground; opacity: PanelStyle.secondaryTextOpacity
         font.family: DesktopFonts.family; font.pixelSize: 11; font.features: PanelStyle.tabularFigures
     }
-    MouseArea {
+    MediaSeek {
         id: drag
         width: parent.width; height: 14
-        enabled: seek.canSeek; hoverEnabled: true
-        cursorShape: seek.canSeek ? Qt.PointingHandCursor : Qt.ArrowCursor
-        preventStealing: true
-        function valueAt(mouseX) { return Math.max(0, Math.min(1, mouseX / width)) * seek.length; }
-        onPressed: function(mouse) { seek.dragValue = valueAt(mouse.x); }
-        onPositionChanged: function(mouse) { if (pressed) seek.dragValue = valueAt(mouse.x); }
-        onReleased: seek.seekRequested(seek.dragValue)
+        player: seek.player
+        active: seek.active
     }
 }

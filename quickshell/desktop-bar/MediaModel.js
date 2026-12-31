@@ -7,6 +7,17 @@ function canPlayControl(player) { return !!player && player.canControl && (isLiv
 function playControl(player) { if (isLive(player)) player.stop(); else player.togglePlaying(); }
 function playGlyph(player, playing) { return isLive(player) ? "\u{F04DB}" : playing ? "\u{F03E4}" : "\u{F040A}"; }
 
+function duration(player) {
+    return player && !isLive(player) && player.lengthSupported ? Math.max(0, player.length) : 0;
+}
+
+function timeLabel(seconds) {
+    const value = Math.max(0, Math.floor(seconds || 0));
+    const hours = Math.floor(value / 3600);
+    const clock = String(Math.floor(value / 60) % 60).padStart(2, "0") + ":" + String(value % 60).padStart(2, "0");
+    return hours ? hours + ":" + clock : clock;
+}
+
 function isMeeting(player) {
     var identity = [player.identity, player.desktopEntry, player.dbusName].join(" ").toLowerCase();
     if (/\b(zoom|teams|skype|webex|jitsi)\b|google.?meet/.test(identity)) return true;

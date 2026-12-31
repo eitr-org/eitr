@@ -106,11 +106,11 @@ function createClient(send, changed) {
         send({v: 1, op: "query", topic: "speed", name: name, args: args, id: id});
         return id;
     }
-    function accountAction(name, args, owner, callback) {
+    function requestAction(topic, name, args, owner, callback) {
         if (!online) { callback("broker-unavailable", {}); return ""; }
-        const id = "account-" + (++sequence);
-        queries[id] = {owner: owner, callback: callback, topic: "account"};
-        send({v: 1, op: "action", topic: "account", name: name, args: args, id: id});
+        const id = topic + "-" + (++sequence);
+        queries[id] = {owner: owner, callback: callback, topic: topic};
+        send({v: 1, op: "action", topic: topic, name: name, args: args, id: id});
         return id;
     }
     function queryCatalog(name, args, owner, callback) {
@@ -137,7 +137,7 @@ function createClient(send, changed) {
             online = true;
             if (capturePresent) send({v: 1, op: "presence", topic: "capture", present: true});
             Object.keys(tokens).forEach(token => request("subscribe", tokens[token].topic, token));
-        } else if (online && frame.epoch === epoch && frame.op === "reply" && ["weather", "catalog", "account", "lyrics", "audio", "window", "speed"].includes(frame.topic)) {
+        } else if (online && frame.epoch === epoch && frame.op === "reply" && ["weather", "catalog", "account", "display", "lyrics", "audio", "window", "speed"].includes(frame.topic)) {
             const query = queries[frame.id];
             delete queries[frame.id];
             if (query) query.callback(frame.error || "", frame.data || {});
@@ -207,7 +207,7 @@ function createClient(send, changed) {
     function died() {
         online = false;
         Object.keys(queries).forEach(id => {
-            const query = queries[id]; delete queries[id]; query.callback(query.topic === "account" ? "outcome-unknown" : "broker-unavailable", {});
+            const query = queries[id]; delete queries[id]; query.callback(query.topic === "account" || query.topic === "display" ? "outcome-unknown" : "broker-unavailable", {});
         });
         powerReconcile = {"power.profile": true, "power.radios": true}; powerReconcileSeq = {"power.profile": -1, "power.radios": -1};
         powerDomain.busy = false; powerDomain.name = "";
@@ -229,7 +229,8 @@ function createClient(send, changed) {
         });
         changed();
     }
-    return {accountAction: accountAction, queryCatalog: queryCatalog, queryWeather: queryWeather, queryLyrics: queryLyrics, queryAudio: queryAudio, queryWindow: queryWindow, querySpeed: querySpeed, cancelQuery: cancelQuery, setCapturePresence: present => {
+    return {accountAction: requestAction.bind(null, "account"), displayAction: requestAction.bind(null, "display"),
+        queryCatalog: queryCatalog, queryWeather: queryWeather, queryLyrics: queryLyrics, queryAudio: queryAudio, queryWindow: queryWindow, querySpeed: querySpeed, cancelQuery: cancelQuery, setCapturePresence: present => {
             capturePresent = present;
             if (online) send({v: 1, op: "presence", topic: "capture", present: present});
         }, actPower: actPower, powerDomain: powerDomain, actCapture: actCapture, captureDomain: captureDomain, act: act, detachAction: detachAction, domain: domain, online: () => online, epoch: () => epoch, tokens: tokens, states: states, observe: observe, release: release, receive: receive, died: died,

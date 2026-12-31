@@ -22,7 +22,7 @@ class OutputBuffer:
     """Coalesce snapshots; pause input while reliable replies drain.
 
     Above the input high-water mark only already-admitted work can emit:
-    at most 16 network/power results, 16 capture results, 8 weather replies,
+    at most 16 network/power results, 16 capture results, 8 shared domain replies,
     256 catalog replies, one broadcast per topic and three domain states. No producer tasks are
     created for output, and the pipe writer holds only one additional frame.
     """
@@ -749,7 +749,7 @@ class Broker:
                 if len(json.dumps(result).encode()) > MAX_RESULT:
                     raise ValueError("oversize-result")
         except Exception:
-            error, result = "read-failed", {}
+            error, result = ("outcome-unknown" if frame["op"] == "action" else "read-failed"), {}
         if not cancelled.is_set() or error:
             self.emit(dict(v=1, op="reply", topic=topic, id=request, epoch=self.epoch, error=error, data=result))
         # Hold the admission slot until a timed out worker actually drains.
@@ -787,7 +787,26 @@ class Broker:
         if operation == "action" and topic == "network":
             self.enqueue_action(frame)
             return
-        if operation == "cancel" and topic == "account":
+        if operation == "action" and topic == "display":
+            args, name = frame.get("args"), frame.get("name")
+            if (not request or request in self.query_history or request in self.queries
+                    or name not in ("brightness", "brightness-moment") or not isinstance(args, dict)
+                    or type(args.get("value")) is not int or not 1 <= args["value"] <= 100
+                    or (name == "brightness" and (type(args.get("maximum")) is not int or args["maximum"] <= 0))):
+                self.emit(dict(v=1, op="reply", topic=topic, id=request, epoch=self.epoch, error="invalid-action", data={}))
+                return
+            if len(self.queries) - len(self.catalog_queries) >= 8:
+                self.emit(dict(v=1, op="reply", topic=topic, id=request, epoch=self.epoch, error="busy", data={}))
+                return
+            self.query_history.append(request)
+            cancelled = threading.Event()
+            self.queries[request] = cancelled
+            task = asyncio.create_task(self.query_domain(frame, cancelled, topic, 10,
+                lambda domain, deadline: domain.action(name, args, deadline)))
+            self.jobs.add(task)
+            task.add_done_callback(self.jobs.discard)
+            return
+        if operation == "cancel" and topic in ("account", "display"):
             return
         if operation == "action" and topic == "account":
             args, name = frame.get("args"), frame.get("name")

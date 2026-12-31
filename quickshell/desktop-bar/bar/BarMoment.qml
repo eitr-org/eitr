@@ -1,7 +1,5 @@
 import ".."
 import QtQuick
-import Quickshell
-import Quickshell.Io
 import Quickshell.Services.Pipewire
 import "../PanelStyle.js" as PanelStyle
 
@@ -117,18 +115,23 @@ Item {
             if (sink && sink.audio) { sink.audio.muted = false; sink.audio.volume = target / 100; }
         } else {
             pendingBrightness = target;
-            if (!brightnessWrite.running) writeBrightness();
+            if (!writingBrightness) writeBrightness();
         }
     }
+    // One write at a time; a drag keeps only the latest level while one runs.
     property int pendingBrightness: -1
+    property bool writingBrightness: false
+    Component.onDestruction: if (writingBrightness) DesktopData.releaseOwner(moment)
     function writeBrightness() {
         if (pendingBrightness < 0) return;
-        brightnessWrite.command = ["bash", Quickshell.shellDir + "/scripts/level-key.sh", "brightness", "set", String(Math.max(1, pendingBrightness))];
+        const value = Math.max(1, pendingBrightness);
         pendingBrightness = -1;
-        brightnessWrite.running = true;
+        writingBrightness = true;
+        DesktopData.displayAction("brightness-moment", {value: value}, moment, function() {
+            moment.writingBrightness = false;
+            moment.writeBrightness();
+        });
     }
-    // One write at a time; a drag keeps only the latest level while one runs.
-    Process { id: brightnessWrite; onExited: moment.writeBrightness() }
     WheelHandler {
         enabled: moment.adjustable
         acceptedDevices: PointerDevice.Mouse | PointerDevice.TouchPad
