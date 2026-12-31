@@ -1693,7 +1693,7 @@
     "Filters": [
       "quickshell/desktop-bar/store/StoreFilterMenu.qml"
     ],
-    "Find lyrics on LRCLIB? The title, artist and album of each song you play are sent to lrclib.net.": [
+    "Find lyrics on LRCLIB? The title, artist, album and length of each song you play are sent to lrclib.net.": [
       "quickshell/desktop-bar/media/MediaPage.qml"
     ],
     "Finding a solvable deal…": [

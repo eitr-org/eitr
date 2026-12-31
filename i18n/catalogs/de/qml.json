@@ -348,7 +348,6 @@
   "File manager": "Dateimanager",
   "Files": "Dateien",
   "Filters": "Filter",
-  "Find lyrics on LRCLIB? The title, artist and album of each song you play are sent to lrclib.net.": "Songtexte bei LRCLIB suchen? Titel, Künstler und Album jedes Songs, den du abspielst, werden an lrclib.net gesendet.",
   "Fingerprint": "Fingerabdrücke",
   "Firewall": "Firewall",
   "Fit": "Einpassen",
@@ -1495,5 +1494,6 @@
   "Narrow": "Schmal",
   "Wide": "Breit",
   "Repeat": "Wiederholen",
-  "Lyrics": "Liedtext"
+  "Lyrics": "Liedtext",
+  "Find lyrics on LRCLIB? The title, artist, album and length of each song you play are sent to lrclib.net.": "Songtexte bei LRCLIB suchen? Titel, Künstler, Album und Länge jedes Songs, den du abspielst, werden an lrclib.net gesendet."
 }

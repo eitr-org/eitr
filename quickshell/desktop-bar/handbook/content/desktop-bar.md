@@ -87,7 +87,7 @@ In every layout the clock shows what is happening beside it, where the recording
 
 Around the time Drop's pill shows what is happening, making room only where needed. Before the time: a red dot while recording, a calendar mark when an event starts within ten minutes, a ring while a timer, focus phase or stopwatch runs (click it for Clock), a turning arrow while the bar checks for updates and the updates mark while their notification is up (click it for System Update), and a note while music plays (click it for Media). After it: a bell that rings twice for a new notification (click it for the list). Changing workspace briefly replaces the time with its number; a laptop's battery does the same in red at the low and critical warning levels (default 10% and 5%). Drag the note to the right to turn the pill into one line of lyrics; drag either way, pause or stop to turn it back.
 
-**Online lyrics** (Settings > Desktop Bar > Behaviour, or Walker > Settings > Desktop > Desktop Bar > Online lyrics) is off by default. When on, Drop looks up the playing song on LRCLIB (lrclib.net), sending its title, artist, album and length. Lyrics a player sends itself are always used first.
+**Online lyrics** (Settings > Desktop Bar > Behaviour, or Walker > Settings > Desktop > Desktop Bar > Online lyrics) is off by default. When on, the Media panel in every layout, Drop and the bar's lyric line look up the playing song on LRCLIB (lrclib.net), sending its title, artist, album and length. Lyrics a player sends itself are always used first.
 
 ## Workspaces
 

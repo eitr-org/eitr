@@ -66,6 +66,48 @@ class BarSettingsTests(unittest.TestCase):
                 saved = bar_settings.read_settings()
                 self.assertEqual((saved["mediaStyle"], saved["mediaSize"], saved["collapseIcons"]), ("mirror", "large", "no"))
 
+    def test_set_json_updates_keyed_fields_validates_and_preserves_other_keys(self):
+        with tempfile.TemporaryDirectory() as directory, \
+                patch.object(bar_settings, "SETTINGS", Path(directory) / "bar.json"), \
+                patch.object(bar_settings.eitr_appearance, "generate_blur"), \
+                patch.object(bar_settings.eitr_appearance, "reload_compositor"):
+            custom_order = {"left": ["hardware"], "clockStart": [], "clockEnd": [], "right": ["wifi"]}
+            bar_settings.save_settings({"blur-strength": "strong", "iconOrder": custom_order})
+            payload = {
+                "appearance": "solid",
+                "layout": "drop",
+                "edge": "bottom",
+                "pinned": "yes",
+                "screens": "all",
+                "autohide": "yes",
+                "reduceMotion": "yes",
+                "mediaStyle": "mirror",
+                "mediaSize": "large",
+                "dock": "no",
+                "dockPreviews": "no",
+                "clock": "24h",
+                "moments": False,
+                "collapseIcons": "no",
+                "lyrics": "yes",
+                "islandStyle": "attached",
+                "sideStyle": "straight",
+            }
+            with patch.object(sys, "argv", ["bar-settings.py", "set-json", json.dumps(payload)]), patch("builtins.print"):
+                self.assertEqual(bar_settings.main(), 0)
+            saved = bar_settings.read_settings()
+            for key, expected in payload.items():
+                self.assertEqual(saved[key], expected, key)
+            self.assertEqual(saved["blur-strength"], "strong")
+            self.assertEqual(saved["iconOrder"], custom_order)
+            self.refresh_walker.assert_not_called()
+
+            for invalid in ("{not-json", "[]", '"solid"', '{"unknown":"yes"}', '{"edge":"center"}', '{"dock":true}'):
+                with self.subTest(invalid=invalid), \
+                        patch.object(sys, "argv", ["bar-settings.py", "set-json", invalid]), \
+                        patch("builtins.print"):
+                    self.assertEqual(bar_settings.main(), 1)
+            self.assertEqual(bar_settings.read_settings()["edge"], "bottom")
+
     def test_only_appearance_changes_refresh_walker(self):
         with tempfile.TemporaryDirectory() as directory, \
                 patch.object(bar_settings, "SETTINGS", Path(directory) / "bar.json"):
@@ -173,7 +215,16 @@ class BarSettingsTests(unittest.TestCase):
                 bar_settings.save_settings({"screens": "some"})
         shell = ((Path(__file__).parents[1] / "shell.qml").read_text() + frame_source(Path(__file__).parents[1]))
         preferences = (Path(__file__).parents[1] / "services/BarPreferences.qml").read_text()
-        self.assertIn('"set-all", host.barAppearance, host.barLayout, host.barEdge, host.barPinned ? "yes" : "no", host.barScreens, host.barAutoHide ? "yes" : "no", DesktopStyle.reduceMotion ? "yes" : "no", host.barMediaStyle, host.barDock ? "yes" : "no", host.barClock, host.barMoments ? "true" : "false", host.barCollapseIcons ? "yes" : "no", host.barMediaSize]', preferences)
+        self.assertIn('"set-json", JSON.stringify({', preferences)
+        for fragment in (
+            'appearance: host.barAppearance',
+            'screens: host.barScreens',
+            'dockPreviews: host.barDockPreviews ? "yes" : "no"',
+            'lyrics: host.barLyrics ? "yes" : "no"',
+            'islandStyle: host.barIslandStyle',
+            'sideStyle: host.barSideStyle',
+        ):
+            self.assertIn(fragment, preferences)
         self.assertIn("enabled: bar.isMainBar", shell, "only the main bar receives shortcuts")
         self.assertIn("shell.activeBar(bar).showKind(kind)", shell, "and hands them to the bar of the display in use")
         self.assertIn("shown: bar.isMainBar", shell, "notifications pop up on the main display only")

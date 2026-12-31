@@ -148,7 +148,25 @@ Scope {
         if (saveBarSettings.running) return;
         host.settingsDirty = false;
         saveBarSettings.command = ["python3", Quickshell.shellDir + "/scripts/bar-settings.py",
-            "set-all", host.barAppearance, host.barLayout, host.barEdge, host.barPinned ? "yes" : "no", host.barScreens, host.barAutoHide ? "yes" : "no", DesktopStyle.reduceMotion ? "yes" : "no", host.barMediaStyle, host.barDock ? "yes" : "no", host.barClock, host.barMoments ? "true" : "false", host.barCollapseIcons ? "yes" : "no", host.barMediaSize];
+            "set-json", JSON.stringify({
+                appearance: host.barAppearance,
+                layout: host.barLayout,
+                edge: host.barEdge,
+                pinned: host.barPinned ? "yes" : "no",
+                screens: host.barScreens,
+                autohide: host.barAutoHide ? "yes" : "no",
+                reduceMotion: DesktopStyle.reduceMotion ? "yes" : "no",
+                mediaStyle: host.barMediaStyle,
+                mediaSize: host.barMediaSize,
+                dock: host.barDock ? "yes" : "no",
+                dockPreviews: host.barDockPreviews ? "yes" : "no",
+                clock: host.barClock,
+                moments: host.barMoments,
+                collapseIcons: host.barCollapseIcons ? "yes" : "no",
+                lyrics: host.barLyrics ? "yes" : "no",
+                islandStyle: host.barIslandStyle,
+                sideStyle: host.barSideStyle
+            })];
         saveBarSettings.running = true;
     }
 

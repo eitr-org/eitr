@@ -232,7 +232,7 @@ Notifications remain exclusively in the dedicated notification panel.
 Style groups its settings into Theme & Wallpaper, Corners, Bar,
 Workspaces, Lockscreen, Cursor and Terminal folds. Each open fold encloses its
 header and padded options in one subtle surface. Bar groups Layout, Position,
-Appearance, Show on, Clock, Media style, Media size and Behavior; Behavior holds Auto-hide,
+Appearance, Show on, Clock, Media style, Media width and Behavior; Behavior holds Auto-hide,
 Dock and Reduce motion. Theme & Wallpaper opens the carousels, font picker and the
 Eitr Store catalog;
 Workspaces includes marker previews. Settings contains
@@ -246,28 +246,30 @@ Control Center > Tools keeps a compact Timer & Focus summary that starts a 5-min
 DesktopFonts reads the machine-local `~/.config/eitr/font.json` and updates bar
 and panel text when it changes. Nerd Font icons retain their dedicated fallback.
 
-Media shows the player's name, title • artist (scrolling when too long), a seek bar,
-elapsed/total time and previous/play/next over the darkened cover. Seeking is enabled
-only when the player supports it. The played part of the seek bar carries soft hills
-whose height follows the real bass, middle and treble levels (flat when quiet or
-paused); they read the shared analyzer with no more bands than the bar's indicator, so
-opening the card never restarts it. Buttons press in with a spreading light and
-play/pause morphs its icon (instant with Reduce motion). Clicking the bar's animated
-indicator (or Media icon on vertical bars) opens the media popup, whose cover fills the
-whole sheet (PanelSurface `backdrop`, 3 px rim, half padding); the Control Center keeps
-the card with its own cover. Between songs a player may vanish briefly (Chromium
-re-registers it), so the strip and popup keep the last song for 3 s. Player selection retains the bar's
-existing meeting exclusions and playing-player preference. Right-click the
-equalizer or Drop’s note to preview styles, choose a width or open Music Visualizer.
-Settings > Desktop Bar > Look shares the same choices. In `bar-settings.json`,
-`mediaStyle` selects ten bars (`bars`, default), a smooth wave (`line`),
-symmetrical pairs separated by a centre gap (`mirror`) or seven dots that move
-vertically (`dots`). `mediaSize` sets the width and the number of bars at a
-fixed 14 px drawing height: `small` (Narrow) is 18 px with 6 bars, 4 dots or a
-10-point wave, `medium` (default) 30 px with 10 bars, 7 dots or 16 points, and
-`large` (Wide) 48 px with 16 bars, 11 dots or 26 points, all in a 24 px slot. Side bars reserve the rotated slot. Drop keeps its note.
-The indicator reads the shared spectrum at 30 fps and rests when frames stop.
-Previews animate sample levels without opening audio, and freeze with Reduce motion.
+Clicking the bar's animated indicator (or Media icon on vertical bars) opens the Media
+panel (`media/MediaMenu.qml`, sharing `media/MediaPage.qml` with Drop's Media page): the
+circular cover ringed by bars that follow the music with a blurred glow behind them,
+the song and its synced or plain lyrics beside it, and playback controls with a
+held-note progress bar along the bottom (plain when paused, live or with Reduce motion;
+seeking is enabled only when the player supports it). `media/MediaCard.qml` is the
+Control Center's compact card, showing the player's name, title • artist (scrolling when
+too long), a spectrum-hill seek bar, elapsed/total time and previous/play/next over the
+darkened cover (reading the shared analyzer with no more bands than the bar's indicator,
+so opening the card never restarts it; buttons press in with a spreading light and
+play/pause morphs its icon, instant with Reduce motion). Between songs a player may
+vanish briefly (Chromium re-registers it), so the strip and panel keep the last song for
+3 s. Player selection retains the bar's existing meeting exclusions and playing-player
+preference. Right-click the equalizer or Drop’s note to preview styles, choose a width
+or open Music Visualizer. Settings > Desktop Bar > Look shares the same choices
+(**Media style** and **Media width**). In `bar-settings.json`, `mediaStyle` selects ten
+bars (`bars`, default), a smooth wave (`line`), symmetrical pairs separated by a centre
+gap (`mirror`) or seven dots that move vertically (`dots`). `mediaSize` sets the width
+and the number of bars at a fixed 14 px drawing height: `small` (Narrow) is 18 px with
+6 bars, 4 dots or a 10-point wave, `medium` (default) 30 px with 10 bars, 7 dots or 16
+points, and `large` (Wide) 48 px with 16 bars, 11 dots or 26 points, all in a 24 px
+slot. Side bars reserve the rotated slot. Drop keeps its note. The indicator reads the
+shared spectrum at 30 fps and rests when frames stop. Previews animate sample levels
+without opening audio, and freeze with Reduce motion.
 
 The battery icon and Power section appear only with a present system battery,
 never for wireless mice/headsets. Battery displays charge/state, an estimated

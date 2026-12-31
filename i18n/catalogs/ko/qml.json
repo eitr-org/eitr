@@ -348,7 +348,6 @@
   "File manager": "파일 관리자",
   "Files": "파일",
   "Filters": "필터",
-  "Find lyrics on LRCLIB? The title, artist and album of each song you play are sent to lrclib.net.": "LRCLIB에서 가사를 찾으시겠습니까? 재생하는 각 곡의 제목, 아티스트 및 앨범이 lrclib.net으로 전송됩니다.",
   "Fingerprint": "지문",
   "Firewall": "방화벽",
   "Fit": "맞춤",
@@ -1495,5 +1494,6 @@
   "Narrow": "좁게",
   "Wide": "넓게",
   "Repeat": "반복",
-  "Lyrics": "가사"
+  "Lyrics": "가사",
+  "Find lyrics on LRCLIB? The title, artist, album and length of each song you play are sent to lrclib.net.": "LRCLIB에서 가사를 찾으시겠습니까? 재생하는 각 곡의 제목, 아티스트, 앨범 및 길이가 lrclib.net으로 전송됩니다."
 }

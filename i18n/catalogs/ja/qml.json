@@ -348,7 +348,6 @@
   "File manager": "ファイルマネージャー",
   "Files": "ファイル",
   "Filters": "フィルター",
-  "Find lyrics on LRCLIB? The title, artist and album of each song you play are sent to lrclib.net.": "LRCLIBで歌詞を検索しますか? 再生する曲の曲名、アーティスト名、アルバム名が lrclib.net に送信されます。",
   "Fingerprint": "指紋",
   "Firewall": "ファイアウォール",
   "Fit": "画面に合わせる",
@@ -1495,5 +1494,6 @@
   "Narrow": "狭い",
   "Wide": "広い",
   "Repeat": "リピート",
-  "Lyrics": "歌詞"
+  "Lyrics": "歌詞",
+  "Find lyrics on LRCLIB? The title, artist, album and length of each song you play are sent to lrclib.net.": "LRCLIBで歌詞を検索しますか? 再生する曲の曲名、アーティスト名、アルバム名、再生時間が lrclib.net に送信されます。"
 }

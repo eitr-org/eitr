@@ -348,7 +348,6 @@
   "File manager": "文件管理器",
   "Files": "文件",
   "Filters": "筛选",
-  "Find lyrics on LRCLIB? The title, artist and album of each song you play are sent to lrclib.net.": "在 LRCLIB 上查找歌词？播放的每首歌曲的标题、艺术家和专辑将发送至 lrclib.net。",
   "Fingerprint": "指纹",
   "Firewall": "防火墙",
   "Fit": "适应",
@@ -1495,5 +1494,6 @@
   "Narrow": "窄",
   "Wide": "宽",
   "Repeat": "循环",
-  "Lyrics": "歌词"
+  "Lyrics": "歌词",
+  "Find lyrics on LRCLIB? The title, artist, album and length of each song you play are sent to lrclib.net.": "在 LRCLIB 上查找歌词？播放的每首歌曲的标题、艺术家、专辑和时长将发送至 lrclib.net。"
 }

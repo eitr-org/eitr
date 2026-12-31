@@ -42,7 +42,7 @@ OPTIONS = {
     "mediaSize": set(ids(MEDIA_SIZES)),
     # 12-hour time with AM/PM, or 24-hour time.
     "clock": {"12h", "24h"},
-    # Look up song lyrics on LRCLIB for Drop (sends each song's title, artist and album).
+    # Look up song lyrics on LRCLIB for the Media panel in every layout, Drop and the bar's lyric line (sends each song's title, artist, album and length).
     "lyrics": {"yes", "no"},
     # Islands, Dynamic and Drop: pills floating off the screen edge, or attached to it.
     "islandStyle": {"floating", "attached"},
@@ -182,6 +182,11 @@ def main():
             return 0
         elif 5 <= len(sys.argv) <= 15 and sys.argv[1] == "set-all":
             result = save_settings(dict(zip(DEFAULTS, sys.argv[2:])))
+        elif len(sys.argv) == 3 and sys.argv[1] == "set-json":
+            payload = json.loads(sys.argv[2])
+            if not isinstance(payload, dict):
+                raise ValueError("Expected a JSON object")
+            result = save_settings(payload)
         elif len(sys.argv) == 4 and sys.argv[1] == "set":
             result = save_settings({sys.argv[2]: sys.argv[3]})
             live_value = (json.dumps(result["iconOrder"], separators=(",", ":")) if "iconOrder" in result else "null") if sys.argv[2] == "iconOrder" else sys.argv[3]
@@ -193,7 +198,7 @@ def main():
             result = save_settings({key: value})
             apply_live(key, value)
         else:
-            raise ValueError("Usage: bar-settings.py status|set KEY VALUE|set-all APPEARANCE LAYOUT EDGE [PINNED [SCREENS [AUTOHIDE [REDUCE_MOTION [MEDIA_STYLE [DOCK [CLOCK [MOMENTS [COLLAPSE_ICONS [MEDIA_SIZE]]]]]]]]]]")
+            raise ValueError("Usage: bar-settings.py status|set KEY VALUE|set-json JSON|set-all APPEARANCE LAYOUT EDGE [PINNED [SCREENS [AUTOHIDE [REDUCE_MOTION [MEDIA_STYLE [DOCK [CLOCK [MOMENTS [COLLAPSE_ICONS [MEDIA_SIZE]]]]]]]]]]")
         print(json.dumps(result))
     except (OSError, ValueError, subprocess.SubprocessError) as error:
         print(error, file=sys.stderr)

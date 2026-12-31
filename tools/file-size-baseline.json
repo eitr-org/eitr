@@ -2,8 +2,12 @@
   "limit": 400,
   "files": {
     "distro/archinstall/eitr-guided-install": {
-      "lines": 699,
+      "lines": 703,
       "reason": "Single guided install entry point with disk layout, answers and ordered installation stages."
+    },
+    "distro/bin/eitr-config": {
+      "lines": 506,
+      "reason": "One user-defaults manager handling seeding, checksum tracking, updates and layout adoption."
     },
     "distro/lib/eitr_backup/restore.py": {
       "lines": 422,
@@ -36,6 +40,10 @@
     "distro/system/factory-reset.py": {
       "lines": 464,
       "reason": "One destructive transaction, kept together so it can be reviewed in one place."
+    },
+    "distro/vm-tests/eitr-vm-test": {
+      "lines": 602,
+      "reason": "One throwaway QEMU VM test driver covering offline install, verification, update, reset and boot-guard."
     },
     "hypr/hyprland.lua": {
       "lines": 730,

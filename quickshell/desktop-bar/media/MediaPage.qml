@@ -197,7 +197,7 @@ Item {
             spacing: 10
             Text {
                 width: parent.width; horizontalAlignment: Text.AlignHCenter; wrapMode: Text.Wrap
-                text: Eitr.I18n.tr("Find lyrics on LRCLIB? The title, artist and album of each song you play are sent to lrclib.net.")
+                text: Eitr.I18n.tr("Find lyrics on LRCLIB? The title, artist, album and length of each song you play are sent to lrclib.net.")
                 color: page.foreground; font.family: DesktopFonts.family; font.pixelSize: PanelStyle.captionSize
             }
             Row {
